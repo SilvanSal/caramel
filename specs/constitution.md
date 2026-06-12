@@ -42,7 +42,7 @@ blueprint §5 (Core principles) and §1 (the design test).
 3. **Gates are mechanical.** A stage advances because a validator passed (tests green, schema valid, citations complete, reviewer verdict present) — not because a prompt said so. — _auditable via: each gate has a deterministic check that can fail._
 4. **No long-lived orchestrator.** Fresh thin coordinator per phase; coordinators route and never edit files; handoff files are the only carry-over. — _auditable via: no coordinator commit touches application code._
 5. **Build-time payoff test.** Every feature must make the next slice of domain code more correct, or cheaper for a human to verify, *at build time*. Ship-time-only payoffs (audit, provenance, traceability) are byproducts — kept only if nearly free, never drivers of schema, roadmap, or pitch. — _auditable via: each accepted feature traces to a build-time correctness/verifiability gain._
-6. **Phase 0 gates everything.** No product code past Phase 0 until the ablation experiment returns a positive result — hand-curated atomic findings (c) must beat prose-dump research (b) must beat vanilla (a) on correctness of generated domain code. — _auditable via: the Phase 0 result is recorded in `specs/` before any Phase 1 product code is committed._
+6. **Correctness is measured, not assumed.** The knowledge-layer thesis is taken as an accepted premise (prior evidence: Jacquard v1, IfcOracle), so Phase 0 does **not** gate Phase 1 — _decision at Stage 00.5, see intake-qa Q7_. The 3-arm ablation (vanilla / prose-dump / atomic-findings) is still built and run as a **benchmark** that quantifies the knowledge layer's correctness delta, captured as published evidence rather than a blocking gate. — _auditable via: the ablation benchmark and its result exist in `specs/` before v2 is positioned on the correctness claim._
 7. **Stages are reusable units, not a hardcoded chain.** This is what makes the Mode B warm loop possible. — _auditable via: each stage is invocable standalone with clean inputs/outputs._
 
 ## Integration context
@@ -57,7 +57,7 @@ blueprint §5 (Core principles) and §1 (the design test).
 
 Hard constraints are set by the blueprint's non-goals; language/runtime are deferred to Stage 02.
 
-- Language: _TBD — Stage 02_
+- Language: **Python** (committed at intake Q6 — testable library core + thin CLI wrapper; version/tooling pinned at Stage 02)
 - Runtime: _TBD — Stage 02_
 - Framework: _TBD — Stage 02_
 - Database: **none — locked.** No graph database, no vector DB. Files + git + dependency-closure over frontmatter only.
@@ -88,3 +88,4 @@ Explicit anti-features (blueprint §13). Stage 04 will not design for these.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-06-12 | Initial | Stage 00 |
+| 2026-06-12 | Phase 0 demoted from hard gate to deferred benchmark; language set to Python; intake Q&A resolved | Stage 00.5 intake decisions |
