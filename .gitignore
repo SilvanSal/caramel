@@ -1,0 +1,37 @@
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# --- Secrets ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Claude Code runtime (keep agents/hooks/settings.json tracked) ---
+.claude/settings.local.json
+.claude/.state/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node ---
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# --- Logs / tmp ---
+*.log
+tmp/
