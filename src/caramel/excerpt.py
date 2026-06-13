@@ -111,7 +111,9 @@ def check_excerpt_hashes(finding: Finding, sources_dir: Path | str) -> list[str]
 
         recomputed = compute_excerpt_hash(passage)
         if sb.excerpt_sha256 is not None:
-            if sb.excerpt_sha256 != recomputed:
+            # hexdigest() is lowercase; compare case-insensitively so an upper-case stored digest
+            # is not a false tamper signal.
+            if sb.excerpt_sha256.strip().lower() != recomputed:
                 errors.append(
                     f"{EXCERPT_HASH_MISMATCH}: excerpt_sha256 for {finding.id} via "
                     f"{sb.id}/{sb.locator} does not match the local passage"

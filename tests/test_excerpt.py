@@ -94,6 +94,10 @@ class TestExcerptHashFloor:
         errs = check_excerpt_hashes(f, SOURCES)
         assert any(e.startswith("excerpt_hash_mismatch") for e in errs)
 
+    def test_uppercase_stored_hash_is_not_a_false_mismatch(self) -> None:
+        f = _evidence(source_id="S-onsager", locator="p1", excerpt_sha256=ONSAGER_HASH.upper())
+        assert check_excerpt_hashes(f, SOURCES) == []
+
     def test_g13_removed_evidence_is_missing_local_evidence(self) -> None:
         # passage gone but a hash is still claimed -> stale/missing, no network
         f = _evidence(source_id="S-onsager", locator="p_gone", excerpt_sha256=ONSAGER_HASH)
