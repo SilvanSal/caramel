@@ -84,6 +84,17 @@ class TestStoredConfidenceMustMatchDerived:
         assert not any("confidence_not_derivable" in e for e in result.errors)
 
 
+class TestStructuralWiredIntoValidate:
+    """E-01.3 end-to-end: validate() surfaces structural errors via the same pipe as the CLI."""
+
+    def test_verified_evidence_without_entailment_fails_end_to_end(self) -> None:
+        post = frontmatter.load(str(FIXTURES / "F-verified-no-entailment.md"))
+        finding = Finding(**dict(post.metadata))
+        result = _validate(finding)
+        assert result.ok is False
+        assert any(e.startswith("missing_entailment_verdict") for e in result.errors)
+
+
 class TestG08SynthesisHighNotLicensed:
     """G-08: synthesis with parent_confidence_floor=medium cannot store confidence=high."""
 

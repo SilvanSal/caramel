@@ -45,7 +45,7 @@ def check_structural(finding: Finding) -> list[str]:
         if any(sb.entailment is None for sb in finding.supported_by):
             errors.append(
                 f"{MISSING_ENTAILMENT_VERDICT}: status 'verified' but a supported_by entry of "
-                f"{finding.id} has no entailment.verdict — not verified-eligible"
+                f"{finding.id} has no entailment.verdict - not verified-eligible"
             )
 
     # E-02.2 — a finding may not declare `verified` if its entailment implies a lesser status.

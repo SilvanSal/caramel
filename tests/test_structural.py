@@ -117,3 +117,62 @@ class TestEntailmentVerdictDrivesStatus:
             "status_not_justified" in e
             for e in check_structural(_evidence(status="draft", supported_by=[_sb("neutral")]))
         )
+
+
+# ---------------------------------------------------------------------------
+# T5 — canonical-named confirmations of S01-enforced Level-1 schema rules
+#      (E-01.2, E-01.6, E-01.9). Behavior ships in model.py::_check_level1_rules;
+#      these assert it under the eval-spec's official test names.
+# ---------------------------------------------------------------------------
+
+
+class TestEvidenceRequiresSupportedBy:
+    """E-01.2: kind 'evidence' with empty supported_by[] fails (schema construction)."""
+
+    def test_evidence_requires_supported_by(self) -> None:
+        with pytest.raises(ValidationError):
+            _evidence(kind="evidence", supported_by=[])
+
+
+class TestUnverifiableCannotBeEvidence:
+    """E-01.6: verifiable:false + kind:evidence fails; legal targets surfaced."""
+
+    def test_unverifiable_cannot_be_evidence(self) -> None:
+        with pytest.raises(ValidationError) as exc:
+            _evidence(verifiable=False)
+        msg = " ".join(e.get("msg", "") for e in exc.value.errors())
+        assert any(t in msg for t in ("decision", "convention", "assumption"))
+
+
+class TestAssumptionRequiresRiskAndNoEvidence:
+    """E-01.9: type 'assumption' requires assumption_risk and empty supported_by[]."""
+
+    def test_assumption_requires_risk_and_no_evidence(self) -> None:
+        # missing assumption_risk -> fail
+        with pytest.raises(ValidationError):
+            Finding(
+                id="F-asm",
+                type="assumption",
+                kind="assumption",
+                claim_role="generative",
+                claim="We assume the upstream feed is monotonic.",
+                verifiable=False,
+                status="draft",
+                namespace="build",
+                created_at_graph="2026-06-13",
+            )
+        # assumption with non-empty supported_by -> fail
+        with pytest.raises(ValidationError):
+            Finding(
+                id="F-asm",
+                type="assumption",
+                kind="assumption",
+                claim_role="generative",
+                claim="We assume the upstream feed is monotonic.",
+                verifiable=False,
+                status="draft",
+                namespace="build",
+                created_at_graph="2026-06-13",
+                assumption_risk="feed could be reordered",
+                supported_by=[{"id": "S-001", "locator": "§3.2"}],
+            )
