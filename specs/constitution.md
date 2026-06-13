@@ -1,7 +1,7 @@
 # Constitution: Caramel (Jacquard v2)
 
 _Created: 2026-06-12 · Last updated: 2026-06-12_
-_Active feature slug: TBD — set at Stage 03 (Conception)_
+_Active feature slug: `knowledge-core` — set at Stage 03 (Conception), 2026-06-13_
 
 ## Project identity
 
