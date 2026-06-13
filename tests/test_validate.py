@@ -151,7 +151,10 @@ class TestExcerptHashWiredIntoValidate:
         assert result.ok is True
 
     def test_difficult_source_warning_does_not_fail_validation(self) -> None:
-        f = self._evidence(source_id="S-spreadsheet", locator="cellblock", sha=None)
+        # valid hash so the floor passes; the only signal is the review_required warning
+        spreadsheet_hash = "9a69db11fbc01dc5b21ac08cf0aaced7cf76e34a5c9def5a387cf93b8d876401"
+        f = self._evidence(source_id="S-spreadsheet", locator="cellblock", sha=spreadsheet_hash)
         result = validate(build_graph(f), sources_dir=SOURCES)
         assert result.ok is True  # a review_required warning is not a hard error
+        assert result.errors == []
         assert any(w.startswith("review_required") for w in result.warnings)

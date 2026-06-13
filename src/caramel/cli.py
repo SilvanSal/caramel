@@ -69,6 +69,9 @@ def validate_cmd(
         f"| gate={'eligible' if gate_result.eligible else 'ineligible'} "
         f"| verdict={status_line}"
     )
+    # Advisory warnings (e.g. review_required) do not fail validation, but are always surfaced.
+    for warning in result.warnings:
+        typer.echo(f"  ! {warning}", err=True)
     if not result.ok or not gate_result.eligible:
         for err in result.errors:
             typer.echo(f"  - {err}", err=True)

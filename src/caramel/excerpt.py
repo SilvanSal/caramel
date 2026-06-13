@@ -25,6 +25,11 @@ _PASSAGE_CLOSE = r"<!--\s*/passage\s*-->"
 MISSING_LOCAL_EVIDENCE = "missing_local_evidence"
 EXCERPT_HASH_MISMATCH = "excerpt_hash_mismatch"
 EXCERPT_HASH_REQUIRED = "excerpt_hash_required"
+REVIEW_REQUIRED = "review_required"
+
+# Source formats whose extraction is inherently hard to trust without a human check.
+_DIFFICULT_FORMATS = {"excel", "ocr", "diagram"}
+_LOW_EXTRACTION = {"low", "unknown"}
 
 # Source id must be a safe filename component — guards against path traversal before any path
 # is built. Never join a raw locator into a path.
@@ -116,3 +121,35 @@ def check_excerpt_hashes(finding: Finding, sources_dir: Path | str) -> list[str]
                 f"{EXCERPT_HASH_REQUIRED}: source {sb.id} requires excerpt_sha256 for {finding.id}"
             )
     return errors
+
+
+def check_source_extraction(finding: Finding, sources_dir: Path | str) -> list[str]:
+    """Return `review_required` **warnings** for cited sources that declare unreliable extraction.
+
+    A warning is raised when a present source is **not** `human_checked` and declares any of: a
+    difficult `source_format` (excel/ocr/diagram), `extraction_confidence` low/unknown, or
+    `locator_ambiguity` ambiguous. caramel reads these declared flags only — it never parses the
+    underlying document (current-decisions §9). These are advisory, not validation errors.
+    """
+    sources_dir = Path(sources_dir)
+    warnings: list[str] = []
+    for sb in finding.supported_by:
+        loaded = _load_source(sources_dir, sb.id)
+        if loaded is None:
+            continue
+        meta, _ = loaded
+        if meta.get("human_checked"):
+            continue
+        reasons: list[str] = []
+        if meta.get("source_format") in _DIFFICULT_FORMATS:
+            reasons.append(f"difficult format '{meta.get('source_format')}'")
+        if meta.get("extraction_confidence") in _LOW_EXTRACTION:
+            reasons.append(f"extraction_confidence '{meta.get('extraction_confidence')}'")
+        if meta.get("locator_ambiguity") == "ambiguous":
+            reasons.append("locator ambiguous")
+        if reasons:
+            warnings.append(
+                f"{REVIEW_REQUIRED}: source {sb.id} for {finding.id} needs human check "
+                f"({'; '.join(reasons)})"
+            )
+    return warnings
