@@ -1,7 +1,7 @@
 # Tech Stack — Caramel (Jacquard v2)
 
-_Last updated: 2026-06-13 · Stage 02 (Codebase Discovery — greenfield)_
-_Next update: Stage 04 (Architect) must fill all `_TBD_` rows before Phase-1 code begins._
+_Last updated: 2026-06-13 · Stage 04 (Architect) + **tech-stack research phase** (`specs/knowledge-core/tech-stack-research.md`)_
+_Versions are research-backed as of 2026-06; exact patch pins live in the `uv` lockfile at install._
 
 > **Pinning is non-negotiable.** Every row below has an exact version once filled.
 > A Coder may not install a different version without an explicit update to this file
@@ -19,8 +19,8 @@ _Next update: Stage 04 (Architect) must fill all `_TBD_` rows before Phase-1 cod
 
 | Concern | Choice | Version | Notes |
 |---|---|---|---|
-| Language | Python | **>=3.11,<3.13** (pin `3.11.x` in lockfile) | Constitution-locked Python; 3.11 floor for `tomllib`/typing; committed Stage 04 (knowledge-core) |
-| Runtime | CPython | 3.11.x | PyPy compatibility not required |
+| Language | Python | **>=3.13,<3.15** (floor 3.13; 3.14 allowed) | Corrected by tech-stack research: 3.14.6 latest (2026-06-10), 3.13 = mature full-library-support floor. The earlier `<3.13` cap wrongly excluded current Python; 3.11 (Oct 2022) is near EOL. `tomllib` present since 3.11, fine. |
+| Runtime | CPython | 3.13.x (3.14.x supported) | PyPy not required. 3.14 free-threaded build not relied upon. |
 | Package manager | `uv` | pin at first install | Fast, produces a lockfile, reproducible installs; single resolve+run tool (Stage 04) |
 
 ## Frameworks and libraries
@@ -29,11 +29,11 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 
 | Name | Version | Purpose | Notes |
 |---|---|---|---|
-| `litellm` | pin at install (MIT) | LLM backend abstraction (BYOK; Claude default + Ollama v1 path) | LiteLLM-class abstraction committed at Stage 04. Must abstract provider; never hardcode Anthropic or Ollama directly. Constitution non-negotiable #8. Tier-3 judges only — no LLM on the deterministic path. |
+| `litellm` | **1.88.x** (MIT) — ⚠ security | LLM backend abstraction (BYOK; Claude default + Ollama v1 path) | LiteLLM-class abstraction. Must abstract provider; never hardcode Anthropic/Ollama. Non-negotiable #8. Tier-3 only — no LLM on the deterministic path. **⚠ Pin a known-good post-incident release** (suspected supply-chain incident, litellm blog 2026-03) and **hash-pin in the uv lock**; treat a litellm CVE as a `knowledge.md`-invalidating event. See `specs/knowledge-core/tech-stack-research.md`. |
 | Claude Agent SDK / API (Anthropic) | pin at install | Default cloud LLM backend (via LiteLLM) | BYOK — user supplies API key. Optional if user runs local path. |
 | Ollama client | pin at install | Local LLM path (v1 requirement); default Tier-3 NLI judge host | First-class, not a fallback. User with no API key must run validate/route/gate end-to-end (Tier-1/2 need no LLM at all). |
-| `networkx` | pin at install (BSD-3) | In-memory typed multigraph: dependency-closure routing + JTMS propagation | Named Graphify substrate; **no graph DB**. Graph is a derived per-run index, not a store. |
-| `pydantic` | v2, pin at install (MIT) | Tier-1 declarative schema/field validation for FINDINGS-SPEC v0.2 | Deterministic, fast, clear error lists. |
+| `networkx` | **3.6.x** (BSD-3) | In-memory typed multigraph: dependency-closure routing + JTMS propagation | 3.6.1 (2025-12-08). Named Graphify substrate; **no graph DB**. Graph is a derived per-run index, not a store. |
+| `pydantic` | **2.11.x** (MIT) | Tier-1 declarative schema/field validation for FINDINGS-SPEC v0.2 | v2 production line. Deterministic, fast, clear error lists. |
 | `python-frontmatter` + `PyYAML` | pin at install (MIT) | Parse FINDINGS-SPEC thin typed YAML frontmatter | `safe_load` only. Markdown-over-RDF (RF-010). |
 | PaperQA2 (or equivalent) | _TBD — separate feature (Stage-01 research engine)_ | Agentic literature retrieval | **Out of scope for knowledge-core.** Integrate (self-host, Apache-2.0), do not build (RF-015). Deferred to the research-engine feature. |
 | `typer` | pin at install (MIT) | Thin CLI wrapper (`validate`/`route`/`gate`/`propagate`) | No server framework. |
@@ -56,9 +56,9 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 |---|---|---|---|
 | Package manager | `uv` | pin at install | Produces a lockfile; reproducible installs. |
 | Test runner | `pytest` | pin at install | Domain-specific assertion support; golden-case harness. |
-| Linter | `ruff` | pin at install | PEP 8 baseline. |
-| Formatter | `ruff format` | pin at install | Single tool with the linter. |
-| Type checker | `mypy` | pin at install | Type hints required on all public functions. |
+| Linter | `ruff` | **0.15.x** | PEP 8 baseline; PEP 758-aware if target is 3.14. |
+| Formatter | `ruff format` | **0.15.x** | Single tool with the linter. |
+| Type checker | `mypy` | **2.0.x** | Major bump (2026-05-06): `--num-workers` parallel checking. Type hints required on all public functions. Treat the 2.0 jump as a major-version decision. |
 | Pre-commit hooks | `pre-commit` | pin at install | Runs `ruff` + `ruff format` + `mypy` gates on commit. |
 
 ## Deployment

@@ -207,7 +207,7 @@ confirms every domain-critical symbol either cites a verified finding or flags a
 
 | Concern | Choice | Version | Reason |
 |---|---|---|---|
-| Language | Python (CPython) | **3.11** (floor; pin 3.11.x in `tech-stack.md`) | Constitution lock; NetworkX-native; Claude/Ollama clients; testable library + thin CLI (intake Q6=D) |
+| Language | Python (CPython) | **3.13** floor (3.14 allowed); see `tech-stack-research.md` | Constitution lock; NetworkX-native; Claude/Ollama clients; testable library + thin CLI (intake Q6=D). _Corrected from 3.11 by the tech-stack research phase (3.14.6 latest 2026-06; 3.13 = mature floor)._ |
 | Package manager | `uv` | pin at first install | Fast, lockfile-producing, reproducible (tech-stack policy); single-tool resolve+run |
 | Graph traversal | `networkx` | pin (BSD-3) | Named Graphify substrate; in-memory closure + JTMS; **no graph DB** |
 | Frontmatter parsing | `python-frontmatter` + `PyYAML` (safe_load) | pin (MIT) | Thin typed YAML frontmatter; markdown-over-RDF (RF-010) |
