@@ -1,7 +1,7 @@
 # Research Summary — Jacquard v2 (Caramel)
 
 _Stage 01 Domain Research · Approval-gate artifact · 2026-06-12 (closed 2026-06-13)_
-_Status: **APPROVED — Stage 01 closed.** Four rounds: R0 (sonnet, thin/2024) → opus critique → R2 (deep, 2025-26) → R3 (build-vs-integrate). Integrity errors fixed; 2025-26 evidence added; moat restated; disconfirming pass added. R2's three operator decisions and R3's build-vs-integrate verdicts are resolved (see §6) under a new hard constraint: **caramel must be free for every user.**_
+_Status: **APPROVED — Stage 01 closed; passed an adversarial Opus 4.8 concept/moat critique (PASS-WITH-CONDITIONS, conditions resolved in §6).** Four rounds: R0 (sonnet, thin/2024) → opus critique → R2 (deep, 2025-26) → R3 (build-vs-integrate) → Opus-4.8 critic gate. Resolved under two new operator pillars: **caramel must be free for every user**, and **cost-democratization** (cheap models reaching frontier-grade domain correctness). See §6._
 
 ---
 
@@ -148,6 +148,44 @@ caramel the software is free and open-source; **no paid dependency may be requir
 2. **Per-slice dependency-closure routing** — hand each code slice exactly its verified claims.
 3. **The cite-or-flag gate** at code-generation time.
 4. **Thin stage-glue** driving PaperQA2 (on a BYOK/local model) and shaping its prose output into typed atomic findings.
+
+### Future options (researcher-facing tier — deferred, explicitly NOT killed)
+
+nanopublications and Kosmos are borrow-only in v1 because they're hard to integrate (like FutureHouse) and/or costly (Kosmos = $200/run), and the free rule forbids requiring them. But they are **kept as documented future upgrades, not written off** — if caramel proves out, real researchers / domain experts may want:
+- **nanopublication RDF export** — emit findings in the 20-year scholarly-knowledge-graph standard so caramel's verified claims interoperate with the wider research ecosystem (Phase-4 export byproduct; opt-in).
+- **Kosmos-style concurrent research tier** — a multi-agent-over-shared-world-model upgrade for genuinely data-heavy literature corpora, when the relay loop hits its ceiling.
+
+Both are gated behind *"caramel performs well AND a user actually needs them"* — a paid/heavyweight tier layered on top of the free core, never a requirement for it.
+
+### Source flexibility — not just academic papers (operator concern, 2026-06-13)
+
+The knowledge layer is **source-agnostic**. A finding's evidence is `source + locator + excerpt-hash`, which works for *any* full-text document: **industry spec reports, ISO/IEEE standards, regulatory texts, client requirement docs** — not only journal papers. PaperQA2 ingests arbitrary PDFs/text, not just academic. The *only* academic-specific piece is the **discovery** layer (SemScholar/arXiv/FutureHouse *find* papers); for industry/non-academic work the user **supplies the documents directly** as input materials and caramel ingests / types / routes them identically. A domain expert dropping a complex industrial spec report is a **first-class supported path**, not a special case. (This is the difference between *finding* sources and *grounding against* them — caramel's value is the latter, which is domain-neutral.)
+
+### Performance measurement — SciCode *is already* the ablation (operator, 2026-06-13)
+
+caramel's correctness is **measurable with hard numbers**, and the key realization: **SciCode already IS a 2-arm ablation.** Its headline result is precisely vanilla (a) vs **with-scientist-written-background (b)** — the background *is* the prose dump. It's public (Apache-2.0, GitHub) and ships the full test harness + gold solutions + that background. So:
+
+- **Arms (a) and (b) come free** from SciCode — no authoring.
+- **Arm (c) — atomic findings — is machine-distilled** by caramel's own research engine from the *same* scientist background. **The operator authors nothing** and needs no deep-research expertise; the pipeline produces arm (c).
+- **The model axis doubles as the cost-democratization proof** (see below): run arm (c) on a *cheap* model vs arm (a) on an *expensive* one. Exact-known-answer subproblems (2D-Ising kT/J≈2.269) make "correct or not" unambiguous.
+
+Net: the Phase-0 ablation the critic demanded is **cheap (tens of $, a few subproblems), automated, and dual-purpose** — not the hundreds-of-dollars, expert-authored burden it first appeared to be. It runs as an early **Phase-0 step driven by the pipeline**, before Phase-1 product code.
+
+### Cost-democratization thesis (operator, 2026-06-13 — a second value pillar)
+
+Even if the best frontier model builds hard-domain software as well or better than caramel, **not everyone can afford frontier inference.** Most users are on a ~$25/mo Claude Pro / ChatGPT Plus subscription; throwing a complex hard-domain build at a top model burns time and heavy metered API spend. caramel's knowledge layer lets a **cheaper/smaller model punch above its weight** — frontier-grade *domain correctness* on a budget.
+
+This **answers the model-trend risk** (critic risk #2): caramel is **not** betting against scaling. It's betting that *affordable access* to frontier-grade domain correctness will always lag raw frontier capability, and the knowledge layer closes that gap cheaply. The pitch widens from "catch the silent residual 40%" to **"democratize hard-domain correctness — frontier-quality grounding without frontier-cost inference."** Survives even as base models improve, and ties directly to the free-for-every-user rule ([[caramel-free-for-every-user]]) and the v1 Ollama path.
+
+### Critic gate (Opus 4.8, honest critique) — resolutions (2026-06-13)
+
+The Stage-01 concept/moat survived an adversarial Opus 4.8 critique: **PASS-WITH-CONDITIONS**. Resolutions:
+
+- **Risk #1 (un-gated ablation, HIGH):** reinstated as a **cheap, automated, SciCode-native Phase-0 step before Phase 1** (see above). A strongly-negative result (c ≤ b) is a real redirect to a structured-research-docs product. The budget objection is dissolved by SciCode-as-ablation + machine-distilled arm (c).
+- **Risk #2 (model-trend bet, MED-HIGH):** answered by the **cost-democratization thesis** above — the value survives rising base capability.
+- **Risk #3/#4 (moat is a head-start, not a fortress):** accepted honestly. The moat is **execution + beachhead-trust + the cost-democratization wedge**, not a defensible bundle. The only asset with network-effect potential (a shared, contested-aware domain-knowledge corpus, Appendix F) stays deferred but is named as the *eventual* moat-builder.
+- **Risk #4 (circularity) — `verified` semantics DECIDED:** **tiered, human tier optional.** Default free/automated path: agent produces findings as `verified` via LLM-judge + excerpt-hash — claim scoped honestly to *"no source-less invention"* (kills confabulation), **not** *"beats the base model on correctness."* An **optional** human/expert sign-off tier (`expert-verified`) is available for regulated/critical work — opt-in, never required (preserves free + automated). _(Architect formalizes the status level at Stage 04.)_
+- **Risk #5 (free path vs strong-model):** turned into a *feature* — running the knowledge layer on cheaper/local models is the **point** of the cost thesis, and the ablation's model axis measures exactly how far it closes the gap.
 
 ### License / cost summary
 

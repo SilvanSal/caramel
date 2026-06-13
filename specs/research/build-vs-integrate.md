@@ -9,6 +9,7 @@ _Operator instinct driving this pass: **don't rebuild what we can borrow or call
 > - **PaperQA2 (#2)** — INTEGRATE-lib **self-hosted on a BYOK / local-capable backend**. "Free" = the software is free + OSS; inference is the user's own tokens (or a future local Ollama/llama.cpp model). caramel itself charges nothing and requires no paid service.
 > - **FutureHouse (#1)** — downgraded from "default for life-sci" to **opt-in accelerator, OFF by default**. caramel prompts the user for their own FutureHouse API key or academic eligibility (free tier) and enables it only if supplied; the free Semantic Scholar/arXiv path is the works-for-everyone default. Moat unaffected (discovery was never the moat); free rule respected (never required).
 > - **Kosmos (#5)** — BORROW-only is now also a *hard* call: its $200/run hosted path is forbidden by the free rule, not merely "overkill."
+> Additional Stage-01-close decisions (see `research-summary.md` §6): **Ollama local-model path ships in v1** (not deferred); **nanopublications + Kosmos are kept as deferred future options** (researcher-facing tier), not written off; **non-academic inputs** (industry spec reports / standards / regulatory) are first-class — only *discovery* is academic-specific; **SciCode** is the public, runnable vehicle for the Phase-0 ablation's hard correctness numbers.
 > No paid service is load-bearing. See `research-summary.md` §6.
 
 > **Verdict vocabulary.**
