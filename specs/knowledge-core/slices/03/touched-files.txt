@@ -1,0 +1,8 @@
+c6e81f2 src/caramel/structural.py
+886791e src/caramel/structural.py
+886791e src/caramel/validate.py
+fcb5234 tests/test_structural.py
+973bf1d tests/test_structural.py
+73bb2b9 tests/test_structural.py
+73bb2b9 tests/test_validate.py
+73bb2b9 tests/fixtures/F-verified-no-entailment.md
