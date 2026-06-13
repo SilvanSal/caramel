@@ -13,7 +13,7 @@ import pytest
 from pydantic import ValidationError
 
 from caramel.model import Finding, StatusEnum
-from caramel.structural import check_structural, infer_status
+from caramel.structural import check_structural
 
 
 def _evidence(**overrides: object) -> Finding:
