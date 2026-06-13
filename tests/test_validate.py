@@ -119,6 +119,17 @@ class TestG03ConjunctionClaimSplitRequired:
         assert any(e.startswith("split-required") for e in result.errors)
 
 
+class TestG05InvariantNonVacuityMissing:
+    """G-05: an invariant with no non_vacuity_check and empty rationale fails validation."""
+
+    def test_g05_invariant_non_vacuity_missing(self) -> None:
+        post = frontmatter.load(str(FIXTURES / "F-tobramycin-v2.md"))
+        finding = Finding(**dict(post.metadata))
+        result = _validate(finding)
+        assert result.ok is False
+        assert any(e.startswith("invariant_non_vacuity_missing") for e in result.errors)
+
+
 class TestExcerptHashWiredIntoValidate:
     """G-02 + warnings carried through the full build_graph -> validate pipe (S05)."""
 

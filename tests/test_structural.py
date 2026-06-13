@@ -13,7 +13,12 @@ import pytest
 from pydantic import ValidationError
 
 from caramel.model import Finding, StatusEnum
-from caramel.structural import check_structural, infer_status
+from caramel.structural import (
+    check_non_vacuity,
+    check_structural,
+    infer_status,
+    non_vacuity_review,
+)
 
 
 def _evidence(**overrides: object) -> Finding:
@@ -176,3 +181,62 @@ class TestAssumptionRequiresRiskAndNoEvidence:
                 assumption_risk="feed could be reordered",
                 supported_by=[{"id": "S-001", "locator": "§3.2"}],
             )
+
+
+# ---------------------------------------------------------------------------
+# T1 (S06) — non-vacuity for invariant/constraint claims (E-01.7, E-01.11)
+# ---------------------------------------------------------------------------
+
+
+def _invariant(**overrides: object) -> Finding:
+    base: dict = {
+        "id": "F-inv",
+        "type": "finding",
+        "kind": "evidence",
+        "claim_role": "invariant",
+        "claim": "V2 plausibility bound: V2 < 50 L (adult).",
+        "verifiable": True,
+        "status": "draft",
+        "namespace": "build",
+        "created_at_graph": "2026-06-13",
+        "supported_by": [{"id": "S-001", "locator": "p1", "entailment": {"verdict": "support"}}],
+    }
+    base.update(overrides)
+    return Finding(**base)
+
+
+class TestInvariantRequiresNonVacuityOrRationale:
+    """E-01.7: invariant/constraint without non_vacuity_check or rationale is not eligible."""
+
+    def test_invariant_requires_non_vacuity_or_rationale(self) -> None:
+        # neither present -> error
+        errs = check_non_vacuity(_invariant())
+        assert any("invariant_non_vacuity_missing" in e for e in errs)
+        # a non_vacuity_check with a result -> satisfied
+        ok = _invariant(non_vacuity_check={"result": "fails on V2=149 L mutant"})
+        assert check_non_vacuity(ok) == []
+        # a generative claim is exempt
+        gen = _invariant(claim_role="generative")
+        assert check_non_vacuity(gen) == []
+        # a constraint claim is also covered
+        constraint = _invariant(claim_role="constraint")
+        assert any("invariant_non_vacuity_missing" in e for e in check_non_vacuity(constraint))
+
+
+class TestRationaleOnlyNonVacuityIsReviewRequired:
+    """E-01.11: rationale-only invariant passes validation but is review_required."""
+
+    def test_rationale_only_non_vacuity_is_review_required(self) -> None:
+        rationale_only = _invariant(non_vacuity_rationale="No mutant runner for this PK model yet.")
+        # not a hard error
+        assert check_non_vacuity(rationale_only) == []
+        # but surfaced as review_required (not counted as mechanical non-vacuity)
+        warns = non_vacuity_review(rationale_only)
+        assert any("review_required" in w for w in warns)
+        # a mechanically-checked invariant produces no review_required
+        checked = _invariant(non_vacuity_check={"result": "fails on mutant"})
+        assert non_vacuity_review(checked) == []
+        # blank/whitespace rationale does not count as a rationale (still an error, no review note)
+        blank = _invariant(non_vacuity_rationale="   ")
+        assert any("invariant_non_vacuity_missing" in e for e in check_non_vacuity(blank))
+        assert non_vacuity_review(blank) == []
