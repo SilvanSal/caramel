@@ -1,0 +1,80 @@
+# Caramel TODO / Operating Map
+
+_Purpose: one human-facing overview. Keep detailed acceptance criteria in the linked source
+docs instead of duplicating them here._
+
+## Current State
+
+- **Active build:** knowledge-core Phase P1.
+- **Current slice:** S03 - Tier-1 structural validators for evidence, entailment verdicts,
+  verifiable/evidence routing, assumptions, and status inference.
+- **Latest generated build status:** see `specs/knowledge-core/STATUS.md`.
+- **Current strategic goal:** Base44-level speed and product clarity, but for a private
+  warrant layer that makes hard-domain coding agents safer.
+
+## What To Do Next
+
+1. Finish P1 S03 without expanding scope into difficult-source extraction metadata.
+2. Continue P1 slices S04-S07 until the local deterministic core is real.
+3. Build the five-minute magic demo corpus:
+   - one hard-domain trap
+   - 3-5 local source excerpts
+   - 3-8 atomic findings
+   - wrong baseline implementation
+   - corrected implementation
+   - one test/invariant that fails on the wrong version
+   - one difficult-source example that is escalated for human checking
+4. After P1, build P2 routing/staleness, then P3 cite-or-flag.
+5. Start the founder learning phase before broad pitching or architecture delegation.
+6. Keep caramel private; publish proof and positioning only when the demo/benchmark evidence is sharp.
+
+## Source-Of-Truth Map
+
+| Need | Read this |
+|---|---|
+| What is happening right now? | `specs/knowledge-core/STATUS.md` |
+| Technical phase roadmap | `specs/knowledge-core/phase-plan.md` |
+| Current P1 slice breakdown | `specs/knowledge-core/slice-plan.md` |
+| Product/startup shipping roadmap | `reports/startup-strategy.md#shipping-roadmap` |
+| Founder learning phase | `reports/startup-strategy.md#founder-learning-phase` |
+| Startup/IP/product strategy | `reports/startup-strategy.md` |
+| Competitive landscape | `input/landscape-report.md` |
+| Canonical operator decisions | `specs/current-decisions.md` |
+| Knowledge-core requirements | `specs/knowledge-core/requirements.md` |
+| Knowledge-core architecture | `specs/knowledge-core/design.md` |
+
+## Document Roles
+
+- `TODO.md` is the overview and next-action map.
+- `STATUS.md` is a generated snapshot of build progress. Do not edit by hand.
+- `phase-plan.md` says which user-visible phases exist.
+- `slice-plan.md` says how the active phase is built.
+- `startup-strategy.md` says why the product should exist, how fast to ship, what stays private,
+  and what proof is needed to play with serious competitors.
+- `landscape-report.md` tracks competitors and positioning risks.
+
+## Near-Term Benchmark Targets
+
+- P1 deterministic validation: 1000 findings under 2 seconds, zero network/LLM calls.
+- P2 routing/propagation: 1000 findings under 1 second per route/propagate operation.
+- P3 cite-or-flag: blocks uncited or dirty domain logic on declared critical surfaces.
+- Demo benchmark: vanilla/prose/atomic/caramel comparison on one hard-domain trap.
+- Product benchmark later: SciCode or comparable hard-domain coding benchmark with saved audits.
+
+## Founder Learning Topics
+
+1. FINDINGS-SPEC: findings, sources, evidence, status, confidence, assumptions.
+2. Evidence mechanics: excerpt hashes, locators, local material, parser limits, difficult files.
+3. Entailment: why related text is weaker than source support.
+4. Confidence derivation: why confidence is computed, not self-reported.
+5. Routing: generative vs invariant route packets, eligibility, dirty/flagged claims.
+6. Gates: `verified`, cite-or-flag, non-vacuity, stale-use prevention.
+7. Benchmarks: vanilla/prose/atomic/caramel arms and silent-domain-error rate.
+8. Product strategy: what is exposed, what stays private, and why the magic demo matters.
+
+## Open Strategic Guardrails
+
+- Do not turn caramel into generic GraphRAG, generic workflow, or generic memory.
+- Do not expose the full ontology/routing/gating internals publicly now.
+- Do not mistake human-check escalation for weakness; hard domains need honest uncertainty.
+- Do not launch broadly before the five-minute magic demo and benchmark evidence are strong.
