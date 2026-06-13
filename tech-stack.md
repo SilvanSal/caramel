@@ -19,9 +19,9 @@ _Next update: Stage 04 (Architect) must fill all `_TBD_` rows before Phase-1 cod
 
 | Concern | Choice | Version | Notes |
 |---|---|---|---|
-| Language | Python | _TBD — Architect fills at Stage 04_ | Minimum: 3.11 (constitution locked Python; version pinned at Stage 04) |
-| Runtime | CPython | _TBD — Stage 04_ | PyPy compatibility not required |
-| Package manager | _TBD — Stage 04_ | _TBD_ | Candidates: `uv`, `poetry`, `pip + pip-tools` |
+| Language | Python | **>=3.11,<3.13** (pin `3.11.x` in lockfile) | Constitution-locked Python; 3.11 floor for `tomllib`/typing; committed Stage 04 (knowledge-core) |
+| Runtime | CPython | 3.11.x | PyPy compatibility not required |
+| Package manager | `uv` | pin at first install | Fast, produces a lockfile, reproducible installs; single resolve+run tool (Stage 04) |
 
 ## Frameworks and libraries
 
@@ -29,13 +29,15 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 
 | Name | Version | Purpose | Notes |
 |---|---|---|---|
-| LiteLLM-class abstraction | _TBD — Stage 04_ | LLM backend abstraction (BYOK; Claude default + Ollama v1 path) | Must abstract provider; never hardcode Anthropic or Ollama directly. Constitution non-negotiable #8. |
-| Claude Agent SDK (Anthropic) | _TBD — Stage 04_ | Default cloud LLM backend | BYOK — user supplies API key. Optional if user runs local path. |
-| Ollama client | _TBD — Stage 04_ | Local LLM path (v1 requirement) | First-class, not a fallback. User with no API key must be able to run end-to-end. |
-| PaperQA2 (or equivalent) | _TBD — Stage 04_ | Agentic literature retrieval | Subject to Architect evaluation; may be replaced by a lighter custom retrieval layer. |
-| YAML / frontmatter parser | _TBD — Stage 04_ | Parse FINDINGS-SPEC frontmatter | Must support thin typed YAML frontmatter (FINDINGS-SPEC v0.1 baseline under revision; v0.2 pending validation research). |
-| CLI framework | _TBD — Stage 04_ | Thin CLI wrapper | Candidates: `typer`, `click`, `argparse`. No server framework. |
-| Test runner | _TBD — Stage 04_ | Unit + integration tests | Candidate: `pytest`. |
+| `litellm` | pin at install (MIT) | LLM backend abstraction (BYOK; Claude default + Ollama v1 path) | LiteLLM-class abstraction committed at Stage 04. Must abstract provider; never hardcode Anthropic or Ollama directly. Constitution non-negotiable #8. Tier-3 judges only — no LLM on the deterministic path. |
+| Claude Agent SDK / API (Anthropic) | pin at install | Default cloud LLM backend (via LiteLLM) | BYOK — user supplies API key. Optional if user runs local path. |
+| Ollama client | pin at install | Local LLM path (v1 requirement); default Tier-3 NLI judge host | First-class, not a fallback. User with no API key must run validate/route/gate end-to-end (Tier-1/2 need no LLM at all). |
+| `networkx` | pin at install (BSD-3) | In-memory typed multigraph: dependency-closure routing + JTMS propagation | Named Graphify substrate; **no graph DB**. Graph is a derived per-run index, not a store. |
+| `pydantic` | v2, pin at install (MIT) | Tier-1 declarative schema/field validation for FINDINGS-SPEC v0.2 | Deterministic, fast, clear error lists. |
+| `python-frontmatter` + `PyYAML` | pin at install (MIT) | Parse FINDINGS-SPEC thin typed YAML frontmatter | `safe_load` only. Markdown-over-RDF (RF-010). |
+| PaperQA2 (or equivalent) | _TBD — separate feature (Stage-01 research engine)_ | Agentic literature retrieval | **Out of scope for knowledge-core.** Integrate (self-host, Apache-2.0), do not build (RF-015). Deferred to the research-engine feature. |
+| `typer` | pin at install (MIT) | Thin CLI wrapper (`validate`/`route`/`gate`/`propagate`) | No server framework. |
+| `pytest` | pin at install | Unit + integration tests; golden-case harness | Domain-specific assertion support. |
 
 ## Data layer
 
@@ -52,12 +54,12 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 
 | Concern | Choice | Version | Notes |
 |---|---|---|---|
-| Package manager | _TBD — Stage 04_ | _TBD_ | Must produce a lockfile; reproducible installs required. |
-| Test runner | _TBD — Stage 04_ | _TBD_ | pytest strongly preferred (domain-specific assertion support). |
-| Linter | _TBD — Stage 04_ | _TBD_ | Candidates: `ruff`, `flake8`. PEP 8 baseline. |
-| Formatter | _TBD — Stage 04_ | _TBD_ | Candidates: `ruff format`, `black`. |
-| Type checker | _TBD — Stage 04_ | _TBD_ | Candidates: `mypy`, `pyright`. Type hints required on all public functions. |
-| Pre-commit hooks | _TBD — Stage 04_ | _TBD_ | Linter + formatter + type-check gates on commit. |
+| Package manager | `uv` | pin at install | Produces a lockfile; reproducible installs. |
+| Test runner | `pytest` | pin at install | Domain-specific assertion support; golden-case harness. |
+| Linter | `ruff` | pin at install | PEP 8 baseline. |
+| Formatter | `ruff format` | pin at install | Single tool with the linter. |
+| Type checker | `mypy` | pin at install | Type hints required on all public functions. |
+| Pre-commit hooks | `pre-commit` | pin at install | Runs `ruff` + `ruff format` + `mypy` gates on commit. |
 
 ## Deployment
 
@@ -91,7 +93,7 @@ Constitution non-goals enforced as hard bans:
 - **Line-level provenance tooling** — function/module granularity only.
 - **Any dependency with license incompatible with Apache-2.0** — GPL-only dependencies are forbidden.
 - **Any paid dependency required to run the core** — constitution non-negotiable #8.
-- **Graphify / NetworkX + Tree-sitter** — deferred pending graph-engine unlock (Appendix A). Do not introduce until explicitly unlocked.
+- **Graphify graph-engine + Tree-sitter AST/concept extraction** — deferred pending graph-engine unlock (Appendix A). Do not introduce until explicitly unlocked. **Clarification (Stage 04):** `networkx` as an *in-memory traversal layer over frontmatter for core routing/propagation* is **permitted** — `specs/current-decisions.md` §1 explicitly keeps "an in-memory graph/traversal layer" in the core and names NetworkX the adopt-not-rebuild substrate. The graph is a derived per-run index, never a persisted store or `graph/graph.json` product dependency. What stays deferred is the **Graphify extraction/visualization engine**, not the traversal primitive.
 
 ## Version bump policy
 
