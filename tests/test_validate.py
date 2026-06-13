@@ -104,3 +104,14 @@ class TestG08SynthesisHighNotLicensed:
         result = _validate(finding)
         assert result.ok is False
         assert any(e.startswith("confidence_not_derivable") for e in result.errors)
+
+
+class TestG03ConjunctionClaimSplitRequired:
+    """G-03: a two-predicate claim joined by a bare `and` is flagged split-required."""
+
+    def test_g03_conjunction_claim_split_required(self) -> None:
+        post = frontmatter.load(str(FIXTURES / "F-ising-bad-atom.md"))
+        finding = Finding(**dict(post.metadata))
+        result = _validate(finding)
+        assert result.ok is False
+        assert any(e.startswith("split-required") for e in result.errors)
