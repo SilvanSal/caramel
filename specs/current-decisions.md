@@ -85,3 +85,36 @@ Defer:
 - Kosmos-style concurrent research,
 - RDF/nanopublication export,
 - audit product positioning.
+
+## 9. S05 Source-Evidence Convention & Difficult-Source Scope (2026-06-13)
+
+Operator decisions fixing the `excerpt_sha256` local-recompute floor (slice S05) and the home of
+the difficult-source / human-check metadata.
+
+**Source files (canonical long-term model):**
+- Sources are git-versioned markdown files at `knowledge/sources/S-<id>.md` (sibling to
+  `knowledge/findings/`). A `supported_by[].id` of `S-001` resolves to `knowledge/sources/S-001.md`.
+- A `supported_by[].locator` is a **bare passage id** (v1 — no `§3.2` section parser). It resolves
+  to a named passage block in the source body:
+  ```md
+  <!-- passage: p1 -->
+  exact excerpt text
+  <!-- /passage -->
+  ```
+- `excerpt_sha256` = hex `sha256` of the **normalized** passage text: text between the delimiters,
+  outer whitespace stripped, line endings → LF, UTF-8, **internal whitespace preserved**.
+- **No network** during validation. Missing source file or passage block → `missing_local_evidence`;
+  hash present but not matching → `excerpt_hash_mismatch`.
+- Do NOT use inline excerpt-in-finding as canonical (duplicates evidence, weakens shared source
+  lifecycle). Do NOT use arbitrary extract paths in v1 (path-traversal/security cost).
+
+**Difficult-source / human-check metadata — folded into S05 as declarative frontmatter + warnings:**
+- S05 adds to the `Source` schema: `source_format` (required for E-01.4's HTML/arXiv-required vs
+  paywalled-PDF-optional split), and optional `extraction_confidence`, `locator_ambiguity`,
+  `human_checked`, `human_check_reason`.
+- S05 **surfaces `review_required` warnings** when the declared metadata says extraction is
+  low-confidence / unknown, locator is ambiguous, or the format is difficult (excel/ocr/diagram)
+  **and** the source is not `human_checked`. These are warnings, not hard errors.
+- S05 does **NOT** implement Excel/PDF/table/OCR/diagram parsing. It is a validator slice reading
+  declarative metadata, not a document-ingestion/parser slice. Hard document parsing remains a
+  separate ingestion feature / human-review workflow.
