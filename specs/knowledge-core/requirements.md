@@ -35,6 +35,19 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 | claim → code (honor) | does the code *honor* the cited claim (not just link it)? | Tier-3 LLM mini-eval | **schema-now (optional field) + review-assist only, no hard gate** |
 | invariant → test (non-vacuity) | does the invariant test *fail on a violating mutant* (not pass trivially)? | Tier-1 mutation check / disclosed rationale fallback | **validator-now where feasible; rationale-only = review-required** |
 
+### Difficult-source / human-check boundary
+
+Knowledge-core does not claim to perfectly parse every source format. Complex Excel files,
+merged-cell tables, multi-sheet formula chains, nested PDF tables, scans/OCR, diagrams, and
+badly exported standards can carry meaning in layout or formulas that an AI parser may miss.
+
+For v1, the core consumes locally stored excerpts, locators, hashes, and optional extraction
+metadata. When source extraction is marked difficult, low-confidence, or locator-ambiguous,
+the validator/router must surface a human-check-required/review-required condition rather
+than silently treating the evidence as clean. Parser/extraction confidence is separate from
+claim confidence: a claim can be logically well-formed while its source extraction still needs
+human review.
+
 ## User stories
 
 ### US-01: Validate a finding against FINDINGS-SPEC v0.2 (Tier-1 deterministic)
@@ -51,6 +64,7 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 - [ ] `verifiable: false` ⇒ the finding cannot be `kind: evidence`; validator routes it to `assumption`/`convention`/`decision` (see design D-routing) and fails if it is `evidence`.
 - [ ] `claim_role: invariant|constraint` ⇒ a `non_vacuity_check` result **or** a non-empty `non_vacuity_rationale` is required; absence fails `verified` eligibility.
 - [ ] If a mechanical `non_vacuity_check` is feasible, it is required. A rationale-only invariant is permitted only as an explicit fallback, is surfaced as `review_required`, and cannot be counted as mechanically non-vacuous proof evidence.
+- [ ] A finding whose cited local source material is marked extraction-difficult, low-confidence, or locator-ambiguous surfaces a human-check-required/review-required condition; this does not block unrelated deterministic validation, but it must be visible to gates and audit reports.
 - [ ] Hard ontology caps enforced: only the 6 node types, 6 edge types, 5 provenance kinds; an unknown type/edge/kind fails validation.
 
 ### US-02: Bind `status: verified` to the v0.2 checklist (gate semantics)
@@ -140,10 +154,12 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 - **License:** Apache-2.0; every dependency license-compatible (NetworkX BSD-3, PyYAML MIT, etc.).
 - **Composable outward:** the library core is importable and the CLI invocable standalone inside Superpowers / Spec Kit / vanilla Claude Code.
 - **Competitive scope discipline:** do not expand v1 into wheat-style generic research-brief compilation, Kage-style general repo memory, or knowledge-distillery-style SQLite/vault curation. Borrow Kage's stale-evidence recheck discipline, but keep caramel's core surface to source-entailment-checked domain claims routed into code/test obligations.
+- **Human-check honesty:** difficult source extraction, ambiguous locators, and subtle table/spreadsheet/PDF evidence must be surfaced as review-required rather than converted into fake certainty. This is a trust requirement, not a UX nicety.
 
 ## Explicit non-requirements
 
 - **No research engine.** No PaperQA2 driver, no Semantic Scholar/arXiv retrieval, no citation traversal. Findings are an *input* to this feature; their production is a separate feature (Stage-01).
+- **No universal document parser.** Knowledge-core does not solve arbitrary Excel/PDF/OCR/diagram understanding. It validates and routes recorded evidence plus extraction metadata; hard document parsing remains a separate ingestion feature and/or human-review workflow.
 - **No automated contradiction-detection engine.** The schema carries the `contradicts` lifecycle and a Tier-3 *proposer* hook; the reliable detection engine (ContraCrow-class) is deferred (concept D4).
 - **No numerical-validation engine.** The numerical sub-class is caught only via `claim_role: invariant` → coder-emitted domain tests (concept Q5). No CFL checker, no per-domain validators in the core. External numerical validators remain an optional complement, not a dependency.
 - **No hard claim→code honor gate in v1.** `honor_verdict` is review-assist only; it is **not** a blocking check (RF-021 — no formal verifier for ordinary Python).

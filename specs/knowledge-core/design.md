@@ -393,6 +393,37 @@ rejects `verifiable:false` + `kind:evidence` and surfaces the three legal target
 | RF-2026-06-13-020 | Tier-2 **named a JTMS**; retraction dirties dependents; inline `contradicts {id,status,proposed_by}`, **human-only** confirm. |
 | RF-2026-06-13-021 | `implemented_by[].honor_verdict` optional, **review-assist only**; `claim_role: invariant`⇒`non_vacuity_check` or rationale; sources indirect, so concern-not-mechanism. |
 
+## Difficult-source / human-check boundary
+
+Knowledge-core must represent uncertainty about source extraction separately from uncertainty
+about the claim itself. A complex Excel workbook, nested PDF table, scan/OCR artifact, diagram,
+or ambiguous locator can make the evidence material unreliable even when the downstream claim
+is syntactically valid and otherwise well-formed.
+
+V1 does not build a universal document parser. It consumes local excerpts/extracts plus
+metadata produced by a research or ingestion stage. If that metadata marks the source material
+as extraction-difficult, low-confidence, or locator-ambiguous, validation should surface a
+`review_required` / human-check-required warning and preserve it into route/gate audit output.
+This warning is not the same as `confidence: low`: claim confidence is derived from evidence
+and entailment; extraction reliability records whether the local material is safe to trust
+without a human checking the underlying file.
+
+Recommended optional source/extraction metadata for v0.2+:
+
+| Field | Type | Notes |
+|---|---|---|
+| `source_format` | enum/string | `html`, `arxiv`, `pdf`, `excel`, `ocr`, `diagram`, `other` |
+| `extraction_method` | string | parser/tool/manual process that produced the local excerpt |
+| `extraction_confidence` | enum | `high`\|`medium`\|`low`\|`unknown`; low/unknown can trigger review-required |
+| `locator_ambiguity` | enum | `none`\|`possible`\|`ambiguous` |
+| `human_checked` | bool | whether a human verified the excerpt/locator against the original material |
+| `human_check_reason` | string|null | why review is needed or what was checked |
+
+Gate behavior: do not silently promote hard-source evidence into flagship "mechanically
+verified" product claims unless extraction reliability is clean or human-checked. The system
+may still validate unrelated schema/hash/atomicity rules, but the audit trail must show the
+human-check requirement.
+
 ## Constitution check (no non-negotiable violated)
 
 - #1 state-in-files: graph is a derived per-run index; files+git are sole truth. ✓

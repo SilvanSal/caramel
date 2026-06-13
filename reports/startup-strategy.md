@@ -91,34 +91,11 @@ Keep private:
 
 If the full ontology is shown directly to the coding agent or user, a serious competitor can reconstruct too much. The product should provide narrow, task-specific packets and accept code/diff outputs for checking.
 
-## Human-Check Boundary
+## Human Trust Boundary
 
-Caramel should be explicit about when it needs human checking. The product loses trust if it pretends every source can be parsed, understood, and verified automatically.
+Caramel should be candid about where automation ends. Complex spreadsheets, nested tables, scans, diagrams, ambiguous locators, conflicting evidence, and safety-critical judgments may still need human checking. The product promise is not "AI understands every file"; it is "the system makes uncertainty visible and refuses to launder hard cases into fake certainty."
 
-Human review is required or strongly recommended when:
-
-- source material is structurally difficult: complex Excel workbooks, merged-cell tables, multi-sheet formulas, nested PDF tables, scans/OCR, badly exported standards, or diagrams where layout carries meaning
-- the locator-to-passage mapping is ambiguous
-- a claim depends on units, thresholds, exceptions, or footnotes that are easy to misparse
-- evidence is single-source and high-impact
-- sources conflict, are stale, or have unclear revision status
-- generated tests rely on `non_vacuity_rationale` instead of a mechanical failing mutant/ablation
-- a domain-critical claim affects safety, clinical, regulatory, financial, or structural-engineering behavior
-- the judge proposes entailment but confidence depends on subtle domain context
-
-Product rule:
-
-> Caramel should automate the mechanical trust floor and make uncertainty visible. It should not hide hard parsing or expert-judgment cases behind a green check.
-
-Implementation implication:
-
-- difficult-source findings should carry `review_required`
-- parser confidence should be represented separately from claim confidence
-- table/spreadsheet/PDF extraction should preserve local excerpts, cell/range/page locators, and hashes
-- UI/audit reports should say "human check required" rather than implying verified truth
-- expert promotion/downgrade should be a first-class workflow, not an afterthought
-
-This is not a weakness. In hard domains, knowing when automation is not enough is part of the moat.
+This is strategic, not cosmetic. In hard domains, knowing when a human must check the source is part of trust and part of the moat.
 
 ## V2 Moat To Establish
 
@@ -243,7 +220,7 @@ Must exist:
 - one corrected implementation.
 - one invariant/test that fails on the wrong version and passes on the corrected version.
 - one audit note explaining which claim prevented the error.
-- one deliberately difficult-source example, marked `review_required`, showing that caramel does not overclaim on hard parsing.
+- one deliberately difficult-source example showing that caramel does not overclaim on hard parsing.
 
 Benchmark/evidence:
 
@@ -290,7 +267,7 @@ Benchmark/evidence:
 - 1000-finding synthetic validation under 2 seconds.
 - zero network and zero LLM calls in Tier-1.
 - tests prove wrong stored confidence is rejected.
-- tests prove rationale-only non-vacuity is marked `review_required`.
+- tests prove rationale-only non-vacuity is visibly escalated for review.
 - tests prove difficult-source findings can force human-check status without blocking unrelated deterministic validation.
 
 Why it matters:
@@ -419,7 +396,7 @@ Metrics:
 - silent-domain-error rate.
 - uncited-domain-logic rate.
 - stale-claim-use rate.
-- human-check precision: how often `review_required` catches genuinely difficult/ambiguous cases.
+- human-check precision: how often the human-check flag catches genuinely difficult/ambiguous cases.
 - human-check burden: how often the system escalates cases a user considers obvious.
 - assumption disclosure rate.
 - cost per solved task.
