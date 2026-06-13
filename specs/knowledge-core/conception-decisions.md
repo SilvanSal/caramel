@@ -35,4 +35,9 @@ The deeper Opus pass confirmed the spine (10 agreements) and **sharpened the axi
 - **Interface:** deferred behind the proven core (out of the moat claim).
 - **Adjudicated:** routing wording softened; per-hop faithfulness (excerpt-hash+locator on `supported_by`, enforced `implemented_by`); moat = "the bundle enforced per-slice at build time, with continuous mechanical faithfulness."
 
+## Post-adjudication refinements (operator, 2026-06-13)
+
+- **Q5 — numerical sub-class → INVARIANT-FINDINGS → TESTS (supersedes the interim "numerical as a Phase-2 stage").** There is no generic numerical validator and we won't pre-specialize per domain (a CFL check is dead weight for pharma). So drop the separate stage: FINDINGS-SPEC carries an **invariant/constraint claim kind**, and the cite-or-flag coder turns those claims into **domain-specific test assertions** per project. **One mechanism (verified claims) catches both sub-classes** — generative claims ground code (semantic errors), invariant claims ground tests (numerical errors). Domain-neutral mechanism, per-project content. External automated numerical validation remains an optional complement where invariants aren't captured.
+- **Architecture note (GOFAI/neural hybrid):** the knowledge layer is a *symbolic* spine (truth-maintenance over `contradicts`/`depends_on` + status lifecycle + dependency-closure routing) with a *neural* front-end (LLM extraction + entailment-based faithfulness). The deep knowledge-validation research round (`research-plan-knowledge-validation.md`) hardens the neural-faithfulness part and the belief-revision spine.
+
 Canonical synthesis: `concept.md`. Round-1 (Sonnet) artifacts preserved under `_round1-sonnet/`.

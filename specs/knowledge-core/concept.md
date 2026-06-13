@@ -6,10 +6,11 @@ _Feature ID: `knowledge-core` · Conception pass: 2026-06-13_
 
 ## 1. Problem model (first principles)
 
-- **Core axis / taxonomy:** the unit of failure is the **knowledge-claim failure sub-class**, not the domain category. Frontier code models (2026, ~58% SciCode) now emit hard-domain code that **compiles, runs, and converges while being domain-wrong** (~42% silently wrong across 12 domains, RF-012). That residual splits in two:
-  - **Numerical / well-posedness sub-class** (wrong stability condition, integrator, conservation — e.g. CFL → 3× stress error): **catchable by automated classical validation** (42%→1.5% with *no* knowledge layer, RF-012). **Out of caramel's scope.**
-  - **Domain-semantic sub-class** (wrong threshold / variant / constant / physiological bound — e.g. pharmacometrics V2 = 149 L, ~11× too high, passing convergence): **no intrinsic signal exists to catch it.** **This is what caramel owns**, positioned as the **complement** to numerical validation, never its replacement.
-- **Why this is the axis:** it is `domain-intrinsic` and corroborated across SciCode, PKGPT, and the Judge-Agent study (RF-012/013, `CONCEPTS.md`); it explains *why* hard domains fail (they are semantic-residual-dense) instead of treating "hard domain" as a primitive, and it prevents caramel from being measured against — and beaten on — a residual a free numerical check already handles.
+- **Core axis / taxonomy:** the unit of failure is the **knowledge-claim failure sub-class**, not the domain category. Frontier code models (2026, ~58% SciCode) now emit hard-domain code that **compiles, runs, and converges while being domain-wrong** (~42% silently wrong across 12 domains, RF-012). That residual splits in two — **and one mechanism (verified claims) serves both:**
+  - **Domain-semantic sub-class** (wrong threshold / variant / constant / physiological bound — e.g. pharmacometrics V2 = 149 L, ~11× too high, passing convergence): no intrinsic signal exists to catch it. Caught by **generative claims** that ground code generation at write-time (cite-or-flag).
+  - **Numerical / well-posedness sub-class** (wrong stability condition, integrator, conservation — e.g. CFL → 3× error): there is **no generic numerical validator**, and caramel does **not** pre-specialize per domain (a CFL check is dead weight for pharma; a dose-range check is dead weight for CFD). Instead it is caught the *same way* — by **invariant/constraint claims** (conservation laws, plausibility bounds, stability conditions) that the cite-or-flag coder turns into **domain-specific test assertions** per project. The content is domain-specific (researched per project); the **mechanism is domain-neutral.**
+- **One mechanism, both sub-classes:** a *generative* claim grounds **code** (catches semantic errors); an *invariant* claim grounds **tests** (catches numerical errors). The knowledge layer thus supplies both the right value *and* the test oracle. caramel still **complements external** automated numerical validation where an invariant was never captured, but it is **not dependent** on one and ships no separate numerical-validation engine.
+- **Why this is the axis:** it is `domain-intrinsic` and corroborated across SciCode, PKGPT, and the Judge-Agent study (RF-012/013, `CONCEPTS.md`); it explains *why* hard domains fail (they are claim-residual-dense) instead of treating "hard domain" as a primitive, and unifying both sub-classes under verified-claims-driven generation+testing keeps the mechanism domain-neutral while the content stays per-project.
 
 **The operator's examples are instances of this structure:**
 
@@ -17,8 +18,8 @@ _Feature ID: `knowledge-core` · Conception pass: 2026-06-13_
 |---|---|---|
 | Pharmacometrics — tobramycin V2 = 149 L passing convergence | **Domain-semantic** (in scope) | The flagship case: wrong constant, no convergence signal |
 | Clinical scoring thresholds / variants | **Domain-semantic** (in scope) | Wrong-threshold class |
-| CFL / numerical-stability violation → 3× error | **Numerical** (out of scope) | Automated validation's job |
-| Signal processing | **Mixed** | Semantic params in scope; convergence/stability out |
+| CFL / numerical-stability violation → 3× error | **Numerical** → captured as an **invariant claim** → coder emits a stability/conservation **test assertion** | In scope, via invariant-findings; no separate engine |
+| Signal processing | **Both** | Semantic params via generative claims; stability/energy via invariant claims → tests |
 
 Hard domains (clinical scoring, pharmacometrics, scientific/signal computing) are the **go-to-market / targeting surface** because they are domain-semantic-dense; the **engineering + benchmark axis is the sub-class**.
 
@@ -91,15 +92,24 @@ C. Pull a localization mini-eval forward now
 ```
 **Answer:** B — deferred behind the proven core; out of the moat claim until the core proves out.
 
+### Q5: How is the numerical sub-class handled, given no generic validator exists and we won't pre-specialize?
+```
+A. Invariant-findings → tests: an invariant/constraint claim kind; coder emits domain-specific assertions  [recommended]
+B. Semantic only — fully drop the numerical residual
+C. Keep a separate integrated numerical-validation stage (Phase 2)
+```
+**Answer:** A — drop the separate stage; FINDINGS-SPEC carries an **invariant/constraint claim kind**, and the cite-or-flag coder turns those claims into **domain-specific test assertions** per project. One mechanism (verified claims) catches both sub-classes; domain-neutral mechanism, per-project content. (Supersedes the earlier interim "numerical as a Phase-2 stage" lean.)
+
 ## 4. Carried into design
 
 - **Problem-model constraints the Architect must honour:**
   - Scope to the **domain-semantic** failure sub-class; treat numerical/well-posedness validation as a **complementary, out-of-scope** mechanism (do not rebuild it).
   - The buildable core is small: **FINDINGS-SPEC schema + validator + per-slice dependency-closure routing + the cite-or-flag gate**, with **continuous per-hop faithfulness** (passage→claim excerpt-hash+locator; claim→claim `contradicts`, human-adjudicated; claim→code enforced `implemented_by`).
+  - FINDINGS-SPEC must support an **invariant/constraint claim kind** (conservation laws, plausibility bounds, stability conditions); the coding stage emits **domain-specific test assertions** from invariant claims (the numerical sub-class is caught by knowledge-grounded *test* generation, not a separate engine — see Q5). Generative claims ground code; invariant claims ground tests.
   - **Verification-first** assembly; `assumption` and calibrated abstention are first-class outputs; two-kind origin (source-backed vs computed, computed confidence-capped).
   - State in git-versioned markdown/frontmatter; **no graph/vector/RDF/SHACL DB** (constitution-locked).
 - **Decisions that fix architecture choices:** Q1 (semantic-sub-class scope + complementary positioning) · Q2 (thin core = schema+validator+routing first; ablation gates the rest; strong arm (b)) · Q3 (ablation carries a frontier-vs-local model-tier axis) · Q4 (interface deferred) · D4 (`contradicts` facet in v1, detection deferred).
-- **Deferred / out of scope (operator confirmed):** automated contradiction-detection engine; the comprehension/localization interface; numerical-validation stage; nanopub RDF export + Kosmos multi-agent tier (researcher-facing future options); Mode B warm-loop and the heavier Appendix items (gate on the core proving out).
+- **Deferred / out of scope (operator confirmed):** automated contradiction-detection engine; the comprehension/localization interface; a **separate** numerical-validation engine/stage (replaced by invariant-findings → tests, Q5); nanopub RDF export + Kosmos multi-agent tier (researcher-facing future options); Mode B warm-loop and the heavier Appendix items (gate on the core proving out). _External automated numerical validation remains a legitimate optional complement where invariants aren't captured._
 
 ## Go gate
 
