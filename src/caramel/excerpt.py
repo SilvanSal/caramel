@@ -11,10 +11,24 @@ from __future__ import annotations
 
 import hashlib
 import re
+from pathlib import Path
+
+import frontmatter
+
+from caramel.model import Finding
 
 # Passage delimiters: <!-- passage: <id> --> ... <!-- /passage -->
 _PASSAGE_OPEN = r"<!--\s*passage:\s*{id}\s*-->"
 _PASSAGE_CLOSE = r"<!--\s*/passage\s*-->"
+
+# Error codes (contract — asserted by golden tests).
+MISSING_LOCAL_EVIDENCE = "missing_local_evidence"
+EXCERPT_HASH_MISMATCH = "excerpt_hash_mismatch"
+EXCERPT_HASH_REQUIRED = "excerpt_hash_required"
+
+# Source id must be a safe filename component — guards against path traversal before any path
+# is built. Never join a raw locator into a path.
+_SAFE_SOURCE_ID = re.compile(r"^S-[A-Za-z0-9._-]+$")
 
 
 def normalize_passage(text: str) -> str:
@@ -39,3 +53,66 @@ def extract_passage(source_body: str, passage_id: str) -> str | None:
 def compute_excerpt_hash(text: str) -> str:
     """Return the hex sha256 of the normalized passage *text*."""
     return hashlib.sha256(normalize_passage(text).encode("utf-8")).hexdigest()
+
+
+def _load_source(sources_dir: Path, source_id: str) -> tuple[dict, str] | None:
+    """Return ``(frontmatter_dict, body)`` for a source, or ``None`` if its file is absent or the
+    id is unsafe. Local read only — no network."""
+    if not _SAFE_SOURCE_ID.match(source_id):
+        return None
+    path = Path(sources_dir) / f"{source_id}.md"
+    if not path.is_file():
+        return None
+    post = frontmatter.load(str(path))
+    return dict(post.metadata), post.content
+
+
+def check_excerpt_hashes(finding: Finding, sources_dir: Path | str) -> list[str]:
+    """Recompute each cited source's `excerpt_sha256` from local material (S05).
+
+    Returns error codes per the resolution rules in current-decisions §9 / the S05 step-spec.
+    Performs only local file reads and hashing — no network. A cited source with no local
+    `S-*.md` file *and* no claimed hash is skipped (deferred), keeping pre-S05 findings valid.
+    """
+    sources_dir = Path(sources_dir)
+    errors: list[str] = []
+    for sb in finding.supported_by:
+        loaded = _load_source(sources_dir, sb.id)
+        if loaded is None:
+            if sb.excerpt_sha256 is not None:
+                errors.append(
+                    f"{MISSING_LOCAL_EVIDENCE}: source {sb.id} for {finding.id} is not present "
+                    f"locally but excerpt_sha256 is claimed"
+                )
+            continue  # no source record and no claimed hash -> defer
+
+        meta, body = loaded
+        is_pdf = meta.get("source_format") == "pdf"
+        passage = extract_passage(body, sb.locator)
+
+        if passage is None:
+            if sb.excerpt_sha256 is not None:
+                errors.append(
+                    f"{MISSING_LOCAL_EVIDENCE}: passage '{sb.locator}' for {finding.id} is absent "
+                    f"from source {sb.id} but excerpt_sha256 is claimed"
+                )
+            elif not is_pdf:
+                errors.append(
+                    f"{MISSING_LOCAL_EVIDENCE}: passage '{sb.locator}' for {finding.id} is absent "
+                    f"from source {sb.id}"
+                )
+            # pdf + no hash + no local passage -> paywalled optional, ok
+            continue
+
+        recomputed = compute_excerpt_hash(passage)
+        if sb.excerpt_sha256 is not None:
+            if sb.excerpt_sha256 != recomputed:
+                errors.append(
+                    f"{EXCERPT_HASH_MISMATCH}: excerpt_sha256 for {finding.id} via "
+                    f"{sb.id}/{sb.locator} does not match the local passage"
+                )
+        elif not is_pdf:
+            errors.append(
+                f"{EXCERPT_HASH_REQUIRED}: source {sb.id} requires excerpt_sha256 for {finding.id}"
+            )
+    return errors
