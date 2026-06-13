@@ -2,6 +2,8 @@
 
 _Companion to the Jacquard v2 Blueprint (rev. 3). Figures and status as of mid-2026. Each entry: what it is, what it proved that we adopted, where it stops short of our thesis, and our relationship to it._
 
+**Sharpened competitive thesis:** "KG + coding agent" is becoming obvious. Caramel's moat is not having a graph; it is the private warrant engine that decides what a coding agent may rely on, routes only eligible claims, and mechanically checks whether the diff honored them.
+
 -----
 
 ## Superpowers (obra / Jesse Vincent)
@@ -188,6 +190,40 @@ User repo/files/docs
 ```
 
 In that shape, Neo4j increases potency and expandability without becoming the product. The user buys caramel's warranting and enforcement layer, not a graph database.
+
+### 2026 Hard-Domain Coding Update: The Moat Is Narrower Than "KG For Agents"
+
+_Added 2026-06-13 after a targeted scan for domain-specific coding, codebase KGs, stale agent memory, and formal-verification KGs._
+
+The competitive field is moving quickly toward knowledge graphs for agents. The important update is not that caramel should become more graph-shaped. The update is that "knowledge graph plus coding agent" is already an obvious architecture, so caramel's moat must be the narrower warrant layer that decides what an agent is allowed to rely on and then checks whether the diff honored it.
+
+**DomAgent:** a direct warning shot for domain-specific code generation. DomAgent combines top-down knowledge-graph reasoning with bottom-up case-based reasoning to improve domain-adapted code generation, and its authors report strong gains on DS-1000 plus real truck-software tasks. Its public repo is currently small but strategically important because it names the same pain: generic models underperform when code depends on specialized domain knowledge. Source: [DomAgent paper](https://arxiv.org/abs/2603.21430), [DomAgent repo](https://github.com/Wangshuaiia/DomAgent). Gap versus caramel: retrieval and adaptation, not source-entailment-checked claim lifecycle, contradiction status, per-slice route eligibility, and cite-or-flag diff gating.
+
+**Grounded Code Development for Research:** this paper states almost caramel's problem statement for scientific domains: coding agents lack up-to-date specialized knowledge, and niche experts cannot keep fine-tuning or embedding new findings. Its proposed open implementation points at uploaded documents, research repositories, technical documentation, and editor workflow enforcement. Source: [On Accelerating Grounded Code Development for Research](https://arxiv.org/abs/2604.19022). Gap versus caramel: grounded access and workflow rules are not enough; the product must prove which atomic claims are warranted, which claims are dirty, and which code/test obligations follow.
+
+**Verification-centric KGs:** "Knowledge Graphs, the Missing Link in Agentic AI-based Formal Verification" uses a KG over requirements, RTL structure, signals, assumptions, properties, diagnostics, counterexamples, and coverage to generate and refine SystemVerilog assertions. Source: [formal-verification KG paper](https://arxiv.org/abs/2605.06434). This is a close conceptual pattern: domain structures, formal-tool feedback, and agent loops can become a traceable graph. Gap versus caramel: it is a vertical formal-verification workflow; caramel's opportunity is a horizontal warrant contract for hard-domain code generation, not one assertion-synthesis pipeline.
+
+**Codebase KGs are getting strong:** Prometheus turns a repository into a unified KG with memory-enhanced navigation for issue resolution and reports strong SWE-bench style performance. RepoDoc builds a RepoKG for documentation generation and incremental updates. Sources: [Prometheus](https://arxiv.org/abs/2507.19942), [RepoDoc](https://arxiv.org/abs/2604.26523). Gap versus caramel: these systems understand code structure and change impact. They do not validate external domain truth before code is written. Caramel should eventually integrate codebase graph signals, but the original moat remains external evidence -> atomic claim -> route packet -> code/test obligation -> gate.
+
+**Stale memory is now a benchmarked failure mode:** STALE shows that agents often retrieve updated evidence but still act on outdated assumptions, with the best evaluated model only reaching 55.2% overall accuracy across its state-resolution tests. Source: [STALE](https://arxiv.org/abs/2605.06527). This reinforces caramel's stale/dirty/superseded lifecycle. The moat is not "remember more"; it is "refuse to route stale or contradicted knowledge into code."
+
+**Competitive conclusion:** the world is converging on three commodities:
+
+1. graph-backed retrieval over docs/code
+2. agent workflow enforcement
+3. memory across long-running tasks
+
+Caramel should not compete by being a generic version of any of those. It should compete by making the hidden epistemic contract explicit and enforceable:
+
+1. Is the claim atomically stated?
+2. Is the claim entailed by a locally stored source passage?
+3. Is its confidence basis derived from evidence, not retrieval score?
+4. Is it contradicted, dirty, stale, assumption-only, or superseded?
+5. Is it eligible for this slice?
+6. What code/test obligation does it impose?
+7. Did the generated diff cite or satisfy that obligation?
+
+If a competitor implements those seven questions with hard gates, they are a real caramel competitor. If they only retrieve related knowledge into a coding agent, they are substrate, integration, or market education.
 
 ### Public-Vs-Startup Implication
 
