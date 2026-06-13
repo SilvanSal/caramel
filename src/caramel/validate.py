@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 import networkx as nx
 
 from caramel.confidence import check_confidence
+from caramel.structural import check_structural
 
 
 @dataclass
@@ -23,8 +24,8 @@ class ValidationResult:
 def validate(graph: nx.MultiDiGraph) -> ValidationResult:
     """Run Tier-1 validators over every finding node in *graph*.
 
-    Currently aggregates the confidence-derivation check (S02). Returns ``ok=True`` only when no
-    node produced an error.
+    Aggregates the confidence-derivation check (S02) and the entailment/status structural checks
+    (S03). Returns ``ok=True`` only when no node produced an error.
     """
     errors: list[str] = []
     for _node_id, data in graph.nodes(data=True):
@@ -32,4 +33,5 @@ def validate(graph: nx.MultiDiGraph) -> ValidationResult:
         if finding is None:
             continue
         errors.extend(check_confidence(finding))
+        errors.extend(check_structural(finding))
     return ValidationResult(ok=not errors, errors=errors)
