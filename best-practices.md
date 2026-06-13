@@ -53,6 +53,10 @@ _Rows marked `_TBD_` are defaults that the Architect may revise at Stage 04._
 - **At trust boundaries** (user input, external APIs, filesystem, LLM responses): validate
   explicitly, raise a specific exception with a message that tells the user what went wrong
   and what to do. Use error codes from `specs/error-registry.md`.
+- **YAML / frontmatter parsing:** only ever safe-load. `python-frontmatter` uses `SafeLoader`
+  by default — **never pass a `Loader=` override** (and never call `yaml.load` without
+  `SafeLoader`). Finding/source `.md` files are untrusted input; arbitrary-tag execution must
+  be impossible. _(Security-Reviewer hardening, S01.)_
 - **Inside internal code:** trust callers. Do not re-validate. Do not add defensive checks
   for conditions that cannot happen.
 - **Exception types:** define domain-specific exception classes (e.g. `CitationMissing`,
