@@ -22,9 +22,14 @@ from caramel.model import (
     ConfidenceLevel,
     ContradictionScan,
     EntailmentVerdict,
+    Finding,
     KindEnum,
     SourceIntegrity,
 )
+
+# Error code emitted when a stored value is not licensed by the derivation rule. The literal
+# token is a contract (G-08 asserts it); keep it stable.
+CONFIDENCE_NOT_DERIVABLE = "confidence_not_derivable"
 
 # Fold priority: any contradict wins, then neutral, then partial, otherwise support.
 # Higher number = higher precedence in the fold.
@@ -93,3 +98,48 @@ def derive_confidence(
         return ConfidenceLevel.high
 
     return ConfidenceLevel.medium
+
+
+def check_confidence(finding: Finding) -> list[str]:
+    """Validate that a finding's stored `confidence` is licensed by its `confidence_basis`.
+
+    Returns a list of error strings (each prefixed with ``confidence_not_derivable``), empty if
+    the finding is consistent. Scope: confidence derivation only — a finding with **no**
+    `confidence_basis` produces no error here (absence is the S06 verified-eligibility gate's
+    concern, not S02).
+
+    "Derive, never self-report" is applied at two levels: when the finding carries
+    `supported_by[].entailment` verdicts, `aggregate_entailment` is **recomputed** from them and
+    a disagreeing stored basis value is itself flagged; the recomputed verdict then drives the
+    derivation.
+    """
+    basis = finding.confidence_basis
+    if basis is None:
+        return []
+
+    errors: list[str] = []
+
+    verdicts = [
+        sb.entailment.verdict for sb in finding.supported_by if sb.entailment is not None
+    ]
+    if verdicts:
+        folded = fold_aggregate_entailment(verdicts)
+        if (
+            basis.aggregate_entailment is not None
+            and basis.aggregate_entailment != folded
+        ):
+            errors.append(
+                f"{CONFIDENCE_NOT_DERIVABLE}: stored aggregate_entailment "
+                f"'{basis.aggregate_entailment.value}' != folded '{folded.value}' "
+                f"for {finding.id}"
+            )
+        basis = basis.model_copy(update={"aggregate_entailment": folded})
+
+    derived = derive_confidence(basis, finding.kind)
+    if finding.confidence is not None and finding.confidence != derived:
+        errors.append(
+            f"{CONFIDENCE_NOT_DERIVABLE}: stored '{finding.confidence.value}' "
+            f"!= derived '{derived.value}' for {finding.id}"
+        )
+
+    return errors

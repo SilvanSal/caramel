@@ -1,13 +1,17 @@
-"""Tier-1 validator — STUB.
+"""Tier-1 validator.
 
-The real validator will enforce FINDINGS-SPEC v0.2 schema, atomicity,
-excerpt_sha256 floor, non-vacuity obligations, and confidence derivation.
-For the walking skeleton it returns a hard-coded pass so the CLI pipe can
-be exercised end-to-end without any real logic.
+Enforces the deterministic, offline Tier-1 checks over a finding graph. As of S02 the
+confidence-derivation check is real (a stored `confidence` must be licensed by its
+`confidence_basis`); atomicity (S04), the excerpt_sha256 floor (S05), and the full
+non-vacuity / verified-eligibility gate (S06) remain to be deepened in their slices.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+import networkx as nx
+
+from caramel.confidence import check_confidence
 
 
 @dataclass
@@ -16,6 +20,16 @@ class ValidationResult:
     errors: list[str] = field(default_factory=list)
 
 
-def validate(graph: object) -> ValidationResult:  # noqa: ARG001
-    """STUB — always returns ok=True for the walking skeleton."""
-    return ValidationResult(ok=True, errors=[])
+def validate(graph: nx.MultiDiGraph) -> ValidationResult:
+    """Run Tier-1 validators over every finding node in *graph*.
+
+    Currently aggregates the confidence-derivation check (S02). Returns ``ok=True`` only when no
+    node produced an error.
+    """
+    errors: list[str] = []
+    for _node_id, data in graph.nodes(data=True):
+        finding = data.get("finding")
+        if finding is None:
+            continue
+        errors.extend(check_confidence(finding))
+    return ValidationResult(ok=not errors, errors=errors)

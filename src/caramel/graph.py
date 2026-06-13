@@ -17,5 +17,8 @@ def build_graph(finding: Finding) -> nx.MultiDiGraph:
     simply proves NetworkX is importable and composes with the pydantic model.
     """
     g: nx.MultiDiGraph = nx.MultiDiGraph()
-    g.add_node(finding.id, **finding.model_dump())
+    # Attach the typed Finding alongside the flattened dump: validators need the model (with its
+    # nested typed sub-objects), while `model_dump()` keeps the node's scalar attributes
+    # available to graph-data consumers.
+    g.add_node(finding.id, finding=finding, **finding.model_dump())
     return g
