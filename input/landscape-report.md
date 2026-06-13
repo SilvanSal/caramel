@@ -141,6 +141,54 @@ _Added 2026-06-13 after a focused scan of Neo4j GraphRAG, MCP, and recent GraphR
 
 **Positioning line:** "Neo4j gives agents connected knowledge. Caramel gives agents warranted knowledge they are allowed to use in code."
 
+#### Deeper Substrate Decision: Should caramel use Neo4j/GraphRAG?
+
+Short answer: **not for the local v1 core; possibly yes for a private managed backend.**
+
+Neo4j/GraphRAG would be more potent than files+NetworkX in specific dimensions:
+
+- **Scale and query power:** Cypher, indexes, vector search, graph algorithms, and persistent graph storage are better once a project has many thousands/millions of nodes, cross-project memory, or nontrivial graph analytics.
+- **Hybrid retrieval:** Neo4j's GraphRAG package combines KG construction, vector retrievers, vector+Cypher retrievers, and vector database integrations. That is stronger than hand-built local traversal for exploratory retrieval, multi-hop search, and "show me related evidence" workflows.
+- **Enterprise legibility:** many CTOs already understand Neo4j/Aura, access control, hosted databases, visualization, backups, connectors, and vendor support. "Your knowledge graph lives in our managed Neo4j/Aura layer" is easier to sell to some enterprises than "we rebuild a graph from Markdown each run."
+- **MCP and agent integration:** Neo4j's MCP ecosystem lets agents inspect schemas, execute read/write Cypher, run graph algorithms, and use Neo4j as memory. That makes it a natural substrate for persistent-agent loops.
+- **Visualization and debugging:** graph explorers, Bloom-style visual tools, and schema inspection can make a complex project knowledge graph easier to audit internally.
+- **Cross-project/product memory:** a managed graph backend can support multi-tenant memory, project-to-project transfer, domain packs, benchmark corpora, and provider-side telemetry in ways a purely local file graph cannot.
+
+But those advantages are not v1-critical, and they come with strategic and product costs:
+
+- **Onboarding friction:** requiring Neo4j makes the five-minute demo heavier and less magical.
+- **Wrong abstraction risk:** Neo4j optimizes storage/query of connected data; caramel's hard part is the warrant model: entailment, confidence basis, contradictions, route eligibility, stale evidence, and cite-or-flag.
+- **Schema exposure risk:** putting caramel's internal ontology into a user-visible Neo4j schema makes the moat easier to reconstruct.
+- **Agent overreach risk:** MCP/Cypher access can let agents browse or mutate too much unless caramel mediates all route/gate operations.
+- **Source-of-truth drift:** a persisted graph can diverge from files, git state, source excerpts, and code unless invalidation is extremely disciplined.
+- **Licensing/ops gravity:** Neo4j introduces database operations, cloud cost, edition/licensing questions, and enterprise procurement dynamics before the core mechanism is proven.
+
+The clean architecture is therefore layered:
+
+1. **Local v1 / demo:** Markdown/YAML files are truth; in-memory graph rebuilt every run; zero DB; deterministic gates. This proves the epistemic contract quickly.
+2. **Private managed product:** caramel may internally use Neo4j/GraphRAG or another graph DB as an implementation detail for scale, search, analytics, and cross-project memory.
+3. **Enterprise integration:** if a customer already has Neo4j, caramel can ingest approved graph slices or export audit/claim projections, but all route/gate decisions still go through caramel's warrant layer.
+
+Decision rule:
+
+- Use files+NetworkX when the task is verification, route eligibility, local reproducibility, and a five-minute core.
+- Use Neo4j/GraphRAG when the task is large-scale retrieval, visual exploration, cross-project memory, domain-pack analytics, or enterprise integration.
+- Do not expose the internal claim ontology as a customer-owned Neo4j schema until the company has decided that the protocol is meant to become public.
+
+Potential private managed backend shape:
+
+```text
+User repo/files/docs
+    -> caramel ingestion and entailment service
+    -> private managed claim graph / evidence graph (Neo4j optional)
+    -> route packet API
+    -> coding agent
+    -> cite-or-flag gate
+    -> audit report
+```
+
+In that shape, Neo4j increases potency and expandability without becoming the product. The user buys caramel's warranting and enforcement layer, not a graph database.
+
 ### Public-Vs-Startup Implication
 
 This scan strengthens the case for a public five-minute core. Generic workflow space is already crowded; hiding caramel until it is a full pipeline would make it look like a late entrant. The defensible move is to publish the narrow thing competitors do not have:
