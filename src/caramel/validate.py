@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 import networkx as nx
 
+from caramel.atomicity import check_atomicity
 from caramel.confidence import check_confidence
 from caramel.structural import check_structural
 
@@ -24,8 +25,8 @@ class ValidationResult:
 def validate(graph: nx.MultiDiGraph) -> ValidationResult:
     """Run Tier-1 validators over every finding node in *graph*.
 
-    Aggregates the confidence-derivation check (S02) and the entailment/status structural checks
-    (S03). Returns ``ok=True`` only when no node produced an error.
+    Aggregates the confidence-derivation check (S02), the entailment/status structural checks
+    (S03), and the atomicity check (S04). Returns ``ok=True`` only when no node produced an error.
     """
     errors: list[str] = []
     for _node_id, data in graph.nodes(data=True):
@@ -34,4 +35,5 @@ def validate(graph: nx.MultiDiGraph) -> ValidationResult:
             continue
         errors.extend(check_confidence(finding))
         errors.extend(check_structural(finding))
+        errors.extend(check_atomicity(finding))
     return ValidationResult(ok=not errors, errors=errors)
