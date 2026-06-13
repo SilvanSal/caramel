@@ -33,7 +33,7 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 | Claude Agent SDK (Anthropic) | _TBD — Stage 04_ | Default cloud LLM backend | BYOK — user supplies API key. Optional if user runs local path. |
 | Ollama client | _TBD — Stage 04_ | Local LLM path (v1 requirement) | First-class, not a fallback. User with no API key must be able to run end-to-end. |
 | PaperQA2 (or equivalent) | _TBD — Stage 04_ | Agentic literature retrieval | Subject to Architect evaluation; may be replaced by a lighter custom retrieval layer. |
-| YAML / frontmatter parser | _TBD — Stage 04_ | Parse FINDINGS-SPEC frontmatter | Must support thin typed YAML frontmatter (FINDINGS-SPEC v0.1 contract). |
+| YAML / frontmatter parser | _TBD — Stage 04_ | Parse FINDINGS-SPEC frontmatter | Must support thin typed YAML frontmatter (FINDINGS-SPEC v0.1 baseline under revision; v0.2 pending validation research). |
 | CLI framework | _TBD — Stage 04_ | Thin CLI wrapper | Candidates: `typer`, `click`, `argparse`. No server framework. |
 | Test runner | _TBD — Stage 04_ | Unit + integration tests | Candidate: `pytest`. |
 
@@ -46,7 +46,7 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 | Migration tool | None | N/A |
 | Cache | None (in core) | In-process caching (Python dicts/dataclasses) is fine; no persistent cache store. |
 | Queue | None | N/A |
-| Primary state format | Markdown + YAML frontmatter | FINDINGS-SPEC v0.1 is the contract; `graph/graph.json` deferred (Appendix A, unlocked separately). |
+| Primary state format | Markdown + YAML frontmatter | FINDINGS-SPEC v0.1 is the baseline under revision; `graph/graph.json` deferred (Appendix A, unlocked separately). |
 
 ## Build / dev tooling
 

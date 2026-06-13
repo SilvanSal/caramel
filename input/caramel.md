@@ -1,6 +1,8 @@
 # Jacquard v2 — Design Blueprint (rev. 3, core-first)
 
 > **How to read this doc.** Part I is the absolute core — the thesis, the knowledge ontology, the two pipeline modes, and the one experiment that decides whether any of it is real. Part II is the interface, which is the product vision but is *build-contingent on Part I proving out*. Part III is honest costs, positioning, and the kill conditions. The **Appendix** holds everything heavier (graph engine, full inference rules, audit, full automation) — each item tagged with the evidence that would unlock it. Nothing in the Appendix is built until the core earns it.
+>
+> **Current-decision note:** this blueprint is the design source, but `specs/current-decisions.md` is the canonical override for operator decisions made after this revision.
 
 -----
 
@@ -26,7 +28,7 @@ The knowledge layer is plain markdown files with thin typed frontmatter. **Front
 
 - **`kind`** — `evidence` (backed by sources, with claim-level locators) · `synthesis` (derived from other findings, genealogy recorded) · `decision` (a human choice at a gate) · `assumption` (no evidence yet, explicitly flagged) · `convention` (engineering judgment, no domain claim). This is what lets emergent insight be *captured* (as synthesis with parents) rather than excluded or faked as a citation.
 - **`status`** — `draft → verified → disputed → superseded`. One hard gate rule: **nothing builds on a `disputed` claim.**
-- **`depends_on`** — the edges that make routing a dependency-closure computation.
+- **typed dependency edges** — `supported_by`, `derived_from`, `contradicts`, `implements`/`implemented_by`, `supersedes`, and `constrains` make routing a dependency-closure computation. v0.2 must make directionality explicit: `implemented_by` is finding → artifact/code, while `implements` is artifact/code → finding.
 - **`supported_by`** — for evidence: source + locator + excerpt hash, so a claim↔source faithfulness check is possible.
 - **`implemented_by`** — filled by the coder; the code↔claim link that makes “does this implementation honor the claim it cites?” a checkable review question.
 
@@ -82,15 +84,15 @@ The rule of thumb: **interaction points are declared, not improvised** — the h
 1. **Declared interaction, not improvised blocking.** (See §4.)
 1. **Composable outward.** The knowledge layer and research stage work standalone as skills inside Superpowers / Spec Kit / vanilla Claude Code — adoption flows *from* those ecosystems, not against them.
 
-## 6. Phase 0 — the experiment that gates everything
+## 6. Benchmarking — the experiment that steers the thesis
 
-**Build nothing past this until it returns.** Phase 0 needs no pipeline — all three arms are manual scaffolds run by hand on 3–5 hard-domain build tasks:
+The old manual Phase-0 ablation no longer blocks all implementation. Build the thin core needed to run automated SciCode-style benchmarks, then measure whether the knowledge layer earns its cost. The comparison still matters, but it is an evidence and steering loop rather than a manual pre-build gate:
 
 - **(a)** vanilla Claude Code + CLAUDE.md
 - **(b)** pipeline with research delivered as a prose dump in context
 - **(c)** pipeline with hand-curated atomic findings (a human faking the context compiler’s output)
 
-**Primary metric: correctness of the generated domain code.** Decision rule: if **(c) ≤ (b)**, atomic findings don’t earn their distillation tax — drop the knowledge layer and ship structured research documents instead. If **(c) > (b) > (a)**, the context-compiler thesis holds, the error-rate delta is the headline, and positioning is settled empirically.
+**Primary metric: correctness of the generated domain code.** If **(c) ≤ (b)**, atomic findings may not earn their distillation tax and the product/positioning should be reconsidered. If **(c) > (b) > (a)**, the context-compiler thesis has direct evidence. The result informs build priority and claims; it is not an automatic stop/go gate.
 
 A second mini-eval runs alongside: **localization quality** (§Part II) — can a vague complaint be mapped to the right node neighborhood reliably enough to trust? Both evals use hand-authored findings; neither needs a line of the product built.
 
@@ -152,15 +154,15 @@ project/
 
 ## 10. Roadmap
 
-- **Phase 0 — Ablation (1–2 wks). Gates everything.** §6. Manual; no build.
-- **Phase 1 — Core (2–3 wks):** FINDINGS-SPEC v0.1; the thin CLI (`state`, `gate`, `route` via dependency closure); Level-1 structural validation; reusable stage skeletons; the framework’s own test suite.
+- **Phase 0 — Thin core + benchmark harness (1–2 wks).** Build enough FINDINGS-SPEC validation/routing/gating to run automated SciCode-style benchmark comparisons; use results to steer claims and priority.
+- **Phase 1 — Core (2–3 wks):** FINDINGS-SPEC v0.1-under-revision moving toward v0.2; the thin CLI (`state`, `gate`, `route` via dependency closure); Level-1 structural validation; reusable stage skeletons; the framework’s own test suite.
 - **Phase 2 — Two-mode pipeline (3–4 wks):** stages as reusable skills; Mode A cold build end-to-end; Mode B warm loop (complaint + ingest entry, re-slice closure); declared in-phase checkpoints. Re-run the ablation on the real pipeline; publish the delta.
 - **Phase 3 — Interface MVP (4–6 wks):** comprehension views + async decision queue + conversational navigation with 2–3 artifact renderers; Agent SDK backend. Headline release.
 - **Phase 4 — Ecosystem:** standalone research/knowledge skill pack; FINDINGS-SPEC evangelism; FutureHouse integration for life-science domains.
 
 ## 11. Costs & risks (the honest ledger)
 
-- **Distillation friction.** Research prose must become atomic findings before it’s routable. Phase 0 arm (b) vs (c) measures whether it pays.
+- **Distillation friction.** Research prose must become atomic findings before it’s routable. Automated benchmark arms (b) vs (c) measure whether it pays.
 - **Annotation overhead.** Maintaining `implemented_by` and frontmatter costs tokens/attention. Mitigation: function/module granularity; plumbing unannotated.
 - **Knowledge-management displacement.** Agents could spend context curating instead of building, or game gates with sloppy citations. Mitigation: hard caps, mechanical gates, distillation handled by a dedicated stage, not the coder.
 - **Localization fragility.** The warm loop and interface both rest on mapping vague input to the right neighborhood. Its own eval; conservative confirm-before-acting UX.

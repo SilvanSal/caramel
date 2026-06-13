@@ -3,6 +3,8 @@
 _Operator-resolved · 2026-06-13 · feature slug: `knowledge-core`_
 _Round 1 (Sonnet A/B/C) produced the divergences below; operator resolved them. Round 2 re-runs A & B on **Opus** for higher reasoning fidelity ("this is the most important step"). These resolutions stand unless the Opus round materially changes a divergence._
 
+> **Current-decision note:** `specs/current-decisions.md` is the canonical override for later operator decisions.
+
 ## The solid spine (A & B agreed, independently — Round 1)
 
 The failure mode is real/frequent/invisible to generic tests · mechanism = claim-grounded context compiler with per-slice routing · cite-or-flag at generation is the enforcement primitive · claim-granularity > document-granularity · verification-before-generation (post-hoc citation is vacuous) · the moat is the bundle/integration, not any single mechanism · calibrated abstention (`assumption`) is first-class · markdown/frontmatter over RDF (borrowing nanopub facet/versioning/retraction semantics).
@@ -15,8 +17,8 @@ Engineering + benchmark axis and internal truth = **claim-complexity class**: Cl
 **D2 — Positioning vs automated numerical validation → COMPLEMENTARY-AND-SCOPED** (pre-resolved at the Opus-4.8 critic gate; in constitution).
 The knowledge layer catches the **Class-B / no-convergence-signal residual** that numerical validation provably cannot (PKGPT V2=149 L passed convergence); numerical validation catches well-posedness/convergence (CFL-class) more cheaply. Not a replacement.
 
-**D3 — Does the atomic-over-prose ablation gate the build? → THIN-CORE-THEN-GATE** (pre-resolved at the critic gate + constitution #6).
-Build only the apparatus the ablation needs — FINDINGS-SPEC schema + validator + per-slice routing CLI — then run the cheap, automated, **SciCode-native** 3-arm ablation (vanilla-a / prose-dump-b / atomic-findings-c) on it. **Gate the rest of the pipeline on arm (c) > arm (b).** Strongly-negative (c ≤ b) = real redirect to a structured-research-docs product. The ablation must also report the **delta on a cheaper model** (cost-democratization pillar), not just aggregate correctness.
+**D3 — Does the atomic-over-prose ablation gate the build? → THIN-CORE-THEN-BENCHMARK** (updated by `specs/current-decisions.md`).
+Build only the apparatus the automated benchmark needs — FINDINGS-SPEC schema + validator + per-slice routing/gate CLI — then run SciCode-style comparisons (vanilla-a / prose-dump-b / atomic-findings-c) against appropriate baselines. The benchmark informs claims, priority, and possible redirection; it is **not** a manual hard gate that blocks all implementation. The benchmark must also report the **delta on a cheaper model** (cost-democratization pillar), not just aggregate correctness.
 
 **D4 — `contradicts` facet in v1 schema? → FACET NOW, DETECTION LATER.**
 Operator: "note down found contradictions but process them in detail later — that's fine." So FINDINGS-SPEC v1 carries the `contradicts` edge + nanopub-style contested-ness facet from day one (cheap, avoids a breaking schema migration), but the automated ContraCrow-style **detection engine is deferred** (Open R4: detection reliability only 60.4% human agreement — not load-bearing-grade yet).
@@ -24,7 +26,7 @@ Operator: "note down found contradictions but process them in detail later — t
 ## Adjudicated without operator (recorded)
 
 - **D-4 routing wording:** claim "routing **measurably improves correctness** on load-bearing claims," NOT "routing is the only workable approach" (honest at 2026 ~1M-token context).
-- **D-6 magnitude of 2026 lift:** unmeasured; a measurement dependency, not a binary — the Phase-0 ablation must report the **delta on a cheaper model** (folded into D3). The cost-democratization pillar rides on this delta being large enough.
+- **D-6 magnitude of 2026 lift:** unmeasured; a measurement dependency, not a binary — the automated benchmark must report the **delta on a cheaper model** (folded into D3). The cost-democratization pillar rides on this delta being large enough.
 
 ## Round 2 (Opus A/B/C) — outcomes
 
@@ -38,6 +40,6 @@ The deeper Opus pass confirmed the spine (10 agreements) and **sharpened the axi
 ## Post-adjudication refinements (operator, 2026-06-13)
 
 - **Q5 — numerical sub-class → INVARIANT-FINDINGS → TESTS (supersedes the interim "numerical as a Phase-2 stage").** There is no generic numerical validator and we won't pre-specialize per domain (a CFL check is dead weight for pharma). So drop the separate stage: FINDINGS-SPEC carries an **invariant/constraint claim kind**, and the cite-or-flag coder turns those claims into **domain-specific test assertions** per project. **One mechanism (verified claims) catches both sub-classes** — generative claims ground code (semantic errors), invariant claims ground tests (numerical errors). Domain-neutral mechanism, per-project content. External automated numerical validation remains an optional complement where invariants aren't captured.
-- **Architecture note (GOFAI/neural hybrid):** the knowledge layer is a *symbolic* spine (truth-maintenance over `contradicts`/`depends_on` + status lifecycle + dependency-closure routing) with a *neural* front-end (LLM extraction + entailment-based faithfulness). The deep knowledge-validation research round (`research-plan-knowledge-validation.md`) hardens the neural-faithfulness part and the belief-revision spine.
+- **Architecture note (GOFAI/neural hybrid):** the knowledge layer is a *symbolic* spine (truth-maintenance over typed edges, `contradicts`, status lifecycle, and dependency-closure routing) with a *neural* front-end (LLM extraction + entailment-based faithfulness). The deep knowledge-validation research round (`research-plan-knowledge-validation.md`) hardens the neural-faithfulness part and the belief-revision spine.
 
 Canonical synthesis: `concept.md`. Round-1 (Sonnet) artifacts preserved under `_round1-sonnet/`.

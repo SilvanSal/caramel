@@ -6,6 +6,9 @@
 >
 > Bootstrapped from the Agentic Coding Pipeline (Stage 02 — Codebase Discovery,
 > 2026-06-13). Pipeline rules are enforced by `.claude/` hooks and agents.
+>
+> Current operator decisions live in `specs/current-decisions.md`; that file wins over
+> older planning artifacts when they conflict.
 
 ## Project identity (read before writing code)
 
@@ -40,9 +43,9 @@ These are drawn from `specs/constitution.md` §Non-negotiables and may not be we
    and never edit files; handoff files are the only carry-over.
 5. **Build-time payoff test.** Every feature must make the next slice of domain code more
    correct, or cheaper to verify, at build time. Ship-time-only payoffs are byproducts.
-6. **Correctness is measured, not assumed.** The 3-arm ablation (vanilla / prose-dump /
-   atomic-findings) runs as a cheap SciCode-native Phase-0 step before Phase-1 product
-   code.
+6. **Correctness is measured, not assumed.** Build the thin core needed to run automated
+   SciCode-style benchmark comparisons; use those results to steer correctness and
+   cost-democratization claims.
 7. **Stages are reusable units, not a hardcoded chain.**
 8. **Free for every user.** Apache-2.0. No paid dependency required to run core.
    Inference is BYOK; Ollama/llama.cpp local path ships in v1. Every paid external
@@ -53,8 +56,9 @@ These are drawn from `specs/constitution.md` §Non-negotiables and may not be we
 Read in this order:
 1. This file (`CLAUDE.md`).
 2. `tech-stack.md` — what you are allowed to use and version constraints.
-3. `code-style.md` — how to write Python for this project.
-4. `best-practices.md` — how "done" is defined (testing, commits, error handling).
+3. `specs/current-decisions.md` — current operator decisions and overrides.
+4. `code-style.md` — how to write Python for this project.
+5. `best-practices.md` — how "done" is defined (testing, commits, error handling).
 
 Then read the current slice's step-spec, knowledge.md, and the previous slice's
 handoff.md as directed by the orchestrator prompt.

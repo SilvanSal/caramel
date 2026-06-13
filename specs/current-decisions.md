@@ -1,0 +1,87 @@
+# Current Decisions
+
+_Canonical operator decisions as of 2026-06-13. If older artifacts conflict with this file, this file wins._
+
+## 1. Graphify
+
+Graphify is still part of the strategy. The current decision is **adopt, do not rebuild**:
+
+- Core routing remains files + YAML frontmatter + an in-memory graph/traversal layer.
+- Graphify is the preferred substrate for graph extraction/visualization and richer cross-artifact graph work when that work is needed.
+- No graph database, vector database, RDF store, or server is introduced in the core.
+- `graph/graph.json` is an implementation artifact Graphify may emit, not a mandatory database layer or product dependency.
+
+## 2. SciCode Benchmarking
+
+The old manual Phase-0 ablation is no longer a required pre-build activity. The operator does not have time to manually run vanilla/prose/atomic arms.
+
+Current direction:
+
+- Build caramel's core enough to run automated benchmarks.
+- Benchmark caramel against SciCode using the public harness, gold solutions, and scientist-written background where useful.
+- Measure whether caramel's verified-knowledge layer improves correctness and cost-democratization versus appropriate baselines.
+- Use the benchmark as evidence and steering signal, not as a manual hard gate that blocks all implementation.
+- Benchmark results may change claims, priority, or positioning, but they are **not** a hard gate that automatically stops implementation.
+
+The atomic-vs-prose question remains important, but it is answered by automated caramel-vs-SciCode benchmark runs rather than a hand-run Phase-0 exercise.
+
+## 3. FINDINGS-SPEC Status
+
+`input/FINDINGS-SPEC.md` remains the baseline schema document, but it is **v0.1 under revision**, not a final implementation contract. The knowledge-validation research round should produce a v0.2 delta rather than assuming v0.1 is settled.
+
+Keep the term `verified` for now and define it narrowly: a verified finding is one that has passed the project's current evidence/faithfulness gate and is eligible for cite-or-flag routing. It does **not** mean expert-certified truth, uncontestedness, or correctness against the world. The v0.2 research may recommend stronger subfields or labels, but do not rename the current status vocabulary before that evidence returns.
+
+## 4. Knowledge-Code Edges
+
+FINDINGS-SPEC v0.2 should make edge directionality explicit rather than collapsing everything into a single frontmatter field:
+
+- `implemented_by`: finding -> artifact/code reference; used in finding frontmatter to record where a claim is implemented.
+- `implements`: artifact/code reference -> finding; the reverse relation used by code annotations, gates, or graph views.
+- `constrains`: finding -> artifact/test/spec reference; especially for invariant/constraint claims that ground tests.
+- `derived_from`, `contradicts`, and `supersedes`: finding -> finding.
+- `supported_by`: finding -> source.
+
+The v0.1 schema may keep its current fields until the Architect formalizes v0.2, but research and architecture should treat these as explicit bidirectional/typed semantics.
+
+## 5. Contradictions
+
+Use inline contradiction edges in finding frontmatter for v0.2:
+
+```yaml
+contradicts:
+  - id: F-XXX
+    status: draft      # draft | confirmed | rejected
+    proposed_by: agent-or-human
+```
+
+Automated contradiction detection remains deferred. The schema can record human-authored or machine-proposed contradiction edges now, but confirmation remains human-adjudicated.
+
+## 6. Numerical Residual
+
+Numerical/well-posedness failures are in scope through **invariant/constraint findings -> domain-specific tests**, not through a separate generic numerical-validation engine. External numerical validators remain optional complements where useful, but the core mechanism is still verified claims routed into code/test generation.
+
+## 7. Knowledge-Validation Research
+
+The deep research round in `specs/research/research-plan-knowledge-validation.md` is still needed and is not invalidated by the benchmark decision.
+
+Reason: the central unresolved technical issue is still claim validation. Excerpt hashes prove a cited passage exists; they do not prove the claim follows from that passage. The research plan should continue and should produce the recommended validation mechanism for FINDINGS-SPEC and the Architect.
+
+Research-agent scope for the first run: produce `specs/research/verification-mechanism.md` and a source/delta table first. Do **not** spray full RF findings, paper digests, INDEX updates, or CONCEPTS updates until that synthesis has been reviewed.
+
+## 8. Build Priority
+
+Proceed with:
+
+1. FINDINGS-SPEC hardening.
+2. Validation/routing/gate core.
+3. Graphify-compatible graph artifacts where useful.
+4. SciCode benchmark integration.
+
+Defer:
+
+- comprehension UI,
+- Mode B warm loop,
+- automated contradiction-detection agents,
+- Kosmos-style concurrent research,
+- RDF/nanopublication export,
+- audit product positioning.

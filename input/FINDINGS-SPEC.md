@@ -1,5 +1,13 @@
 # FINDINGS-SPEC v0.1
 
+> **Status:** baseline schema under revision. This file remains the current concrete
+> schema reference, but it is not a final implementation contract. The
+> knowledge-validation research round must produce the FINDINGS-SPEC v0.2 delta before
+> the Architect hardens validation semantics.
+>
+> **Current override:** `specs/current-decisions.md` wins if it conflicts with this
+> draft.
+
 The contract between markdown and the knowledge graph. Frontmatter declares typed nodes and edges; Graphify + Jacquard’s typing pass compile it into `graph/graph.json`. **Get this right and the graph, context routing, UI, and audit all work. Get it wrong and none of them do.**
 
 Hard caps (anti-ontology-maximalism): **6 node types, 6 edge types, 5 provenance kinds.** Evolve only through the stage-10 critique loop with evidence. No OWL/RDF/SHACL.
@@ -21,6 +29,14 @@ Hard caps (anti-ontology-maximalism): **6 node types, 6 edge types, 5 provenance
 
 `supported_by` · `derived_from` · `contradicts` · `implements` · `supersedes` · `constrains`
 
+Directionality note for v0.2:
+
+- `implemented_by`: finding -> artifact/code reference; stored on finding frontmatter.
+- `implements`: artifact/code reference -> finding; reverse relation used by code annotations, gates, or graph views.
+- `constrains`: finding -> artifact/test/spec reference; especially for invariant/constraint claims that ground tests.
+- `supported_by`: finding -> source.
+- `derived_from`, `contradicts`, and `supersedes`: finding -> finding.
+
 ## Provenance kinds (5)
 
 `evidence` · `synthesis` · `decision` · `assumption` · `convention`
@@ -28,6 +44,12 @@ Hard caps (anti-ontology-maximalism): **6 node types, 6 edge types, 5 provenance
 ## Status lifecycle
 
 `draft → verified → disputed → superseded` (or `retired`). Status drives propagation: `disputed`/`superseded` marks all transitive dependents **dirty**.
+
+Narrow definition: `verified` means the finding has passed the project's current
+evidence/faithfulness gate and may be routed to cite-or-flag code generation. It does
+**not** mean expert-certified truth, uncontestedness, or correctness against the world.
+The v0.2 research may recommend stronger subfields or labels, but v0.1 keeps this
+status vocabulary.
 
 -----
 
@@ -44,6 +66,7 @@ claim: >                           # one declarative sentence, claim-per-file
 status: verified                   # draft | verified | disputed | superseded | retired
 confidence: high                   # high | medium | contested
                                    # INVARIANT: synthesis confidence <= min(parent confidence)
+claim_role: generative             # generative | invariant | constraint (v0.2 candidate)
 
 # --- edges (typed) ---
 supported_by:                      # -> source nodes; required when kind == evidence
@@ -51,7 +74,7 @@ supported_by:                      # -> source nodes; required when kind == evid
     locator: "§3.2, Table 2"
     excerpt_sha256: "9f2c…"        # hash of the quoted passage; faithfulness-checkable
 derived_from: [F-009, F-012]       # -> findings; required when kind == synthesis
-contradicts: []                    # -> findings; opens an adjudication item if both verified
+contradicts: []                    # -> findings; v0.2 target shape: {id, status, proposed_by}
 constrains: []                     # -> artifacts this claim bounds
 supersedes: null                   # -> a finding this one replaces
 
@@ -60,7 +83,7 @@ decision_ref: null                 # -> D-* ; required when kind == decision
 assumption_risk: null              # free text; required when type == assumption
 
 # --- lifecycle / audit ---
-implemented_by: []                 # file:line ranges; filled by coder, gate-checked
+implemented_by: []                 # finding -> code refs; filled by coder, gate-checked
 created_at_graph: "git:abc123"     # knowledge-state pin at creation
 last_reviewed: "2026-06-10"
 ---
@@ -105,6 +128,10 @@ full_text_ingested: true           # claim-level locators require true
 1. an `assumption` with ≥ N `constrains`/`implements` edges ⇒ flag *promote-to-evidence*.
 1. a `contradicts` edge between two `verified` findings ⇒ mandatory adjudication item.
 1. a `source` flipping to `integrity: red` ⇒ dirty every finding `supported_by` it.
+
+v0.2 target: contradiction edges are inline objects with
+`{id, status: draft|confirmed|rejected, proposed_by}`. Automated contradiction detection
+may propose edges, but confirmation remains human-adjudicated.
 
 ## Semantic inference (Level-3, LLM judge agents — NOT hand-written rules)
 

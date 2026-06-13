@@ -3,6 +3,8 @@
 _Feature ID: `knowledge-core` · Conception pass: 2026-06-13_
 
 > Synthesized output of Stage 03 (Conception). Built from the triangulation — `concept-from-intent.md` (A, operator lens), `concept-from-research.md` (B, sealed research lens), `concept-adjudication.md` (C, comparison) — re-run on **Opus** for the deep pass (Sonnet round preserved under `_round1-sonnet/`), plus the operator's resolution of the divergences (`conception-decisions.md`). The Architect (Stage 04) must design against the **Problem model** below. Links: research `specs/research/domain.md`, findings `input/research-findings/INDEX.md`, constitution `specs/constitution.md`.
+>
+> **Current-decision note:** `specs/current-decisions.md` is the canonical override for operator decisions made after this concept pass.
 
 ## 1. Problem model (first principles)
 
@@ -35,7 +37,7 @@ Hard domains (clinical scoring, pharmacometrics, scientific/signal computing) ar
 - **A (intent) said:** treat atomic > prose as an accepted premise from v1/IfcOracle; build now, measure later.
 - **B (research) said:** genuinely unproven at 2026 capability; SciCode background already triples success and "may over-specify" — so only a **strong** prose arm makes a (c) > (b) result trustworthy.
 - **Adjudicator leaned:** B (the operator's own NN#6 sides with measure-first).
-- **Operator's resolution:** **Thin-core-then-gate** — build only FINDINGS-SPEC schema + validator + per-slice routing CLI (the apparatus the ablation needs), run the cheap SciCode-native 3-arm ablation, gate the rest of the pipeline on (c) > (b). **Adopted refinement:** arm (b) is a **strong** SciCode-background-quality prose dump, measured on the **semantic-failure subset**. Strongly-negative (c ≤ b) = redirect to a structured-research-docs product.
+- **Operator's updated resolution:** **Thin-core-then-benchmark** — build the minimal FINDINGS-SPEC schema + validator + per-slice routing/gate apparatus needed to run automated SciCode-style benchmark comparisons. The benchmark informs claims, priority, and possible redirection; it is no longer a manual hard gate that blocks all implementation. **Adopted refinement:** arm (b) remains a strong SciCode-background-quality prose dump, measured on the semantic-failure subset where possible.
 
 ### D3: Cost-democratization correctness claim — load-bearing pillar vs evidentiary vacuum
 - **A (intent) said:** a cheaper/local model + the knowledge layer reaches frontier-grade domain correctness (pillar 2).
@@ -103,12 +105,12 @@ C. Keep a separate integrated numerical-validation stage (Phase 2)
 ## 4. Carried into design
 
 - **Problem-model constraints the Architect must honour:**
-  - Scope to the **domain-semantic** failure sub-class; treat numerical/well-posedness validation as a **complementary, out-of-scope** mechanism (do not rebuild it).
+  - Scope the core mechanism to **verified claims routed into code and tests**. Domain-semantic failures are grounded by generative claims; numerical/well-posedness failures are handled through invariant/constraint claims that ground domain-specific tests. Do not build a separate generic numerical-validation engine.
   - The buildable core is small: **FINDINGS-SPEC schema + validator + per-slice dependency-closure routing + the cite-or-flag gate**, with **continuous per-hop faithfulness** (passage→claim excerpt-hash+locator; claim→claim `contradicts`, human-adjudicated; claim→code enforced `implemented_by`).
   - FINDINGS-SPEC must support an **invariant/constraint claim kind** (conservation laws, plausibility bounds, stability conditions); the coding stage emits **domain-specific test assertions** from invariant claims (the numerical sub-class is caught by knowledge-grounded *test* generation, not a separate engine — see Q5). Generative claims ground code; invariant claims ground tests.
   - **Verification-first** assembly; `assumption` and calibrated abstention are first-class outputs; two-kind origin (source-backed vs computed, computed confidence-capped).
   - State in git-versioned markdown/frontmatter; **no graph/vector/RDF/SHACL DB** (constitution-locked).
-- **Decisions that fix architecture choices:** Q1 (semantic-sub-class scope + complementary positioning) · Q2 (thin core = schema+validator+routing first; ablation gates the rest; strong arm (b)) · Q3 (ablation carries a frontier-vs-local model-tier axis) · Q4 (interface deferred) · D4 (`contradicts` facet in v1, detection deferred).
+- **Decisions that fix architecture choices:** Q1 (claim-sub-class axis + hard-domain market surface) · Q2 (thin core = schema+validator+routing/gate first; automated benchmark informs direction rather than hard-gating all implementation; strong arm (b)) · Q3 (benchmark carries a frontier-vs-local model-tier axis) · Q4 (interface deferred) · D4 (`contradicts` facet in v1/v0.2 target, detection deferred).
 - **Deferred / out of scope (operator confirmed):** automated contradiction-detection engine; the comprehension/localization interface; a **separate** numerical-validation engine/stage (replaced by invariant-findings → tests, Q5); nanopub RDF export + Kosmos multi-agent tier (researcher-facing future options); Mode B warm-loop and the heavier Appendix items (gate on the core proving out). _External automated numerical validation remains a legitimate optional complement where invariants aren't captured._
 
 ## Go gate

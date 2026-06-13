@@ -8,7 +8,8 @@ Run this round in Claude Code / an Opus research agent so the agent can read the
 
 Before web research, read the canonical project context:
 
-- `input/FINDINGS-SPEC.md` — current schema contract to harden.
+- `input/FINDINGS-SPEC.md` — v0.1 baseline schema under revision; harden toward v0.2.
+- `specs/current-decisions.md` — canonical operator decisions; wins over older artifacts.
 - `input/caramel.md` — project thesis, knowledge ontology, and build-time context-compiler mechanism.
 - `specs/knowledge-core/concept.md` — canonical knowledge-core concept and problem model.
 - `specs/knowledge-core/conception-decisions.md` — operator-resolved architecture decisions.
@@ -26,6 +27,7 @@ This is not a general fact-checking, RAG, or citation-literature review. The out
 - generative claims that ground code
 - invariant/constraint claims that ground tests
 - `implemented_by` as the claim-to-code link
+- explicit bidirectional edge semantics: `implemented_by` is finding -> artifact/code, while `implements` is artifact/code -> finding
 - cite-or-flag gate: code must cite a verified claim or surface an assumption
 - per-slice routing via dependency closure
 - status lifecycle: `draft -> verified -> disputed -> superseded/retired`
@@ -43,6 +45,13 @@ For every useful source, answer:
 Required synthesis deliverable: a **FINDINGS-SPEC v0.2 delta table**:
 
 `current field/rule -> problem -> evidence from literature -> proposed schema/rule -> deferred engine behavior -> failure mode prevented`
+
+First-run write scope:
+
+- Write `specs/research/verification-mechanism.md`.
+- Include a source table and FINDINGS-SPEC v0.2 delta table inside that artifact.
+- Update this plan's §6 tracker.
+- Do not yet write full `RF-*` findings, paper digests, `INDEX.md`, or `CONCEPTS.md`; those are integrated after the synthesis is reviewed.
 
 ## 1. Why this round exists
 
@@ -76,8 +85,8 @@ caramel's entire moat and only un-delegatable build is the **verified-knowledge 
 
 - Opus research agent, following `jacquard/pipeline/01-research-domain.md` round conventions (WebSearch/WebFetch; full-text where possible; claim-level locators; honest "the literature doesn't say").
 - Reads (don't duplicate): this plan, `input/FINDINGS-SPEC.md` (what to harden), existing `input/research-findings/INDEX.md` + `CONCEPTS.md`, constitution non-negotiables. Does NOT redo the landscape.
-- Writes findings + digests **incrementally** (so partial progress survives a session limit), and updates the §6 tracker.
-- Output: `input/research-findings/RF-2026-06-13-0XX.md`, `papers/RP-*.md`, updated `INDEX.md`/`CONCEPTS.md`, and a `verification-mechanism.md` recommendation under `specs/research/`.
+- First output: `specs/research/verification-mechanism.md`, containing the source table, FINDINGS-SPEC v0.2 delta table, and recommended verification mechanism.
+- After review/acceptance, integrate durable findings as `input/research-findings/RF-2026-06-13-0XX.md`, `papers/RP-*.md`, and updates to `INDEX.md`/`CONCEPTS.md`.
 
 ## 6. Progress tracker (update as you go — this is the resume point)
 
