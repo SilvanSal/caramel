@@ -115,6 +115,35 @@ class ImplementedByRelation(str, Enum):
     assumes = "assumes"
 
 
+class SourceFormat(str, Enum):
+    """Declared format of a source's underlying material (drives E-01.4 hash required/optional)."""
+
+    html = "html"
+    arxiv = "arxiv"
+    pdf = "pdf"
+    excel = "excel"
+    ocr = "ocr"
+    diagram = "diagram"
+    other = "other"
+
+
+class ExtractionConfidence(str, Enum):
+    """Declared confidence that the local excerpt was extracted faithfully from the source."""
+
+    high = "high"
+    medium = "medium"
+    low = "low"
+    unknown = "unknown"
+
+
+class LocatorAmbiguity(str, Enum):
+    """Declared ambiguity of resolving the finding's locator to the source passage."""
+
+    none = "none"
+    possible = "possible"
+    ambiguous = "ambiguous"
+
+
 class ContradictionStatus(str, Enum):
     """Status of a contradicts edge."""
 
@@ -151,7 +180,7 @@ class ConfidenceBasis(BaseModel):
 
     aggregate_entailment: EntailmentVerdict | None = None
     source_integrity: SourceIntegrity
-    evidence_count: int
+    evidence_count: int = Field(ge=0)
     contradiction_scan: ContradictionScan
     parent_confidence_floor: ConfidenceLevel | None = None
     human_signoff: bool = False
@@ -204,6 +233,13 @@ class Source(BaseModel):
     retrieved_at: str | None = None
     integrity: SourceIntegrity
     full_text_ingested: bool = False
+    # Difficult-source / human-check metadata (declarative; current-decisions §9). caramel reads
+    # these flags but never parses the underlying document.
+    source_format: SourceFormat | None = None
+    extraction_confidence: ExtractionConfidence | None = None
+    locator_ambiguity: LocatorAmbiguity | None = None
+    human_checked: bool = False
+    human_check_reason: str | None = None
 
 
 # ---------------------------------------------------------------------------
