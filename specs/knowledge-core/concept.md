@@ -116,4 +116,4 @@ C. Keep a separate integrated numerical-validation stage (Phase 2)
 ## Go gate
 
 - **Feature slug set:** `knowledge-core` (recorded in `specs/constitution.md`)
-- **Operator approval:** "Go" — _pending_
+- **Operator approval:** "Go" received 2026-06-13 (after the knowledge-validation round hardened the verification mechanism; concept incl. Q5 invariant-findings stands).
