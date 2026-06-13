@@ -68,6 +68,27 @@ and updated incrementally on each finding change, to avoid full rebuilds.
 
 ---
 
+## Landscape constraints added after competitor deep-read
+
+Claude's first architecture pass predated the `input/landscape-report.md` deep-read of
+`grainulation/wheat`, `kage-core/Kage`, and `ether-moon/knowledge-distillery`. Those projects
+do not overturn Candidate 2, but they sharpen what this feature must and must not become:
+
+- **Against wheat:** do not position or design this as a generic AI research-brief compiler.
+  The differentiator is narrower: source-entailment-checked domain claims that become code/test
+  obligations through routing and cite-or-flag.
+- **Borrow from Kage:** every route/gate invocation must re-check that cited sources, locators,
+  excerpt material, and implemented-by references still exist. The graph is rebuilt every run
+  specifically so stale evidence is suppressed at use-time, not only at author-time.
+- **Against knowledge-distillery:** no SQLite vault, no curated "facts only" store, and no
+  architecture that erases uncertainty. `draft`, `partial`, `neutral`, `assumption`, `disputed`,
+  and `contradicts` are product-critical states, not UX noise.
+
+This addendum strengthens, rather than changes, the selected architecture: files remain the
+source of truth; the graph remains disposable; the moat remains the knowledge-code ontology.
+
+---
+
 ## Architecture overview
 
 ```mermaid
@@ -238,7 +259,7 @@ tagged **[schema-now] / [validator-now] / [judge-later] / [human-only]** per the
 | `implemented_by[]` | list(object) | `{path, symbol, relation, honor_verdict}` | see sub-table |
 | `supersedes` | id\|null | finding→finding; no cycles | [validator-now] |
 | `non_vacuity_check` | object\|null | result of mutation/counterexample run | **[validator-now where feasible]** (RF-021) |
-| `non_vacuity_rationale` | str\|null | required for `invariant`/`constraint` if `non_vacuity_check` absent | **[validator-now]** (RF-021) |
+| `non_vacuity_rationale` | str\|null | allowed only when a mechanical check is not feasible; rationale-only invariants are marked `review_required` and must not be used as proof-claim evidence | **[validator-now]** (RF-021) |
 | `decision_ref` | id\|null | required when `kind: decision` | [validator-now] |
 | `assumption_risk` | str\|null | required when `type: assumption`; `supported_by` must be empty | [validator-now] |
 | `namespace` | enum | `build` \| `product` | [schema-now] — build-vs-product tag (intake Q5=C); single schema, explicit boundary |
@@ -251,14 +272,14 @@ tagged **[schema-now] / [validator-now] / [judge-later] / [human-only]** per the
 |---|---|---|---|
 | `id` | str | resolves to a real `source` | [validator-now] |
 | `locator` | str | passage pointer (`§3.2, Table 2`) | [validator-now] |
-| `excerpt_sha256` | str | **required for HTML/arXiv sources**, optional for paywalled PDF (RF-005/Impl.10) | [validator-now] — tamper/existence floor |
+| `excerpt_sha256` | str | **required for HTML/arXiv sources**, optional for paywalled PDF (RF-005/Impl.10); recomputed from locally stored source excerpt/full-text material, never from the hash alone | [validator-now] — tamper/existence floor |
 | `entailment` | object | `{verdict: support\|partial\|neutral\|contradict, method, model, checked_at}` | **[judge-now, proposer] + [human-only] on `partial`/contested** (RF-016) |
 
 **`confidence_basis` object (RF-018):**
 
 | Field | Type | Notes |
 |---|---|---|
-| `entailment` | enum | `support`\|`partial`\|`neutral`\|`contradict` — primary input |
+| `aggregate_entailment` | enum | `support`\|`partial`\|`neutral`\|`contradict` — deterministic fold over all `supported_by[].entailment` verdicts; any `contradict` wins, then `neutral`, then `partial`, otherwise `support` |
 | `source_integrity` | enum | `green`\|`yellow`\|`red` |
 | `evidence_count` | int | distinct supporting sources; `high` needs `≥ K_high` |
 | `contradiction_scan` | enum | `none_found`\|`draft`\|`confirmed` |
@@ -285,14 +306,19 @@ tagged **[schema-now] / [validator-now] / [judge-later] / [human-only]** per the
 | `integrity` | enum | `green`\|`yellow`\|`red` — `red` dirties every finding `supported_by` it (US-05) |
 | `full_text_ingested` | bool | claim-level locators require `true` |
 
+The deterministic hash check requires a local evidence body: either the relevant passage appears
+in the source markdown body under the locator, or the source file points to a git-versioned local
+extract. The validator must not fetch the web during Tier-1/Tier-2 validation.
+
 ### Confidence derivation rule (deterministic — US-04)
 
-`confidence` is a pure function of `confidence_basis`, never stored independently:
+`confidence` is a pure function of `confidence_basis`. It may be stored for readability, but
+the validator recomputes it and treats any mismatch as an error:
 
 ```
 contested  if contradiction_scan == confirmed
-low        if entailment in {neutral, contradict} OR source_integrity == red
-high       if entailment == support AND source_integrity == green
+low        if aggregate_entailment in {neutral, contradict} OR source_integrity == red
+high       if aggregate_entailment == support AND source_integrity == green
               AND evidence_count >= K_high AND contradiction_scan == none_found
               AND (kind != synthesis OR parent_confidence_floor == high)
 medium      otherwise
@@ -318,8 +344,10 @@ rejects `verifiable:false` + `kind:evidence` and surfaces the three legal target
 - **`verifiable` enforcement** and `verifiable:false`→non-evidence routing.
 - **`excerpt_sha256`** tamper/existence floor (HTML required / PDF optional split).
 - **`non_vacuity_check`** for invariant/constraint claims: where a mutation/counterexample run
-  is feasible, the bound test must fail on a violating mutant; otherwise `non_vacuity_rationale`
-  is required. (RF-021 — deterministic where feasible; rationale fallback.)
+  is feasible, the bound test must fail on a violating mutant. If that is not feasible,
+  `non_vacuity_rationale` is allowed as an explicit escape hatch, but it marks the invariant
+  `review_required` and cannot support a flagship "mechanically non-vacuous" product claim.
+  (RF-021 — deterministic where feasible; rationale fallback is disclosed weakness, not moat.)
 - **`confidence` derivation check** (the rule above).
 
 ### Tier 2 — JTMS graph propagation, now (deterministic NetworkX, offline)

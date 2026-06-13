@@ -33,7 +33,7 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 | passage → claim | does the cited source *entail* the claim (not just contain the quote)? | deterministic hash floor + Tier-3 NLI proposer | **schema-now + judge-now (proposer); human on `partial`** |
 | claim → claim (synthesis) | does the synthesized claim *follow* from its parents? | Tier-3 derivation-entailment proposer | **schema-now + judge-later (proposer)** |
 | claim → code (honor) | does the code *honor* the cited claim (not just link it)? | Tier-3 LLM mini-eval | **schema-now (optional field) + review-assist only, no hard gate** |
-| invariant → test (non-vacuity) | does the invariant test *fail on a violating mutant* (not pass trivially)? | Tier-1 mutation check / rationale | **validator-now where feasible + rationale fallback** |
+| invariant → test (non-vacuity) | does the invariant test *fail on a violating mutant* (not pass trivially)? | Tier-1 mutation check / disclosed rationale fallback | **validator-now where feasible; rationale-only = review-required** |
 
 ## User stories
 
@@ -46,10 +46,11 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 **Acceptance criteria:**
 - [ ] `caramel validate <path>` exits non-zero with a machine-readable error list when any Tier-1 rule fails; exits zero only when all pass.
 - [ ] `kind: evidence` ⇒ non-empty `supported_by[]`, each entry carrying `locator` and (per RF-016) an `entailment.verdict`; missing either fails validation.
-- [ ] `excerpt_sha256` is **required** when the source is HTML/arXiv-parseable (per RF-005/Implication 10) and **optional** for paywalled-PDF sources; absence on a PDF source is recorded, not fatal.
+- [ ] `excerpt_sha256` is **required** when the source is HTML/arXiv-parseable (per RF-005/Implication 10) and **optional** for paywalled-PDF sources; absence on a PDF source is recorded, not fatal. Hashes are recomputed from locally stored source excerpt/full-text material; Tier-1 validation never fetches the web.
 - [ ] A claim containing a bare conjunction or >1 independently-checkable predicate (per RF-017 heuristics) is flagged `split-required` and fails `verified` eligibility.
 - [ ] `verifiable: false` ⇒ the finding cannot be `kind: evidence`; validator routes it to `assumption`/`convention`/`decision` (see design D-routing) and fails if it is `evidence`.
 - [ ] `claim_role: invariant|constraint` ⇒ a `non_vacuity_check` result **or** a non-empty `non_vacuity_rationale` is required; absence fails `verified` eligibility.
+- [ ] If a mechanical `non_vacuity_check` is feasible, it is required. A rationale-only invariant is permitted only as an explicit fallback, is surfaced as `review_required`, and cannot be counted as mechanically non-vacuous proof evidence.
 - [ ] Hard ontology caps enforced: only the 6 node types, 6 edge types, 5 provenance kinds; an unknown type/edge/kind fails validation.
 
 ### US-02: Bind `status: verified` to the v0.2 checklist (gate semantics)
@@ -84,9 +85,10 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 **So that** a confidently-wrong claim (low model entropy, incorrect) cannot be treated as safe (RF-018)
 
 **Acceptance criteria:**
-- [ ] `confidence_basis` carries: `entailment`, `source_integrity`, `evidence_count`, `contradiction_scan`, `parent_confidence_floor` (synthesis only), `human_signoff`.
+- [ ] `confidence_basis` carries: `aggregate_entailment`, `source_integrity`, `evidence_count`, `contradiction_scan`, `parent_confidence_floor` (synthesis only), `human_signoff`.
+- [ ] `aggregate_entailment` is deterministically folded from all `supported_by[].entailment` verdicts; any `contradict` wins, then `neutral`, then `partial`, otherwise `support`.
 - [ ] `confidence` ∈ {high, medium, low, contested} is computed from `confidence_basis` by a documented, deterministic rule; a finding whose stored `confidence` disagrees with the derived value fails validation.
-- [ ] `high` requires `evidence_count ≥ K_high` (a config default, see design) and `entailment == support` and `contradiction_scan == none_found`.
+- [ ] `high` requires `evidence_count ≥ K_high` (a config default, see design) and `aggregate_entailment == support` and `contradiction_scan == none_found`.
 - [ ] Abstention is first-class: insufficient evidence (`entailment: neutral`) keeps the finding `draft` and never fabricates a confidence.
 
 ### US-05: JTMS propagation — no `verified` survives a retracted justification (Tier-2)
@@ -110,6 +112,7 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 
 **Acceptance criteria:**
 - [ ] `caramel gate cite-or-flag <diff-or-paths>` fails when a domain-critical symbol has neither an `implemented_by` link to a `verified` finding nor a flagged `assumption`.
+- [ ] In v1, "domain-critical" is not inferred by a hidden semantic scanner. It is declared by the slice manifest, code annotations, or existing `implemented_by`/`constrains` references touched by the diff; broader auto-detection is deferred.
 - [ ] `implemented_by[]` entries carry `{path, symbol, relation, honor_verdict}`; `honor_verdict` is **optional** and, when present, is **surfaced to the reviewer (review-assist)** — it does **not** hard-gate in v1 (RF-021: no formal verifier, indirect evidence only).
 - [ ] An `implements` edge pointing at a `dirty`/`disputed` finding is gate-blocking.
 - [ ] The gate emits a deterministic verdict file the reviewer (Stage 08) and orchestrator consume; the verdict is computed, not prompted.
@@ -136,6 +139,7 @@ mapped to a tier and a v1 disposition (verification-mechanism §3-4):
 - **Markdown-over-RDF (Implication 12 / RF-010):** schema is thin typed YAML frontmatter; assertion / provenance / identity / contested-ness kept as separated facets borrowing nanopub semantics; **no OWL/RDF/SHACL**. Rationale recorded in design.
 - **License:** Apache-2.0; every dependency license-compatible (NetworkX BSD-3, PyYAML MIT, etc.).
 - **Composable outward:** the library core is importable and the CLI invocable standalone inside Superpowers / Spec Kit / vanilla Claude Code.
+- **Competitive scope discipline:** do not expand v1 into wheat-style generic research-brief compilation, Kage-style general repo memory, or knowledge-distillery-style SQLite/vault curation. Borrow Kage's stale-evidence recheck discipline, but keep caramel's core surface to source-entailment-checked domain claims routed into code/test obligations.
 
 ## Explicit non-requirements
 

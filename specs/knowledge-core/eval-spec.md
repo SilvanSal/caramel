@@ -23,6 +23,8 @@ evals that must degrade gracefully (US-07).
 | E-01.7 | `claim_role: invariant` without `non_vacuity_check` or `non_vacuity_rationale` not `verified`-eligible | unit test | `test_invariant_requires_non_vacuity_or_rationale` | RF-021 |
 | E-01.8 | Unknown node type / edge type / provenance kind fails (ontology caps) | unit test | `test_ontology_caps_reject_unknown_types` | 6/6/5 caps |
 | E-01.9 | `type: assumption` requires `assumption_risk` and empty `supported_by` | unit test | `test_assumption_requires_risk_and_no_evidence` | |
+| E-01.10 | `excerpt_sha256` is recomputed from local source excerpt/full-text material; missing local evidence material fails deterministic validation without network access | unit test | `test_excerpt_hash_requires_local_evidence_material` | Kage stale-evidence lesson; no hidden web fetch |
+| E-01.11 | Rationale-only invariant fallback is surfaced as `review_required` and is not counted as mechanically non-vacuous proof evidence | unit test | `test_rationale_only_non_vacuity_is_review_required` | keeps fallback from weakening product claim |
 
 ### US-02 criteria — `verified` checklist / gate semantics (deterministic)
 
@@ -48,7 +50,8 @@ evals that must degrade gracefully (US-07).
 |---|---|---|---|---|
 | E-04.1 | `confidence` is a pure function of `confidence_basis` per the documented rule | unit test | `test_confidence_derivation_rule` | RF-018 |
 | E-04.2 | `high` requires `evidence_count ≥ K_high` ∧ `support` ∧ `none_found` | unit test | `test_high_confidence_requires_evidence_count_and_support` | |
-| E-04.3 | `entailment: neutral` → `draft`, no fabricated confidence (abstention) | unit test | `test_neutral_entailment_abstains` | RF-004/018 |
+| E-04.3 | `aggregate_entailment: neutral` → `draft`, no fabricated confidence (abstention) | unit test | `test_neutral_entailment_abstains` | RF-004/018 |
+| E-04.4 | Multiple source entailment verdicts fold deterministically into `aggregate_entailment` (`contradict` > `neutral` > `partial` > `support`) | unit test | `test_aggregate_entailment_folds_supported_by_verdicts` | avoids ambiguous multi-source confidence |
 
 ### US-05 criteria — JTMS propagation (deterministic)
 
@@ -69,6 +72,7 @@ evals that must degrade gracefully (US-07).
 | E-06.2 | `implements` edge to a `dirty`/`disputed` finding is gate-blocking | unit test | `test_implements_dirty_finding_blocks_gate` | |
 | E-06.3 | `honor_verdict` is surfaced for review but does NOT hard-gate in v1 | unit test | `test_honor_verdict_is_review_assist_not_gate` | RF-021 |
 | E-06.4 | Gate emits a deterministic verdict file consumed by reviewer/orchestrator | unit test | `test_gate_emits_deterministic_verdict_file` | |
+| E-06.5 | v1 gate only enforces cite-or-flag for domain-critical symbols declared by manifest/annotation/touched knowledge refs; it does not rely on hidden semantic auto-detection | integration test | `test_gate_uses_declared_domain_critical_symbols` | keeps five-minute core implementable |
 
 ### US-07 criteria — Tier-3 semantic judges as proposers (non-deterministic — LLM-based)
 
@@ -104,6 +108,7 @@ marked TBD before verification.
 | G-10 | Code diff implementing `compute_critical_temp()` with **no** `implemented_by` link and no flagged assumption, touching a domain-critical symbol | `gate cite-or-flag` → **fail**; symbol listed as uncited | exact (failure + symbol named) | non-negotiable #2 |
 | G-11 | Same diff but with `implemented_by → F-ising-tc` (verified) and an `honor_verdict: neutral` | `gate cite-or-flag` → **pass** (link present); `honor_verdict: neutral` **surfaced as a review note**, not a block | exact (pass + note present, no block) | RF-021 review-assist |
 | G-12 | A `dirty`/non-`verified` finding present in a slice's tag-neighborhood | `route` → finding **excluded** from routed set, **present** in `flagged` (never silently dropped) | exact (membership) | US-03 |
+| G-13 | Previously valid finding whose source locator/excerpt material is removed from `S-*` while `excerpt_sha256` remains in frontmatter | next `validate`/`route` → finding is no longer routable and is surfaced as stale/missing-evidence, without any network call | exact (not routable + flagged reason) | Kage-style recall-time stale suppression adapted to caramel |
 
 > **Tolerance:** scientific golden cases (G-01, G-04, G-09) assert on enum/status/set-membership
 > outcomes of the *engine*, plus the literature constant (kT/J ≈ 2.269) and plausibility bound as
