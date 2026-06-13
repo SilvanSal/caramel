@@ -1,0 +1,28 @@
+[project]
+name = "caramel"
+version = "0.1.0"
+description = "Jacquard v2 — knowledge-core: FINDINGS-SPEC v0.2 validator + router + gate"
+readme = "README.md"
+authors = [
+    { name = "Silvan Salvatore", email = "silvan.salvatore@tum.de" }
+]
+requires-python = ">=3.13, <3.15"
+dependencies = [
+    "typer>=0.12,<1.0",
+    "pydantic>=2.11,<3.0",
+    "networkx>=3.6,<4.0",
+    "python-frontmatter>=1.1,<2.0",
+    "pyyaml>=6.0,<7.0",
+]
+
+[project.scripts]
+caramel = "caramel.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9.0",
+]
