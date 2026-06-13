@@ -114,6 +114,33 @@ _Added 2026-06-13 from a free public GitHub search pass. Purpose: not a full tea
 
 **knowledge-distillery (`ether-moon/knowledge-distillery`):** Closest naming/positioning collision: "verified knowledge to AI coding agents." Architecture is meaningfully different: raw history archive, AI distillation pipeline, SQLite knowledge vault, and a `knowledge-gate` CLI that exposes only curated facts/anti-patterns. The most important divergence is epistemic: it intentionally avoids confidence scores and hedging, while caramel needs contested, partial, assumption, contradiction, and evidence-gap states. This makes it less aligned with the knowledge-code ontology, but it validates that the phrase "verified knowledge for agents" is becoming obvious. Watch it for messaging collision, not architecture adoption.
 
+### Neo4j / GraphRAG Competitor Class
+
+_Added 2026-06-13 after a focused scan of Neo4j GraphRAG, MCP, and recent GraphRAG research._
+
+**What this competitor really is:** not "Neo4j the database" alone, but the emerging enterprise pattern: put documents/chunks/entities/relationships/embeddings into a graph database, expose it through GraphRAG retrievers and MCP tools, and let coding/research agents query it. Neo4j now has first-party GraphRAG for Python, vector retrievers, vector+Cypher retrievers, KG construction pipelines, an online LLM Knowledge Graph Builder, and official/Labs MCP servers that let agents inspect schema, run Cypher, write graph data, run graph algorithms, and use Neo4j as memory. Sources: [Neo4j GraphRAG Python](https://neo4j.com/docs/neo4j-graphrag-python/current/), [Neo4j GraphRAG package guide](https://neo4j.com/developer/genai-ecosystem/graphrag-python/), [Neo4j LLM Knowledge Graph Builder](https://neo4j.com/developer/genai-ecosystem/llm-graph-builder/), [Neo4j MCP integrations](https://neo4j.com/developer/genai-ecosystem/model-context-protocol-mcp/).
+
+**Why it is dangerous:** this stack gives enterprise buyers the obvious answer to "we need knowledge-grounded agents." It has mature infra, graph visualization, graph analytics, vector search, Cypher, cloud hosting, MCP integration, and a large consulting ecosystem. It also looks legible to CTOs: "our knowledge lives in Neo4j; agents query it." Recent work shows the pattern is credible in adjacent hard domains: technical-literature GraphRAG over large paper corpora, financial/public-registry GraphRAG with deterministic strong nodes plus LLM weak nodes, PDE/FEM agents using a Neo4j GraphRAG knowledge base for material properties and failure patterns, sustainability standards KGs with expert-guided draft-to-certified promotion, and codebase KGs for issue resolution. Sources: [TechGraphRAG](https://arxiv.org/abs/2606.01613), [Agentic GraphRAG for registries](https://arxiv.org/abs/2605.18770), [PDE-Agents](https://arxiv.org/abs/2606.07850), [SSKG Hub](https://arxiv.org/abs/2603.00669), [Prometheus codebase KG](https://arxiv.org/abs/2507.19942).
+
+**Where Neo4j/GraphRAG stops short of caramel:** it provides a powerful substrate for connected retrieval, but the substrate does not define the epistemic contract. A graph can store extracted entities and relationships without proving that an atomic claim is entailed by a cited source passage. It can retrieve related chunks without deciding whether a finding is `verified`, `partial`, `neutral`, `contradict`, `assumption`, `dirty`, or `superseded`. It can expose graph memory to agents without forcing generated code to cite verified domain claims or flag assumptions. Put sharply: Neo4j is excellent at "what is connected to what?" caramel is about "what may this coding agent rely on, and what must the code/test diff honor?"
+
+**The close-call competitor shape:** a Neo4j-backed vendor could build a vertical "verified domain KG for coding agents" by adding claim atomization, source entailment, confidence basis, contradiction lifecycle, route packets, and code gates on top of Neo4j. That would be directly competitive. The risk is not the database; the risk is an application layer that copies caramel's knowledge-code contract while using Neo4j as storage. SSKG Hub is the warning sign: expert-guided draft/certified KGs with provenance are already natural in standards-heavy domains. Prometheus is the code-side warning sign: repository-as-KG retrieval is already being applied to software issue resolution.
+
+**Caramel response:** do not compete with graph databases. Compete as the private managed epistemic layer. Neo4j, Memgraph, TigerGraph, Kuzu, or a file-derived NetworkX graph can all be storage/index substrates. The moat is the typed claim lifecycle plus code/test enforcement:
+
+1. atomic domain claim, not arbitrary entity/relation triple
+2. passage-to-claim entailment, not just chunk provenance
+3. confidence derived from evidence record, not similarity/retrieval score
+4. contradiction/retraction propagation, not only graph traversal
+5. per-slice route packets, not open-ended Cypher access
+6. cite-or-flag code gate, not Q&A over a graph
+7. stale-evidence suppression at use-time, not only graph ingestion
+8. private accumulated project/domain memory, not a user-visible graph schema
+
+**Architecture implication:** keep the local v1 graph as files plus in-memory traversal because that is the best five-minute core and avoids "you need Neo4j first" friction. For startup/product, allow a future managed backend to use Neo4j or another graph database internally, but never make "bring your Neo4j graph" the main product surface. If an enterprise already has Neo4j, integrate by importing/exporting route-relevant claims or reading approved graph slices; do not expose caramel's internal ontology as a Neo4j schema the customer can clone.
+
+**Positioning line:** "Neo4j gives agents connected knowledge. Caramel gives agents warranted knowledge they are allowed to use in code."
+
 ### Public-Vs-Startup Implication
 
 This scan strengthens the case for a public five-minute core. Generic workflow space is already crowded; hiding caramel until it is a full pipeline would make it look like a late entrant. The defensible move is to publish the narrow thing competitors do not have:
@@ -127,8 +154,34 @@ Career upside and startup optionality are aligned here: if the public core becom
 
 -----
 
+## Claude Code Loops Signal
+
+_Added 2026-06-13 after Boris Cherny's reported Claude Code `/loops` and Routines workflow._
+
+The shift toward many persistent coding agents running in parallel or overnight strengthens, rather than changes, caramel's thesis. If orchestration moves from one attended chat session to dozens or thousands of background loops, the bottleneck becomes less "can an agent keep working?" and more "what is each agent allowed to rely on, what evidence changed, and what assumptions did it silently introduce?"
+
+Implication: caramel should not become a loops framework. Claude Code, Superpowers, and similar hosts will own orchestration. caramel should be the knowledge-control layer underneath those loops:
+
+1. route each loop/slice to the verified claims it may use
+2. surface excluded, dirty, disputed, or assumption-only claims before work proceeds
+3. re-check stale evidence and source integrity at route/gate time
+4. propagate contradictions/retractions across dependent slices
+5. gate loop output with cite-or-flag rather than trusting agent momentum
+
+Future CLI shape, if loops become a first-class integration surface:
+
+```text
+caramel route --loop <task-or-slice>
+caramel propagate --since <git-sha>
+caramel gate --diff <changed-files>
+```
+
+Strategic read: persistent-agent loops make caramel more urgent, but they do not move the moat into orchestration. The moat remains verified, routable, contradiction-aware domain knowledge enforced at build time.
+
+-----
+
 ## Synthesis: Where The Seam Is
 
-Every leader above converged on the same two lessons: **state lives in files** and **enforcement must be mechanical**. The 2026 GitHub scan adds a third convergence: agents need evidence-backed claims, proof artifacts, and grounded memory. But the same gap remains: these projects generally validate workflow, memory, specs, or done-claims. They do not yet bundle source-entailment-checked domain claims, contradiction lifecycle, per-slice routing, and cite-or-flag enforcement for code/test generation.
+Every leader above converged on the same two lessons: **state lives in files** and **enforcement must be mechanical**. The 2026 GitHub scan adds a third convergence: agents need evidence-backed claims, proof artifacts, and grounded memory. Claude Code's loops/Routines signal adds a fourth: agent work is becoming persistent and massively parallel, which raises the cost of stale or ungrounded knowledge. But the same gap remains: these projects generally validate workflow, memory, specs, loops, or done-claims. They do not yet bundle source-entailment-checked domain claims, contradiction lifecycle, per-slice routing, and cite-or-flag enforcement for code/test generation.
 
 That unanswered question is Jacquard's seam, and the strategy follows from it: adopt their solved problems wholesale, compose with their ecosystems rather than fight them, and spend all original effort on the one layer the scan still does not show as solved: verified, routable, comprehensible domain knowledge grounded by entailment and enforced at build time.
