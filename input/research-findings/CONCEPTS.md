@@ -1,6 +1,6 @@
 # Concept Synthesis Matrix
 
-_Maintained by the Domain-Researcher across Stage 01 · Last updated: 2026-06-12 (**round 2**)_
+_Maintained by the Domain-Researcher across Stage 01 · Last updated: 2026-06-13 (**knowledge-validation round** — 6 verification concepts added)_
 
 > **R2 note:** the "Contested by" column is now populated (Round-1 left it empty — a methodological red flag for a contradiction-centric thesis). Disconfirming sources are recorded honestly; see RF-2026-06-12-013. 2024 figures relabelled as historical baseline where superseded by 2026 evidence.
 
@@ -29,6 +29,15 @@ _Maintained by the Domain-Researcher across Stage 01 · Last updated: 2026-06-12
 | **Inline draft-edge on `contradicts` is Phase-1 schema requirement** | Q-R1-D=A (operator decision); ContraCrow design pattern | — | `contradicts: [{id, status: draft, proposed_by}]` in frontmatter; gate blocks `verified` while draft edges exist; LLM agents (Phase 2) propose edges; schema (Phase 1) accepts them — avoids Phase-2 schema migration | established | RF-2026-06-12-002 |
 | **`excerpt_sha256` required for HTML sources, optional for paywalled PDFs (Phase 1)** | Q-R1-G=C (operator decision); faithfulness-gate argument | — | Keeps the mechanical faithfulness check real where cheap; doesn't block Phase 1 on Grobid infrastructure; Phase 2 tightens to all sources | established | RF-2026-06-12-005 |
 | **SciCode 2D Ising / Metropolis as primary benchmark domain** | Q-R1-B=A; SciCode benchmark design (public harness + gold + background descriptions); kT/J ≈ 2.269 exact answer | — | Benchmark arm (c) can use SciCode's scientist-written descriptions as source material; no new infrastructure; test harness ready from GitHub | established | RF-2026-06-12-007 |
+
+### Knowledge-validation round (2026-06-13)
+
+| **Faithfulness = entailment, not existence** | RP-ais-attribution-rashkin-2021 (AIS: source must *support* the statement); RP-vericite-qian-2025 (verify→select→refine); RP-scifact-wadden-2020 (entailment label SUPPORT/REFUTE/NEI) | RP-faithfulness-metrics-zhang-2024 (automatic metrics **struggle on `partial`**; no single metric excels → proposer + human, not autogate) | `supported_by[].entailment {verdict}` gates `verified`; excerpt-hash kept only as tamper floor; local-NLI judge (free) | established | RF-2026-06-13-016 |
+| **Atomicity = decontextualized minimality + verifiability** | RP-molecular-facts-gunjal-2024 (decontextuality + minimality balance); VeriScore (verifiable vs unverifiable) | RP-molecular-facts-gunjal-2024 itself: **maximal atomicity adds errors** (so "split everything" is wrong) | `claim` = one decontextualized checkable predicate + required qualifiers; add `verifiable: bool`; `verifiable:false` ≠ evidence | corroborated | RF-2026-06-13-017 |
+| **Confidence from the evidence record, NOT model self-confidence** | RP-entropy-insufficient-phillips-2026 (entropy unsafe; confident hallucinations); Semantic Entropy (Nature 2024, helps only on uncertainty-driven cases) | model self-reported confidence / token entropy as a trust signal (refuted for the silent residual) | `confidence` derived from structured `confidence_basis`; conformal/probe = optional later layer | established | RF-2026-06-13-018 |
+| **Synthesis needs a derivation-entailment check** | RP-scifact-wadden-2020 (entailment reused at claim→claim); RF-2026-06-12-008 (interpretation = least reliable tier) | — | `kind: synthesis` adds `derivation_entailment`; neutral/contradict blocks `verified`; keep confidence≤min(parents) | corroborated | RF-2026-06-13-019 |
+| **Status lifecycle + dirty-propagation IS a JTMS** | RP-truth-maintenance-doyle-1979 (justifications + retraction propagation); belief revision (arXiv:2406.19354); KG-validation human-in-loop (2025) | contradiction *detection* unreliable (ContraCrow 60.4% human agreement) → confirmation human-only | Name Level-2 a JTMS; `contradicts` inline `{id,status,proposed_by}`; confirmed contradiction is gate-blocking | corroborated | RF-2026-06-13-020 |
+| **claim→code honor-check + invariant→test non-vacuity** | RP-veriequivbench-zeng-2025; RP-verifiable-codegen-clever-verina-2025 (trivial specs pass; spec quality is a separate axis) | **INDIRECT** — formal-methods (Lean/Dafny) doesn't transfer to Python LLM-judging → review-assist v1, not a formal gate | `implemented_by[].honor_verdict` (review-assist); `claim_role: invariant` ⇒ `non_vacuity_check`/rationale | corroborated | RF-2026-06-13-021 |
 
 ## Contested concepts (R2 disconfirming pass — RF-013)
 

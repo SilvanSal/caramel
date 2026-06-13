@@ -1,7 +1,7 @@
 # Research Findings Index
 
 _Auto-maintained by the Domain-Researcher. Updated after every new finding is written._
-_Last updated: 2026-06-12 (**round 3** — build-vs-integrate) · Total findings: 15 · Critical: 13 · With architectural impact: 14_
+_Last updated: 2026-06-13 (**knowledge-validation round** — verification-mechanism synthesis) · Total findings: 21 · Critical: 15 · With architectural impact: 20_
 
 ---
 
@@ -26,16 +26,22 @@ _Last updated: 2026-06-12 (**round 3** — build-vs-integrate) · Total findings
 | RF-2026-06-12-013 | Disconfirming pass — automated validation vs curation, long-context, atomic-vs-prose unproven | failure-mode | corroborated | yes | domain-intrinsic | active |
 | RF-2026-06-12-014 | Agentic-loop fork — relay loop now, shared-store as scale upgrade | algorithmic-constraint | corroborated | yes | domain-intrinsic | active |
 | RF-2026-06-12-015 | Build-vs-integrate — self-host PaperQA2, delegate life-sci discovery to FutureHouse, borrow nanopub/Kosmos/GROUNDING.md; BUILD only the knowledge layer + gate (R3) | competitive-intel | established | yes | domain-intrinsic | active |
+| RF-2026-06-13-016 | Faithfulness = entailment, not existence — passage→claim needs an entailment verdict, not just an excerpt hash (AIS/NLI) | algorithmic-constraint | established | yes | domain-intrinsic | active |
+| RF-2026-06-13-017 | Atomicity = decontextualized minimality + `verifiable` (Molecular Facts; not maximal splitting) | data-model | corroborated | yes | domain-intrinsic | active |
+| RF-2026-06-13-018 | Confidence from the evidence record, NOT model self-confidence (entropy unsafe; confident hallucinations) | algorithmic-constraint | established | yes | domain-intrinsic | active |
+| RF-2026-06-13-019 | Synthesis needs a derivation-entailment check (does the claim follow from parents?) | data-model | corroborated | yes | domain-intrinsic | active |
+| RF-2026-06-13-020 | Status lifecycle + dirty-propagation IS a JTMS; contradiction draft→confirmed→rejected, human-adjudicated | data-model | corroborated | yes | domain-intrinsic | active |
+| RF-2026-06-13-021 | claim→code honor-check + invariant→test non-vacuity (trivial-spec problem; indirect/formal-methods) | algorithmic-constraint | corroborated | yes | domain-intrinsic | active |
 
 ### By category
 
 | Category | Count | Critical | IDs |
 |---|---|---|---|
-| algorithmic-constraint | 3 | 3 | RF-2026-06-12-001, RF-2026-06-12-002, RF-2026-06-12-014 |
+| algorithmic-constraint | 6 | 5 | RF-2026-06-12-001, RF-2026-06-12-002, RF-2026-06-12-014, RF-2026-06-13-016, RF-2026-06-13-018, RF-2026-06-13-021 |
 | failure-mode | 5 | 5 | RF-2026-06-12-003, RF-2026-06-12-006, RF-2026-06-12-011, RF-2026-06-12-012, RF-2026-06-12-013 |
 | domain-concept | 2 | 1 | RF-2026-06-12-004, RF-2026-06-12-007 |
 | competitive-intel | 3 | 3 | RF-2026-06-12-005, RF-2026-06-12-009, RF-2026-06-12-015 |
-| data-model | 2 | 2 | RF-2026-06-12-008, RF-2026-06-12-010 |
+| data-model | 5 | 2 | RF-2026-06-12-008, RF-2026-06-12-010, RF-2026-06-13-017, RF-2026-06-13-019, RF-2026-06-13-020 |
 | performance-cliff | 0 | 0 | — |
 | processing-pipeline | 0 | 0 | — |
 | interop-standard | 0 | 0 | — |
@@ -66,6 +72,12 @@ Subset of findings where `architectural-impact: true`. The Architect (Stage 04) 
 | RF-2026-06-12-013 | CONCEPTS.md "Contested by" column must carry disconfirming entries; Phase-0 tests (c)>(b) as genuinely uncertain; position semantic grounding as complementary to automated validation | Stage 01, Deferred benchmark, positioning | corroborated |
 | RF-2026-06-12-014 | Stage-01 research engine = relay loop (Phase 1); shared-store concurrency over the findings corpus = Appendix-class scale upgrade, not a rewrite | 01 (research engine) | corroborated |
 | RF-2026-06-12-015 | Self-host PaperQA2 (Apache-2.0) for caps 1–4 — Stage-01 is a thin driver, not a built engine; delegate life-sci discovery to FutureHouse (Apache-2.0 client); BORROW nanopub/Kosmos/GROUNDING.md designs; reuse SciCode harness; BUILD only the knowledge layer + per-slice gate; moat = A (integration) framed with C; no Apache-2.0 conflicts | 01 (research engine), Phase 1, positioning, deferred benchmark | established |
+| RF-2026-06-13-016 | `supported_by[]` must add an `entailment` verdict (`support\|partial\|neutral\|contradict`); `support` required for `verified`; excerpt-hash kept as tamper floor; local-NLI proposer + human on `partial` | Phase 1 (FINDINGS-SPEC validator, gate) | established |
+| RF-2026-06-13-017 | `claim` = one decontextualized checkable predicate + required qualifiers (reject bare conjunctions); add `verifiable: bool`; `verifiable:false` cannot be `kind: evidence` | Phase 1 (FINDINGS-SPEC validator) | corroborated |
+| RF-2026-06-13-018 | `confidence` derived from structured `confidence_basis` (entailment, integrity, evidence_count, contradiction_scan, parent_floor, human_signoff); NEVER model self-report; conformal deferred | Phase 1 (schema) | established |
+| RF-2026-06-13-019 | `kind: synthesis` adds `derivation_entailment` verdict (claim follows from parents?); neutral/contradict blocks `verified`; keep confidence≤min(parents) | Phase 1 (FINDINGS-SPEC) | corroborated |
+| RF-2026-06-13-020 | Name the Level-2 engine a JTMS; retraction (`disputed`/`superseded`/`integrity:red`/confirmed-contradiction) dirties dependents; `contradicts` inline `{id,status,proposed_by}`, confirm human-only | Phase 1 (schema, propagation) | corroborated |
+| RF-2026-06-13-021 | `implemented_by[]` adds optional `honor_verdict` (review-assist v1, no formal gate); `claim_role: invariant` requires `non_vacuity_check` or `non_vacuity_rationale`; sources INDIRECT (formal-methods) | Phase 1 (schema), Phase 2 (judge) | corroborated |
 
 ### Open threads (unresolved questions)
 

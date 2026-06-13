@@ -95,11 +95,16 @@ caramel's entire moat and only un-delegatable build is the **verified-knowledge 
 | 1. Atomic claim extraction | **synthesized** | S5–S9 (FActScore, SAFE, VeriScore, Molecular Facts, Claimify/VeriFact) | atomicity + decontextualization + verifiable/unverifiable rules |
 | 2. Attribution / faithfulness | **synthesized** | S1–S4 (AIS, AutoAIS/TRUE, faithfulness-vs-humans, VeriCite) | **the excerpt-hash fix = entailment verdict**; NLI high-precision/low-recall → judge+human |
 | 3. Fact / claim verification | **synthesized** | S10–S11 (SciFact/-Open, SciClaims, Matter-of-Fact, ClimateCheck'26) | retrieval→sentence-select→entailment; `NEI`→assumption |
-| 4. Calibration / selective prediction | **synthesized** | S12–S15 (semantic entropy, **Entropy-Insufficient**, SConU/conformal, UQ survey) | **confidence from source-entailment, NOT model self-confidence** (high-conf hallucinations) |
+| 4. Calibration / selective prediction | **synthesized** | S12–S15 (semantic entropy, **Entropy-Insufficient**, SConU/conformal, UQ survey) | confidence from structured evidence record, not model self-confidence or entropy alone |
 | 5. KB consistency / belief revision | **synthesized** | S16–S19 (JTMS/reason-maintenance, rational belief revision, KG+human-in-loop, contradiction-graph) | grounds dirty-propagation as a JTMS; agent-proposes/human-adjudicates |
-| (+) claim→code / invariant→test | **synthesized** | S20–S21 (VeriEquivBench, CLEVER, VERINA) | trivial-spec problem = the claim→code analog of the hash hole; test non-vacuity |
+| (+) claim→code / invariant→test | **synthesized** | S20–S21 (VeriEquivBench, CLEVER, VERINA) | indirect but useful evidence: spec/code links can be vacuous; v1 should record honor/non-vacuity checks and mini-evaluate hard gates |
 | **Synthesis: FINDINGS-SPEC v0.2 delta** | **DONE (first-run)** | `specs/research/verification-mechanism.md` | 21 sources, 9-row delta table, 3-tier mechanism |
 
-**First-run write scope COMPLETE** (2026-06-13): `verification-mechanism.md` written. Deferred per current-decisions §7: RF-* findings, paper digests, INDEX.md, CONCEPTS.md — pending operator review of the synthesis.
+**First-run write scope COMPLETE** (2026-06-13): `verification-mechanism.md` written, then operator-refined.
 
-_If this session ends mid-round: the synthesis is done; the resume point is the **integration** step (write RF-*/digests/INDEX/CONCEPTS) once the operator approves verification-mechanism.md._
+**INTEGRATION COMPLETE** (2026-06-13, after operator review/refinement): per §7 of verification-mechanism.md —
+- **9 paper digests** written (metadata verified via arXiv fetch; section-locator depth flagged where full-text not read): RP-ais-attribution-rashkin-2021, RP-faithfulness-metrics-zhang-2024, RP-vericite-qian-2025, RP-molecular-facts-gunjal-2024, RP-scifact-wadden-2020, RP-entropy-insufficient-phillips-2026, RP-truth-maintenance-doyle-1979, RP-veriequivbench-zeng-2025, RP-verifiable-codegen-clever-verina-2025.
+- **6 cluster findings** written: RF-2026-06-13-016 (passage→claim entailment), -017 (atomicity/decontext/verifiable), -018 (evidence-based confidence), -019 (derivation entailment), -020 (JTMS + contradiction lifecycle), -021 (claim→code/invariant→test non-vacuity).
+- **INDEX.md + CONCEPTS.md** updated (21 findings total; 6 new verification concepts).
+
+_Round complete. Next: the Architect (Stage 04) consumes `verification-mechanism.md` §4 delta table to harden FINDINGS-SPEC v0.2._
