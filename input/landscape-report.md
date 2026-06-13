@@ -225,6 +225,106 @@ Caramel should not compete by being a generic version of any of those. It should
 
 If a competitor implements those seven questions with hard gates, they are a real caramel competitor. If they only retrieve related knowledge into a coding agent, they are substrate, integration, or market education.
 
+### Deep Read: Neo4j-Backed Competitors And Signals
+
+_Added 2026-06-13 after a deeper public-code/news scan of Neo4j-backed agent, GraphRAG, memory, and codebase-KG systems._
+
+This scan strengthens the prior conclusion: Neo4j is not just a database option. It is becoming the default enterprise substrate for graph-grounded agents. The direct threat is not "Neo4j stores a graph"; the direct threat is a vendor or open project that combines Neo4j retrieval, agent memory, codebase understanding, evidence scoring, and a code gate.
+
+#### Neo4j Official Stack: Substrate Threat
+
+**Public signal:** Neo4j now ships or hosts almost the whole GraphRAG substrate: first-party `neo4j-graphrag-python`, LLM Knowledge Graph Builder, Neo4j MCP servers, NeoConverse, Aura, vector indexes, Text2Cypher, LangChain/LlamaIndex integrations, and GraphAcademy courses for building agents. The official GraphRAG Python repo had roughly 1.2k stars and 440 commits at scan time; LLM Graph Builder had roughly 4.8k stars and 1,356 commits; Neo4j MCP servers had roughly 961 stars, 250 forks, 52 releases, and an April 2026 `mcp-neo4j-cypher` release. Sources: [neo4j-graphrag-python](https://github.com/neo4j/neo4j-graphrag-python), [GraphRAG Python docs](https://neo4j.com/developer/genai-ecosystem/graphrag-python/), [LLM Graph Builder](https://github.com/neo4j-labs/llm-graph-builder), [Neo4j MCP](https://github.com/neo4j-contrib/mcp-neo4j), [Neo4j MCP guide](https://neo4j.com/developer/genai-ecosystem/model-context-protocol-mcp/), [NeoConverse](https://neo4j.com/developer/genai-ecosystem/neoconverse/).
+
+**What it can do:** turn PDFs/text/web/YouTube/docs into Neo4j KGs, support schema-constrained extraction, chat over graph/vector/fulltext modes, expose graph schema/read/write Cypher to agents over MCP, store personal memory as a graph, manage Aura instances through agents, and deploy MCP servers over STDIO/SSE/HTTP.
+
+**Why it matters:** a competent enterprise team can now assemble a "knowledge-grounded coding/research agent" with off-the-shelf Neo4j pieces. That means caramel cannot win by saying "we have a knowledge graph." The graph layer is already available, documented, and increasingly agent-native.
+
+**Gap versus caramel:** Neo4j still offers storage, retrieval, graph construction, graph querying, and agent access. It does not define the warrant contract: atomic domain claims, passage-to-claim entailment, confidence basis, dirty/superseded lifecycle, per-slice route eligibility, code/test obligations, and cite-or-flag gates.
+
+**Caramel response:** treat Neo4j as an optional managed backend or integration substrate later. Do not expose caramel's internal ontology as a user-visible Neo4j schema. Keep the user-facing product centered on route packets, assumptions, citations, and gate verdicts.
+
+#### Prometheus / EuniAI: Strongest Code-Agent Threat
+
+**Public signal:** Prometheus is no longer only a paper artifact. The GitHub repo redirected to `EuniAI/Prometheus`, with roughly 995 stars, 62 forks, 1,081 commits, GPL-3.0 community licensing plus commercial licensing, Docker/Neo4j/PostgreSQL setup, tests, docs, and a product-style README. The README positions it as an "AI-Powered Software 3.0 Platform," explicitly claims there is more beyond Lovable and Replit, and reports a November 2025 SWE-bench leaderboard signal. Sources: [Prometheus repo](https://github.com/EuniAI/Prometheus), [Prometheus paper](https://arxiv.org/abs/2507.19942).
+
+**What it can do:** build a Tree-sitter AST and semantic code representation in Neo4j, run LangGraph state machines, classify issues, reproduce bugs, retrieve graph context, generate patches, validate with Docker-isolated execution, answer questions over codebases, and support multiple LLM providers.
+
+**Why it matters:** Prometheus is the closest Neo4j-backed competitor on the coding-agent side. It owns "repository as knowledge graph for issue resolution" more directly than caramel does today. It also has public code, visible traction, and startup/product language.
+
+**Gap versus caramel:** Prometheus is about codebase understanding and repair. It does not appear to validate external domain evidence into atomic claims before code is written, derive confidence from evidence, route domain claims as code/test obligations, or gate generated domain logic with cite-or-flag. It can make the agent better at navigating code; caramel should make the agent legally/epistemically allowed to rely on a domain premise.
+
+**Caramel response:** do not compete on generic issue resolution or codebase-KG retrieval. Later, integrate codebase graph signals for impact analysis. Near-term, prove the thing Prometheus does not prove: same coding agent, same task, domain-wrong baseline, caramel prevents or flags the silent domain error.
+
+#### PDE-Agents: Hard-Domain Vertical Proof
+
+**Public signal:** PDE-Agents was submitted on June 5, 2026 and released code/evaluation artifacts in `MatPro-IFE/pde-agents`. The repo had roughly 109 commits, MIT license, and no stars at scan time, but it is unusually concrete: LangGraph orchestration, local LLMs, FEniCSx/DOLFINx, Neo4j, NeoDash, PostgreSQL, Redis, MinIO, document ingestion, simulation APIs, and benchmark modes. Sources: [PDE-Agents paper](https://arxiv.org/abs/2606.07850), [PDE-Agents repo](https://github.com/MatPro-IFE/pde-agents).
+
+**What it can do:** automate PDE/FEM simulation workflows with Simulation, Analytics, and Database agents; use Neo4j GraphRAG for material properties, known failure patterns, prior run lineage, document chunks, embeddings, and similar-run retrieval; run ablations with KG On, KG Off, and KG Smart modes; seed materials/failure patterns/reference nodes; and store simulation run lineage.
+
+**Why it matters:** this is a hard-domain proof that domain-specific agent systems can be made much stronger with graph-backed memory and prior-run retrieval. It also shows a subtle failure mode: naive KG tool use can hurt if it burns budget or times out; "KG Smart" warm-start injection beats always-querying. That is directly relevant to caramel route-packet design.
+
+**Gap versus caramel:** PDE-Agents is a vertical FEM simulation system, not a general knowledge-code warrant layer. It does V&V for solvers and uses curated materials/failure patterns, but it does not expose a general passage-to-claim-to-code/test contract.
+
+**Caramel response:** steal the lesson, not the product: route packets should be small, preselected, and task-specific. The agent should not be asked to browse a giant graph during the coding loop unless a failure or unknown material makes it necessary.
+
+#### ElephantBroker: Verifiable Agent Memory Threat
+
+**Public signal:** ElephantBroker was submitted March 26, 2026. The paper claims an open-source cognitive runtime built on Neo4j + Qdrant through Cognee, with evidence verification, lifecycle management, guardrails, an AI firewall, multi-org authority, dashboard oversight, and more than 2,200 tests. I did not find a public GitHub repo from normal search or the arXiv code links during this scan, so treat it as a high-concept research/product signal rather than a confirmed public-code competitor until the repo is located. Source: [ElephantBroker](https://arxiv.org/abs/2603.25097).
+
+**Why it matters:** the language is close to caramel's danger zone: trustworthy agents, durable verifiable memory, evidence verification, lifecycle, auditability, human oversight. If implemented well, it could become a general memory substrate under coding agents.
+
+**Gap versus caramel:** the unit of value appears to be agent memory and context assembly, not domain claim enforcement into generated code. It may verify memory records; caramel must verify domain claims and use them to constrain code/test diffs.
+
+**Caramel response:** watch closely. The seven-question competitive test applies here. If ElephantBroker grows from memory verification into claim-to-code obligations and gates, it becomes a core competitor.
+
+#### Kumiho / MemState: Belief Revision And Governed Memory Signals
+
+**Public signal:** Kumiho proposes graph-native cognitive memory with formal belief revision semantics, Redis working memory, Neo4j long-term graph, hybrid retrieval, immutable revisions, mutable tag pointers, typed dependency edges, and benchmark gains on LoCoMo/LoCoMo-Plus. MemState/GEM argues that long-term agent memory correctness is a state-trajectory problem, not a record-level database problem, and uses a property-graph backend to explore governed evolving memory. Sources: [Kumiho](https://arxiv.org/abs/2603.17244), [MemState/GEM](https://arxiv.org/abs/2605.26252).
+
+**Why it matters:** this is the same conceptual neighborhood as caramel's dirty/superseded/JTMS lifecycle. The world is noticing that memory and knowledge need revision semantics, not just retrieval.
+
+**Gap versus caramel:** these systems focus on agent memory correctness over time. They do not specialize in external hard-domain evidence becoming code/test obligations.
+
+**Caramel response:** keep the JTMS/stale-evidence discipline. Do not let route/gate semantics degrade into plain retrieval. Consider "belief revision for domain claims" as a future v2 research thread, but do not pull it into the five-minute core.
+
+#### TechGraphRAG And Agentic Registry GraphRAG: Research/Evidence Front-End Threats
+
+**Public signal:** TechGraphRAG (June 1, 2026) describes a 13-step Neo4j-backed technical literature pipeline over roughly 2,100 papers, with intent classification, evidence sufficiency scoring, external academic search, graph traversal, citation integrity checks, and self-correcting generation. Agentic GraphRAG for financial registries (April 2026) uses Neo4j over verified structured "strong nodes" plus LLM-extracted "weak nodes," deterministic entity resolution, secure graph access, a human-in-the-loop dashboard, and multi-tier evaluation over Swiss commercial registry data. I did not find public repos for either during this scan. Sources: [TechGraphRAG](https://arxiv.org/abs/2606.01613), [Agentic GraphRAG for registries](https://arxiv.org/abs/2605.18770).
+
+**Why they matter:** both are credible patterns for research/evidence front ends. They show how quickly teams can build vertical, audit-friendly GraphRAG systems with Neo4j, evidence scoring, and human dashboards.
+
+**Gap versus caramel:** they answer questions and support analysis. They do not enforce that generated code cites eligible domain claims or that tests/invariants become non-vacuous obligations.
+
+**Caramel response:** do not build a generic literature assistant first. Borrow the evidence-sufficiency and strong/weak-node distinction for future ingestion, but keep v1 focused on the downstream code gate.
+
+#### Graph Extraction Attacks: IP Exposure Warning
+
+**Public signal:** AGEA shows that GraphRAG systems can leak latent entity-relation graphs under adaptive black-box querying, with the paper reporting up to 90% entity/relationship recovery under tested conditions and publishing code. Source: [AGEA graph extraction attacks](https://arxiv.org/abs/2601.14662).
+
+**Why it matters:** this reinforces the decision not to expose caramel's full ontology, graph schema, or broad Cypher/MCP access. Even if caramel runs on a private graph backend later, the API surface should return scoped route packets and gate verdicts, not free-form graph exploration.
+
+#### Updated Threat Ranking
+
+1. **Neo4j official stack:** highest substrate threat. It makes GraphRAG/KG agents easy for everyone.
+2. **Prometheus / EuniAI:** highest coding-agent threat. It has public code, traction, Neo4j codebase KGs, and product framing.
+3. **ElephantBroker / Kumiho / MemState:** highest memory/revision threat. They push "verifiable evolving agent memory" toward caramel's lifecycle territory.
+4. **PDE-Agents:** strongest hard-domain vertical proof. It validates that graph-backed agent systems can matter in scientific/engineering workflows.
+5. **TechGraphRAG / registry GraphRAG:** strongest research/evidence front-end threat. They could become upstream competitors if they add claim atomization and code gates.
+
+#### Updated Caramel Implication
+
+The fastest path to playing with serious competitors is still not a bigger graph. It is a sharper proof of the warrant layer:
+
+1. a tiny hard-domain trap corpus
+2. source files with hashable passages
+3. atomic findings with entailment/status/confidence
+4. route packets that avoid graph browsing during coding
+5. cite-or-flag over real diffs
+6. non-vacuous tests/invariants
+7. benchmark arms showing vanilla/prose/atomic/caramel deltas
+
+If caramel cannot demonstrate that route+gate beats a well-written prose context on silent domain errors, Neo4j-backed retrieval systems will look "good enough." If it can, Neo4j becomes an implementation detail and the category becomes "verified domain-code gate," not GraphRAG.
+
 ### Public-Vs-Startup Implication
 
 This scan strengthens the case for a public five-minute core. Generic workflow space is already crowded; hiding caramel until it is a full pipeline would make it look like a late entrant. The defensible move is to publish the narrow thing competitors do not have:
