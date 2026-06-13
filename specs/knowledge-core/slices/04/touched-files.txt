@@ -1,0 +1,5 @@
+58ec4b6 src/caramel/atomicity.py
+11d73ee src/caramel/validate.py
+72c73c7 tests/test_atomicity.py
+a8e92ad tests/test_validate.py
+a8e92ad tests/fixtures/F-ising-bad-atom.md
