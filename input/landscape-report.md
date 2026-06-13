@@ -1,77 +1,126 @@
-# The Agentic Pipeline Landscape — Reassessed from the Jacquard v2 Core
+# The Agentic Pipeline Landscape - Reassessed from the Jacquard v2 Core
 
-*Companion to the Jacquard v2 Blueprint (rev. 3). Figures and status as of mid-2026. Each entry: what it is, what it proved that we adopted, where it stops short of our thesis, and our relationship to it.*
+_Companion to the Jacquard v2 Blueprint (rev. 3). Figures and status as of mid-2026. Each entry: what it is, what it proved that we adopted, where it stops short of our thesis, and our relationship to it._
 
 -----
 
 ## Superpowers (obra / Jesse Vincent)
 
-**What it is:** The category leader in methodology enforcement for Claude Code — ~147k stars since Oct 2025, distributed via the official plugin marketplace. Skills auto-trigger as mandatory workflows (brainstorm → plan → TDD → subagent dispatch → review) rather than suggestions; works across Claude Code, Cursor, Codex, Gemini CLI and others.
+**What it is:** The category leader in methodology enforcement for Claude Code: roughly 147k stars in the earlier Stage-01 scan, distributed via the official plugin marketplace. Skills auto-trigger as mandatory workflows (brainstorm -> plan -> TDD -> subagent dispatch -> review) rather than suggestions; works across Claude Code, Cursor, Codex, Gemini CLI and others.
 
-**What it proved, and we adopted:** Skills as the delivery mechanism (our stages ship the same way); auto-triggering as the answer to “the orchestrator forgot to read the stage file”; graceful degradation (small task → small subset of skills), which informed our two-mode design.
+**What it proved, and we adopted:** Skills as the delivery mechanism; auto-triggering as the answer to "the orchestrator forgot to read the stage file"; graceful degradation (small task -> small subset of skills), which informed the two-mode design.
 
-**Where it stops short of our thesis:** It enforces *process* discipline, not *knowledge* correctness. Nothing in it knows whether the domain claim behind the code is true, contested, or hallucinated. Its known failure modes also shaped us by negation: community complaints of over-engineering everything, and interactive Q&A that blocks builds mid-flight — the reason our checkpoints are *declared, not improvised*.
+**Where it stops short of the thesis:** It enforces process discipline, not knowledge correctness. Nothing in it knows whether the domain claim behind the code is true, contested, or hallucinated. Its known failure modes also shaped caramel by negation: community complaints of over-engineering everything, and interactive Q&A that blocks builds mid-flight. That is why caramel's checkpoints are declared, not improvised.
 
-**Relationship: host ecosystem, not rival.** Our research/knowledge skill pack should run *inside* Superpowers. Honest threat assessment: Superpowers could add a research skill in a weekend; what it cannot cheaply retrofit is the findings ontology, the routing closure, and the comprehension interface built on them. That gap is our entire defensible surface — guard it with research depth, not orchestration features.
+**Relationship:** Host ecosystem, not rival. The research/knowledge skill pack should run inside Superpowers. Honest threat assessment: Superpowers could add a research skill in a weekend; what it cannot cheaply retrofit is the findings ontology, routing closure, and comprehension interface built on them. Guard that gap with research depth, not orchestration features.
 
-## GSD — Get Shit Done
+## GSD - Get Shit Done
 
-**What it is:** ~51k stars; the best-engineered answer to context rot. Fresh orchestrator per phase kept under ~50% context, orchestrators never touch files, all state persisted to disk as markdown, atomic commit per task, goal-backward verification (“what must be TRUE?”), and a 90+ file test suite for the framework itself.
+**What it is:** Large context-engineering/spec workflow project; the best-engineered answer to context rot. Fresh orchestrator per phase, orchestrators never touch files, state persisted to disk as markdown, atomic commit per task, goal-backward verification ("what must be TRUE?"), and a framework test suite.
 
-**What it proved, and we adopted:** Most of our pipeline mechanics are GSD patterns, openly borrowed — state-in-files, per-phase coordinators, atomic commits, goal-backward review, framework-tests-itself. Its core maxim (“complexity lives in the file system, not the context window”) is our principle #1.
+**What it proved, and we adopted:** Most pipeline mechanics are GSD patterns, openly borrowed: state-in-files, per-phase coordinators, atomic commits, goal-backward review, and framework-tests-itself. Its core maxim ("complexity lives in the file system, not the context window") is caramel principle #1.
 
-**Where it stops short:** GSD manages *context health*; it has no notion of whether the content flowing through that healthy context is domain-correct. It optimizes the pipes; we claim the value is in verifying the water.
+**Where it stops short:** GSD manages context health; it has no notion of whether the content flowing through that healthy context is domain-correct. It optimizes the pipes; caramel verifies the water.
 
-**Relationship: pattern source.** Possibly also a host (our knowledge layer composes with its phase structure). No rivalry — different layer of the stack.
+**Relationship:** Pattern source and possible host. No rivalry: different layer of the stack.
 
 ## GitHub Spec Kit
 
-**What it is:** ~90k stars, vendor-backed, the institutional pick for spec-driven development. CLI supporting 30+ agents; a “constitution” of immutable project principles; specify → plan → tasks → implement.
+**What it is:** Vendor-backed mindshare giant for spec-driven development. At the 2026 GitHub scan it showed roughly 112k stars. Its README frames spec-driven development as specifications becoming executable rather than disposable scaffolding.
 
-**What it proved, and we adopted:** Spec-first and eval-first framing; the constitution idea echoes in our hard-capped, versioned FINDINGS-SPEC. Maximum portability as a distribution philosophy.
+**What it proved, and we adopted:** Spec-first and eval-first framing; the constitution idea echoes in hard-capped, versioned FINDINGS-SPEC. Maximum portability as a distribution philosophy.
 
-**Where it stops short:** A spec records what the team *decided*; it carries no machinery for whether the decision rests on verified domain knowledge. Specs written on hallucinated premises are faithfully implemented wrong. We sit one layer beneath: findings justify specs.
+**Where it stops short:** A spec records what the team decided; it carries no machinery for whether the decision rests on verified domain knowledge. Specs written on hallucinated premises are faithfully implemented wrong. Caramel sits one layer beneath: findings justify specs.
 
-**Relationship: compatible standard.** Our knowledge layer can feed Spec Kit specs; “Jacquard findings → Spec Kit constitution” is a plausible integration story for enterprise users already standardized on it.
+**Relationship:** Compatible standard. The knowledge layer can feed Spec Kit specs; "Jacquard findings -> Spec Kit constitution" is a plausible integration story for users standardized on it.
 
 ## OpenSpec
 
-**What it is:** ~52k stars, the most actively maintained lightweight option, built for brownfield work. Strict proposal → apply → archive state machine; `specs/` as current truth, `changes/` holding delta-spec proposals.
+**What it is:** Lightweight spec-driven development for AI coding assistants; still a strong brownfield/change-management reference. Its public repo showed roughly 54k stars in the 2026 GitHub scan. It uses a proposal -> apply -> archive pattern with specs as current truth and changes as delta proposals.
 
-**What it proved, and we adopted:** Our Mode B warm loop’s change management is OpenSpec’s model nearly verbatim — `changes/` proposals as the only path to code modification, which is also how our UI’s “writes to knowledge and decisions, never code” rule lands in the file system.
+**What it proved, and we adopted:** Mode B warm-loop change management is close to OpenSpec's model: `changes/` proposals as the only path to code modification, matching the UI rule that writes go to knowledge and decisions, not code.
 
-**Where it stops short:** Delta specs track *what* is changing, not *why it is true*. No provenance, no contradiction handling, no notion of a claim.
+**Where it stops short:** Delta specs track what is changing, not why it is true. No claim-level provenance, entailment, contradiction handling, or cite-or-flag gate.
 
-**Relationship: pattern source for the warm loop.** Direct adoption, with the knowledge layer added underneath.
+**Relationship:** Pattern source for the warm loop, with the knowledge layer underneath.
 
 ## BMAD-METHOD
 
-**What it is:** ~47k stars; 12+ role agents across the full SDLC (PM, architect, UX, dev, QA). The closest analogue to original Jacquard’s shape.
+**What it is:** Multi-role agent team across the SDLC (PM, architect, UX, dev, QA). The closest analogue to original Jacquard's shape.
 
-**What it proved:** Multi-role agent teams can work at adoption scale — original Jacquard’s instinct wasn’t wrong.
+**What it proved:** Multi-role agent teams can work at adoption scale. Original Jacquard's instinct was not wrong.
 
-**Where it stops short / cautionary value:** Widely criticized as heavy; the ceremony tax is real and is precisely what our two-mode design and stage reusability exist to avoid. BMAD is the timeline where Jacquard kept its 11-stage monolith.
+**Where it stops short / cautionary value:** Widely criticized as heavy; the ceremony tax is real. BMAD is the timeline where Jacquard kept its 11-stage monolith.
 
-**Relationship: cautionary tale, occasionally a pattern source for role design.**
+**Relationship:** Cautionary tale, occasionally a pattern source for role design.
 
 ## Tessl
 
-**What it is:** Commercial spec/skill registry with published before/after benchmarks (e.g., vendor skills lifting task success from ~47% baselines to 84–96%).
+**What it is:** Commercial spec/skill registry with published before/after benchmarks.
 
-**What it proved, and we adopted:** Evidence as the adoption currency. Our Phase-0-before-anything rule and “publish the ablation delta” stance are the Tessl norm applied to ourselves.
+**What it proved, and we adopted:** Evidence as the adoption currency. The "publish the benchmark delta" stance is the Tessl norm applied to caramel itself.
 
-**Relationship: norm-setter; possible future registry channel for domain finding-packs (Appendix F).**
+**Relationship:** Norm-setter and possible future registry channel for domain finding packs.
 
 ## Adjacent, not competitors
 
-**FutureHouse / PaperQA2:** The research-excellence reference — agentic literature retrieval exceeding PhD-level accuracy, citation-graph traversal, continuous contradiction detection (ContraCrow). Source of our nine-point research bar and our delegation target for life-science discovery. Relationship: capability supplier, item 9 of the bar.
+**FutureHouse / PaperQA2:** Research-excellence reference: agentic literature retrieval, citation-graph traversal, and continuous contradiction detection. Source of the research bar and optional delegation target for life-science discovery.
 
-**Graphify:** MIT-licensed markdown/code → NetworkX knowledge-graph extraction (Tree-sitter ASTs + LLM concept extraction). Deferred to Appendix A: the core needs only dependency-closure over frontmatter, but if global graph views are ever unlocked, Graphify is adopted, never rebuilt.
+**Graphify:** MIT-licensed markdown/code -> NetworkX knowledge-graph extraction (Tree-sitter ASTs + LLM concept extraction). Deferred to Appendix A: the core needs only dependency closure over frontmatter, but if global graph views are unlocked, Graphify is adopted, never rebuilt.
 
 -----
 
-## Synthesis: where the seam is
+## 2026 GitHub Scan: Spec, Memory, And Proof Projects
 
-Every leader above converged on the same two lessons — **state lives in files** and **enforcement must be mechanical** — and then differentiated on orchestration ergonomics. All of them, without exception, treat the knowledge their agents build *from* as out of scope: Superpowers disciplines the process, GSD protects the context, Spec Kit and OpenSpec govern the specs, BMAD staffs the roles, Tessl benchmarks the skills. None can answer: *is the domain claim this code rests on true, contested, or invented?*
+_Added 2026-06-13 from a free public GitHub search pass. Purpose: not a full teardown, but a positioning check before publishing caramel. Important finding: the field is crowded around spec-driven workflow, agent memory, and proof-of-done; it is still thin around source-entailment-checked domain claims routed into code/test generation._
 
-That unanswered question is Jacquard’s seam, and the strategy follows from it: adopt their solved problems wholesale (we did — most of Part I §5 is their convergence), compose with their ecosystems rather than fight them (skills inside Superpowers, deltas like OpenSpec, specs feeding Spec Kit), and spend all original effort on the one layer none of them have — verified, routable, comprehensible domain knowledge — pending Phase 0 proving it pays.
+### Spec-Driven Workflow Wave
+
+**GitHub Spec Kit:** The mindshare giant. Threat: it owns the generic "spec-first AI coding" phrase. Gap: specs still do not validate whether their domain premises are true, contested, or invented.
+
+**OpenSpec:** Strong lightweight brownfield/change workflow. Gap: no claim-level evidence, entailment, contradiction lifecycle, or cite-or-flag gate.
+
+**GSD / get-shit-done:** Strong on state-in-files and context discipline. Gap: protects context health, not domain truth.
+
+**Shotgun:** Codebase-aware spec generation and staged PR planning. It reads the codebase, researches, specifies, plans, tasks, and exports instructions for coding agents. Gap: strong "research before code" overlap, but no visible atomic domain-claim ontology or source-entailment gate.
+
+**Other workflow kits:** `spec_driven_develop`, `spec-workflow-mcp`, `claude-code-spec-workflow`, `cc-sdd`, `pilot-shell`, `moai-adk`, `flow-next`, `smart-ralph`, `leanspec`, `mini-spec-kit`, `fab-kit`, `tracerkit`, and `specmint-core` all reinforce the same conclusion: spec-driven orchestration is becoming commodity. Do not compete there except through compatibility.
+
+### Verified Memory / Code Graph Systems
+
+**Kage:** Small but strategically important. It markets verified memory for coding agents: validates citations on write, withholds stale memory on recall, grounds memory to a code graph, and stores reviewable plain files. This is adjacent to caramel's trust model and worth a deeper read before public launch. Gap: memory is grounded to current code; caramel's differentiator is domain claims grounded to external sources, routed into code/test generation.
+
+**MegaMemory, tokensave, rtfm, chizu, navegador, memex, agent-recall, plex, CodeStory:** Local knowledge graph, retrieval, and persistent memory systems for coding agents. Threat: they may become the substrate for routing/search. Gap: most index code/docs/memory, not verified domain claims with source entailment and contradiction lifecycle. Relationship: possible integration substrate, not primary competitor.
+
+### Claim, Research, And Proof-Adjacent Small Projects
+
+**wheat:** The closest philosophical neighbor found in the scan. It turns AI-assisted research into typed, evidence-graded claims, catches contradictions, flags weak evidence, checks coverage, and blocks brief compilation until issues are resolved. Threat: it already owns part of the "claims + conflicts + compilation" story. Gap: it validates decision/research briefs, not per-slice code generation against verified domain claims.
+
+**Proof Loop:** Repo-local protocol for AI coding agents that freezes acceptance criteria, separates builder/verifier roles, records proof artifacts, and refuses "done" until every criterion has a fresh PASS verdict. Threat: strong proof discipline and a very legible small protocol. Gap: verifies task completion, not truth of the domain claims code depends on.
+
+**proofrun, wicked-garden, musts, synrail, coding-agent-reliability:** "Proof not claims" / false-green / validation-loop projects. These strengthen the market signal that agent completion claims need mechanical evidence. Gap: they focus on done-claims and quality gates, not source-backed domain knowledge.
+
+**scientific-grounding:** Tiny single-file style project that teaches agents scientific-method grounding. Good signal for demand, not yet a system-level threat.
+
+**knowledge-distillery:** Tiny but name-adjacent: "verified knowledge to AI coding agents." Worth watching because the phrasing overlaps caramel's positioning, but no evidence yet that it has FINDINGS-SPEC-like claim routing or entailment.
+
+**yalla:** Self-grounding autonomous coding pipeline with proof contract, project knowledge base, and eval harness. Worth a later skim as a small proof-contract pipeline, but not currently a domain-claim ontology competitor.
+
+### Public-Vs-Startup Implication
+
+This scan strengthens the case for a public five-minute core. Generic workflow space is already crowded; hiding caramel until it is a full pipeline would make it look like a late entrant. The defensible move is to publish the narrow thing competitors do not have:
+
+1. `FINDINGS-SPEC v0.2`
+2. a validator/router/gate CLI that runs locally in five minutes
+3. a tiny hard-domain demo where vanilla/prose/atomic behavior differs
+4. compatibility with existing agent ecosystems instead of a new orchestration religion
+
+Career upside and startup optionality are aligned here: if the public core becomes the legible standard for "verified knowledge routed into coding agents," stars and adoption become distribution. Commercialization can sit later on hosted/team surfaces, dashboards, managed benchmark reports, domain packs, and enterprise policy/governance, while the protocol remains open.
+
+-----
+
+## Synthesis: Where The Seam Is
+
+Every leader above converged on the same two lessons: **state lives in files** and **enforcement must be mechanical**. The 2026 GitHub scan adds a third convergence: agents need evidence-backed claims, proof artifacts, and grounded memory. But the same gap remains: these projects generally validate workflow, memory, specs, or done-claims. They do not yet bundle source-entailment-checked domain claims, contradiction lifecycle, per-slice routing, and cite-or-flag enforcement for code/test generation.
+
+That unanswered question is Jacquard's seam, and the strategy follows from it: adopt their solved problems wholesale, compose with their ecosystems rather than fight them, and spend all original effort on the one layer the scan still does not show as solved: verified, routable, comprehensible domain knowledge grounded by entailment and enforced at build time.
