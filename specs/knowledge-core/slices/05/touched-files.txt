@@ -1,0 +1,14 @@
+fa5bfb0 src/caramel/excerpt.py
+fa6f890 src/caramel/excerpt.py
+49cd6c5 src/caramel/excerpt.py
+3efe4de src/caramel/model.py
+49cd6c5 src/caramel/validate.py
+49cd6c5 src/caramel/cli.py
+488c7a6 tests/test_excerpt.py
+0783b17 tests/test_excerpt.py
+975482f tests/test_excerpt.py
+f5b2110 tests/test_model.py
+0783b17 tests/fixtures/sources/S-onsager.md
+0783b17 tests/fixtures/sources/S-paywalled.md
+0783b17 tests/fixtures/sources/S-spreadsheet.md
+975482f tests/test_validate.py
