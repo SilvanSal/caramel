@@ -90,13 +90,16 @@ caramel's entire moat and only un-delegatable build is the **verified-knowledge 
 
 ## 6. Progress tracker (update as you go — this is the resume point)
 
-| Literature | Status | Findings produced | Notes |
+| Literature | Status | Sources (in verification-mechanism.md) | Notes |
 |---|---|---|---|
-| 1. Atomic claim extraction | not started | — | |
-| 2. Attribution / faithfulness | not started | — | **highest leverage** |
-| 3. Fact / claim verification | not started | — | |
-| 4. Calibration / selective prediction | not started | — | |
-| 5. KB consistency / belief revision | not started | — | |
-| **Synthesis: FINDINGS-SPEC verification hardening** | not started | — | the deliverable |
+| 1. Atomic claim extraction | **synthesized** | S5–S9 (FActScore, SAFE, VeriScore, Molecular Facts, Claimify/VeriFact) | atomicity + decontextualization + verifiable/unverifiable rules |
+| 2. Attribution / faithfulness | **synthesized** | S1–S4 (AIS, AutoAIS/TRUE, faithfulness-vs-humans, VeriCite) | **the excerpt-hash fix = entailment verdict**; NLI high-precision/low-recall → judge+human |
+| 3. Fact / claim verification | **synthesized** | S10–S11 (SciFact/-Open, SciClaims, Matter-of-Fact, ClimateCheck'26) | retrieval→sentence-select→entailment; `NEI`→assumption |
+| 4. Calibration / selective prediction | **synthesized** | S12–S15 (semantic entropy, **Entropy-Insufficient**, SConU/conformal, UQ survey) | **confidence from source-entailment, NOT model self-confidence** (high-conf hallucinations) |
+| 5. KB consistency / belief revision | **synthesized** | S16–S19 (JTMS/reason-maintenance, rational belief revision, KG+human-in-loop, contradiction-graph) | grounds dirty-propagation as a JTMS; agent-proposes/human-adjudicates |
+| (+) claim→code / invariant→test | **synthesized** | S20–S21 (VeriEquivBench, CLEVER, VERINA) | trivial-spec problem = the claim→code analog of the hash hole; test non-vacuity |
+| **Synthesis: FINDINGS-SPEC v0.2 delta** | **DONE (first-run)** | `specs/research/verification-mechanism.md` | 21 sources, 9-row delta table, 3-tier mechanism |
 
-_If this session ends mid-round: resume by reading this plan + the tracker, then continue the first `not started`/`in progress` literature._
+**First-run write scope COMPLETE** (2026-06-13): `verification-mechanism.md` written. Deferred per current-decisions §7: RF-* findings, paper digests, INDEX.md, CONCEPTS.md — pending operator review of the synthesis.
+
+_If this session ends mid-round: the synthesis is done; the resume point is the **integration** step (write RF-*/digests/INDEX/CONCEPTS) once the operator approves verification-mechanism.md._
