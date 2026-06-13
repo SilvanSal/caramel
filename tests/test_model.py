@@ -78,8 +78,9 @@ class TestOntologyCapsRejectUnknownTypes:
         valid_node_types = ["finding", "source", "decision", "assumption", "artifact", "trap"]
         for node_type in valid_node_types:
             d = _minimal_finding(type=node_type)
-            # artifact and trap don't need supported_by; assumption needs risk
+            # assumption: kind must also be assumption (no evidence supported_by), plus assumption_risk
             if node_type == "assumption":
+                d["kind"] = "assumption"
                 d["assumption_risk"] = "low risk"
                 d.pop("supported_by", None)
             Finding(**d)  # must not raise
