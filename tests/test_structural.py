@@ -13,7 +13,7 @@ import pytest
 from pydantic import ValidationError
 
 from caramel.model import Finding, StatusEnum
-from caramel.structural import check_structural
+from caramel.structural import check_structural, infer_status
 
 
 def _evidence(**overrides: object) -> Finding:
@@ -66,4 +66,54 @@ class TestEvidenceRequiresEntailmentVerdictForVerified:
         verified_ok = _evidence(status="verified", supported_by=[_sb("support")])
         assert not any(
             "missing_entailment_verdict" in e for e in check_structural(verified_ok)
+        )
+
+
+# ---------------------------------------------------------------------------
+# T3 — entailment verdict drives status (E-02.2)
+# ---------------------------------------------------------------------------
+
+
+class TestEntailmentVerdictDrivesStatus:
+    """E-02.2: partial/neutral -> draft; contradict -> disputed; all-support -> unchanged."""
+
+    def test_entailment_verdict_drives_status(self) -> None:
+        # contradict (any) -> disputed
+        assert (
+            infer_status(_evidence(status="verified", supported_by=[_sb("contradict")]))
+            is StatusEnum.disputed
+        )
+        # partial -> draft
+        assert (
+            infer_status(_evidence(status="verified", supported_by=[_sb("partial")]))
+            is StatusEnum.draft
+        )
+        # neutral -> draft
+        assert (
+            infer_status(_evidence(status="verified", supported_by=[_sb("neutral")]))
+            is StatusEnum.draft
+        )
+        # contradict dominates a mixed set
+        mixed = _evidence(
+            status="verified", supported_by=[_sb("support"), _sb("neutral"), _sb("contradict")]
+        )
+        assert infer_status(mixed) is StatusEnum.disputed
+        # all support -> status unchanged
+        all_support = _evidence(
+            status="verified", supported_by=[_sb("support"), _sb("support")]
+        )
+        assert infer_status(all_support) is StatusEnum.verified
+
+        # declaring `verified` against a non-support entailment -> status_not_justified
+        errs = check_structural(
+            _evidence(status="verified", supported_by=[_sb("support"), _sb("neutral")])
+        )
+        assert any("status_not_justified" in e for e in errs)
+        # a contradict verdict also blocks a `verified` claim
+        errs_c = check_structural(_evidence(status="verified", supported_by=[_sb("contradict")]))
+        assert any("status_not_justified" in e for e in errs_c)
+        # a draft finding is never flagged for status over-claim
+        assert not any(
+            "status_not_justified" in e
+            for e in check_structural(_evidence(status="draft", supported_by=[_sb("neutral")]))
         )
