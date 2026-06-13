@@ -18,6 +18,8 @@ from caramel.model import Finding
 from caramel.validate import validate
 
 FIXTURES = Path(__file__).parent / "fixtures"
+SOURCES = FIXTURES / "sources"
+ONSAGER_HASH = "33af1b61681fee99bf282d11b0c5feec3a43d17568b1f18f06df3f98893eab61"
 
 
 def _finding(**overrides: object) -> Finding:
@@ -115,3 +117,41 @@ class TestG03ConjunctionClaimSplitRequired:
         result = _validate(finding)
         assert result.ok is False
         assert any(e.startswith("split-required") for e in result.errors)
+
+
+class TestExcerptHashWiredIntoValidate:
+    """G-02 + warnings carried through the full build_graph -> validate pipe (S05)."""
+
+    def _evidence(self, *, source_id: str, locator: str, sha: str | None) -> Finding:
+        sb: dict = {"id": source_id, "locator": locator, "entailment": {"verdict": "support"}}
+        if sha is not None:
+            sb["excerpt_sha256"] = sha
+        return Finding(
+            id="F-ising-tc",
+            type="finding",
+            kind="evidence",
+            claim_role="invariant",
+            claim="Ising critical temperature kT_c/J = 2/ln(1+sqrt(2)).",
+            verifiable=True,
+            status="draft",
+            namespace="build",
+            created_at_graph="2026-06-13",
+            supported_by=[sb],
+        )
+
+    def test_g02_excerpt_hash_mismatch_fails_via_validate(self) -> None:
+        f = self._evidence(source_id="S-onsager", locator="p1", sha="0" * 64)
+        result = validate(build_graph(f), sources_dir=SOURCES)
+        assert result.ok is False
+        assert any(e.startswith("excerpt_hash_mismatch") for e in result.errors)
+
+    def test_g01_matching_hash_passes_via_validate(self) -> None:
+        f = self._evidence(source_id="S-onsager", locator="p1", sha=ONSAGER_HASH)
+        result = validate(build_graph(f), sources_dir=SOURCES)
+        assert result.ok is True
+
+    def test_difficult_source_warning_does_not_fail_validation(self) -> None:
+        f = self._evidence(source_id="S-spreadsheet", locator="cellblock", sha=None)
+        result = validate(build_graph(f), sources_dir=SOURCES)
+        assert result.ok is True  # a review_required warning is not a hard error
+        assert any(w.startswith("review_required") for w in result.warnings)

@@ -15,6 +15,7 @@ import pytest
 
 from caramel.excerpt import (
     check_excerpt_hashes,
+    check_source_extraction,
     compute_excerpt_hash,
     extract_passage,
     normalize_passage,
@@ -133,3 +134,18 @@ class TestExcerptHashFloor:
         # and a removed passage is still detected locally, offline
         gone = _evidence(source_id="S-onsager", locator="p_gone", excerpt_sha256=ONSAGER_HASH)
         assert any(e.startswith("missing_local_evidence") for e in check_excerpt_hashes(gone, SOURCES))
+
+
+class TestDifficultSourceReviewRequired:
+    """Operator decision §9: declared difficult/ambiguous/low-confidence + not human-checked
+    surfaces a review_required warning (declarative; no document parsing)."""
+
+    def test_difficult_source_surfaces_review_required(self) -> None:
+        # S-spreadsheet: excel + extraction_confidence low + locator_ambiguity ambiguous, not checked
+        difficult = _evidence(source_id="S-spreadsheet", locator="cellblock", excerpt_sha256=None)
+        warnings = check_source_extraction(difficult, SOURCES)
+        assert any(w.startswith("review_required") for w in warnings)
+
+        # S-onsager is html, high-confidence, human_checked -> no review_required
+        clean = _evidence(source_id="S-onsager", locator="p1", excerpt_sha256=ONSAGER_HASH)
+        assert check_source_extraction(clean, SOURCES) == []
