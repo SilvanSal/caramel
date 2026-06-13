@@ -362,3 +362,50 @@ class TestSourceModelRoundTrip:
         assert any(e["loc"] == ("integrity",) for e in errors), (
             f"Expected error on 'integrity' field, got: {errors}"
         )
+
+
+class TestSourceDifficultExtractionMetadata:
+    """S05: Source carries optional difficult-source / human-check metadata (current-decisions §9)."""
+
+    def test_source_extraction_fields_parse(self) -> None:
+        from caramel.model import (
+            ExtractionConfidence,
+            LocatorAmbiguity,
+            SourceFormat,
+        )
+
+        s = Source(
+            **_minimal_source(
+                source_format="excel",
+                extraction_confidence="low",
+                locator_ambiguity="ambiguous",
+                human_checked=True,
+                human_check_reason="merged-cell table re-keyed by hand",
+            )
+        )
+        assert s.source_format is SourceFormat.excel
+        assert s.extraction_confidence is ExtractionConfidence.low
+        assert s.locator_ambiguity is LocatorAmbiguity.ambiguous
+        assert s.human_checked is True
+        # all extraction fields are optional — a minimal source still parses
+        bare = Source(**_minimal_source())
+        assert bare.source_format is None
+        assert bare.human_checked is False
+
+    def test_source_format_enum_rejection(self) -> None:
+        with pytest.raises(ValidationError):
+            Source(**_minimal_source(source_format="powerpoint"))
+
+
+class TestEvidenceCountNonNegative:
+    """S02 security advisory, folded into S05: evidence_count must be >= 0."""
+
+    def test_evidence_count_rejects_negative(self) -> None:
+        from caramel.model import ConfidenceBasis
+
+        with pytest.raises(ValidationError):
+            ConfidenceBasis(
+                source_integrity="green",
+                evidence_count=-1,
+                contradiction_scan="none_found",
+            )

@@ -17,9 +17,8 @@ from __future__ import annotations
 
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from typing_extensions import Self
-from pydantic import model_validator
 
 
 # ---------------------------------------------------------------------------
