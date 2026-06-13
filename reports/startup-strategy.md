@@ -12,6 +12,8 @@ The strongest version of the company is not "another agentic pipeline." It is:
 
 > The managed knowledge-control layer that makes AI coding agents safe enough to use in hard domains.
 
+The ambition should be Base44-level in spirit: ship incredibly fast, make the first experience feel obvious and magical, and turn a messy technical workflow into a product that feels inevitable. The window is short. Agentic coding infrastructure, knowledge graphs, and verified memory are converging quickly; caramel must prove its unique warrant layer before the category hardens around someone else's language.
+
 That means caramel's defensible asset is not the chat interface, the agent loop, markdown files, or a LangGraph-style orchestrator. Those are reproducible. The defensible asset is the integrated system of:
 
 - domain evidence ingestion
@@ -88,6 +90,35 @@ Keep private:
 - customer-specific accumulated knowledge
 
 If the full ontology is shown directly to the coding agent or user, a serious competitor can reconstruct too much. The product should provide narrow, task-specific packets and accept code/diff outputs for checking.
+
+## Human-Check Boundary
+
+Caramel should be explicit about when it needs human checking. The product loses trust if it pretends every source can be parsed, understood, and verified automatically.
+
+Human review is required or strongly recommended when:
+
+- source material is structurally difficult: complex Excel workbooks, merged-cell tables, multi-sheet formulas, nested PDF tables, scans/OCR, badly exported standards, or diagrams where layout carries meaning
+- the locator-to-passage mapping is ambiguous
+- a claim depends on units, thresholds, exceptions, or footnotes that are easy to misparse
+- evidence is single-source and high-impact
+- sources conflict, are stale, or have unclear revision status
+- generated tests rely on `non_vacuity_rationale` instead of a mechanical failing mutant/ablation
+- a domain-critical claim affects safety, clinical, regulatory, financial, or structural-engineering behavior
+- the judge proposes entailment but confidence depends on subtle domain context
+
+Product rule:
+
+> Caramel should automate the mechanical trust floor and make uncertainty visible. It should not hide hard parsing or expert-judgment cases behind a green check.
+
+Implementation implication:
+
+- difficult-source findings should carry `review_required`
+- parser confidence should be represented separately from claim confidence
+- table/spreadsheet/PDF extraction should preserve local excerpts, cell/range/page locators, and hashes
+- UI/audit reports should say "human check required" rather than implying verified truth
+- expert promotion/downgrade should be a first-class workflow, not an afterthought
+
+This is not a weakness. In hard domains, knowing when automation is not enough is part of the moat.
 
 ## V2 Moat To Establish
 
@@ -173,6 +204,370 @@ Less defensible:
 - high-level ontology diagrams
 
 The v2 rule is simple: do not add ceremony unless it makes one of the seven warrant questions harder to fake.
+
+## Shipping Roadmap
+
+This roadmap is product-facing. The technical phase plan lives in `specs/knowledge-core/phase-plan.md`; this section answers when caramel should be able to do specific things, what evidence must exist, and what is required to compete seriously.
+
+### Roadmap Principle
+
+Ship in proof layers, not feature layers.
+
+Ship fast, but do not ship fake confidence. The right tempo is aggressive on product loops and conservative on epistemic claims.
+
+The first credible product is not a full research pipeline. It is a hard, fast, embarrassing-to-ignore demo that proves:
+
+> Same agent, same task, same repo. Without caramel: plausible domain-wrong code. With caramel: verified route packet, generated tests/invariants, and a gate that catches or prevents the silent error.
+
+Every milestone should strengthen one of these proof surfaces:
+
+- **Correctness:** fewer domain-wrong implementations.
+- **Attribution:** every domain decision traces to a claim/source or explicit assumption.
+- **Non-vacuity:** tests/invariants actually fail on known-bad code.
+- **Staleness:** dirty, contradicted, or superseded claims are not routed.
+- **Human-check clarity:** difficult parsing and expert-judgment cases are surfaced, not laundered into green checks.
+- **Adoption:** the demo runs in minutes, not hours.
+- **Privacy:** users see packets and verdicts, not the full ontology engine.
+
+### Stage 0: Private Spine And Demo Corpus
+
+**Target:** immediate pre-alpha.
+
+**Capability:** caramel can validate a tiny curated evidence pack and show the before/after magic manually.
+
+Must exist:
+
+- 3-5 source excerpts stored locally with excerpt hashes.
+- 3-8 atomic findings covering one real hard-domain trap.
+- one deliberately wrong baseline implementation.
+- one corrected implementation.
+- one invariant/test that fails on the wrong version and passes on the corrected version.
+- one audit note explaining which claim prevented the error.
+- one deliberately difficult-source example, marked `review_required`, showing that caramel does not overclaim on hard parsing.
+
+Benchmark/evidence:
+
+- manual before/after demo with the same coding agent and task.
+- wall-clock demo target: under 5 minutes once the corpus is prepared.
+- no claim of automation yet; the point is proving the shape of value.
+
+Do not build yet:
+
+- hosted app
+- full research ingestion
+- generic graph database backend
+- broad dashboard
+- public SDK
+
+Exit criterion:
+
+> A skeptical engineer sees one silent domain bug caught by the warrant layer and understands the product in under five minutes.
+
+### Stage 1: Local Deterministic Core
+
+**Target:** v0.1 private CLI.
+
+**Capability:** `caramel validate` and `caramel gate verify` enforce FINDINGS-SPEC validity, confidence derivation, source hash floors, non-vacuity obligations, and verified eligibility offline.
+
+Maps to:
+
+- P1 in `specs/knowledge-core/phase-plan.md`
+
+Must exist:
+
+- full pydantic schema for FINDINGS-SPEC v0.2.
+- deterministic confidence derivation with `K_high=2`.
+- local excerpt hash recomputation.
+- structural validators for evidence, assumptions, entailment verdicts, and verifiability.
+- atomicity check.
+- non-vacuity required for invariant/constraint claims.
+- `verified` checklist gate.
+- golden-case corpus.
+
+Benchmark/evidence:
+
+- P1 golden cases pass.
+- 1000-finding synthetic validation under 2 seconds.
+- zero network and zero LLM calls in Tier-1.
+- tests prove wrong stored confidence is rejected.
+- tests prove rationale-only non-vacuity is marked `review_required`.
+- tests prove difficult-source findings can force human-check status without blocking unrelated deterministic validation.
+
+Why it matters:
+
+> This is the smallest private artifact that proves caramel is not a prompt. It has a deterministic trust floor.
+
+### Stage 2: Routing And Staleness
+
+**Target:** v0.2 private CLI.
+
+**Capability:** `caramel route --slice <manifest>` returns only verified, eligible, slice-relevant claims; `caramel propagate` dirties dependents when support changes.
+
+Maps to:
+
+- P2 in `specs/knowledge-core/phase-plan.md`
+
+Must exist:
+
+- typed dependency graph over finding edges.
+- generative vs invariant route sets.
+- flagged dirty/unverified claims surfaced, not silently hidden.
+- JTMS-style propagation for disputed, superseded, red-integrity, and retracted evidence.
+- cycle rejection.
+- byte-identical deterministic route output for identical inputs.
+
+Benchmark/evidence:
+
+- closure-router tests pass.
+- JTMS tests pass.
+- stale-evidence golden case passes.
+- route and propagate on 1000 findings under 1 second each.
+- benchmark one "stale claim" scenario where vanilla/context-only agent uses outdated knowledge but caramel refuses to route it.
+
+Why it matters:
+
+> This is where caramel becomes a knowledge-control layer instead of a validator.
+
+### Stage 3: Cite-Or-Flag Code Gate
+
+**Target:** v0.3 private CLI and first usable internal product.
+
+**Capability:** `caramel gate cite-or-flag <diff-or-paths>` blocks changed domain logic that lacks an eligible claim citation or an explicit assumption flag.
+
+Maps to:
+
+- P3 in `specs/knowledge-core/phase-plan.md`
+
+Must exist:
+
+- declared domain-critical symbols via manifest/annotation/touched refs.
+- `implements` / `implemented_by` enforcement.
+- dirty/disputed finding references block.
+- machine-readable gate verdict.
+- review notes for honor-verdict signals.
+- CI-friendly exit codes.
+
+Benchmark/evidence:
+
+- uncited domain-symbol test fails.
+- dirty-finding implementation test fails.
+- cited verified implementation passes.
+- no hidden semantic scanner in v1; domain-critical scope is declared.
+- run the full magic demo end-to-end with a real coding agent and a real diff.
+
+Why it matters:
+
+> This is the first product-shaped version. The gate is the hard edge users can understand.
+
+### Stage 4: Semantic Judge Proposals
+
+**Target:** v0.4 private beta.
+
+**Capability:** local or BYOK judges propose passage-to-claim entailment verdicts and draft contradiction links, but deterministic gates remain the authority.
+
+Maps to:
+
+- P4 in `specs/knowledge-core/phase-plan.md`
+
+Must exist:
+
+- judge backend abstraction.
+- local Ollama path at zero paid external cost.
+- entailment proposal writer.
+- schema-valid judge outputs.
+- graceful degradation when no judge is configured.
+- contradiction proposals never auto-confirm.
+- human-check escalation for low parser confidence, ambiguous locators, and subtle table/spreadsheet/PDF evidence.
+
+Benchmark/evidence:
+
+- NLI mini-set agreement target at least 0.75.
+- malformed judge output rejection.
+- no judge path still validates deterministic floors.
+- compare judge-assisted authoring speed against manual authoring on the demo corpus.
+
+Why it matters:
+
+> This makes the workflow less manual without weakening the deterministic trust boundary.
+
+### Stage 5: Benchmark-Grade Proof
+
+**Target:** private beta credibility package.
+
+**Capability:** caramel can run against an adversarial benchmark suite and produce numbers that make the market take it seriously.
+
+Must exist:
+
+- SciCode integration or a comparable hard-domain coding benchmark harness.
+- caramel-specific adversarial trap set.
+- vanilla/prose/atomic/caramel comparison arms.
+- cost, latency, and pass-rate tracking.
+- non-vacuity checks for generated tests.
+- saved audit reports for every benchmark run.
+
+Minimum benchmark arms:
+
+1. **Vanilla agent:** task plus repo only.
+2. **Prose context:** task plus unstructured research summary.
+3. **Atomic findings only:** task plus findings without gate.
+4. **Caramel route + gate:** task plus routed claims, generated tests/invariants, cite-or-flag gate.
+
+Metrics:
+
+- domain-correct pass rate.
+- compile/test pass rate.
+- silent-domain-error rate.
+- uncited-domain-logic rate.
+- stale-claim-use rate.
+- human-check precision: how often `review_required` catches genuinely difficult/ambiguous cases.
+- human-check burden: how often the system escalates cases a user considers obvious.
+- assumption disclosure rate.
+- cost per solved task.
+- wall-clock time per solved task.
+- reviewer minutes saved.
+
+Targets before external pitching:
+
+- caramel beats vanilla and prose on silent-domain-error rate by a visible margin.
+- caramel reduces uncited-domain-logic to near zero on declared critical surfaces.
+- false-block rate is low enough that a serious developer would keep the gate on.
+- benchmark run is reproducible from a clean checkout.
+- audit report is legible to a domain expert.
+
+Why it matters:
+
+> Big players can copy a diagram. They cannot easily fake a ruthless benchmark corpus plus repeatable audit evidence.
+
+### Stage 6: Private Alpha With One Wedge Domain
+
+**Target:** first external users under tight trust.
+
+**Capability:** one domain user can bring a small repo/task, get a route packet and gate verdict, and understand what caramel caught.
+
+Best initial wedge:
+
+- scientific computing or pharmacometrics-style code if domain expertise is available.
+- construction compliance remains useful as a separate validation bed, but should not expose caramel internals through course artifacts.
+
+Must exist:
+
+- onboarding script or closed hosted flow.
+- private project knowledge store.
+- narrow task packet API.
+- CI gate integration.
+- audit report export.
+- safe failure modes and clear review-required states.
+
+Alpha success criteria:
+
+- at least 3 real tasks run end-to-end.
+- at least 1 meaningful domain issue caught or forced into explicit assumption.
+- user can explain the value without seeing the ontology internals.
+- setup takes under 30 minutes with help, under 10 minutes once packaged.
+
+### Stage 7: Managed Product
+
+**Target:** serious startup v1.
+
+**Capability:** hosted or closed-source managed caramel runs as the private warrant layer for hard-domain coding teams.
+
+Must exist:
+
+- managed evidence/claim store.
+- private project memory.
+- team audit dashboard.
+- subscription covering research/evidence costs.
+- "Caramel Managed" provider abstraction.
+- enterprise/privacy mode.
+- domain pack lifecycle.
+- benchmark report generation.
+- integration with Claude Code, Codex, GitHub PRs, and CI.
+
+Do expose:
+
+- route packets
+- citations
+- explicit assumptions
+- gate verdicts
+- audit reports
+- benchmark summaries
+
+Do not expose:
+
+- full ontology schema
+- internal routing graph
+- extraction prompts
+- entailment adjudication machinery
+- contradiction propagation details
+- benchmark harness internals
+- provider recipe
+- accumulated private memory
+
+### What It Takes To Play With The Big Boys
+
+Caramel cannot win by looking like a nicer agent workflow. It needs a proof package that a senior engineer, domain expert, and investor can all understand.
+
+Required assets:
+
+1. **Five-minute magic demo:** one hard-domain silent bug prevented.
+2. **Ruthless benchmark:** vanilla/prose/atomic/caramel arms, repeatable results, saved audits.
+3. **Tiny but hard gate:** cite-or-flag works on real diffs and is annoying only when it should be.
+4. **Private memory compounding:** repeated work gets better because the project knowledge base grows.
+5. **Expert trust path:** domain experts can promote/downgrade claims without becoming YAML mechanics.
+6. **Low-friction integration:** works with existing coding agents rather than asking users to switch religions.
+7. **Cost story:** managed credits hide provider complexity; local deterministic tiers keep routine checks cheap.
+8. **Security/IP story:** users see packets and reports, not the full engine.
+9. **Category clarity:** "verified domain-code gate for AI coding agents," not generic GraphRAG, not generic workflow, not generic memory.
+10. **Founder fluency:** the founder can explain the ontology, gates, benchmarks, and tradeoffs from first principles.
+
+The company should not seek broad adoption before these are true. Broad launch without benchmark proof would make caramel look like another framework. Private alpha with sharp proof is stronger.
+
+### Kill Or Pivot Signals
+
+Pause and rethink if:
+
+- route packets do not improve correctness over a well-written prose context.
+- the gate blocks too much legitimate work.
+- source-entailment remains too manual to scale.
+- domain experts cannot understand or trust the audit report.
+- the benchmark advantage disappears with frontier model upgrades.
+- users value the workflow only as documentation, not as a safety/correctness layer.
+
+Do not pivot just because:
+
+- the local v1 feels small.
+- competitors use graph databases.
+- the first demo corpus is tiny.
+- Tier-3 judges are imperfect.
+- the product starts as a gate rather than a full autonomous research system.
+
+### Founder Learning Phase
+
+The founder needs a short, deliberate learning phase before broader pitching or architecture delegation.
+
+Goal:
+
+> Be able to explain caramel from first principles: why claim atomization exists, why source hashes are insufficient, how entailment differs from retrieval, why routing matters, what the gate actually checks, and where humans must remain in the loop.
+
+Curriculum:
+
+1. FINDINGS-SPEC basics: findings, sources, evidence, status, confidence, assumptions.
+2. Evidence mechanics: excerpt hashes, locators, local material, parser limits, difficult files.
+3. Entailment: why "source contains related text" is weaker than "source supports this claim."
+4. Confidence derivation: why confidence is computed, not self-reported.
+5. Routing: generative vs invariant route packets, slice eligibility, dirty/flagged claims.
+6. Gates: `verified`, cite-or-flag, non-vacuity, stale-use prevention.
+7. Benchmarks: vanilla/prose/atomic/caramel arms, silent-domain-error rate, false-block rate.
+8. Product strategy: what is exposed, what stays private, why the magic demo matters.
+
+Format:
+
+- one teaching session per concept cluster
+- examples before abstractions
+- small exercises where the founder classifies claims, spots bad evidence, and predicts gate outcomes
+- final test: founder gives the five-minute caramel pitch and answers skeptical technical questions
+
+This is not procrastination. It is founder leverage. The product cannot be sold, scoped, or defended well if the founder cannot explain the trust model without leaning on an agent.
 
 ## Hosted / Managed Default
 
