@@ -60,6 +60,23 @@ Both are about fact **production/selection**, never fact use:
 
 Everything else is "we pasted the answer."
 
+### The competitors ARE the baselines — and the seam is verification, not retrieval
+
+Full competitive landscape: `input/landscape-report.md` (Neo4j/GraphRAG competitor class, naive RAG,
+codebase-KG like Prometheus, DomAgent). For *testing*, those competitors are literally the arms to
+beat: **bare model · model + RAG (vector) · model + GraphRAG (Neo4j / LLM-graph-builder) ·
+long-context dump · agentic search.**
+
+Critical strategic call (converges with `landscape-report.md`): **do not try to beat GraphRAG at
+routing/retrieval.** That is its mature home turf, and "C beats a dump" is gameable by padding. Beat
+it where it *structurally cannot follow* — the **warrant contract**: GraphRAG retrieves related
+chunks but never proves a claim is *entailed by its source*, never assigns
+`verified/partial/contradict/dirty`, and never gates generated code on a verified claim. So the
+defensible smoking gun is **verification**: *same agent, same task, domain-wrong baseline — Caramel
+catches/flags the silent domain error that model+GraphRAG passes straight through.* This is also the
+**more buildable** half: the gates already exist in `caramel/`; only the LLM extraction front-end is
+missing (§4).
+
 ## 4. The load-bearing fact: Caramel does not implement C3 yet
 
 Read the code before designing the C3 test. `caramel/` today is:
@@ -116,12 +133,19 @@ existing gates; a selector that does not need a hand-named manifest). That layer
 
 | Arm | Bundle | Role |
 |---|---|---|
-| A | task only | floor |
-| A+src | task + messy corpus (raw) | does the model solve it by reading the mess? |
-| B (RAG) | task + naive top-k retrieval from the corpus | the realistic retrieval baseline to beat |
-| B2 | task + model-written notes from the corpus | the "just ask the LLM" baseline to beat |
-| **C** | task + **Caramel-routed atomic packet auto-produced from the corpus** | the treatment |
+| A | task only | floor (bare model) |
+| A+src | task + messy corpus (raw / long-context dump) | does the model solve it by reading the mess? |
+| B (RAG) | task + naive top-k vector retrieval from the corpus | the **model+RAG** competitor |
+| B-graph | task + GraphRAG retrieval (Neo4j / LLM-graph-builder) over the corpus | the **model+GraphRAG** competitor — the dangerous one |
+| B2 | task + model-written notes from the corpus | the "just ask the LLM" baseline |
+| **C** | task + **Caramel packet auto-produced + entailment-verified from the corpus** | the treatment |
 | Expert | task + hand-written expert packet (e.g. SciCode background) | upper bound only |
+
+**The decisive contrast is C vs B-graph, and the winning move is verification, not retrieval:** the
+corpus must contain a *plausible wrong* convention next to the right one, so RAG/GraphRAG retrieve
+*both* (or the wrong one) and the model silently uses it, while Caramel's cite-or-flag only admits the
+source-entailed claim. If GraphRAG retrieves the right fact and the model uses it, Caramel ties — and
+we say so.
 
 **Decision rule (pre-register before running):**
 - **Caramel lives** iff A / A+src / B / B2 are unreliable (≤1/5) **and** C ≥ 4/5, on independent gold,
