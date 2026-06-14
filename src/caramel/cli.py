@@ -51,7 +51,10 @@ def validate_cmd(
     result = validate(graph, DEFAULT_SOURCES_DIR)
     gate_result = verify_eligibility(finding, DEFAULT_SOURCES_DIR)
 
-    status_line = "PASS" if (result.ok and gate_result.eligible) else "FAIL"
+    # `validate` reports Tier-1 *validity*; the verdict and exit code key off that alone. Gate
+    # eligibility is reported for information — a valid draft is legitimately not yet eligible —
+    # and is the exit-affecting concern of `gate verify`, not `validate`.
+    status_line = "PASS" if result.ok else "FAIL"
     typer.echo(
         f"[caramel] validate {path.name} "
         f"| id={finding.id} status={finding.status.value} "
@@ -63,11 +66,12 @@ def validate_cmd(
     # Advisory warnings (e.g. review_required) do not fail validation, but are always surfaced.
     for warning in result.warnings:
         typer.echo(f"  ! {warning}", err=True)
-    if not result.ok or not gate_result.eligible:
+    if not gate_result.eligible:
+        for item in gate_result.failing_items:
+            typer.echo(f"  i gate-ineligible: {item}", err=True)
+    if not result.ok:
         for err in result.errors:
             typer.echo(f"  - {err}", err=True)
-        for item in gate_result.failing_items:
-            typer.echo(f"  - gate: {item}", err=True)
         sys.exit(1)
 
 
