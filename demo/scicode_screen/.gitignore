@@ -1,0 +1,6 @@
+# Large downloaded numeric targets (1.05 GB) — fetch via gdown, do not commit
+eval_data/
+# Per-run generated candidate code (regenerable; bulky)
+runs/
+runs_test/
+__pycache__/

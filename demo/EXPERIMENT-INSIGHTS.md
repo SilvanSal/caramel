@@ -35,10 +35,41 @@ private hard-domain knowledge, not public scientific computing.**
   Caramel does not address even in principle. The Caramel-addressable (fact-heavy) subset is smaller
   than the raw miss rate.
 
-### Next test (in progress)
+## 2026-06-14 (later) — Hard SciCode test tier: knowledge-bound silent residuals are REAL
 
-Chase the hard test tier: obtain `test_data.h5` + `h5py`, screen cheap DeepSeek for **fact-heavy**
-silent residuals (check each `step_background`: facts = Caramel target, derivation = not). If a real
-knowledge-bound silent residual exists, run `deepseek alone` vs `deepseek + Caramel packet` vs a
-frontier model. If the hard tier also yields no fact-heavy silent residuals, pivot to a
-private-but-real-gold candidate (real institutional protocol as gold).
+Downloaded SciCode's numeric targets (`test_data.h5`, 1.05 GB; loader verified 137/137 vs gold) and
+screened vanilla DeepSeek on the 65 test-tier first-substeps (gold withheld, scored on real targets).
+
+- **22 / 64 were silent residuals** (vs 0/43 on the easy validation tier) — the hard tier has a rich
+  silent-residual population.
+- Re-ran them **with SciCode's expert background**, then **replicated N=5 in both conditions** to kill
+  single-sample noise (deepseek is nondeterministic — two n=1 "flips", Davidson & ising, had no
+  background and washed out on replication, validating the control).
+
+**Confirmed knowledge-bound discriminators** (vanilla ≤1/5 → background ≥4/5, independent gold):
+
+| Problem | vanilla | +background |
+|---|---|---|
+| Reflection_spectra_DBR_39.1 | 0/5 | 5/5 |
+| Absorption_coefficient_GaAlAs_21.1 | 0/5 | 5/5 |
+| Multiparticle_optical_tweezer_32.1 | 1/5 | 5/5 |
+| Schrodinger_DFT_SCF_12.1 | 0/5 | 4/5 |
+
+Their backgrounds are **fact-heavy** (exact transfer-matrix elements + φ=π·λ_b/2λ; the reduced-mass
+DOS rule; the dimensionless ODE reduction) — precisely what atomic findings encode. Reasoning-bound
+controls (Lanczos 0/5→0/5, SUPG 0/5→1/5) correctly did **not** respond to knowledge.
+
+### Refined thesis
+
+The earlier "lift only for *private* facts" was an artifact of testing too-easy/contaminated tiers.
+**Knowledge-bound silent residuals exist on public hard-domain science too**: a cheap model
+confidently produces wrong code without the convention and correct code with it. This is the
+cost-democratization regime with real, replicated, independent-gold evidence — and the green light to
+test Caramel itself.
+
+### Next test (the actual Caramel test)
+
+For ≥1 confirmed candidate (start with DBR_39.1 or GaAlAs_21.1): build a Caramel source corpus +
+router-compiled atomic findings, then run `deepseek vanilla` vs `deepseek + Caramel packet` vs
+`deepseek + SciCode background`. If the routed packet matches the background's lift, that is the
+flagship — same model, independent gold, genuine knowledge gap, packet not hand-written.
