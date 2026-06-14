@@ -1,14 +1,31 @@
 # Private MEELS Experiment Results
 
-## Gate Results
+## Original Gate Results
 
 - Vanilla pilot: failed. The model invented a generic MEELS-like dielectric conversion instead of
   the private Caramel convention. Scorer outcome: `SILENT ERROR`, `max_error = 195.87701349820728`.
 - Arm B formula-prose pilot: correct. Scorer outcome: `correct`, `max_error = 0.0`, but the prompt
   gave away the exact private conversion formula.
-- Arm B sanitized prose: pending redo.
+- Arm B sanitized prose pilot: failed. Scorer outcome: `SILENT ERROR`, `max_error = 147.35645426168563`.
 
 ## Decision
 
-Do not treat the formula-prose result as decisive. Redo Arm B with sanitized prose; if it misses,
-run Arm C with the exact atomic packet.
+Do not treat the formula-prose result as decisive. The corrected comparison uses sanitized prose and
+generated Arm C context.
+
+## Corrected Counts
+
+```text
+Arm A vanilla          0/5 correct
+Arm B sanitized prose  0/5 correct
+Arm C generated atomic 5/5 correct
+```
+
+Arm C used `context-request.md` plus the generated `arm-C-context.md`; the exact constants and
+formula entered through validated local findings, not through the clean Caramel request.
+
+## Interpretation
+
+Private MEELS is a second clean positive signal for the MVP experiment. Vanilla and sanitized prose
+guess plausible generic loss conversions, while generated atomic findings pin the private
+prefactor, damping, denominator, sign, clipping, and no-normalization conventions.
