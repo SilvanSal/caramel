@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # constant detrend\n    mean = sum(signal) / N\n    x = [v - mean for v in signal]\n    \n    # DFT via direct summation (real input)\n    X = []\n    for k in range(N // 2 + 1):\n        re = 0.0\n        im = 0.0\n        for n in range(N):\n            angle = 2.0 * math.pi * k * n / N\n            re += x[n] * math.cos(angle)\n            im -= x[n] * math.sin(angle)  # DFT definition: sum x[n] * exp(-j*2*pi*k*n/N)\n        X.append(re + 1j * im)\n    \n    # boxcar window power U = N\n    U = N\n    \n    # density normalization: |X|^2 / (fs * U)\n    psd = []\n    for k in range(N // 2 + 1):\n        val = (X[k].real**2 + X[k].imag**2) / (fs * U)\n        # one-sided folding: multiply by 2 except DC and Nyquist\n        if k == 0:\n            pass\n        elif k == N / 2:  # Nyquist for even N\n            pass\n        else:\n            val *= 2.0\n        psd.append(val)\n    \n    return psd\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469710,
+  "id": "9a1304da-9538-4d39-aa07-9c93f187b2d1",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 331,
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 23,
+    "prompt_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "total_tokens": 1634
+  }
+}

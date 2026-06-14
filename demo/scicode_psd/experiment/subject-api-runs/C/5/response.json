@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # 1. Subtract the sample mean (constant detrend)\n    mean_val = sum(signal) / N\n    detrended = [x - mean_val for x in signal]\n    \n    # 2. Compute DFT\n    dft = []\n    for k in range(N):\n        sum_k = 0j\n        for n in range(N):\n            angle = 2 * math.pi * k * n / N\n            sum_k += detrended[n] * complex(math.cos(angle), -math.sin(angle))\n        dft.append(sum_k)\n    \n    # 3. Two-sided squared magnitude\n    # Boxcar window: w[n] = 1, U = sum(w^2) = N\n    U = N\n    # Power spectral density (two-sided): |X|^2 / (fs * U)\n    psd_two_sided = [(abs(Xk)**2) / (fs * U) for Xk in dft]\n    \n    # 4. One-sided output: bins 0 .. floor(N/2)\n    output_len = N // 2 + 1\n    one_sided = []\n    for k in range(output_len):\n        val = psd_two_sided[k]\n        # Double except DC (k=0) and Nyquist (k=N/2 when N even)\n        if k == 0:\n            pass\n        elif k == N // 2 and N % 2 == 0:\n            pass\n        else:\n            val *= 2.0\n        one_sided.append(val)\n    \n    return one_sided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469714,
+  "id": "0fbcd2e6-75aa-493b-aeef-0fb87fcdaf66",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 378,
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 23,
+    "prompt_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "total_tokens": 1681
+  }
+}

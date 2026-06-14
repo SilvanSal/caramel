@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # Subtract the mean (constant detrend)\n    mean = sum(signal) / N\n    x = [v - mean for v in signal]\n    \n    # Compute the DFT (naive O(N^2) implementation for arbitrary N)\n    X = []\n    for k in range(N):\n        re = 0.0\n        im = 0.0\n        for n in range(N):\n            angle = 2.0 * math.pi * k * n / N\n            re += x[n] * math.cos(angle)\n            im -= x[n] * math.sin(angle)\n        X.append((re, im))\n    \n    # Rectangular window power U = sum(w[n]^2) = N\n    U = N\n    \n    # Build one-sided PSD\n    # Number of bins = N//2 + 1\n    psd = []\n    for k in range(N // 2 + 1):\n        re, im = X[k]\n        power = re * re + im * im\n        density = power / (fs * U)\n        \n        # Double for one-sided conversion, except DC and Nyquist\n        if k == 0 or (N % 2 == 0 and k == N // 2):\n            pass  # no doubling\n        else:\n            density *= 2.0\n        \n        psd.append(density)\n    \n    return psd\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469664,
+  "id": "eca54467-5602-4f15-8bb8-f920c18dac18",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 331,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 9,
+    "prompt_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1364
+  }
+}

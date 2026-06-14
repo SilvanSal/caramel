@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    \"\"\"\n    Compute one-sided power spectral density via the reference periodogram method.\n    \n    Parameters\n    ----------\n    signal : list of float\n        Real-valued time series.\n    fs : float\n        Sampling frequency in Hz.\n    \n    Returns\n    -------\n    list of float\n        One-sided PSD values, length = len(signal)//2 + 1.\n    \"\"\"\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # 1. Detrend: remove constant offset (sample mean)\n    mean = sum(signal) / N\n    x = [s - mean for s in signal]\n    \n    # 2. Rectangular window: w[n] = 1, so window power U = sum(w^2) = N\n    U = float(N)\n    \n    # 3. Compute DFT via direct O(N^2) summation\n    X_real = []\n    X_imag = []\n    for k in range(N):\n        re = 0.0\n        im = 0.0\n        for n in range(N):\n            angle = 2.0 * math.pi * k * n / N\n            re += x[n] * math.cos(angle)\n            im -= x[n] * math.sin(angle)\n        X_real.append(re)\n        X_imag.append(im)\n    \n    # 4. Compute two-sided density: |X[k]|^2 / (fs * U)\n    two_sided = []\n    for k in range(N):\n        mag2 = X_real[k]**2 + X_imag[k]**2\n        two_sided.append(mag2 / (fs * U))\n    \n    # 5. Fold to one-sided, doubling all bins except DC and (when N even) Nyquist\n    half = N // 2 + 1\n    result = []\n    for k in range(half):\n        if k == 0:\n            result.append(two_sided[0])  # DC bin, no doubling\n        elif (N % 2 == 0) and (k == N // 2):\n            result.append(two_sided[k])  # Nyquist bin, no doubling\n        else:\n            result.append(2.0 * two_sided[k])\n    \n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469668,
+  "id": "d51f3696-a4c3-4f93-b64a-9801ddf3f59c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 501,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 209,
+    "prompt_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1734
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    # Detrend: subtract mean\n    mean_val = sum(signal) / N\n    x = [val - mean_val for val in signal]\n    \n    # DFT via standard DFT formula (no FFT, since standard library only)\n    def dft(x):\n        N = len(x)\n        X = [0.0 + 0.0j] * N\n        for k in range(N):\n            sum_re = 0.0\n            sum_im = 0.0\n            for n in range(N):\n                angle = -2 * math.pi * k * n / N\n                sum_re += x[n] * math.cos(angle)\n                sum_im += x[n] * math.sin(angle)\n            X[k] = sum_re + sum_im * 1j\n        return X\n    \n    X = dft(x)\n    \n    # Two-sided PSD with density scaling: |X|^2 / (fs * N) because U = N for boxcar\n    U = N  # boxcar window power\n    two_sided = [0.0] * N\n    for k in range(N):\n        # squared magnitude\n        mag_sq = X[k].real**2 + X[k].imag**2\n        two_sided[k] = mag_sq / (fs * U)\n    \n    # One-sided: length floor(N/2) + 1\n    output_len = N // 2 + 1\n    onesided = [0.0] * output_len\n    \n    # DC bin (k=0) - do not double\n    onesided[0] = two_sided[0]\n    \n    for k in range(1, output_len):\n        if k == N - k:  # Nyquist when N even\n            onesided[k] = two_sided[k]\n        else:\n            onesided[k] = 2.0 * two_sided[k]\n    \n    return onesided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469706,
+  "id": "983db090-88d3-46a7-9351-a94dc17f22cf",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 439,
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 23,
+    "prompt_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "total_tokens": 1742
+  }
+}

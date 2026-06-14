@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    \"\"\"\n    One-sided power spectral density estimate using the standard periodogram convention:\n    rectangular window, constant detrending, density scaling (dividing by fs * U with U = N),\n    and proper one-sided folding (doubling except DC and Nyquist bins).\n    \"\"\"\n    N = len(signal)\n    if N == 0:\n        return []\n    # Detrend: remove mean\n    mean_val = sum(signal) / N\n    x = [val - mean_val for val in signal]\n\n    # Compute DFT using direct O(N^2) algorithm (since we cannot use numpy)\n    # X[k] = sum_{n=0}^{N-1} x[n] * exp(-2j*pi*k*n / N)\n    X = []\n    for k in range(N // 2 + 1):\n        real_part = 0.0\n        imag_part = 0.0\n        for n, xn in enumerate(x):\n            angle = -2.0 * math.pi * k * n / N\n            real_part += xn * math.cos(angle)\n            imag_part += xn * math.sin(angle)\n        X.append(complex(real_part, imag_part))\n\n    # Rectangular window: w[n] = 1, so U = sum(w^2) = N\n    U = float(N)\n\n    # Density normalization: |X|^2 / (fs * U), but for one-sided we will double later\n    psd_two_sided = []\n    for val in X:\n        mag2 = val.real**2 + val.imag**2\n        psd_two_sided.append(mag2 / (fs * U))\n\n    # Convert to one-sided: double all bins except DC (k=0) and Nyquist (k=N/2 when N even)\n    onesided = []\n    for k in range(len(psd_two_sided)):\n        val = psd_two_sided[k]\n        if k == 0:\n            onesided.append(val)\n        elif N % 2 == 0 and k == N // 2:\n            onesided.append(val)\n        else:\n            onesided.append(2.0 * val)\n\n    return onesided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469679,
+  "id": "5bee3856-47ce-4b64-a433-04e07737097d",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 482,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 81,
+    "prompt_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "total_tokens": 1715
+  }
+}

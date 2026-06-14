@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # Detrend: subtract mean\n    mean = sum(signal) / N\n    x = [s - mean for s in signal]\n    \n    # Compute DFT via direct summation (two-sided)\n    X = []\n    for k in range(N):\n        real = 0.0\n        imag = 0.0\n        for n in range(N):\n            angle = 2 * math.pi * k * n / N\n            real += x[n] * math.cos(angle)\n            imag -= x[n] * math.sin(angle)\n        X.append(complex(real, imag))\n    \n    # Rectangular window: w[n] = 1, U = sum(w[n]^2) = N\n    U = N\n    \n    # Two-sided PSD: |X[k]|^2 / (fs * U)\n    psd_two_sided = [ (abs(val)**2) / (fs * U) for val in X ]\n    \n    # Convert to one-sided\n    M = N // 2 + 1\n    psd_one_sided = []\n    for k in range(M):\n        if k == 0 or (N % 2 == 0 and k == N // 2):\n            psd_one_sided.append(psd_two_sided[k])\n        else:\n            psd_one_sided.append(2.0 * psd_two_sided[k])\n    \n    return psd_one_sided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469656,
+  "id": "ea829548-7c30-48ec-b3f2-b9e57ab778ca",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 340,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 9,
+    "prompt_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1373
+  }
+}

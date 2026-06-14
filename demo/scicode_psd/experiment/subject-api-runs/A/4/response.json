@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    # Remove constant offset\n    mean_val = sum(signal) / len(signal)\n    detrended = [x - mean_val for x in signal]\n    \n    N = len(detrended)\n    \n    # Compute DFT using direct summation (rectangular window)\n    X_re = [0.0] * N\n    X_im = [0.0] * N\n    \n    for k in range(N):\n        sum_re = 0.0\n        sum_im = 0.0\n        for n in range(N):\n            angle = 2.0 * math.pi * k * n / N\n            sum_re += detrended[n] * math.cos(angle)\n            sum_im -= detrended[n] * math.sin(angle)\n        X_re[k] = sum_re\n        X_im[k] = sum_im\n    \n    # Window power U for rectangular window: sum of w[n]^2 = N\n    U = float(N)\n    \n    # Compute one-sided PSD\n    output_len = N // 2 + 1\n    psd = [0.0] * output_len\n    \n    for k in range(output_len):\n        mag_sq = X_re[k]**2 + X_im[k]**2\n        density = mag_sq / (fs * U)\n        \n        if k == 0:\n            factor = 1.0\n        elif N % 2 == 0 and k == N // 2:\n            factor = 1.0\n        else:\n            factor = 2.0\n            \n        psd[k] = factor * density\n    \n    return psd\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469660,
+  "id": "23fcffb2-b85e-444f-9a1b-a183080c48c2",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 365,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 9,
+    "prompt_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1398
+  }
+}

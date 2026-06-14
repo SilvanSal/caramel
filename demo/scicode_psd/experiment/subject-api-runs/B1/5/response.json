@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef onesided_psd(signal, fs):\n    \"\"\"\n    One-sided power spectral density estimate using the reference periodogram convention.\n    \n    Parameters:\n        signal: list of real floats (sampled uniformly)\n        fs: sampling frequency in Hz (float)\n    \n    Returns:\n        list of floats of length len(signal) // 2 + 1\n    \"\"\"\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # Step 1: Remove constant offset (detrend by subtracting mean)\n    mean = sum(signal) / N\n    detrended = [x - mean for x in signal]\n    \n    # Step 2: Apply rectangular window (w[n] = 1 for all n) and compute window power U\n    # For boxcar window, U = sum_n w[n]^2 = N\n    U = N\n    \n    # Step 3: Compute DFT of detrended signal\n    # X[k] = sum_{n=0}^{N-1} x[n] * exp(-2*pi*i*k*n/N)\n    X = []\n    for k in range(N):\n        real_part = 0.0\n        imag_part = 0.0\n        for n in range(N):\n            angle = -2.0 * math.pi * k * n / N\n            real_part += detrended[n] * math.cos(angle)\n            imag_part += detrended[n] * math.sin(angle)\n        X.append(complex(real_part, imag_part))\n    \n    # Step 4: Compute two-sided PSD: |X[k]|^2 / (fs * U)\n    two_sided = []\n    for k in range(N):\n        psd_val = (X[k].real**2 + X[k].imag**2) / (fs * U)\n        two_sided.append(psd_val)\n    \n    # Step 5: Compute one-sided PSD\n    # For N even:\n    #   DC bin (k=0): leave as is\n    #   Nyquist bin (k=N/2): leave as is\n    #   All other bins (k=1..N/2-1): multiply by 2\n    # For N odd:\n    #   DC bin (k=0): leave as is\n    #   All other bins (k=1..(N-1)/2): multiply by 2\n    one_sided_length = N // 2 + 1\n    one_sided = []\n    \n    for k in range(one_sided_length):\n        if k == 0:\n            # DC bin\n            one_sided.append(two_sided[k])\n        elif k == N // 2 and N % 2 == 0:\n            # Nyquist bin (only when N is even)\n            one_sided.append(two_sided[k])\n        else:\n            # Double for k = 1 to floor((N-1)/2)\n            one_sided.append(2.0 * two_sided[k])\n    \n    return one_sided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469690,
+  "id": "d056467e-a304-4c5e-8e07-614621f2c406",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 661,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 81,
+    "prompt_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "total_tokens": 1894
+  }
+}

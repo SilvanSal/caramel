@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    \"\"\"\n    One-sided power spectral density estimate using the reference periodogram convention.\n    \n    Args:\n        signal: list of real floats (the time-domain samples)\n        fs: sampling frequency in Hz (float)\n    \n    Returns:\n        list of floats of length len(signal)//2 + 1 representing the one-sided PSD estimate\n    \"\"\"\n    N = len(signal)\n    \n    # Step 1: constant detrend - subtract sample mean\n    mean_val = sum(signal) / N\n    detrended = [x - mean_val for x in signal]\n    \n    # Step 2: compute DFT using the standard formula\n    # X[k] = sum_{n=0}^{N-1} x[n] * exp(-j * 2 * pi * k * n / N)\n    X = []\n    for k in range(N):\n        real_part = 0.0\n        imag_part = 0.0\n        for n in range(N):\n            angle = -2.0 * math.pi * k * n / N\n            real_part += detrended[n] * math.cos(angle)\n            imag_part += detrended[n] * math.sin(angle)\n        X.append(complex(real_part, imag_part))\n    \n    # Step 3: rectangular (boxcar) window, so window power U = sum(w[n]^2) = N\n    U = float(N)\n    \n    # Step 4: density normalization: |X[k]|^2 / (fs * U)\n    psd_two_sided = [0.0] * N\n    for k in range(N):\n        magnitude_sq = X[k].real**2 + X[k].imag**2\n        psd_two_sided[k] = magnitude_sq / (fs * U)\n    \n    # Step 5: convert to one-sided\n    half_len = N // 2 + 1\n    psd_one_sided = [0.0] * half_len\n    \n    # DC bin (k=0)\n    psd_one_sided[0] = psd_two_sided[0]\n    \n    # Middle bins: multiply by 2\n    for k in range(1, half_len - 1):\n        psd_one_sided[k] = 2.0 * psd_two_sided[k]\n    \n    # Nyquist bin (if N is even)\n    if N % 2 == 0:\n        psd_one_sided[half_len - 1] = psd_two_sided[half_len - 1]\n    else:\n        # N is odd, the last bin is not Nyquist, so it gets doubled\n        psd_one_sided[half_len - 1] = 2.0 * psd_two_sided[half_len - 1]\n    \n    return psd_one_sided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469701,
+  "id": "cee7e750-0289-434a-861c-d3bbe233f49a",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 621,
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 23,
+    "prompt_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "total_tokens": 1924
+  }
+}

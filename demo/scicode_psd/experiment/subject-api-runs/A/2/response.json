@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    N = len(signal)\n    if N == 0:\n        return []\n    \n    # detrend by subtracting mean\n    mean = sum(signal) / N\n    x = [s - mean for s in signal]\n    \n    # compute DFT directly for k = 0 .. floor(N/2)\n    out_len = N // 2 + 1\n    psd = []\n    \n    for k in range(out_len):\n        real_part = 0.0\n        imag_part = 0.0\n        for n in range(N):\n            angle = 2 * math.pi * k * n / N\n            real_part += x[n] * math.cos(angle)\n            imag_part -= x[n] * math.sin(angle)\n        mag2 = real_part * real_part + imag_part * imag_part\n        \n        # density normalization: fs * U, where U = N for rectangular window\n        density = mag2 / (fs * N)\n        \n        # one-sided scaling: multiply by 2 except DC and Nyquist\n        if k == 0:\n            pass\n        elif k == N - k:  # Nyquist bin when N is even; N-k == k implies k == N/2\n            pass\n        else:\n            density *= 2.0\n        \n        psd.append(density)\n    \n    return psd\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469653,
+  "id": "37478a2c-65c1-4650-9153-763f4322328c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 302,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 9,
+    "prompt_tokens": 1033,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1335
+  }
+}

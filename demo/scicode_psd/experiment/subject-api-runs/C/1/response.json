@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef onesided_psd(signal, fs):\n    # Step 1: detrend (subtract mean)\n    n = len(signal)\n    mean = sum(signal) / n\n    detrended = [x - mean for x in signal]\n    \n    # Step 2: compute DFT via direct summation (no FFT)\n    # We need X[0..floor(N/2)] only\n    half = n // 2 + 1\n    \n    dft = []\n    for k in range(half):\n        real_part = 0.0\n        imag_part = 0.0\n        for idx, x in enumerate(detrended):\n            angle = 2.0 * math.pi * k * idx / n\n            real_part += x * math.cos(angle)\n            imag_part -= x * math.sin(angle)\n        dft.append((real_part, imag_part))\n    \n    # Step 3: window power = N (rectangular window)\n    U = float(n)\n    \n    # Step 4: density normalization factor = 1 / (fs * U)\n    norm = 1.0 / (fs * U)\n    \n    # Step 5: build one-sided PSD\n    psd = []\n    for k in range(half):\n        re, im = dft[k]\n        power = (re * re + im * im) * norm\n        \n        # double except DC and Nyquist (if N even)\n        if k == 0:\n            pass\n        elif n % 2 == 0 and k == n // 2:\n            pass\n        else:\n            power *= 2.0\n            \n        psd.append(power)\n    \n    return psd\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469696,
+  "id": "72a0e69b-6c4f-4829-bdba-60fd75ec4afd",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 369,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 279,
+    "prompt_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1672
+  }
+}

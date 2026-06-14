@@ -1,0 +1,43 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "A",
+  "bundle_mode": "same-source",
+  "bundle_sha256": "4b3bd217ecab037da1cee4ab4dcf23d02bb52901f1251f056a1a351bf6f6264c",
+  "candidate": "scicode_psd",
+  "context_file": null,
+  "created_at": "2026-06-14T20:40:52.619550+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 536,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "74db7134856b59e0297665f15806f5b130080d99d9fc6411f7f8df66c2485ee5"
+    },
+    {
+      "bytes": 518,
+      "name": "task.md",
+      "sha256": "c6b4564f1b68f4ff8132f0527f672eaa73d2a396fd3ab022fd3a4e3cada223a4"
+    },
+    {
+      "bytes": 3004,
+      "name": "sources/S-spectral-conventions.md",
+      "sha256": "6f1ec4d521759e3f7b77ae04139d3af02d3ad0730c207d4f22451a402eedb09b"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "a92a8df9c1de5bb227420edff56f8cca49528864f5b930bed6ee593f35677d24",
+  "provider": "deepseek",
+  "request_json_sha256": "2cdadc7aacf9a419a0c33cab8678685bb4928b4391af4c0a960ee993abd872f5",
+  "response_id": "37478a2c-65c1-4650-9153-763f4322328c",
+  "run_id": "2",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "task.md",
+    "sources/S-spectral-conventions.md"
+  ],
+  "tools": "off"
+}

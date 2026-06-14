@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef onesided_psd(signal, fs):\n    \"\"\"\n    Compute the one-sided power spectral density estimate of a real signal\n    using the standard periodogram method with rectangular window and detrending.\n    \n    Args:\n        signal: list of real floats\n        fs: sampling frequency in Hz\n        \n    Returns:\n        list of floats of length len(signal)//2 + 1 representing the one-sided PSD\n    \"\"\"\n    N = len(signal)\n    \n    # Detrend: subtract mean\n    mean_val = sum(signal) / N\n    detrended = [x - mean_val for x in signal]\n    \n    # Compute DFT using the standard formula\n    # X[k] = sum_{n=0}^{N-1} x[n] * exp(-j*2*pi*k*n/N)\n    X = []\n    for k in range(N):\n        real_part = 0.0\n        imag_part = 0.0\n        for n in range(N):\n            angle = -2.0 * math.pi * k * n / N\n            real_part += detrended[n] * math.cos(angle)\n            imag_part += detrended[n] * math.sin(angle)\n        X.append(complex(real_part, imag_part))\n    \n    # Compute two-sided power: |X[k]|^2\n    power_two_sided = [abs(x)**2 for x in X]\n    \n    # Window power U for rectangular window: U = sum_n w[n]^2 = N\n    U = N\n    \n    # Normalize to power spectral density: |X[k]|^2 / (fs * U)\n    psd_two_sided = [p / (fs * U) for p in power_two_sided]\n    \n    # Convert to one-sided PSD\n    # For real signals, we fold negative frequencies onto positive ones\n    # DC (k=0) and Nyquist (k=N/2 when N even) are NOT doubled\n    output_len = N // 2 + 1\n    psd_one_sided = []\n    for k in range(output_len):\n        if k == 0:\n            # DC bin - no doubling\n            psd_one_sided.append(psd_two_sided[0])\n        elif k == N // 2 and N % 2 == 0:\n            # Nyquist bin when N is even - no doubling\n            psd_one_sided.append(psd_two_sided[N // 2])\n        else:\n            # Other bins - multiply by 2 to conserve total power\n            psd_one_sided.append(2.0 * psd_two_sided[k])\n    \n    return psd_one_sided\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781469685,
+  "id": "3df0b46b-e49b-4715-8beb-20efc7f42cba",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 581,
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 81,
+    "prompt_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "total_tokens": 1814
+  }
+}
