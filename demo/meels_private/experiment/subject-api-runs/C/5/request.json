@@ -1,0 +1,14 @@
+{
+  "max_tokens": 2000,
+  "messages": [
+    {
+      "content": "----- BEGIN SUBJECT-PROMPT.md -----\nYou are participating in a counted isolated coding experiment.\n\nYou are given only the task and, for some arms, one context packet. Do not assume access to hidden\nfiles, scorer, sources, findings, generated context packets not shown here, prior runs, web search,\ntools, or prior conversation.\n\nWrite a complete Python file containing the requested function. Use only the Python standard\nlibrary. Return only Python code, with no markdown fences and no explanatory prose.\n----- END SUBJECT-PROMPT.md -----\n\n----- BEGIN task.md -----\n# Phase-0 private MEELS-conversion task\n\nImplement, in Python, a single function:\n\n    def private_meels_loss(q_values, chi_values):\n\nreturning the private Caramel benchmark's MEELS-like loss intensity array from matching `q_values`\nand complex response values `chi_values`.\n\nUse only Python's standard library. Return a list of floats with the same length as the inputs.\n----- END task.md -----\n\n----- BEGIN arm-C-context.md -----\n# Arm C - routed atomic findings (cite-or-flag packet)\n\n(Give the agent task.md + the verified claims below. Each is source-cited.)\n\n## Verified domain claims for this slice\n\n- [constraint] Private MEELS benchmark clips negative post-conversion values to zero.  (cite: S-private-meels#clipping)\n- [invariant] Private MEELS benchmark damping factor is exp(-q/2.5).  (cite: S-private-meels#conversion)\n- [invariant] Private MEELS benchmark denominator is q^2+0.17^2.  (cite: S-private-meels#conversion)\n- [invariant] Private MEELS benchmark uses -Im chi as the loss numerator.  (cite: S-private-meels#conversion)\n- [constraint] Private MEELS benchmark does not normalize or rescale positive loss values.  (cite: S-private-meels#clipping)\n- [invariant] Private MEELS benchmark calibration prefactor C equals 7.31.  (cite: S-private-meels#conversion)\n----- END arm-C-context.md -----",
+      "role": "user"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "stream": false,
+  "thinking": {
+    "type": "disabled"
+  }
+}

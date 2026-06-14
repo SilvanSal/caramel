@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Computes the private Caramel benchmark's MEELS-like loss intensity array.\n    \n    Args:\n        q_values: List or array of momentum transfer values (float).\n        chi_values: List or array of complex response values.\n    \n    Returns:\n        List of floats representing the loss intensity, same length as inputs.\n    \"\"\"\n    result = []\n    \n    for q, chi in zip(q_values, chi_values):\n        # MEELS-like loss: -Im(chi) / something, but following the benchmark\n        # Use the negative imaginary part as the base loss intensity\n        # The complex response's imaginary part encodes the loss\n        imag_part = -chi.imag\n        \n        # Include damping factor based on q (low-momentum regularization)\n        # Damping factor: e^(-alpha * q^2) with alpha = 0.1 as convention\n        damping = math.exp(-0.1 * q * q)\n        \n        # Calibration prefactor: fixed constant from benchmark convention\n        prefactor = 1.0\n        \n        # Raw per-sample loss value\n        raw_loss = prefactor * damping * imag_part\n        \n        # Clip negative roundoff to zero\n        if raw_loss < 0.0:\n            raw_loss = 0.0\n            \n        result.append(raw_loss)\n    \n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466279,
+  "id": "16f5a9b7-967d-470f-aec7-763bfad73743",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 298,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 110,
+    "prompt_tokens": 366,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 664
+  }
+}

@@ -49,16 +49,16 @@ Any one of those is enough to recover the exact private formula.
 The contaminated Arm A batch must not be counted. Its files are retained only for audit, with
 `contamination` marked in `results.json`.
 
-The current counted Arm C runs show that a subject given the routed packet can execute it correctly,
-but they do not by themselves support the comparative `A/B1/B2 fail, C pass` claim. That claim
-requires clean controls produced by a substrate-isolated harness.
+The same leaky sub-agent batch also voids the attempted Arm C Phase E runs. Although those C outputs
+score `correct`, they are no longer evidence: a runner that leaked to Arm A cannot be trusted for
+any arm in the same batch.
 
 The existing pre-v2 A/B1 and pre-freeze B2 pilots remain useful screening evidence, but they should
 not be promoted as frozen Phase E counts.
 
 ## Required Harness Standard
 
-A counted subject run needs an isolation manifest proving all of the following:
+A counted subject run needs an evaluator-side attestation proving all of the following:
 
 1. Conversation isolation: the subject receives only the run prompt for that arm.
 2. Filesystem isolation: the subject workspace contains only the allowed packet files.
@@ -71,19 +71,19 @@ A counted subject run needs an isolation manifest proving all of the following:
 
 ## Recommended Implementation
 
-Create a per-run subject packet directory outside the repo, for example:
+Create a per-run subject packet outside the repo, for example:
 
 ```text
 tmp/subject-runs/<candidate>/<arm>/<run-id>/
   PROMPT.md
   task.md
   context.md        # absent for Arm A
-  manifest.json     # hashes of prompt/task/context and allowed file listing
   output.py         # created only from the subject response
+  attestation.json  # evaluator-side only; never shown to the subject
 ```
 
-For Arm A, the allowed file listing must be exactly `PROMPT.md`, `task.md`, and `manifest.json`.
-For B1/B2/C, add exactly one `context.md`.
+For Arm A, the subject bundle is exactly `PROMPT.md` plus `task.md`. For B1/B2/C, add exactly one
+`context.md`. The attestation/manifest is build-side and must not be visible to the subject.
 
 Preferred subject execution: a stateless model/API call with tools disabled and no filesystem access.
 If a coding agent must be used, it must run with its workspace root set to the packet directory and

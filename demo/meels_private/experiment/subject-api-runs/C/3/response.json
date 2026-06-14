@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\n\ndef private_meels_loss(q_values, chi_values):\n    result = []\n    for q, chi in zip(q_values, chi_values):\n        numerator = -chi.imag\n        denominator = q**2 + 0.17**2\n        damping = math.exp(-q / 2.5)\n        loss = 7.31 * damping * numerator / denominator\n        if loss < 0:\n            loss = 0.0\n        result.append(loss)\n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466298,
+  "id": "86942f24-0f4e-4d9f-816e-e3882edffa0c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 72,
+    "prompt_tokens": 456,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "total_tokens": 566
+  }
+}

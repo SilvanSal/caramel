@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Computes private Caramel benchmark's MEELS-like loss intensity.\n    \n    Args:\n        q_values: list of momentum transfer values (float)\n        chi_values: list of complex response values\n    \n    Returns:\n        list of non-negative loss intensity values\n    \"\"\"\n    result = []\n    \n    for q, chi in zip(q_values, chi_values):\n        # MEELS-like loss: -Im[chi] is the loss function\n        # Apply small-q regularization factor: q^2 prevents divergence at q=0\n        if abs(q) < 1e-10:\n            # At exactly q=0, use limiting behavior\n            loss = 0.0\n        else:\n            # Standard MEELS intensity: -Im[chi] with damping factor\n            # The damping factor typically involves q^2 in denominator for small-q cutoff\n            imag_part = -chi.imag\n            \n            # Small momentum regularization: q^2 factor to suppress low-q artifacts\n            # and prevent division by zero\n            loss = imag_part / (q * q + 1e-8)\n        \n        # Clip negative values to zero (from numerical roundoff)\n        if loss < 0.0:\n            loss = 0.0\n            \n        result.append(loss)\n    \n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781465841,
+  "id": "41ed96eb-5a6e-4e53-841e-c477e4baea45",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 292,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 238,
+    "prompt_tokens": 366,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 658
+  }
+}

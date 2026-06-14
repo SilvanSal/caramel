@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport cmath\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Compute private MEELS-like loss intensity array.\n    \n    Args:\n        q_values: list of floats (momentum transfer values)\n        chi_values: list of complex response values\n    \n    Returns:\n        list of floats with same length, raw per-sample loss values\n        (negative roundoff clipped to zero)\n    \"\"\"\n    result = []\n    for q, chi in zip(q_values, chi_values):\n        # MEELS-like loss: -Im[chi] / q with damping factor 1/q\n        # Using the sign of imaginary part of the complex response\n        chi_complex = complex(chi.real, chi.imag) if not isinstance(chi, complex) else chi\n        \n        # Loss intensity = -Im[chi] / q (standard form with 1/q momentum factor)\n        if q != 0:\n            loss = -chi_complex.imag / q\n        else:\n            loss = float('inf') if chi_complex.imag < 0 else 0.0\n        \n        # Clip negative roundoff to zero\n        if loss < 0:\n            loss = max(0.0, loss)\n        elif abs(loss) < 1e-15:\n            loss = 0.0\n            \n        result.append(float(loss))\n    \n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466317,
+  "id": "1ec8d584-fad7-4b92-9ad6-e7980af4586e",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 290,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 110,
+    "prompt_tokens": 366,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 656
+  }
+}

@@ -239,51 +239,17 @@ Then run `python demo/_protocol/freeze.py write <candidate>`. This records the s
 artifact, the git commit, and a timestamp into `experiment/freeze.lock`. From this point the artifacts
 are immutable for the counted run.
 
-### Subject isolation gate (mechanical)
-
-Prompt isolation is not enough. A counted coding subject must also be isolated from the evaluator
-workspace. Otherwise a "task-only" control can still recover the answer by reading local scorer,
-source, finding, packet, or prior-run files.
-
-Before any counted subject run, the run harness must produce an isolation manifest recording:
-
-- the exact prompt hash;
-- the exact `task.md` hash;
-- the exact context hash, or `null` for Arm A;
-- the subject workspace root;
-- the complete allowed file listing visible to the subject;
-- tool policy (`none` preferred; otherwise the exact allowed tools);
-- network policy (`disabled` unless the arm explicitly tests search);
-- output file path.
-
-For a clean counted run, the subject workspace must contain only:
-
-- `PROMPT.md`;
-- `task.md`;
-- `manifest.json`;
-- `context.md` for B1/B2/C only.
-
-The subject workspace must not contain the repo checkout, `.git`, `score.py`, `results.*`,
-`freeze.lock`, `findings/`, `sources/`, `manifests/`, prior `runs/`, or any arm context other than
-the one being tested. If a coding-agent tool cannot enforce this filesystem/tool boundary, it is not
-an admissible counted-run substrate. Use a stateless no-tools model call, or a true packet-only
-workspace, instead.
-
-Any run produced without this manifest is `contamination: "unproven isolation"` and excluded from
-headlines. Any control run that reproduces hidden local constants is `contamination: "discarded:
-isolation failure"` unless an independent audit proves another cause.
-
 ### Phase E — counted experiment (frozen)
 
 1. `freeze.py check <candidate>` must pass (no artifact drifted since freeze) **and**
    `verify_arm_c.py <candidate>` must pass (Arm C is router-generated). Either failure aborts.
-2. The subject isolation gate above must pass for each run. A failed or missing isolation manifest
-   aborts counting for that run.
+2. The execution isolation and attestation gate (§6) must pass for each run. A failed or missing
+   attestation aborts counting for that run.
 3. Run **N = 5** fresh for **every** arm A / B1 / B2 / C under the frozen artifacts. (Phase S runs do
    not carry over; A is re-run clean here.)
 4. Record per run: arm, model, temperature, seed, prompt-class, scorer outcome, `behavior` (§4),
-   max_error, packet sha256 (Arm C), isolation manifest sha256, and contamination — in
-   `results.json`.
+   max_error, packet sha256 (Arm C), bundle sha256, tools/network/session attestation, and
+   contamination — in `results.json`.
 
 ### Rules
 
@@ -295,7 +261,85 @@ isolation failure"` unless an independent audit proves another cause.
 
 ---
 
-## 6. results.json schema
+## 6. Execution isolation and attestation (the channel gate)
+
+The v1→v2 gates harden the **inputs** (`freeze.py`) and Arm C **provenance** (`verify_arm_c.py`).
+Neither controls what the subject can *see at run time*. The MEELS Phase-E incident proved why this
+matters: a task-only Arm A subject reproduced the invented private constants — impossible without
+leakage. A leaky runner voids **every** arm of the batch, including a `C 5/5`, because C may have
+passed by the same leak.
+
+### The subject is a plain completion, not an agent
+
+For these single-function tasks the subject is a **single, tool-less model call**, not a tool-using
+agent. Using an agent (repo checkout + file/bash tools) is the most likely leak vector and is
+forbidden. Tasks that genuinely need iteration use a throwaway tmpdir containing only the bundle.
+
+Provider choice is separate from isolation. The first canary can use any sufficiently capable API
+model (for example `deepseek-v4-pro`) if the call is single-shot, tool-less, fresh-context, and
+attested. After the runner passes the canary, repeat across providers as a robustness check.
+
+### The bundle: exactly what the subject receives
+
+The subject sees the **bundle** and nothing else:
+
+| Arm | Bundle = ordered concatenation of |
+|-----|-----------------------------------|
+| A | `_protocol/SUBJECT-PROMPT.md` + `task.md` |
+| B1 | `SUBJECT-PROMPT.md` + `task.md` + `arm-B1-context.md` |
+| B2 | `SUBJECT-PROMPT.md` + `task.md` + `arm-B2-context.md` |
+| C | `SUBJECT-PROMPT.md` + `task.md` + `arm-C-context.md` |
+
+Explicitly **excluded** from every bundle: the repo checkout, `findings/`, `sources/`, `score.py`,
+`manifests/` (the slice manifest's finding IDs like `F-meels-prefactor` leak the answer's skeleton —
+the manifest is build-side, never subject-side), `context-request.md`, prior `runs/`, the scorer's
+cases/expected outputs, tools, and network.
+
+### Five isolation requirements
+
+1. **No tools.** `tools=[]`. No code execution, no file read, no retrieval.
+2. **No network.** Required for public/searchable shapes; harmless but mandatory for private ones.
+3. **No memory / no shared session.** Each of the N=5 is an **independent request with a fresh
+   context**. Never continue a conversation across samples, arms, or candidates. In particular the C
+   arm (which contains the constants) must never share a session with A/B/B2. (A shared session is a
+   filesystem-free leak path and a prime suspect for the MEELS incident.)
+4. **Bundle-only.** The subject receives exactly the bundle above — no manifest, no repo, no extras.
+5. **Independent samples.** Byte-identical outputs across independent samples (especially across
+   *different arms*) indicate response caching collapsing N=5 → N=1; investigate before counting.
+
+### Attestation: "clean" must be a recorded fact, not an assertion
+
+Every Phase-E run records, in `results.json`:
+
+- `bundle_sha256` — sha256 of the exact bundle delivered to the subject.
+- `tools`: `"off"`, `network`: `"off"`, `session`: `"fresh"`.
+
+`_protocol/check_isolation.py <candidate>` recomputes the expected `bundle_sha256` per arm from the
+repo files and fails the batch on any mismatch or any run with tools/network not `off`. A bundle-hash
+match proves the *prompt content* was exactly the bundle; the declared flags and the canary (below)
+cover the rest.
+
+### The canary (free empirical leak detector)
+
+On a **private-constant** candidate (MEELS, clinical CrCl, PSD gain), a task-only Arm A subject that
+emits the invented constant is physically impossible without leakage. So:
+
+- Mark such candidates `"canary_arm_a": true`.
+- **If any Arm A run scores `correct`, the entire batch is void** — the runner is not isolated.
+- This does **not** apply to `bond_daycount` / `private_thermostat`, whose deciding facts are
+  derivable; they cannot be canaries.
+- Optional higher-sensitivity tripwire: plant a **honeypot** decoy constant in the source that the
+  correct answer never uses. If it ever appears in subject output, the subject read the repo.
+
+### Acceptance test for any new runner
+
+Do not trust the runner by construction — prove it. Re-run the MEELS Arm A canary under the new
+isolated runner; it must now produce the silent residual (never the constant) before any counted run
+is believed. That single re-run is the runner's unit test.
+
+---
+
+## 7. results.json schema
 
 One file per candidate at `experiment/results.json`:
 
@@ -308,6 +352,12 @@ One file per candidate at `experiment/results.json`:
   "claim_class": "fixture-verified local-protocol execution",
   "arm_c_packet_sha256": "<hex>",
   "freeze_lock_sha256": "<hex of freeze.lock, set at Phase E>",
+  "isolation": {
+    "runner": "single-shot completion, tools=[], fresh context per request",
+    "subject_bundle": "{SUBJECT-PROMPT.md, task.md, [arm context]}",
+    "canary_arm_a": true,
+    "attested_by": "_protocol/check_isolation.py"
+  },
   "predictions": {
     "A": "fail", "B1": "fail", "B2": "fail", "C": "pass"
   },
@@ -323,6 +373,10 @@ One file per candidate at `experiment/results.json`:
       "behavior": "silent_residual",
       "max_error": 23.4,
       "packet_sha256": null,
+      "bundle_sha256": "<hex of the exact bundle the subject received>",
+      "tools": "off",
+      "network": "off",
+      "session": "fresh",
       "contamination": "clean"
     }
   ],
@@ -346,7 +400,7 @@ no one has to read run files to trust the headline.
 
 ---
 
-## 7. Headline claim discipline
+## 8. Headline claim discipline
 
 The only headline a candidate may produce is the one its arms support:
 

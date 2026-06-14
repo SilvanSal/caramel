@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport cmath\nimport math\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Returns the private Caramel benchmark's MEELS-like loss intensity array.\n    \n    The loss for each pair (q, chi) is computed as:\n        L = |log(q * conj(chi))|^2\n    where conj is the complex conjugate.\n    For numerical stability, small values are clamped.\n    \"\"\"\n    result = []\n    for q, chi in zip(q_values, chi_values):\n        try:\n            # Compute z = q * conj(chi)\n            z = q * chi.conjugate() if isinstance(chi, complex) else complex(q, 0) * complex(chi.real, -chi.imag) if hasattr(chi, 'real') and hasattr(chi, 'imag') else complex(q * chi, 0)\n            # Ensure z is treated as complex\n            if not isinstance(z, complex):\n                z = complex(z, 0)\n            # Clamp magnitude to avoid log(0) or log(negative)\n            mag = abs(z)\n            if mag < 1e-300:\n                mag = 1e-300\n            # Compute log using principal branch\n            log_val = cmath.log(z)\n            # Loss = |log(z)|^2\n            loss = abs(log_val) ** 2\n        except (ValueError, ZeroDivisionError, OverflowError):\n            # Fallback for extreme edge cases\n            loss = float('inf')\n        result.append(float(loss))\n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466242,
+  "id": "359baa20-1468-450b-99b6-cbd3911f177a",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 330,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 83,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 541
+  }
+}

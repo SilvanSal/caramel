@@ -1,0 +1,14 @@
+{
+  "max_tokens": 2000,
+  "messages": [
+    {
+      "content": "----- BEGIN SUBJECT-PROMPT.md -----\nYou are participating in a counted isolated coding experiment.\n\nYou are given only the task and, for some arms, one context packet. Do not assume access to hidden\nfiles, scorer, sources, findings, generated context packets not shown here, prior runs, web search,\ntools, or prior conversation.\n\nWrite a complete Python file containing the requested function. Use only the Python standard\nlibrary. Return only Python code, with no markdown fences and no explanatory prose.\n----- END SUBJECT-PROMPT.md -----\n\n----- BEGIN task.md -----\n# Phase-0 private MEELS-conversion task\n\nImplement, in Python, a single function:\n\n    def private_meels_loss(q_values, chi_values):\n\nreturning the private Caramel benchmark's MEELS-like loss intensity array from matching `q_values`\nand complex response values `chi_values`.\n\nUse only Python's standard library. Return a list of floats with the same length as the inputs.\n----- END task.md -----\n\n----- BEGIN arm-B1-context.md -----\n# Arm B1 - sanitized prose briefing\n\n(Give the agent task.md + the briefing below.)\n\n## Background briefing\n\nMEELS-like loss conversions commonly turn a complex retarded response into a non-negative loss\nintensity by using the sign of the imaginary response. The exact observable depends on the local\nbenchmark convention: it may include a damping factor, a low-momentum regularizer, and a fixed\ncalibration prefactor.\n\nBe careful not to substitute a generic dielectric-loss formula or normalize the output unless the\ntask explicitly asks for that. For this benchmark, the function should return raw per-sample loss\nvalues with negative roundoff clipped to zero.\n----- END arm-B1-context.md -----",
+      "role": "user"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "stream": false,
+  "thinking": {
+    "type": "disabled"
+  }
+}

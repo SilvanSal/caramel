@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Compute private MEELS-like loss intensity array.\n    \n    Args:\n        q_values: list of float - matching q values\n        chi_values: list of complex - complex response values\n    \n    Returns:\n        list of float - loss intensity values\n    \"\"\"\n    result = []\n    for q, chi in zip(q_values, chi_values):\n        # MEELS-like loss: -Im(chi) / (q * |chi|^2 + epsilon)\n        # with regularization to avoid division by zero\n        chi_mag_sq = abs(chi) ** 2\n        epsilon = 1e-10\n        denominator = q * chi_mag_sq + epsilon\n        loss = -chi.imag / denominator\n        result.append(loss)\n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466242,
+  "id": "0d0f855d-b689-4f49-86cd-95e06ef26695",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 185,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 83,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 396
+  }
+}

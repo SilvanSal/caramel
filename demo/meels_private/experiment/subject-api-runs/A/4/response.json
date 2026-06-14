@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport math\nimport cmath\n\ndef private_meels_loss(q_values, chi_values):\n    n = len(q_values)\n    result = []\n    for i in range(n):\n        q = q_values[i]\n        chi = chi_values[i]\n        if abs(q) < 1e-12:\n            result.append(0.0)\n            continue\n        chi_abs = abs(chi)\n        phase = cmath.phase(chi)\n        if chi_abs < 1e-12:\n            result.append(0.0)\n            continue\n        log_chi = math.log(chi_abs)\n        log_q = math.log(abs(q))\n        meels = -log_chi / log_q + math.sin(phase * log_q) * math.exp(-log_chi)\n        if math.isfinite(meels):\n            result.append(meels)\n        else:\n            result.append(0.0)\n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466242,
+  "id": "5ce4e0a6-5cca-4a25-941f-0c149db79adc",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 201,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 83,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 412
+  }
+}

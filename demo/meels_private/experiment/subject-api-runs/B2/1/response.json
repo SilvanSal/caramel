@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\ndef private_meels_loss(q_values, chi_values):\n    if len(q_values) != len(chi_values):\n        raise ValueError(\"Input sequences must have the same length\")\n    result = []\n    for q, chi in zip(q_values, chi_values):\n        imag_part = chi.imag if isinstance(chi, complex) else 0.0\n        intensity = -imag_part\n        if q == 0:\n            intensity = 0.0\n        else:\n            intensity = intensity / (q * q)\n        result.append(float(intensity))\n    return result\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781465841,
+  "id": "ede8f50c-aeb4-4bf3-a911-de1c9b8a52db",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 768,
+    "prompt_tokens": 896,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 1019
+  }
+}

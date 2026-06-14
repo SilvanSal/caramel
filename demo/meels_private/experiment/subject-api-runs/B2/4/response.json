@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\ndef private_meels_loss(q_values, chi_values):\n    loss_intensity = []\n    for q, chi in zip(q_values, chi_values):\n        if q == 0:\n            intensity = 0.0\n        else:\n            intensity = float(-chi.imag) / (q * q)\n        loss_intensity.append(intensity)\n    return loss_intensity\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466316,
+  "id": "aedda59e-9961-4e37-8148-8402bafec3e5",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 82,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 128,
+    "prompt_tokens": 896,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 978
+  }
+}

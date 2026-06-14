@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport cmath\nimport math\n\ndef private_meels_loss(q_values, chi_values):\n    \"\"\"\n    Computes the private Caramel benchmark's MEELS-like loss intensity array.\n    \n    Parameters:\n    q_values (list or array-like): Momentum transfer values.\n    chi_values (list or array-like): Complex response values.\n    \n    Returns:\n    list: Loss intensity values, same length as inputs.\n    \"\"\"\n    if len(q_values) != len(chi_values):\n        raise ValueError(\"q_values and chi_values must have the same length\")\n    \n    n = len(q_values)\n    loss = [0.0] * n\n    \n    for i in range(n):\n        q = q_values[i]\n        chi = chi_values[i]\n        \n        # Extract imaginary part\n        im_chi = chi.imag\n        \n        # Determine sign of imaginary part\n        if im_chi < 0:\n            im_sign = -1.0\n        elif im_chi > 0:\n            im_sign = 1.0\n        else:\n            im_sign = 0.0\n        \n        # Damping factor: commonly exp(-q) or similar\n        damping = math.exp(-abs(q)) if q != 0 else 1.0\n        \n        # Low-momentum regularizer: 1/(1+q^2) or similar\n        if abs(q) < 1e-10:\n            regularizer = 1.0\n        else:\n            regularizer = 1.0 / (1.0 + q * q)\n        \n        # Fixed calibration prefactor (benchmark-specific)\n        prefactor = 2.0\n        \n        # Raw loss intensity\n        raw_loss = prefactor * damping * regularizer * im_sign * abs(im_chi)\n        \n        # Clamp negative roundoff to zero\n        if raw_loss < 0:\n            raw_loss = 0.0\n        \n        loss[i] = raw_loss\n    \n    return loss\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1781466298,
+  "id": "80306025-986e-4be8-ba90-cea7ce274a60",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 412,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 110,
+    "prompt_tokens": 366,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 778
+  }
+}
