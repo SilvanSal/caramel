@@ -39,17 +39,25 @@ def _load_finding(path: Path) -> Finding:
         raise typer.Exit(code=1) from exc
 
 
+_SOURCES_DIR_OPTION = typer.Option(
+    DEFAULT_SOURCES_DIR,
+    "--sources-dir",
+    help="Directory of S-*.md source files for the excerpt-hash floor.",
+)
+
+
 @app.command(name="validate")
 def validate_cmd(
     path: Path = typer.Argument(..., help="Path to a finding .md file"),
+    sources_dir: Path = _SOURCES_DIR_OPTION,
 ) -> None:
     """Validate a finding file (Tier-1 validators + verified-eligibility gate)."""
     finding = _load_finding(path)
     graph = build_graph(finding)
     node_count = graph.number_of_nodes()
 
-    result = validate(graph, DEFAULT_SOURCES_DIR)
-    gate_result = verify_eligibility(finding, DEFAULT_SOURCES_DIR)
+    result = validate(graph, sources_dir)
+    gate_result = verify_eligibility(finding, sources_dir)
 
     # `validate` reports Tier-1 *validity*; the verdict and exit code key off that alone. Gate
     # eligibility is reported for information — a valid draft is legitimately not yet eligible —
@@ -78,10 +86,11 @@ def validate_cmd(
 @gate_app.command(name="verify")
 def gate_verify_cmd(
     path: Path = typer.Argument(..., help="Path to a finding .md file"),
+    sources_dir: Path = _SOURCES_DIR_OPTION,
 ) -> None:
     """Run the verified-eligibility checklist and list any failing items (computed, not prompted)."""
     finding = _load_finding(path)
-    gate_result = verify_eligibility(finding, DEFAULT_SOURCES_DIR)
+    gate_result = verify_eligibility(finding, sources_dir)
     verdict = "eligible" if gate_result.eligible else "ineligible"
     typer.echo(f"[caramel] gate verify {path.name} | id={finding.id} | {verdict}")
     if not gate_result.eligible:
