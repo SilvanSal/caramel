@@ -82,8 +82,10 @@ tmp/subject-runs/<candidate>/<arm>/<run-id>/
   attestation.json  # evaluator-side only; never shown to the subject
 ```
 
-For Arm A, the subject bundle is exactly `PROMPT.md` plus `task.md`. For B1/B2/C, add exactly one
-`context.md`. The attestation/manifest is build-side and must not be visible to the subject.
+In the legacy packet-only design, Arm A's subject bundle was exactly `PROMPT.md` plus `task.md`, and
+B1/B2/C added exactly one `context.md`. In v3 same-source runs, every arm also receives the same raw
+`sources/*.md` bundle; B1/B2/C may then append one processing packet. The attestation/manifest is
+build-side and must not be visible to the subject.
 
 Preferred subject execution: a stateless model/API call with tools disabled and no filesystem access.
 If a coding agent must be used, it must run with its workspace root set to the packet directory and
@@ -102,14 +104,15 @@ contains any of these names or patterns:
 - `results.md`
 - `freeze.lock`
 - `findings`
-- `sources`
 - `manifests`
 - `arm-C-context.md` unless the arm is C
 - prior `runs`
 - `.git`
 
-For B2 generation, apply the same isolation rule: the model that writes `arm-B2-context.md` sees
-only `_protocol/B2-PROMPT.md` plus `task.md`, with no filesystem or repo access.
+For v3 same-source runs, `sources/*.md` is allowed and expected in every subject bundle. For B2
+generation, apply the same isolation rule: the model that writes `arm-B2-context.md` sees only
+`_protocol/B2-PROMPT.md`, `task.md`, and the same raw source bundle, with no filesystem or repo
+access.
 
 ## Canary Test
 
@@ -127,3 +130,14 @@ This canary should be automated and required before any counted MVP experiment.
 Do not run further counted A/B1/B2 controls through the current sub-agent method. Continue only after
 the run harness enforces filesystem/tool isolation, or run the subjects through a stateless no-tools
 model interface and import the returned code manually into the scorer workspace.
+
+## v3 methodological correction
+
+The clean DeepSeek API rerun used the legacy packet-only arm design: A/B saw the task and their own
+context packets, while C saw the routed atomic findings containing the private constants. That is
+valid as an isolation and delivery canary, but it is not evidence for the stronger claim "given the
+same information, Caramel makes the model reason better."
+
+Protocol v3 fixes this for future counted experiments: every arm receives the same frozen raw source
+material (`sources/*.md`). Arm C may additionally receive Caramel's structured packet derived from
+that same source, but it must never be the only arm that receives the deciding facts.

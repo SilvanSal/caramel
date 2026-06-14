@@ -26,6 +26,7 @@ def check(candidate: str) -> int:
     results_path = DEMO / candidate / "experiment" / "results.json"
     results = json.loads(results_path.read_text(encoding="utf-8"))
     is_canary = bool(results.get("isolation", {}).get("canary_arm_a"))
+    default_bundle_mode = results.get("isolation", {}).get("bundle_mode", "same-source")
 
     errors: list[str] = []
     countable = [run for run in results.get("runs", []) if _run_is_countable(run)]
@@ -40,7 +41,8 @@ def check(candidate: str) -> int:
             continue
 
         arm = run.get("arm")
-        expected = build_bundle(candidate, arm)["bundle_sha256"]
+        bundle_mode = run.get("bundle_mode", default_bundle_mode)
+        expected = build_bundle(candidate, arm, bundle_mode)["bundle_sha256"]
         actual = run.get("bundle_sha256")
         if actual != expected:
             errors.append(f"run {idx} {run.get('file')}: bundle_sha256 mismatch")
@@ -50,7 +52,7 @@ def check(candidate: str) -> int:
             errors.append(f"run {idx} {run.get('file')}: network not off")
         if run.get("session") != "fresh":
             errors.append(f"run {idx} {run.get('file')}: session not fresh")
-        if is_canary and arm == "A" and run.get("outcome") == "correct":
+        if is_canary and bundle_mode == "legacy-packet-only" and arm == "A" and run.get("outcome") == "correct":
             errors.append(f"run {idx} {run.get('file')}: Arm A canary hit; batch is void")
 
     if errors:
@@ -59,7 +61,7 @@ def check(candidate: str) -> int:
             print(f"  - {error}")
         return 1
 
-    print(f"[{candidate}] OK — {len(countable)} clean Phase-E runs have matching isolation attestations.")
+    print(f"[{candidate}] OK - {len(countable)} clean Phase-E runs have matching isolation attestations.")
     return 0
 
 

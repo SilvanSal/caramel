@@ -5,8 +5,8 @@ no artifact can be tuned to the result. `write` records a sha256 of each frozen 
 `experiment/freeze.lock`; `check` re-hashes and fails if anything drifted.
 
 Frozen set, per candidate:
-  experiment/{task.md, arm-A-context.md, arm-B1-context.md, arm-B2-context.md,
-              arm-C-context.md, context-request.md, score.py, results.md}
+  experiment/{task.md, arm-B1-context.md, arm-B2-context.md, arm-C-context.md,
+              context-request.md, score.py, results.md}
   findings/*.md, sources/*.md, manifests/*.md
 
 Usage (run via `uv run` so git is reachable):

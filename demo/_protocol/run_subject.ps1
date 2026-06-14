@@ -9,7 +9,9 @@ param(
     [string]$Candidate = "meels_private",
     [ValidateSet("deepseek", "openai")]
     [string]$Provider = "deepseek",
-    [string]$Model = "deepseek-v4-pro"
+    [string]$Model = "deepseek-v4-pro",
+    [ValidateSet("same-source", "legacy-packet-only")]
+    [string]$BundleMode = "same-source"
 )
 
 $ErrorActionPreference = "Stop"
@@ -22,4 +24,4 @@ if (-not (Test-Path $Python)) {
     throw "Could not find venv Python at $Python. Run this from the caramel project checkout with .venv installed."
 }
 
-& $Python $Runner $Candidate $Arm $RunId --provider $Provider --model $Model
+& $Python $Runner $Candidate $Arm $RunId --provider $Provider --model $Model --bundle-mode $BundleMode

@@ -1,34 +1,35 @@
-# MVP Experiment Candidates (v2)
+# MVP Experiment Candidates (v3)
 
 Status: active queue
-Created: 2026-06-14 (rewritten for the v2 four-arm protocol)
+Created: 2026-06-14 (rewritten for the v3 equal-source four-arm protocol)
 
-Protocol: `demo/EXPERIMENT-PROTOCOL.md` (four arms A / B1 / B2 / C; admission criteria 1-7).
+Protocol: `demo/EXPERIMENT-PROTOCOL.md` (four arms A / B1 / B2 / C; admission criteria 1-8).
 Boundary law: `demo/ARM-C-PROMPT-BOUNDARY.md`.
 Synthesis: `demo/MVP-EXPERIMENT-REPORT.md`.
 
-The v1 queue conflated "obscure physics" with "good discriminator." Under v2, a candidate is only
+The v1/v2 queue conflated "obscure physics" with "good discriminator." Under v3, a candidate is only
 worth budget if it is **non-searchable, has a unique answer, fails silently, has a deterministic gold
-scorer, and turns on an exact local fact** — ideally one even detailed model-authored prose (B2)
-cannot supply. The strongest candidates are *invented local conventions wrapped around a real domain
-shape*, because they guarantee criteria 1, 2, 6, and 7 by construction.
+scorer, turns on an exact local fact, and requires nontrivial use of the shared source** — ideally
+one even detailed model-authored prose (B2) may miss or misassemble. The strongest candidates are
+invented local conventions wrapped in realistic, messy source material: hidden from model priors, but
+not hidden from the controls.
 
 ## Admission scorecard
 
 `Y` = satisfied, `~` = partial/needs care, `N` = fails. Criteria from the protocol:
-1 non-searchable · 2 unique-answer · 3 silent · 4 deterministic-gold · 5 convention-sensitive ·
-6 not-famous · 7 B2-resistant.
+1 non-searchable . 2 unique-answer . 3 silent . 4 deterministic-gold . 5 convention-sensitive .
+6 not-famous . 7 source-nontrivial . 8 B2-resistant.
 
-| # | Candidate | Domain | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Verdict |
-|---|-----------|--------|---|---|---|---|---|---|---|---------|
-| 1 | **Private MEELS conversion** | scientific computing / physics | Y | Y | Y | Y | Y | Y | Y | **flagship (built)** |
-| 2 | **Clinical CrCl local protocol** | clinical scoring | Y | Y | Y | Y | Y | Y | Y | **flagship (built this pass)** |
-| 3 | **Private PSD normalization** | signal processing | Y | Y | Y | Y | Y | Y | Y | **built (this pass)** |
-| 4 | **Bond accrual day-count variant** | financial regulation | Y | Y | Y | Y | Y | ~ | ~ | **built (this pass)** — moderate discriminator |
-| 5 | Private split-step thermostat | scientific computing | Y | Y | Y | Y | Y | Y | N | **built (this pass)** — NEGATIVE CONTROL |
-| 6 | Haldane Hamiltonian convention | physics | N | N | Y | Y | Y | ~ | ~ | demote: searchable + gauge-equivalent; keep only with eigenvalue scorer |
-| 7 | popPK / tobramycin plausibility bound | clinical pharmacology | ~ | Y | Y | ~ | Y | ~ | Y | blocked on source re-verification |
-| 8 | Surface Green's-function branch | physics | Y | ~ | Y | Y | Y | Y | ~ | v1: solved by vanilla; make less derivable |
+| # | Candidate | Domain | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Verdict |
+|---|-----------|--------|---|---|---|---|---|---|---|---|---------|
+| 1 | **Private MEELS conversion** | scientific computing / physics | Y | Y | Y | Y | Y | Y | N | N | **legacy canary only; not a v3 discriminator without source redesign** |
+| 2 | **Clinical CrCl local protocol** | clinical scoring | Y | Y | Y | Y | Y | Y | ~ | ~ | built; re-evaluate under v3 source difficulty |
+| 3 | **Private PSD normalization** | signal processing | Y | Y | Y | Y | Y | Y | ~ | ~ | built; re-evaluate under v3 source difficulty |
+| 4 | **Bond accrual day-count variant** | financial regulation | Y | Y | Y | Y | Y | ~ | ~ | ~ | built; moderate discriminator if source remains nontrivial |
+| 5 | Private split-step thermostat | scientific computing | Y | Y | Y | Y | Y | Y | ~ | N | built; NEGATIVE CONTROL |
+| 6 | Haldane Hamiltonian convention | physics | N | N | Y | Y | Y | ~ | ~ | ~ | demote: searchable + gauge-equivalent; keep only with eigenvalue scorer |
+| 7 | popPK / tobramycin plausibility bound | clinical pharmacology | ~ | Y | Y | ~ | Y | ~ | Y | Y | blocked on source re-verification |
+| 8 | Surface Green's-function branch | physics | Y | ~ | Y | Y | Y | Y | ~ | ~ | v1: solved by vanilla; make less derivable |
 
 ---
 

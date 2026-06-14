@@ -1,3 +1,10 @@
 # Private MEELS Experiment Runs
 
-Save fresh-agent outputs here as `arm-A-<n>.py`, `arm-B-<n>.py`, and `arm-C-<n>.py`.
+Save counted isolated API outputs here as:
+
+- `phase-E-api-<provider>-arm-A-<n>.py`
+- `phase-E-api-<provider>-arm-B1-<n>.py`
+- `phase-E-api-<provider>-arm-B2-<n>.py`
+- `phase-E-api-<provider>-arm-C-<n>.py`
+
+Legacy `arm-*` and `contaminated-*` files are retained as audit artifacts only.

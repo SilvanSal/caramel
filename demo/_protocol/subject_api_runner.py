@@ -4,6 +4,10 @@ This is intentionally not an agent runner. It builds the exact subject bundle fo
 single-shot model API with no tools, and writes an evaluator-side attestation. Scoring happens
 separately after the returned code is saved.
 
+The default bundle mode is the v3 same-source protocol: every arm receives the same frozen raw
+source material, and arms differ only in the processing aid appended after that source. The legacy
+packet-only mode is retained only so old audit batches can still be re-verified by hash.
+
 Required environment, depending on provider:
   OPENAI_API_KEY
   DEEPSEEK_API_KEY
@@ -29,9 +33,11 @@ from typing import Any
 DEMO = Path(__file__).resolve().parents[1]
 ROOT = DEMO.parent
 SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT.md")
+LEGACY_SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT-LEGACY.md")
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
 DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
 ALLOWED_ARMS = {"A", "B1", "B2", "C"}
+ALLOWED_BUNDLE_MODES = {"same-source", "legacy-packet-only"}
 DEFAULT_MODELS = {
     "openai": "gpt-5.5",
     "deepseek": "deepseek-v4-pro",
@@ -72,7 +78,7 @@ def extract_b2_model_output(path: Path) -> str:
     return match.group(1).strip()
 
 
-def context_for(exp_dir: Path, arm: str) -> tuple[str | None, str | None]:
+def context_for(exp_dir: Path, arm: str, bundle_mode: str) -> tuple[str | None, str | None]:
     if arm == "A":
         return None, None
     if arm == "B1":
@@ -80,6 +86,12 @@ def context_for(exp_dir: Path, arm: str) -> tuple[str | None, str | None]:
         return name, read_text(exp_dir / name)
     if arm == "B2":
         name = "arm-B2-context.md"
+        text = read_text(exp_dir / name)
+        if bundle_mode == "same-source" and "MODEL-GENERATED, no corpus" in text[:500]:
+            raise ValueError(
+                f"{name} was generated under the legacy no-source rule; regenerate it from task.md "
+                "plus sources/*.md before a same-source B2 run"
+            )
         return name, extract_b2_model_output(exp_dir / name)
     if arm == "C":
         name = "arm-C-context.md"
@@ -87,9 +99,18 @@ def context_for(exp_dir: Path, arm: str) -> tuple[str | None, str | None]:
     raise ValueError(f"unsupported arm: {arm}")
 
 
-def build_bundle(candidate: str, arm: str) -> dict[str, Any]:
+def source_parts(candidate_dir: Path) -> list[tuple[str, str]]:
+    return [
+        (f"sources/{path.name}", read_text(path))
+        for path in sorted((candidate_dir / "sources").glob("*.md"))
+    ]
+
+
+def build_bundle(candidate: str, arm: str, bundle_mode: str = "same-source") -> dict[str, Any]:
     if arm not in ALLOWED_ARMS:
         raise ValueError(f"arm must be one of {sorted(ALLOWED_ARMS)}")
+    if bundle_mode not in ALLOWED_BUNDLE_MODES:
+        raise ValueError(f"bundle_mode must be one of {sorted(ALLOWED_BUNDLE_MODES)}")
 
     candidate_dir = DEMO / candidate
     exp_dir = candidate_dir / "experiment"
@@ -97,12 +118,18 @@ def build_bundle(candidate: str, arm: str) -> dict[str, Any]:
         raise FileNotFoundError(f"no experiment dir: {exp_dir}")
 
     task_path = exp_dir / "task.md"
-    context_name, context_text = context_for(exp_dir, arm)
+    context_name, context_text = context_for(exp_dir, arm, bundle_mode)
 
+    subject_prompt_path = LEGACY_SUBJECT_PROMPT if bundle_mode == "legacy-packet-only" else SUBJECT_PROMPT
     parts = [
-        ("SUBJECT-PROMPT.md", read_text(SUBJECT_PROMPT)),
+        ("SUBJECT-PROMPT.md", read_text(subject_prompt_path)),
         ("task.md", read_text(task_path)),
     ]
+    if bundle_mode == "same-source":
+        sources = source_parts(candidate_dir)
+        if not sources:
+            raise FileNotFoundError(f"same-source mode requires at least one source file: {candidate_dir / 'sources'}")
+        parts.extend(sources)
     if context_name and context_text is not None:
         parts.append((context_name, context_text))
 
@@ -120,6 +147,7 @@ def build_bundle(candidate: str, arm: str) -> dict[str, Any]:
         "candidate": candidate,
         "arm": arm,
         "bundle": bundle,
+        "bundle_mode": bundle_mode,
         "bundle_sha256": sha256_text(bundle),
         "files": files,
         "context_file": context_name,
@@ -188,6 +216,12 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--max-output-tokens", type=int, default=2000)
+    parser.add_argument(
+        "--bundle-mode",
+        choices=sorted(ALLOWED_BUNDLE_MODES),
+        default=os.environ.get("SUBJECT_BUNDLE_MODE", "same-source"),
+        help="same-source is the current protocol; legacy-packet-only is audit-only",
+    )
     parser.add_argument("--dry-run", action="store_true", help="write bundle/request/attestation without calling API")
     args = parser.parse_args(argv[1:])
 
@@ -198,7 +232,7 @@ def main(argv: list[str]) -> int:
         print(f"{api_key_env} is required unless --dry-run is set", file=sys.stderr)
         return 2
 
-    bundle = build_bundle(args.candidate, args.arm)
+    bundle = build_bundle(args.candidate, args.arm, args.bundle_mode)
     out_dir = args.out_dir or (DEMO / args.candidate / "experiment" / "subject-api-runs" / args.arm / str(args.run_id))
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -233,6 +267,7 @@ def main(argv: list[str]) -> int:
         "model": model,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "runner": payload_kind,
+        "bundle_mode": bundle["bundle_mode"],
         "api_url": api_url,
         "bundle_sha256": bundle["bundle_sha256"],
         "files": bundle["files"],
@@ -241,7 +276,7 @@ def main(argv: list[str]) -> int:
         "network": "off",
         "session": "fresh",
         "store": store,
-        "subject_visible_files": [],
+        "subject_visible_files": [file_info["name"] for file_info in bundle["files"]],
         "request_json_sha256": sha256_text(json.dumps(payload, sort_keys=True, separators=(",", ":"))),
         "dry_run": args.dry_run,
     }
