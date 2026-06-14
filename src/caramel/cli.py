@@ -15,6 +15,7 @@ import typer
 from caramel.gate import verify_eligibility
 from caramel.graph import build_graph
 from caramel.model import Finding
+from caramel.citegate import check_cite_or_flag, load_symbol_manifest, write_verdict_file
 from caramel.propagate import (
     check_synthesis_floor,
     compute_dirty,
@@ -105,6 +106,37 @@ def gate_verify_cmd(
     if not gate_result.eligible:
         for item in gate_result.failing_items:
             typer.echo(f"  - {item}", err=True)
+        sys.exit(1)
+
+
+@gate_app.command(name="cite-or-flag")
+def gate_cite_or_flag_cmd(
+    manifest: Path = typer.Option(..., "--manifest", help="Manifest of declared domain-critical symbols."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
+    out: Path = typer.Option(None, "--out", help="Write the machine-readable verdict file here."),
+) -> None:
+    """Block code whose domain-critical symbols neither cite a verified finding nor flag an assumption."""
+    symbols = load_symbol_manifest(manifest)
+    corpus = load_corpus(findings_dir)
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    dirty = compute_dirty(corpus, sources, sources_dir)
+    result = check_cite_or_flag(symbols, corpus, dirty)
+    verdict = "pass" if result.passed else "FAIL"
+    typer.echo(f"[caramel] cite-or-flag {manifest.name} | {verdict}")
+    for note in result.review_notes:
+        typer.echo(f"  ! {note}", err=True)
+    for label in result.uncited:
+        typer.echo(f"  - uncited: {label}", err=True)
+    for label in result.blocked:
+        typer.echo(f"  - blocked (dirty/unverified finding): {label}", err=True)
+    if out is not None:
+        write_verdict_file(result, out)
+    if not result.passed:
         sys.exit(1)
 
 

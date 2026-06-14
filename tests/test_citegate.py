@@ -92,3 +92,32 @@ class TestCiteOrFlag:
         keys = [s["symbol"] for s in data["symbols"]]
         assert keys == sorted(keys)
         assert isinstance(r, CiteFlagResult)
+
+
+class TestCiteOrFlagCLI:
+    def test_cli_blocks_uncited_and_writes_verdict(self, tmp_path) -> None:
+        from pathlib import Path
+
+        from typer.testing import CliRunner
+
+        from caramel.cli import app
+
+        fixtures = Path(__file__).parent / "fixtures"
+        manifest = tmp_path / "symbols.md"
+        manifest.write_text(
+            "---\nsymbols:\n  - path: src/phys.py\n    symbol: compute_critical_temp\n---\n",
+            encoding="utf-8",
+        )
+        out = tmp_path / "verdict.json"
+        result = CliRunner().invoke(
+            app,
+            [
+                "gate", "cite-or-flag",
+                "--manifest", str(manifest),
+                "--findings-dir", str(fixtures / "corpus"),
+                "--out", str(out),
+            ],
+        )
+        assert result.exit_code == 1  # uncited symbol -> gate blocks
+        assert "compute_critical_temp" in result.output
+        assert out.is_file()
