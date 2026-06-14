@@ -7,9 +7,10 @@ _Feature ID: `knowledge-core` · Created: 2026-06-13_
 
 ## Selected phase
 
-- **Active phase ID:** **P1** — Schema + Tier-1 Deterministic Validator + `verified` Checklist Gate
-- **Selected by:** operator (full 4-phase plan approved)
-- **Date selected:** 2026-06-13
+- **Active phase ID:** **P2** — JTMS Propagation + Per-Slice Dependency-Closure Router
+- **Selected by:** operator (full 4-phase plan approved; advance to P2 per operator instruction)
+- **Date selected:** 2026-06-14 (P1 selected 2026-06-13)
+- **P1 status:** ✅ complete — 75/75 tests green, all P1 eval criteria satisfied (`slices/01-07/handoff.md`).
 
 ## Phases
 
