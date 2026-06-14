@@ -34,3 +34,29 @@ class TestGateVerifyCommand:
         assert result.exit_code == 0
         assert "verdict=PASS" in result.output
         assert "gate=ineligible" in result.output  # reported, but does not fail validate
+
+
+class TestExitCodeAndSourcesDir:
+    """E-01.1 exit-code contract + the --sources-dir option (S07)."""
+
+    def test_validate_exit_code_matches_rule_outcome(self) -> None:
+        # a Tier-1 failure (non-vacuity) -> exit 1 with the machine-readable error code
+        bad = runner.invoke(app, ["validate", str(FIXTURES / "F-tobramycin-v2.md")])
+        assert bad.exit_code == 1
+        assert "invariant_non_vacuity_missing" in bad.output
+        # a clean valid finding -> exit 0
+        ok = runner.invoke(app, ["validate", str(FIXTURES / "F-valid-v02.md")])
+        assert ok.exit_code == 0
+
+    def test_sources_dir_option_makes_g01_validate_and_gate_clean(self) -> None:
+        src = str(FIXTURES / "sources")
+        v = runner.invoke(
+            app, ["validate", "--sources-dir", src, str(FIXTURES / "F-ising-tc.md")]
+        )
+        assert v.exit_code == 0
+        assert "verdict=PASS" in v.output and "gate=eligible" in v.output
+        g = runner.invoke(
+            app, ["gate", "verify", "--sources-dir", src, str(FIXTURES / "F-ising-tc.md")]
+        )
+        assert g.exit_code == 0
+        assert "eligible" in g.output
