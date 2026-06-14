@@ -15,7 +15,10 @@ import typer
 from caramel.gate import verify_eligibility
 from caramel.graph import build_graph
 from caramel.model import Finding
+from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
 from caramel.validate import DEFAULT_SOURCES_DIR, validate
+
+DEFAULT_FINDINGS_DIR = Path("knowledge/findings")
 
 app = typer.Typer(
     name="caramel",
@@ -97,6 +100,23 @@ def gate_verify_cmd(
         for item in gate_result.failing_items:
             typer.echo(f"  - {item}", err=True)
         sys.exit(1)
+
+
+@app.command(name="route")
+def route_cmd(
+    slice_manifest: Path = typer.Option(..., "--slice", help="Path to a slice manifest (seeds)."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+) -> None:
+    """Route a slice: return the verified-claim closure split into generative/invariant + flagged."""
+    seeds = load_manifest(slice_manifest)
+    corpus = load_corpus(findings_dir)
+    result = route(build_corpus_graph(corpus), seeds)
+    typer.echo(f"[caramel] route {slice_manifest.name} | seeds={seeds}")
+    typer.echo(f"  generative: {result.generative}")
+    typer.echo(f"  invariant:  {result.invariant}")
+    typer.echo(f"  flagged:    {result.flagged}")
 
 
 @app.command(name="version")
