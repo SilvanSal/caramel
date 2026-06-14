@@ -5,9 +5,12 @@ latest handoff. Source of truth lives in the slice artifacts._
 
 ## Where we are right now
 
-**6 of 7 pieces finished.** Just shipped S06 — `caramel gate verify` now runs the full
-`verified`-eligibility checklist, computed mechanically (no AI in the loop). All the logic is built.
-Next up: S07 (the last piece — wiring, golden-case tests, and the speed budget).
+**7 of 7 pieces finished — Phase P1 is complete.** 🎉 The deterministic validator and the
+`verified`-eligibility gate are real, offline, and reproducible; `caramel validate` and
+`caramel gate verify` work end-to-end, with the five worked golden cases and a 1000-finding speed
+budget locked as tests. Next step is mine (the orchestrator): a short build retrospective and an
+optional anonymous telemetry note — then you decide what to build next (Phase P2 = the routing
+layer).
 
 ## Pieces
 
@@ -19,14 +22,14 @@ Next up: S07 (the last piece — wiring, golden-case tests, and the speed budget
 | S04 | `validate` flags non-atomic claims (`split-required`) | ✅ done |
 | S05 | `validate` recomputes `excerpt_sha256` from local evidence (tamper/existence floor, no network) + difficult-source `review_required` | ✅ done |
 | S06 | `gate verify` runs the full `verified`-eligibility checklist, computed not prompted | ✅ done |
-| S07 | CLI commands wired + golden-case corpus + performance budget | ⬜ next |
+| S07 | CLI commands wired + golden-case corpus + performance budget | ✅ done |
 
 ## Health
 
-- Tests: **61/61 green**.
-- Last review: S06 — code PASS, security PASS (max rigor; 1 design fix in-slice: validate exit
-  semantics).
-- `draft`↔`disputed` + `None`-aggregate carries ✅ resolved as gate-ineligibility in S06.
-- Open for **S07** (final slice): golden-corpus + R-01 regression; <2 s/1000-finding + no-network
-  budget; `--sources-dir` flag; single-pass perf (gate roll-up + S05 double-load); E-01.1 exit-code
-  contract. Prose conjunctions → Tier-3 judge (P4).
+- Tests: **75/75 green**. Phase P1 eval coverage **complete**.
+- Last review: S07 — code PASS, security PASS.
+- `validate` < 2 s / 1000 findings; zero network/LLM in the Tier-1 path (asserted).
+- Post-P1 / next-phase notes: Tier-2 routing + JTMS (P2); Tier-3 judges + cite-or-flag (P3/P4);
+  single-pass perf optimization (deferred, budget met); G-04 bound (expert TBD); prose conjunctions
+  → Tier-3 (P4).
+- Next: Stage 10 (build retrospective) + optional telemetry, then the iteration loop / Phase P2.
