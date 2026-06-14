@@ -14,6 +14,13 @@ docs instead of duplicating them here._
 
 ## What To Do Next
 
+> **Before designing ANY Caramel experiment, read [`demo/TESTING-CARAMEL.md`](demo/TESTING-CARAMEL.md).**
+> Hard lesson (2026-06-15): every test we ran proved either "knowledge helps" (already known) or
+> sprang the "human curated the facts" trap. The decisive product claim — Caramel produces/selects the
+> right facts from messy evidence — is **not yet implemented** (route.py does closure over a
+> hand-named manifest; extraction is manual). **The next build that can actually prove or kill the
+> value prop is the extraction + relevance-selection layer, not another benchmark arm.**
+
 1. Finish P1 S03 without expanding scope into difficult-source extraction metadata.
 2. Continue P1 slices S04-S07 until the local deterministic core is real.
 3. After P1, build P2 routing/staleness, then P3 cite-or-flag.
@@ -34,6 +41,7 @@ docs instead of duplicating them here._
 
 | Need | Read this |
 |---|---|
+| **How to validly test whether Caramel works (and why most tests don't)** | **`demo/TESTING-CARAMEL.md`** |
 | What is happening right now? | `specs/knowledge-core/STATUS.md` |
 | Technical phase roadmap | `specs/knowledge-core/phase-plan.md` |
 | Current P1 slice breakdown | `specs/knowledge-core/slice-plan.md` |
@@ -64,6 +72,9 @@ docs instead of duplicating them here._
 - P2 routing/propagation: 1000 findings under 1 second per route/propagate operation.
 - P3 cite-or-flag: blocks uncited or dirty domain logic on declared critical surfaces.
 - Demo benchmark: vanilla/prose/atomic/caramel comparison on one hard-domain trap.
+  **Caveat (see `demo/TESTING-CARAMEL.md`): on a single-formula trap this only proves "knowledge
+  helps" or springs the curation trap. A valid version needs a messy real corpus, an automated
+  extract+route step, and a naive-RAG baseline — not a hand-authored packet.**
 - Product benchmark later: SciCode or comparable hard-domain coding benchmark with saved audits.
 
 ## Founder Learning Topics
