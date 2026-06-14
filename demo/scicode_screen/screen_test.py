@@ -94,7 +94,19 @@ def _real_cmp(var, target):
         return var == target
 
 
+def _compat_shim():
+    # scipy 1.16 removed deprecated aliases that SciCode deps still import.
+    try:
+        import scipy.integrate as si
+        for old, new in (("simps", "simpson"), ("trapz", "trapezoid"), ("cumtrapz", "cumulative_trapezoid")):
+            if not hasattr(si, old) and hasattr(si, new):
+                setattr(si, old, getattr(si, new))
+    except Exception:
+        pass
+
+
 def _worker(q, deps, cand_code, test_cases, targets):
+    _compat_shim()
     try:
         ns0 = {}
         exec(deps, ns0)
