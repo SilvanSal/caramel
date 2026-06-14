@@ -1,35 +1,40 @@
-# STATUS — knowledge-core (Phase P1)
+# STATUS — knowledge-core (Phase P2 complete → P3 next)
 
-_Derived view, regenerated 2026-06-13. Do not edit by hand — regenerated from slice-plan +
-latest handoff. Source of truth lives in the slice artifacts._
+_Derived view, regenerated 2026-06-14. Do not edit by hand — regenerated from slice-plans +
+latest handoffs. Source of truth lives in the slice artifacts._
 
 ## Where we are right now
 
-**7 of 7 pieces finished — Phase P1 is complete.** 🎉 The deterministic validator and the
-`verified`-eligibility gate are real, offline, and reproducible; `caramel validate` and
-`caramel gate verify` work end-to-end, with the five worked golden cases and a 1000-finding speed
-budget locked as tests. Next step is mine (the orchestrator): a short build retrospective and an
-optional anonymous telemetry note — then you decide what to build next (Phase P2 = the routing
-layer).
+**Phases P1 and P2 are complete.** The deterministic validator + `verified` gate (P1) and the
+dependency-closure router + JTMS staleness propagation (P2) all work end-to-end, offline and
+reproducible. `caramel validate` / `gate verify` / `route` / `propagate` are real commands.
+**94/94 tests green.** Next: **P3 — cite-or-flag** (block uncited/dirty domain-critical code).
 
-## Pieces
+## Phases
 
-| # | Capability (user-visible outcome) | State |
+| Phase | Capability | State |
 |---|---|---|
-| S01 | `validate` rejects findings missing required v0.2 fields / unknown enum values | ✅ done |
-| S02 | `validate` rejects a finding whose stored `confidence` isn't licensed by its evidence basis (`confidence_not_derivable`) | ✅ done |
-| S03 | `validate` enforces entailment-verdict eligibility + status inference (`missing_entailment_verdict`, `status_not_justified`) | ✅ done |
-| S04 | `validate` flags non-atomic claims (`split-required`) | ✅ done |
-| S05 | `validate` recomputes `excerpt_sha256` from local evidence (tamper/existence floor, no network) + difficult-source `review_required` | ✅ done |
-| S06 | `gate verify` runs the full `verified`-eligibility checklist, computed not prompted | ✅ done |
-| S07 | CLI commands wired + golden-case corpus + performance budget | ✅ done |
+| **P1** | schema + Tier-1 validator + `verified`-eligibility gate (7 slices) | ✅ complete |
+| **P2** | closure router (`route`) + JTMS dirty propagation (`propagate`) (3 slices) | ✅ complete |
+| **P3** | cite-or-flag gate over generated code (US-06) | ⬜ next |
+| **P4** | Tier-3 semantic judges (BYOK/Ollama proposers) | ⬜ later |
+
+## Graph-semantics contract P3 relies on (P2 deliverable)
+
+- `route.build_corpus_graph(findings)` — typed justification graph (derived_from / supported_by /
+  constrains / contradicts / supersedes / implements).
+- `route.route(graph, seeds, dirty)` — closure split into generative / invariant / `flagged`.
+- `propagate.compute_dirty(findings, sources, sources_dir)` — a finding is **dirty** if it is
+  disputed/superseded, supported by a red source, carries a confirmed contradiction, has broken
+  local evidence, or transitively depends (`derived_from`) on any dirty finding.
+- **P3 uses these directly:** an `implemented_by`/`implements` edge is gate-blocking when its target
+  finding is not `verified` **or** is in the dirty set.
 
 ## Health
 
-- Tests: **75/75 green**. Phase P1 eval coverage **complete**.
-- Last review: S07 — code PASS, security PASS.
-- `validate` < 2 s / 1000 findings; zero network/LLM in the Tier-1 path (asserted).
-- Post-P1 / next-phase notes: Tier-2 routing + JTMS (P2); Tier-3 judges + cite-or-flag (P3/P4);
-  single-pass perf optimization (deferred, budget met); G-04 bound (expert TBD); prose conjunctions
-  → Tier-3 (P4).
-- Next: Stage 10 (build retrospective) + optional telemetry, then the iteration loop / Phase P2.
+- Tests: **94/94 green** (P1 75 + P2 19). All P1 + P2 eval criteria satisfied.
+- Last review: P2-S03 — code PASS, security PASS.
+- `route` + `propagate` < 1 s / 1000 findings; zero network/LLM (asserted). R-01 P1 goldens stable.
+- Carried (non-blocking): reciprocal-contradiction one-sided dirtying; `compute_dirty` O(n²) fixpoint
+  (worklist if scale demands); prose conjunctions → Tier-3 (P4); G-04 expert bound (TBD).
+- After P3: run `MVP-VIABILITY.md` proof; then the five-minute demo corpus (TODO §4).
