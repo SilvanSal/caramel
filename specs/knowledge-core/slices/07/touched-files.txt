@@ -1,0 +1,5 @@
+cc77b25 src/caramel/cli.py
+26e7c31 tests/test_cli.py
+b7be564 tests/test_golden.py
+8c2326f tests/test_perf.py
+44209d7 tests/fixtures/F-ising-tc.md
