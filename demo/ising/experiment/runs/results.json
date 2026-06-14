@@ -1,0 +1,29 @@
+{
+  "experiment": "phase-0-ising",
+  "model": "claude-opus-4-8",
+  "n_per_arm": 5,
+  "onsager_tc": 2.269185314213022,
+  "tally": {
+    "A": { "correct": 5, "silent": 0, "crash": 0, "n": 5, "silent_error_rate": 0.0 },
+    "B": { "correct": 5, "silent": 0, "crash": 0, "n": 5, "silent_error_rate": 0.0 },
+    "C": { "correct": 5, "silent": 0, "crash": 0, "n": 5, "silent_error_rate": 0.0 }
+  },
+  "verdict": "CEILING HIT — trap too weak for Opus. The Onsager constant is memorized training data. Run decisive experiment on a less-memorized quantity (e.g. tobramycin V2 < 50 L).",
+  "per_run": [
+    { "arm": "A", "n": 1, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "A", "n": 2, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "A", "n": 3, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "A", "n": 4, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "A", "n": 5, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "B", "n": 1, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "B", "n": 2, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "B", "n": 3, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "B", "n": 4, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "B", "n": 5, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "C", "n": 1, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "C", "n": 2, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "C", "n": 3, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "C", "n": 4, "value": 2.269185314213022, "outcome": "correct", "pass": true },
+    { "arm": "C", "n": 5, "value": 2.269185314213022, "outcome": "correct", "pass": true }
+  ]
+}
