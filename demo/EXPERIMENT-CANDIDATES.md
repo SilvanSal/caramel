@@ -3,6 +3,8 @@
 Status: active queue
 Created: 2026-06-14
 
+Current synthesis and roadmap: `demo/MVP-EXPERIMENT-REPORT.md`.
+
 Protocol:
 
 1. Run a clean-prompt, vanilla GPT-5.5 high pilot first.

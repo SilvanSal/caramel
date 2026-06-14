@@ -2,4 +2,4 @@
 
 Local-only candidate designed to test algorithmic convention and update ordering.
 
-Status: vanilla pilot pending.
+Status: skipped after Arm B. Vanilla failed, but one sanitized prose pilot solved the task exactly.
