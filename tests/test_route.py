@@ -7,8 +7,18 @@ from __future__ import annotations
 
 import random
 
+from pathlib import Path
+
 from caramel.model import Finding
-from caramel.route import RouteResult, build_corpus_graph, route
+from caramel.route import (
+    RouteResult,
+    build_corpus_graph,
+    load_corpus,
+    load_manifest,
+    route,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def _f(fid: str, *, status: str, claim_role: str, derived_from: list[str] | None = None) -> Finding:
@@ -72,3 +82,36 @@ class TestRoute:
             assert r.generative == baseline.generative
             assert r.invariant == baseline.invariant
             assert r.flagged == baseline.flagged
+
+
+class TestRouteFromDisk:
+    def test_load_corpus_and_manifest_and_route(self) -> None:
+        corpus = load_corpus(FIXTURES / "corpus")
+        assert {"F-gen", "F-draft", "F-syn"} <= set(corpus)
+        seeds = load_manifest(FIXTURES / "manifests" / "slice-a.md")
+        assert seeds == ["F-syn"]
+        r = route(build_corpus_graph(corpus), seeds)
+        assert r.generative == ["F-gen"]
+        assert r.invariant == ["F-syn"]
+        assert r.flagged == ["F-draft"]
+
+
+class TestRouteCLI:
+    def test_route_command(self) -> None:
+        from typer.testing import CliRunner
+
+        from caramel.cli import app
+
+        result = CliRunner().invoke(
+            app,
+            [
+                "route",
+                "--slice",
+                str(FIXTURES / "manifests" / "slice-a.md"),
+                "--findings-dir",
+                str(FIXTURES / "corpus"),
+            ],
+        )
+        assert result.exit_code == 0
+        assert "F-gen" in result.output and "F-syn" in result.output
+        assert "F-draft" in result.output  # surfaced as flagged
