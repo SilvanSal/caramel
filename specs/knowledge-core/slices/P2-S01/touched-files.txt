@@ -1,0 +1,8 @@
+dde6c96 src/caramel/route.py
+fdf062c src/caramel/cli.py
+beda801 tests/test_route.py
+6bb3acf tests/test_route.py
+6bb3acf tests/fixtures/corpus/F-gen.md
+6bb3acf tests/fixtures/corpus/F-draft.md
+6bb3acf tests/fixtures/corpus/F-syn.md
+6bb3acf tests/fixtures/manifests/slice-a.md
