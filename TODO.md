@@ -16,7 +16,8 @@ docs instead of duplicating them here._
 
 1. Finish P1 S03 without expanding scope into difficult-source extraction metadata.
 2. Continue P1 slices S04-S07 until the local deterministic core is real.
-3. Build the five-minute magic demo corpus:
+3. After P1, build P2 routing/staleness, then P3 cite-or-flag.
+4. Build the five-minute magic demo corpus:
    - one hard-domain trap
    - 3-5 local source excerpts
    - 3-8 atomic findings
@@ -24,9 +25,10 @@ docs instead of duplicating them here._
    - corrected implementation
    - one test/invariant that fails on the wrong version
    - one difficult-source example that is escalated for human checking
-4. After P1, build P2 routing/staleness, then P3 cite-or-flag.
-5. Start the founder learning phase before broad pitching or architecture delegation.
-6. Keep caramel private; publish proof and positioning only when the demo/benchmark evidence is sharp.
+5. Run the fixed MVP viability proof in `MVP-VIABILITY.md`.
+6. If the proof passes, use `input/update_memo/memo_research.md` to design the staged ingestion layer.
+7. Start the founder learning phase before broad pitching or architecture delegation.
+8. Keep caramel private; publish proof and positioning only when the demo/benchmark evidence is sharp.
 
 ## Source-Of-Truth Map
 
@@ -35,6 +37,8 @@ docs instead of duplicating them here._
 | What is happening right now? | `specs/knowledge-core/STATUS.md` |
 | Technical phase roadmap | `specs/knowledge-core/phase-plan.md` |
 | Current P1 slice breakdown | `specs/knowledge-core/slice-plan.md` |
+| Fixed MVP viability proof after P1-P3 | `MVP-VIABILITY.md` |
+| Memo ingestion research plan | `input/update_memo/memo_research.md` |
 | Product/startup shipping roadmap | `reports/startup-strategy.md#shipping-roadmap` |
 | Founder learning phase | `reports/startup-strategy.md#founder-learning-phase` |
 | Startup/IP/product strategy | `reports/startup-strategy.md` |
@@ -49,6 +53,7 @@ docs instead of duplicating them here._
 - `STATUS.md` is a generated snapshot of build progress. Do not edit by hand.
 - `phase-plan.md` says which user-visible phases exist.
 - `slice-plan.md` says how the active phase is built.
+- `MVP-VIABILITY.md` is the fixed proof checklist to run after P1-P3 before ingestion or product expansion.
 - `startup-strategy.md` says why the product should exist, how fast to ship, what stays private,
   and what proof is needed to play with serious competitors.
 - `landscape-report.md` tracks competitors and positioning risks.
