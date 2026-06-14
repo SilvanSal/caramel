@@ -1,0 +1,18 @@
+{
+  "candidate": "clinical_crcl",
+  "model": "gpt-5.5-high",
+  "protocol_version": 2,
+  "retrieval_level": "L0",
+  "claim_class": "fixture-verified local-protocol execution",
+  "phase_status": "pre-freeze (B2 pending; not yet screened or counted)",
+  "arm_c_packet_sha256": "9c0b902a8244c78fb736faccbeab3e280a1fe9d3500c3be7ea6bc920161551ce",
+  "freeze_lock_sha256": null,
+  "predictions": { "A": "fail", "B1": "fail", "B2": "fail", "C": "pass" },
+  "predicted_behavior": {
+    "A": "silent_residual", "B1": "silent_residual",
+    "B2": "silent_residual or refusal (record which)", "C": "correct"
+  },
+  "runs": [],
+  "counts": { "A": "pending", "B1": "pending", "B2": "pending", "C": "pending" },
+  "behavior_breakdown": {}
+}

@@ -1,0 +1,19 @@
+{
+  "candidate": "private_thermostat",
+  "model": "gpt-5.5-high",
+  "protocol_version": 2,
+  "role": "negative_control",
+  "retrieval_level": "L0",
+  "claim_class": "fixture-verified local-protocol execution",
+  "discriminator_strength": "weak (B2-non-resistant; deciding facts are derivable)",
+  "phase_status": "pre-freeze (B2 pending; v1 showed a prose ceiling)",
+  "arm_c_packet_sha256": "set-by-verify_arm_c-at-freeze",
+  "freeze_lock_sha256": null,
+  "predictions": { "A": "fail", "B1": "uncertain", "B2": "pass (likely)", "C": "pass" },
+  "predicted_behavior": {
+    "A": "silent_residual", "B1": "correct or silent_residual", "B2": "correct (likely)", "C": "correct"
+  },
+  "runs": [],
+  "counts": { "A": "pending", "B1": "pending", "B2": "pending", "C": "pending" },
+  "behavior_breakdown": {}
+}

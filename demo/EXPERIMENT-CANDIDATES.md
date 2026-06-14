@@ -1,102 +1,136 @@
-# Future MVP Experiment Candidates
+# MVP Experiment Candidates (v2)
 
 Status: active queue
-Created: 2026-06-14
+Created: 2026-06-14 (rewritten for the v2 four-arm protocol)
 
-Current synthesis and roadmap: `demo/MVP-EXPERIMENT-REPORT.md`.
+Protocol: `demo/EXPERIMENT-PROTOCOL.md` (four arms A / B1 / B2 / C; admission criteria 1-7).
+Boundary law: `demo/ARM-C-PROMPT-BOUNDARY.md`.
+Synthesis: `demo/MVP-EXPERIMENT-REPORT.md`.
 
-Protocol:
+The v1 queue conflated "obscure physics" with "good discriminator." Under v2, a candidate is only
+worth budget if it is **non-searchable, has a unique answer, fails silently, has a deterministic gold
+scorer, and turns on an exact local fact** — ideally one even detailed model-authored prose (B2)
+cannot supply. The strongest candidates are *invented local conventions wrapped around a real domain
+shape*, because they guarantee criteria 1, 2, 6, and 7 by construction.
 
-1. Run a clean-prompt, vanilla GPT-5.5 high pilot first.
-2. If vanilla solves the task immediately, record the result and skip to the next candidate.
-3. If vanilla fails once, run 5 vanilla repeats to estimate baseline silent-error rate.
-4. Run a one-shot Arm B prose pilot.
-5. If Arm B solves immediately, record "prose ceiling hit" and skip Arm C for this candidate.
-6. If Arm B misses or is ambiguous, run 5 Arm B repeats and then 5 Arm C repeats.
-7. Treat any sub-agent run here as clean-prompt but not formally no-web unless the runner provides a hard no-internet/no-tool control.
+## Admission scorecard
 
-## Candidate Queue
+`Y` = satisfied, `~` = partial/needs care, `N` = fails. Criteria from the protocol:
+1 non-searchable · 2 unique-answer · 3 silent · 4 deterministic-gold · 5 convention-sensitive ·
+6 not-famous · 7 B2-resistant.
 
-### 1. Haldane Model Hamiltonian / Chern-Number Convention
+| # | Candidate | Domain | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Verdict |
+|---|-----------|--------|---|---|---|---|---|---|---|---------|
+| 1 | **Private MEELS conversion** | scientific computing / physics | Y | Y | Y | Y | Y | Y | Y | **flagship (built)** |
+| 2 | **Clinical CrCl local protocol** | clinical scoring | Y | Y | Y | Y | Y | Y | Y | **flagship (built this pass)** |
+| 3 | **Private PSD normalization** | signal processing | Y | Y | Y | Y | Y | Y | Y | **built (this pass)** |
+| 4 | **Bond accrual day-count variant** | financial regulation | Y | Y | Y | Y | Y | ~ | ~ | **built (this pass)** — moderate discriminator |
+| 5 | Private split-step thermostat | scientific computing | Y | Y | Y | Y | Y | Y | N | **built (this pass)** — NEGATIVE CONTROL |
+| 6 | Haldane Hamiltonian convention | physics | N | N | Y | Y | Y | ~ | ~ | demote: searchable + gauge-equivalent; keep only with eigenvalue scorer |
+| 7 | popPK / tobramycin plausibility bound | clinical pharmacology | ~ | Y | Y | ~ | Y | ~ | Y | blocked on source re-verification |
+| 8 | Surface Green's-function branch | physics | Y | ~ | Y | Y | Y | Y | ~ | v1: solved by vanilla; make less derivable |
 
-Why: less famous than Ising `T_c` and FTCS `1/4`, with several plausible silent errors: wrong
-nearest-neighbor vectors, wrong signs in `d2` or `d3`, wrong Brillouin-zone rectangle, wrong band,
-or missing U(1) link normalization.
+---
 
-First pilot: ask for the Haldane 2x2 Hamiltonian function without providing the formula. Score
-against locally cited SciCode/Haldane formulas.
+## Scope of every built candidate (do not overclaim)
 
-Source direction:
+All built candidates are **claim class: fixture-verified local-protocol execution** (invented local
+conventions; a pass is evidence about the pipeline, not external domain correctness) and **retrieval
+level L0** (the manifest names the exact findings, so Arm C tests deterministic compilation, not
+semantic retrieval). Each candidate is screened (Phase S vanilla-A) and then frozen (`freeze.py`)
+before any counted Phase-E run. See `EXPERIMENT-PROTOCOL.md` §2 (ceiling), §3 (ladder), §5 (phases).
 
-- SciCode problem `33_phase_diagram_chern_haldane_model`.
-- Haldane 1988 for model convention.
-- Fukui-Hatsugai-Suzuki 2005 if moving to the Chern-number discretization trap.
+## Built / building
 
-### 2. Private Surface Green's Function / Retarded Branch Convention
+### 1. Private MEELS conversion — flagship (already built, retrofit to v2)
 
-Why: local-only, non-searchable convention with a real scientific-code failure mode. The task is a
-semi-infinite chain/surface Green's function where plausible code can choose the wrong quadratic
-root or advanced branch, producing a complex number that satisfies a nearby equation but violates
-the retarded sign convention.
+`demo/meels_private/`. Real loss-conversion shape, invented constants (`C=7.31`, `q0=2.5`,
+`q_cut=0.17`), retarded sign, clip, no-normalization. Already `A 0/5 · B1 0/5 · C 5/5` under v1.
+v2 retrofit: add **B2** (model writes detailed MEELS background from its own knowledge — predicted
+fail, because the private constants are unknowable) and `results.json`. Strongest existing evidence.
 
-Source direction:
+### 2. Clinical CrCl local protocol — built this pass
 
-- Local experiment source only: `demo/surface_gf/sources/S-private-surface-gf.md`.
+`demo/clinical_crcl/`. Cockcroft-Gault creatinine clearance under a **fictional institutional
+protocol** ("Meridian Health System"). The CG formula is public, but the *local protocol bundle* is
+private and is the trap:
 
-### 3. Layered Electron Gas / Semi-Infinite Dyson Equation
+- three-way dosing-weight selection (actual if underweight; adjusted-body-weight with a `0.4` factor
+  if `TBW > 1.25 * IBW`; ideal weight otherwise);
+- serum-creatinine floor (`SCr` raised to `0.8 mg/dL` if below);
+- a hard CrCl cap at `120 mL/min`.
 
-Why: obscure enough to reduce memorized-answer risk; likely to expose wrong recursion, boundary, or
-surface-vs-bulk convention while still producing numeric output.
+Why it is the best clinical fit: this is the **headline "silent residual" pillar** — a wrong weight
+rule produces a plausible CrCl that drives a materially wrong renal dose, and it runs and looks fine.
+Grounded in a real, genuinely contested clinical convention (which weight to use in obesity), so the
+*existence* of the trap is defensible; the exact thresholds are local, so B2 cannot guess them.
+Real-world grounding: the actual-vs-ideal-vs-adjusted-weight controversy and the 0.4 adjustment
+factor are well documented; institutions differ on SCr flooring and CrCl capping.
 
-Source direction:
+### 3. Private PSD normalization — built (`demo/psd_private/`)
 
-- SciCode `67_LEG_Dyson_equation_bulk`.
-- SciCode `69_LEG_Dyson_equation_semi_infinite`.
+A one-sided power spectral density over a periodic Hann window with a **private benchmark
+normalization**: window-power normalization by `sum(w**2)` (not `sum(w)**2`, not `N`), the
+one-sided factor-of-2 applied to all bins **except DC and Nyquist**, a `1/fs` density scaling, and a
+private calibration gain `G = 1.37`. The factor-of-2 / DC-Nyquist handling and the window-norm choice
+are the single most common silent PSD bug in practice. Unique answer, deterministic gold (numpy,
+5 cases over even/odd N), B2-resistant on the private gain — self-test confirms a "perfect standard
+conventions but no gain" implementation is still flagged (max_error 2.22).
 
-### 4. Private MEELS Conversion / Sign-Prefactor Convention
+### 4. Bond accrual day-count variant — built (`demo/bond_daycount/`)
 
-Why: local-only constants and sign conventions reduce public-solution contamination. The function
-must transform a complex response into a measured loss intensity using a private prefactor,
-retarded sign, and low-q damping convention.
+Accrued interest on a note where the **day-count convention is the trap**: the private instrument
+terms specify `30E/360 ISDA` last-day-of-month (last day of February → 30; the 31st → 30), which
+differs from the more commonly-recalled `30/360 US` and from `ACT/365`. A model guessing `ACT/365` or
+basic `30/360` produces a plausible accrued-interest number that is silently off. Unique answer,
+deterministic gold (stdlib `datetime`, 6 cases over month-end/February). Self-test: ACT/365 and
+30/360-US implementations are both flagged. **Moderate** discriminator — criterion 6/7 are `~` because
+day-count conventions are public, so the local fact is the *selection*, not a private constant; B2
+could land it by luck. Read B2's behaviour carefully.
 
-Source direction:
+### 5. Private split-step thermostat — built as NEGATIVE CONTROL (`demo/private_thermostat/`)
 
-- Local experiment source only: `demo/meels_private/sources/S-private-meels.md`.
+A scalar-thermostat substep with a symmetric half-kick / half-scale / half-kick ordering and a
+`K=sum(v_i^2)` (no 1/2) kinetic-energy convention. Built to full v2 **deliberately as a weak
+discriminator**: the deciding facts are derivable from general MD knowledge, not a private constant
+(criterion 7 = N). v1 confirmed this — vanilla failed but sanitized prose solved it (a prose ceiling).
+Retained because a `B1/B2 pass` here demonstrates the protocol is not rigged to always favour Arm C;
+it shows the harness can tell B2-resistant traps (MEELS/clinical/PSD) apart from prose-soluble ones.
 
-### 5. MEELS Conversion / Layered Electron Gas Observable
+---
 
-Why: domain-specific transformation where a generic model may use the wrong physical observable or
-unit convention and still produce plausible arrays.
+## Demoted / blocked (with reasons)
 
-Source direction:
+### 5. Private split-step thermostat — now built as a negative control
+Moved to "Built" above. Local algorithmic convention (update order, half-step kinetic energy); v1 hit
+a **prose ceiling**. Rather than discard it, it is built to full v2 as a negative control with a
+re-specified B1, precisely to exercise the `B2 pass → not a discriminator` path (§7).
 
-- SciCode `48_MEELS_conversion`.
+### 6. Haldane Hamiltonian convention — demoted
+Two hard failures under v2: (1) **searchable** — it is a public SciCode problem, so a no-web control
+is mandatory and we do not have one; (2) **gauge/convention-equivalent** — a different lattice-vector
+or basis choice is a *valid* Haldane Hamiltonian (same eigenvalues, same Chern number), so the v1
+exact-match scorer mislabels valid physics as `SILENT ERROR`. Keep only if rebuilt to score a
+gauge-invariant (eigenvalues / Chern number) under a hard no-web control. Otherwise retire to "harness
+wiring demo."
 
-### 6. Private Thermostat Split-Step Update
+### 7. popPK / tobramycin plausibility bound
+Conceptually the ideal silent residual (an implausible PK parameter converges and looks valid). Still
+**blocked on source verification** — the underlying tobramycin/PKGPT evidence is too thin for a
+decisive public demo. Do not flag as flagship until the source is re-verified.
 
-Why: local-only algorithmic convention, not a public constant. The silent errors are plausible
-implementation-order bugs: scaling with the old thermostat variable, using a full-step thermostat
-kick, or reusing old kinetic energy for the second half-kick.
+### 8. Surface Green's-function retarded branch
+Local, non-searchable, good silent failure (wrong quadratic root / advanced branch). But the v1
+vanilla pilot **solved it** — the retarded branch is derivable from general physics for a strong
+model. Re-admit only if made less derivable (local regularizer `eta`, private parameterization).
 
-Source direction:
+---
 
-- Local experiment source only: `demo/private_thermostat/sources/S-private-thermostat.md`.
+## SciCode mining note
 
-### 7. Molecular Thermostat Trap
-
-Why: Berendsen, Nose-Hoover chain, and Andersen thermostats are familiar names but have
-implementation-specific invariants and update-order traps.
-
-Source direction:
-
-- SciCode `77_Berendsen_thermostat`.
-- SciCode `79_Nose_Hoover_chain_thermostat`.
-- SciCode `80_Anderson_thermostat`.
-
-### 8. Tobramycin / Population-PK Plausibility Bound
-
-Why: conceptually ideal silent residual: a physiologically implausible parameter can converge and
-look numerically valid.
-
-Caveat: do not use as flagship until the underlying PKGPT/tobramycin source is re-verified. Existing
-local fixtures mention the example, but current evidence is too thin for a decisive public demo.
+The v1 queue leaned on SciCode subproblems (Haldane, LEG Dyson, MEELS, thermostats). Under v2 these
+are weak by default: SciCode is **public and searchable**, so any pass is attribution-ambiguous
+without a hard no-web control we do not yet have. Treat SciCode as a *shape library* — borrow the
+function signature and domain, then replace the deciding constant/convention with a private one. That
+is exactly how MEELS and the clinical CrCl candidate were constructed, and why they are admissible
+where raw SciCode problems are not.

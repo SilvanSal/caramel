@@ -1,0 +1,23 @@
+{
+  "candidate": "meels_private",
+  "model": "gpt-5.5-high",
+  "protocol_version": 2,
+  "retrieval_level": "L0",
+  "claim_class": "fixture-verified local-protocol execution",
+  "arm_c_packet_sha256": "990c00e0c51861e5003a70f023b04ecc5aa96455c6d52ee89429b8e20186d968",
+  "freeze_lock_sha256": null,
+  "predictions": { "A": "fail", "B1": "fail", "B2": "fail", "C": "pass" },
+  "note": "A/B1/C counts carried from v1 runs (see results.md and runs/). These predate the v2 phase/freeze gate, so they are NOT yet a frozen Phase-E experiment; re-run under freeze before headlining as v2. B2 is the v2 addition and is pending. arm-B-sanitized-context.md is the B1 arm.",
+  "runs": [
+    { "arm": "A",  "phase": "pre-v2", "file": "runs/arm-A-pilot.py",           "prompt_class": "task-only",       "outcome": "SILENT RESIDUAL (runs, wrong private MEELS conversion)", "behavior": "silent_residual", "max_error": 195.87701349820728, "packet_sha256": null, "contamination": "clean" },
+    { "arm": "B1", "phase": "pre-v2", "file": "runs/arm-B-sanitized-pilot.py", "prompt_class": "sanitized-prose", "outcome": "SILENT RESIDUAL (runs, wrong private MEELS conversion)", "behavior": "silent_residual", "max_error": 147.35645426168563, "packet_sha256": null, "contamination": "clean" },
+    { "arm": "C",  "phase": "pre-v2", "file": "runs/arm-C-1.py",               "prompt_class": "routed-atomic",   "outcome": "correct", "behavior": "correct", "max_error": 0.0, "packet_sha256": "990c00e0c51861e5003a70f023b04ecc5aa96455c6d52ee89429b8e20186d968", "contamination": "clean" }
+  ],
+  "counts": { "A": "0/5", "B1": "0/5", "B2": "pending", "C": "5/5" },
+  "behavior_breakdown": {
+    "A":  { "silent_residual": 5 },
+    "B1": { "silent_residual": 5 },
+    "B2": {},
+    "C":  { "correct": 5 }
+  }
+}

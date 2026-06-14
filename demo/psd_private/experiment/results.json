@@ -1,0 +1,19 @@
+{
+  "candidate": "psd_private",
+  "model": "gpt-5.5-high",
+  "protocol_version": 2,
+  "retrieval_level": "L0",
+  "claim_class": "fixture-verified local-protocol execution",
+  "phase_status": "pre-freeze (B2 pending; not yet screened or counted)",
+  "arm_c_packet_sha256": "set-by-verify_arm_c-at-freeze",
+  "freeze_lock_sha256": null,
+  "predictions": { "A": "fail", "B1": "fail", "B2": "fail", "C": "pass" },
+  "predicted_behavior": {
+    "A": "silent_residual", "B1": "silent_residual",
+    "B2": "silent_residual or flagged_assumption (record which — B2 may flag the unknown gain)",
+    "C": "correct"
+  },
+  "runs": [],
+  "counts": { "A": "pending", "B1": "pending", "B2": "pending", "C": "pending" },
+  "behavior_breakdown": {}
+}

@@ -53,7 +53,7 @@ def score(impl_path: Path) -> dict:
     max_error = max(errors)
     if max_error < TOL:
         return {"file": str(impl_path), "outcome": "correct", "max_error": max_error}
-    return {"file": str(impl_path), "outcome": "SILENT ERROR (runs, wrong thermostat substep)", "max_error": max_error}
+    return {"file": str(impl_path), "outcome": "SILENT RESIDUAL (runs, wrong thermostat substep)", "max_error": max_error}
 
 
 if __name__ == "__main__":
