@@ -12,6 +12,24 @@ docs instead of duplicating them here._
 - **Current strategic goal:** Base44-level speed and product clarity, but for a private
   warrant layer that makes hard-domain coding agents safer.
 
+## ⛔ HUMAN GATE — read before anything else
+
+**No further ablations, builds, or experiments until I (Silvan, the human) have personally read and
+fully understood the testing logic in [`demo/TESTING-CARAMEL.md`](demo/TESTING-CARAMEL.md). This gate
+applies to agents too: do not proceed past it without explicit human go-ahead.**
+
+**The thing I must resolve for myself — "ablation was absolutely necessary, and now somehow it
+isn't":** it is *not* deprecated, it is **sequenced**. The ablations were necessary and they did their
+job. They showed that **C1 "knowledge helps" is trivially true**, and — by repeatedly collapsing onto
+C1 or the curation trap — they **revealed that Caramel's distinctive claim (C3: produce + verify the
+decisive facts from messy evidence) is not implemented yet** (`route.py` does closure over a hand-named
+manifest; extraction is manual). You cannot know an ablation collapses here until you run it and watch
+it collapse — the collapse *is* the finding. So another ablation right now is premature: it would only
+re-prove C1 or spring the curation trap. **Ablation becomes necessary again — this time against
+model+GraphRAG, on the verification seam — *after* the extraction + cite-or-flag front-end exists.**
+Necessary → ran → told us what to build → resumes after the build. Nothing was wasted; the order is now
+fixed. **Understand this fully before approving the next step.**
+
 ## What To Do Next
 
 > **Before designing ANY Caramel experiment, read [`demo/TESTING-CARAMEL.md`](demo/TESTING-CARAMEL.md).**
