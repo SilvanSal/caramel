@@ -5,9 +5,9 @@ latest handoff. Source of truth lives in the slice artifacts._
 
 ## Where we are right now
 
-**5 of 7 pieces finished.** Just shipped S05 — evidence is now hash-checked against the locally
-stored passage (tamper/existence floor, no network), and hard-to-extract sources raise a
-`review_required` flag. Next up: S06 (the full `verified`-eligibility gate — the last logic slice).
+**6 of 7 pieces finished.** Just shipped S06 — `caramel gate verify` now runs the full
+`verified`-eligibility checklist, computed mechanically (no AI in the loop). All the logic is built.
+Next up: S07 (the last piece — wiring, golden-case tests, and the speed budget).
 
 ## Pieces
 
@@ -18,15 +18,15 @@ stored passage (tamper/existence floor, no network), and hard-to-extract sources
 | S03 | `validate` enforces entailment-verdict eligibility + status inference (`missing_entailment_verdict`, `status_not_justified`) | ✅ done |
 | S04 | `validate` flags non-atomic claims (`split-required`) | ✅ done |
 | S05 | `validate` recomputes `excerpt_sha256` from local evidence (tamper/existence floor, no network) + difficult-source `review_required` | ✅ done |
-| S06 | `gate verify` runs the full `verified`-eligibility checklist, computed not prompted | ⬜ next |
-| S07 | CLI commands wired + golden-case corpus + performance budget | ⬜ coming up |
+| S06 | `gate verify` runs the full `verified`-eligibility checklist, computed not prompted | ✅ done |
+| S07 | CLI commands wired + golden-case corpus + performance budget | ⬜ next |
 
 ## Health
 
-- Tests: **51/51 green**.
-- Last review: S05 — code PASS, security PASS (max rigor; 1 footgun fixed in-slice).
-- Difficult-source requirement (`831390f`) folded into S05 per operator decision (current-decisions
-  §9) — done, declarative-only (no parser).
-- Open advisories carried forward: prose conjunctions → Tier-3 judge (P4); `draft`↔`disputed`
-  normalization + `None`-aggregate → `medium` → **S06**; double source-load + CLI `--sources-dir` →
-  **S07**; `evidence_count ge=0` ✅ done; double-pydantic-import ✅ done.
+- Tests: **61/61 green**.
+- Last review: S06 — code PASS, security PASS (max rigor; 1 design fix in-slice: validate exit
+  semantics).
+- `draft`↔`disputed` + `None`-aggregate carries ✅ resolved as gate-ineligibility in S06.
+- Open for **S07** (final slice): golden-corpus + R-01 regression; <2 s/1000-finding + no-network
+  budget; `--sources-dir` flag; single-pass perf (gate roll-up + S05 double-load); E-01.1 exit-code
+  contract. Prose conjunctions → Tier-3 judge (P4).
