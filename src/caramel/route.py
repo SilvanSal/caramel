@@ -91,12 +91,22 @@ def is_routable(finding: Finding) -> bool:
     return finding.status == StatusEnum.verified
 
 
-def route(graph: nx.MultiDiGraph, seeds: list[str]) -> RouteResult:
-    """Return the routed packet for *seeds*: generative / invariant sets + flagged (all sorted)."""
+def route(
+    graph: nx.MultiDiGraph,
+    seeds: list[str],
+    dirty: set[str] | None = None,
+) -> RouteResult:
+    """Return the routed packet for *seeds*: generative / invariant sets + flagged (all sorted).
+
+    A finding in *dirty* (the JTMS dirty set from `propagate.compute_dirty`) is excluded from the
+    routed sets and surfaced in `flagged`, so no `verified` finding survives a retracted
+    justification (E-05.6).
+    """
+    dirty = dirty or set()
     result = RouteResult()
     for fid in _closure_findings(graph, seeds):
         finding: Finding = graph.nodes[fid]["finding"]
-        if not is_routable(finding):
+        if fid in dirty or not is_routable(finding):
             result.flagged.append(fid)
         elif finding.claim_role == ClaimRole.generative:
             result.generative.append(fid)

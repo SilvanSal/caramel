@@ -15,6 +15,12 @@ import typer
 from caramel.gate import verify_eligibility
 from caramel.graph import build_graph
 from caramel.model import Finding
+from caramel.propagate import (
+    check_synthesis_floor,
+    compute_dirty,
+    detect_cycles,
+    load_sources,
+)
 from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
 from caramel.validate import DEFAULT_SOURCES_DIR, validate
 
@@ -117,6 +123,28 @@ def route_cmd(
     typer.echo(f"  generative: {result.generative}")
     typer.echo(f"  invariant:  {result.invariant}")
     typer.echo(f"  flagged:    {result.flagged}")
+
+
+@app.command(name="propagate")
+def propagate_cmd(
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
+) -> None:
+    """Compute the JTMS dirty set + cycle / synthesis-floor violations over a corpus."""
+    corpus = load_corpus(findings_dir)
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    dirty = compute_dirty(corpus, sources)
+    cycles = detect_cycles(corpus)
+    floor = check_synthesis_floor(corpus)
+    typer.echo(f"[caramel] propagate {findings_dir} | dirty={sorted(dirty)}")
+    for err in cycles + floor:
+        typer.echo(f"  - {err}", err=True)
+    if cycles or floor:
+        sys.exit(1)
 
 
 @app.command(name="version")

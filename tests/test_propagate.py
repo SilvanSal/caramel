@@ -11,6 +11,7 @@ from caramel.propagate import (
     compute_dirty,
     detect_cycles,
 )
+from caramel.route import build_corpus_graph, route
 
 
 def _f(fid, *, status="verified", kind="convention", claim_role="generative",
@@ -82,3 +83,17 @@ class TestCyclesAndFloor:
         findings["F-syn"] = _f("F-syn", kind="synthesis", derived_from=["F-p1", "F-p2"],
                                confidence="medium")
         assert check_synthesis_floor(findings) == []
+
+
+class TestNoVerifiedSurvivesRetraction:
+    def test_no_verified_survives_retracted_justification(self) -> None:
+        # E-05.6: F-syn is verified but derives from F-a which becomes disputed.
+        findings = {
+            "F-a": _f("F-a", status="disputed"),
+            "F-syn": _f("F-syn", status="verified", kind="synthesis", derived_from=["F-a"]),
+        }
+        dirty = compute_dirty(findings, {})
+        r = route(build_corpus_graph(findings), ["F-syn"], dirty=dirty)
+        # the verified synthesis is dirtied and must NOT appear in a routed set
+        assert "F-syn" not in r.generative and "F-syn" not in r.invariant
+        assert "F-syn" in r.flagged
