@@ -15,7 +15,7 @@ import networkx as nx
 from caramel.atomicity import check_atomicity
 from caramel.confidence import check_confidence
 from caramel.excerpt import check_excerpt_hashes, check_source_extraction
-from caramel.structural import check_structural
+from caramel.structural import check_non_vacuity, check_structural, non_vacuity_review
 
 # Default location of git-versioned source files (current-decisions §9).
 DEFAULT_SOURCES_DIR = Path("knowledge/sources")
@@ -46,7 +46,9 @@ def validate(
             continue
         errors.extend(check_confidence(finding))
         errors.extend(check_structural(finding))
+        errors.extend(check_non_vacuity(finding))
         errors.extend(check_atomicity(finding))
         errors.extend(check_excerpt_hashes(finding, sources_dir))
         warnings.extend(check_source_extraction(finding, sources_dir))
+        warnings.extend(non_vacuity_review(finding))
     return ValidationResult(ok=not errors, errors=errors, warnings=warnings)

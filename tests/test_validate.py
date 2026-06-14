@@ -148,6 +148,9 @@ class TestExcerptHashWiredIntoValidate:
             namespace="build",
             created_at_graph="2026-06-13",
             supported_by=[sb],
+            # an invariant needs a non-vacuity check (S06) — supplied so these tests isolate
+            # the excerpt-hash behavior, not the non-vacuity rule.
+            non_vacuity_check={"result": "bound fails on a perturbed mutant"},
         )
 
     def test_g02_excerpt_hash_mismatch_fails_via_validate(self) -> None:

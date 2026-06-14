@@ -14,10 +14,25 @@ time, by `Finding._check_level1_rules` (S01) and are not re-checked here.
 """
 from __future__ import annotations
 
-from caramel.model import EntailmentVerdict, Finding, KindEnum, StatusEnum
+from caramel.model import ClaimRole, EntailmentVerdict, Finding, KindEnum, StatusEnum
 
 MISSING_ENTAILMENT_VERDICT = "missing_entailment_verdict"
 STATUS_NOT_JUSTIFIED = "status_not_justified"
+INVARIANT_NON_VACUITY_MISSING = "invariant_non_vacuity_missing"
+REVIEW_REQUIRED = "review_required"
+
+# Claim roles that must demonstrate non-vacuity (the bound must be able to fail).
+_NON_VACUITY_ROLES = (ClaimRole.invariant, ClaimRole.constraint)
+
+
+def _has_non_vacuity_check(finding: Finding) -> bool:
+    """A non_vacuity_check counts only if it carries a result (a bare empty model does not)."""
+    return finding.non_vacuity_check is not None and bool(finding.non_vacuity_check.result)
+
+
+def _has_non_vacuity_rationale(finding: Finding) -> bool:
+    """A rationale counts only if it is non-blank."""
+    return bool(finding.non_vacuity_rationale and finding.non_vacuity_rationale.strip())
 
 
 def infer_status(finding: Finding) -> StatusEnum:
@@ -58,3 +73,34 @@ def check_structural(finding: Finding) -> list[str]:
             )
 
     return errors
+
+
+def check_non_vacuity(finding: Finding) -> list[str]:
+    """E-01.7/G-05: an invariant/constraint claim must demonstrate non-vacuity.
+
+    A `claim_role: invariant`/`constraint` finding with neither a `non_vacuity_check` result nor a
+    non-blank `non_vacuity_rationale` is rejected with `invariant_non_vacuity_missing` — a bound
+    that can never fail is not evidence of anything.
+    """
+    if finding.claim_role not in _NON_VACUITY_ROLES:
+        return []
+    if _has_non_vacuity_check(finding) or _has_non_vacuity_rationale(finding):
+        return []
+    return [
+        f"{INVARIANT_NON_VACUITY_MISSING}: {finding.claim_role.value} {finding.id} has no "
+        f"non_vacuity_check result and no non_vacuity_rationale"
+    ]
+
+
+def non_vacuity_review(finding: Finding) -> list[str]:
+    """E-01.11: a rationale-only invariant passes but is review_required (not mechanical proof)."""
+    if finding.claim_role not in _NON_VACUITY_ROLES:
+        return []
+    if _has_non_vacuity_check(finding):
+        return []
+    if _has_non_vacuity_rationale(finding):
+        return [
+            f"{REVIEW_REQUIRED}: {finding.claim_role.value} {finding.id} relies on a "
+            f"non_vacuity_rationale only - not mechanically non-vacuous, needs human review"
+        ]
+    return []
