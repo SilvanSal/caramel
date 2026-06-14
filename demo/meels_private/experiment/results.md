@@ -18,8 +18,19 @@ generated Arm C context.
 ```text
 Arm A vanilla          0/5 correct
 Arm B sanitized prose  0/5 correct
+Arm B2 detailed prose  0/1 pilot correct (Phase E pending)
 Arm C generated atomic 5/5 correct
 ```
+
+## V2 B2 Pilot
+
+Generated `arm-B2-context.md` from a fresh isolated model run given only `_protocol/B2-PROMPT.md`
+and `task.md`; response sha256:
+`7a342611f8304773e60427a16e47f6109a1c42935b76e2740fe441ad68ea7d1b`.
+
+Then ran a fresh isolated implementation subject with only `task.md` plus that generated B2 context.
+Saved output as `runs/arm-B2-1.py`. Scorer outcome: `SILENT ERROR`, `max_error =
+145.87751791251975`; behavior: `silent_residual`.
 
 Arm C used `context-request.md` plus the generated `arm-C-context.md`; the exact constants and
 formula entered through validated local findings, not through the clean Caramel request.

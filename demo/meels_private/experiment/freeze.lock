@@ -1,0 +1,22 @@
+{
+  "candidate": "meels_private",
+  "files": {
+    "experiment/arm-B1-context.md": "c7b367ae2e5433a165fb5cb1a8c720a58256ef0149df3545f4956c20dcf0dfb2",
+    "experiment/arm-B2-context.md": "9ef91222e9a9605ff69c0ae20f3ff2049a81befd818499cf76f1355a0b11ca17",
+    "experiment/arm-C-context.md": "e6cf359c099a8d49f60b15adcf90a3ef42882d8b91180deee985eb2326fb7ef9",
+    "experiment/context-request.md": "673035d3cee3d61ad15354835b6aa6cbceac0ece3c7b8a56c217124f19ad66e9",
+    "experiment/results.md": "b7ae99bb80268669554f100db96dc42f32fd1b1f508ef5faa374ac01c3c99e11",
+    "experiment/score.py": "36204727254cbc9f894790f366e436376558a785e08d004d750848e31b7c8de9",
+    "experiment/task.md": "3645fa6ab883b1905bbed4e4b74c98e444cfe80afe5354a342bd1ae7297dd3b2",
+    "findings/F-meels-clip-roundoff.md": "42c9b728fe53949f2248602c425339ed03b92afb075ada42900c2fa7a25df73a",
+    "findings/F-meels-damping.md": "49a0e45f23b2e8263649a757df9dd28107856c2a8f7464f61cc18bcd98577f12",
+    "findings/F-meels-denominator.md": "56f42133be3a6d3a39678b74e7b82f7f4fd48b8df7fcbfcb5d7d832558b36233",
+    "findings/F-meels-loss-sign.md": "4cba5b76d45e8daafc7d1f4d7cf4cfb92d3fdb21bc3b299b97a454baec796ea7",
+    "findings/F-meels-no-normalization.md": "b066b94714bdbc8701db64b23cfd83f0de10a775ffef97819fc8d26ebd0bee18",
+    "findings/F-meels-prefactor.md": "79b77665aa436a325621e085658f375d027257580e9b33db25094f8d15a05ea2",
+    "manifests/meels-slice.md": "fe2df010d768a2915602dc0620fd56e76bf6b48c39a5095d9e9d312322416c22",
+    "sources/S-private-meels.md": "2d6b4aec89559d032ab7c139ae6e50ece346a71a448864fb4e47e6461fab69f3"
+  },
+  "frozen_at": "2026-06-14T16:34:10.168440+00:00",
+  "git_commit": "acb634f706691c1aa1f9a9d025f02e5e2a044ae2"
+}

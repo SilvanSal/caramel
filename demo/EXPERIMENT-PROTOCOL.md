@@ -239,14 +239,51 @@ Then run `python demo/_protocol/freeze.py write <candidate>`. This records the s
 artifact, the git commit, and a timestamp into `experiment/freeze.lock`. From this point the artifacts
 are immutable for the counted run.
 
+### Subject isolation gate (mechanical)
+
+Prompt isolation is not enough. A counted coding subject must also be isolated from the evaluator
+workspace. Otherwise a "task-only" control can still recover the answer by reading local scorer,
+source, finding, packet, or prior-run files.
+
+Before any counted subject run, the run harness must produce an isolation manifest recording:
+
+- the exact prompt hash;
+- the exact `task.md` hash;
+- the exact context hash, or `null` for Arm A;
+- the subject workspace root;
+- the complete allowed file listing visible to the subject;
+- tool policy (`none` preferred; otherwise the exact allowed tools);
+- network policy (`disabled` unless the arm explicitly tests search);
+- output file path.
+
+For a clean counted run, the subject workspace must contain only:
+
+- `PROMPT.md`;
+- `task.md`;
+- `manifest.json`;
+- `context.md` for B1/B2/C only.
+
+The subject workspace must not contain the repo checkout, `.git`, `score.py`, `results.*`,
+`freeze.lock`, `findings/`, `sources/`, `manifests/`, prior `runs/`, or any arm context other than
+the one being tested. If a coding-agent tool cannot enforce this filesystem/tool boundary, it is not
+an admissible counted-run substrate. Use a stateless no-tools model call, or a true packet-only
+workspace, instead.
+
+Any run produced without this manifest is `contamination: "unproven isolation"` and excluded from
+headlines. Any control run that reproduces hidden local constants is `contamination: "discarded:
+isolation failure"` unless an independent audit proves another cause.
+
 ### Phase E — counted experiment (frozen)
 
 1. `freeze.py check <candidate>` must pass (no artifact drifted since freeze) **and**
    `verify_arm_c.py <candidate>` must pass (Arm C is router-generated). Either failure aborts.
-2. Run **N = 5** fresh for **every** arm A / B1 / B2 / C under the frozen artifacts. (Phase S runs do
+2. The subject isolation gate above must pass for each run. A failed or missing isolation manifest
+   aborts counting for that run.
+3. Run **N = 5** fresh for **every** arm A / B1 / B2 / C under the frozen artifacts. (Phase S runs do
    not carry over; A is re-run clean here.)
-3. Record per run: arm, model, temperature, seed, prompt-class, scorer outcome, `behavior` (§4),
-   max_error, packet sha256 (Arm C), and contamination — in `results.json`.
+4. Record per run: arm, model, temperature, seed, prompt-class, scorer outcome, `behavior` (§4),
+   max_error, packet sha256 (Arm C), isolation manifest sha256, and contamination — in
+   `results.json`.
 
 ### Rules
 
