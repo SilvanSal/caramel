@@ -43,6 +43,26 @@ def test_validate_corpus_under_budget() -> None:
     assert elapsed < 2.0, f"validate over 1000 findings took {elapsed:.3f}s (budget 2.0s)"
 
 
+def test_route_and_propagate_under_budget() -> None:
+    # P2 budget: route + propagate over 1000 findings each < 1 s, offline.
+    from caramel.propagate import compute_dirty
+    from caramel.route import build_corpus_graph, route
+
+    corpus = {f.id: f for f in (_synthetic_finding(i) for i in range(1000))}
+    graph = build_corpus_graph(corpus)
+    seeds = [f"F-perf-{i:05d}" for i in range(0, 1000, 100)]
+
+    start = time.perf_counter()
+    route(graph, seeds)
+    route_elapsed = time.perf_counter() - start
+    assert route_elapsed < 1.0, f"route took {route_elapsed:.3f}s (budget 1.0s)"
+
+    start = time.perf_counter()
+    compute_dirty(corpus, {})
+    prop_elapsed = time.perf_counter() - start
+    assert prop_elapsed < 1.0, f"propagate took {prop_elapsed:.3f}s (budget 1.0s)"
+
+
 def test_no_network_in_deterministic_path(monkeypatch) -> None:
     def _no_socket(*a, **k):  # noqa: ANN002, ANN003
         raise AssertionError("network access attempted in the Tier-1 deterministic path")

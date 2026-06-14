@@ -56,14 +56,28 @@ def _directly_retracted(finding: Finding, red_sources: set[str]) -> bool:
     return any(c.status == ContradictionStatus.confirmed for c in finding.contradicts)
 
 
-def compute_dirty(findings: dict[str, Finding], sources: dict[str, Source]) -> set[str]:
+def compute_dirty(
+    findings: dict[str, Finding],
+    sources: dict[str, Source],
+    sources_dir: Path | str | None = None,
+) -> set[str]:
     """Return the set of dirty finding ids: retraction roots + their transitive dependents.
 
     Propagation follows `derived_from` (dependant → dependency) to a fixpoint, so a finding is
-    dirty whenever any of its `derived_from` parents is dirty.
+    dirty whenever any of its `derived_from` parents is dirty. When *sources_dir* is given, a
+    finding whose local evidence is broken (a non-empty `check_excerpt_hashes`, e.g. a removed
+    passage with a claimed hash) is also a retraction root — so stale evidence is not routable
+    (G-13). Offline.
     """
     red_sources = {sid for sid, s in sources.items() if s.integrity == SourceIntegrity.red}
     dirty = {fid for fid, f in findings.items() if _directly_retracted(f, red_sources)}
+
+    if sources_dir is not None:
+        from caramel.excerpt import check_excerpt_hashes
+
+        for fid, finding in findings.items():
+            if check_excerpt_hashes(finding, sources_dir):
+                dirty.add(fid)
 
     changed = True
     while changed:

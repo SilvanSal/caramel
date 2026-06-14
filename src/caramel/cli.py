@@ -114,11 +114,16 @@ def route_cmd(
     findings_dir: Path = typer.Option(
         DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
     ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
 ) -> None:
     """Route a slice: return the verified-claim closure split into generative/invariant + flagged."""
     seeds = load_manifest(slice_manifest)
     corpus = load_corpus(findings_dir)
-    result = route(build_corpus_graph(corpus), seeds)
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    dirty = compute_dirty(corpus, sources, sources_dir)
+    result = route(build_corpus_graph(corpus), seeds, dirty=dirty)
     typer.echo(f"[caramel] route {slice_manifest.name} | seeds={seeds}")
     typer.echo(f"  generative: {result.generative}")
     typer.echo(f"  invariant:  {result.invariant}")
