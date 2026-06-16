@@ -165,6 +165,7 @@ in the same change. A change that updates a finding but not its roll-ups is **in
 **Product**
 - 🔵 `input/FINDINGS-SPEC.md` — schema (→ move to `specs/product/`)
 - 🔵 `docs/how-it-works.md`, `docs/practical-use-cases.md`, `MVP-VIABILITY.md` (→ `specs/product/`)
+- ⚪ `docs/knowledge_preprocessing_and_atomic_insights.md` — draft design note for future atomic-finding preprocessing; useful reference, not the current construction-invoice benchmark priority
 
 **Strategy / competitive**
 - 🔵 `specs/strategy/competitor-landscape.md` — **canonical** competitive view (consolidated 6→1)
