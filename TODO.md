@@ -25,7 +25,7 @@ credibility, but the immediate product proof is customer-facing contract work.
 
 ## What To Do Next
 
-1. Read `Update_TODO.md`.
+1. Review the **Pivot work-plan** section at the end of this file (merged from the former `Update_TODO.md`).
 2. Gather or redact the construction invoice-checking contract packet.
 3. Review `docs/practical-use-cases.md` and choose the first benchmark scenario.
 4. Generate `INDEX.md` for all Markdown files in the project.
@@ -49,7 +49,7 @@ credibility, but the immediate product proof is customer-facing contract work.
 
 | Need | Read this |
 |---|---|
-| New practical pivot and implementation plan | `Update_TODO.md` |
+| New practical pivot and implementation plan | *Pivot work-plan* section at the end of this file |
 | Concrete business use cases | `docs/practical-use-cases.md` |
 | Canonical operator decisions | `specs/current-decisions.md` |
 | Knowledge-core build status | `specs/knowledge-core/STATUS.md` |
@@ -102,3 +102,47 @@ Minimum first task set:
 - Do claim Caramel can make private contract rules explicit, routed, cited, stale-aware, and
   reviewable.
 - Keep SciCode as a later credibility benchmark, not the current traction plan.
+
+---
+
+## Pivot work-plan (merged from `Update_TODO.md`, 2026-06-16)
+
+_The detailed implementation plan behind the construction-invoice pivot. Previously a separate
+`Update_TODO.md`; consolidated here so there is one TODO. Source of truth for the pivot decision itself
+is `specs/current-decisions.md`._
+
+### 1. Concrete use-case catalogue — `docs/practical-use-cases.md` (done)
+Practical catalogue business users recognise; concrete enough to become demos, sales collateral, and
+benchmark scenarios. Per use case: business setting; document types; function/workflow; likely
+vanilla-agent silent failure; Caramel findings created; route packet; gate behaviour; measurable
+outcome; what Caramel does not yet prove. Acceptance: ≥10 use cases; ≥3 with example findings; ≥2 with
+a vanilla-vs-Caramel-gated failure; construction invoice checking first and deepest.
+
+### 2. Markdown repository index (done — `KNOWLEDGE-MAP.md` + the file map)
+Index every `.md` in the active Caramel repo only (exclude the sibling `jacquard`, parents, venv,
+caches). Record per file: relative path, role/comment, link relationships. See `KNOWLEDGE-MAP.md` for
+the curated structure and the doc-maintenance cascade.
+
+### 3. Practical contract benchmark (next)
+Replace abstract Phase-0 work with construction invoice checking from real/redacted contract artifacts.
+Document set: prime contract, subcontract, change orders, schedule of values, payment application,
+invoice PDFs, line-item backup, retainage clauses, escalation clauses, unit-price tables, POs,
+amendments. Arms: (1) vanilla; (2) strong prose/RAG baseline; (3) Caramel routed packet; (4) Caramel
+packet + gate/audit. Metrics: correctness vs human key; false accepts; false flags; cited clauses per
+decision; audit clarity; finding-setup time; gate catches unsupported assumptions; stale terms
+suppressed. Acceptance: ≥5 tasks from real/redacted materials; human answer key before runs; ≥1 task
+with an amendment/change-order conflict; ≥1 with a stale/superseded term; ≥1 requiring a visible
+assumption; results recorded in a benchmark report.
+
+### 4. Keep planning docs in sync
+`specs/current-decisions.md`, `MVP-VIABILITY.md`, and this file must all carry the same message:
+practical customer traction beats abstract benchmark elegance; construction invoice checking is the
+next benchmark; SciCode is deferred, not deleted. (This is now enforced by the cascade in
+`KNOWLEDGE-MAP.md` §4.)
+
+### Immediate next actions
+1. Redact or create a safe sample construction-contract packet.
+2. Define 5 invoice-checking tasks + answer keys.
+3. Author the first 20–40 atomic findings from the packet.
+4. Run one vanilla agent and one Caramel-packet agent on the same task.
+5. Record failures in `demo/construction_invoice/results.md`.
