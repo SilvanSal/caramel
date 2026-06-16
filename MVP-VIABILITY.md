@@ -108,6 +108,16 @@ Why this matters:
 
 The central unproven thesis is not "knowledge helps." The thesis is that atomic, routed, warranted knowledge earns its distillation cost over prose.
 
+Tooling rule:
+
+- The first benchmark score is a deterministic business answer key: invoice-line verdict, required
+  citation, stale-clause suppression, unsupported-assumption flag, false accepts, and false flags.
+- Build the exact scorer before adding external eval tools.
+- Phoenix may be added after real agent traces exist, to explain failures and make demos inspectable.
+- DeepEval may be added after the exact scorer exists, to wrap runs for regression/CI/reporting.
+- Lynx or similar hallucination judges may be added only as optional advisory faithfulness checks.
+- None of these tools decide correctness for the MVP; the human answer key and Caramel gates decide.
+
 ### 5. Cite-Or-Flag Actually Bites
 
 Pass conditions:

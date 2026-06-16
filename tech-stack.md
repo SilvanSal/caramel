@@ -45,9 +45,10 @@ _Approved for benchmark harnesses, demos, CI experiments, and agent-run analysis
 
 | Name | Version | Purpose | Notes |
 |---|---|---|---|
-| `deepeval` | pin at first benchmark install (Apache-2.0) | LLM/agent eval tests for practical benchmarks | Default open-source eval harness for vanilla/prose/Caramel comparisons, invoice-checking answer-key tests, citation correctness, task completion, and regression tests. Confident AI cloud is optional only. |
-| Arize Phoenix (`arize-phoenix` / `openinference-*`) | pin at first benchmark install (ELv2) | Local/self-hosted tracing, observability, datasets, experiments | Optional dev/benchmark observability service. Phoenix is source-available under Elastic License 2.0, so it is not bundled into Apache-2.0 core and Caramel must not provide it as a hosted managed service. Use OTEL/OpenInference at adapters. |
-| Patronus Lynx | no direct core package; pin model/API adapter when used (CC-BY-NC-4.0 weights) | Optional RAG faithfulness / hallucination judge for benchmark outputs | Optional evaluator only. Lynx weights are not Apache-2.0-compatible for commercial bundling, so do not ship them in core. Human answer keys and deterministic Caramel findings remain canonical. |
+| Native Caramel invoice scorer | internal | Deterministic business answer-key benchmark runner | Build first, before external eval tooling. Scores invoice verdicts, required citations, false accepts, false flags, stale-clause suppression, unsupported-assumption flags, setup time, and reproducible run metadata. |
+| `deepeval` | pin only after native scorer exists (Apache-2.0) | LLM/agent eval regression/reporting wrapper | Optional wrapper for vanilla/prose/Caramel comparisons, CI reports, and regression tests. Generic LLM-judge metrics must not replace the human answer key. Confident AI cloud is optional only. |
+| Arize Phoenix (`arize-phoenix` / `openinference-*`) | pin only after real traces exist (ELv2) | Local/self-hosted tracing, observability, datasets, experiments | Optional dev/benchmark observability service. Phoenix is source-available under Elastic License 2.0, so it is not bundled into Apache-2.0 core and Caramel must not provide it as a hosted managed service. Use for trace review/debugging, not correctness scoring. |
+| Patronus Lynx | no direct core package; pin model/API adapter only if used (CC-BY-NC-4.0 weights) | Optional RAG faithfulness / hallucination judge for benchmark outputs | Defer. Optional advisory evaluator only. Lynx weights are not Apache-2.0-compatible for commercial bundling, so do not ship them in core. Human answer keys and deterministic Caramel findings remain canonical. |
 
 ## Data layer
 

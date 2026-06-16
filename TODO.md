@@ -33,6 +33,7 @@ credibility, but the immediate product proof is customer-facing contract work.
    - source documents or safe excerpts;
    - task descriptions;
    - human answer keys;
+   - deterministic benchmark runner/scorer;
    - atomic findings;
    - slice manifests;
    - vanilla/prose/Caramel run outputs;
@@ -43,7 +44,11 @@ credibility, but the immediate product proof is customer-facing contract work.
    - strong prose/RAG-style baseline;
    - Caramel routed packet;
    - Caramel routed packet plus gate/audit.
-7. Use the results to decide which ingestion/extraction feature to build next.
+7. Add optional tooling only after the exact scorer exists:
+   - Phoenix after there are real traces to inspect;
+   - DeepEval after the benchmark can be wrapped for regression/CI/reporting;
+   - Lynx only later as advisory faithfulness judging.
+8. Use the results to decide which ingestion/extraction feature to build next.
 
 ## Source-Of-Truth Map
 
@@ -87,7 +92,10 @@ Minimum first task set:
 - `docs/practical-use-cases.md`
 - `INDEX.md`
 - `demo/construction_invoice/README.md`
+- `demo/construction_invoice/run_benchmark.py`
+- `demo/construction_invoice/cases/*.yaml`
 - `demo/construction_invoice/tasks/*.md`
+- `demo/construction_invoice/expected/*.yaml`
 - `demo/construction_invoice/findings/F-*.md`
 - `demo/construction_invoice/sources/S-*.md`
 - `demo/construction_invoice/manifests/*.md`
@@ -102,6 +110,10 @@ Minimum first task set:
 - Do claim Caramel can make private contract rules explicit, routed, cited, stale-aware, and
   reviewable.
 - Keep SciCode as a later credibility benchmark, not the current traction plan.
+- Do not install DeepEval, Phoenix, Lynx, or similar tools globally for Caramel. Use repo-scoped
+  `uv` groups only after the benchmark has a concrete need for them.
+- Do not let generic LLM-judge metrics become the core score. The first score is the human answer
+  key: invoice verdict, required citation, stale-clause suppression, and unsupported-assumption flag.
 
 ---
 
@@ -134,6 +146,10 @@ suppressed. Acceptance: ≥5 tasks from real/redacted materials; human answer ke
 with an amendment/change-order conflict; ≥1 with a stale/superseded term; ≥1 requiring a visible
 assumption; results recorded in a benchmark report.
 
+Tooling sequence: build the deterministic runner/scorer first. Add Phoenix only once traces exist,
+DeepEval only once there is an exact scorer to wrap, and Lynx only as an optional advisory judge.
+Do not make any of them a core dependency or global install requirement.
+
 ### 4. Keep planning docs in sync
 `specs/current-decisions.md`, `MVP-VIABILITY.md`, and this file must all carry the same message:
 practical customer traction beats abstract benchmark elegance; construction invoice checking is the
@@ -143,6 +159,7 @@ next benchmark; SciCode is deferred, not deleted. (This is now enforced by the c
 ### Immediate next actions
 1. Redact or create a safe sample construction-contract packet.
 2. Define 5 invoice-checking tasks + answer keys.
-3. Author the first 20–40 atomic findings from the packet.
-4. Run one vanilla agent and one Caramel-packet agent on the same task.
-5. Record failures in `demo/construction_invoice/results.md`.
+3. Build `demo/construction_invoice/run_benchmark.py` and exact YAML/JSON expected outputs.
+4. Author the first 20-40 atomic findings from the packet.
+5. Run one vanilla agent and one Caramel-packet agent on the same task.
+6. Record failures in `demo/construction_invoice/results.md`.

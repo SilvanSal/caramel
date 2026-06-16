@@ -29,6 +29,19 @@ Current direction:
 - Use the benchmark as customer-traction evidence and product steering.
 - Treat SciCode as deferred supporting evidence, not the active benchmark path.
 
+Tooling order:
+
+- Do **not** globally install or adopt eval/observability tools before the invoice benchmark harness exists.
+- First build a Caramel-native, deterministic invoice benchmark runner with explicit human answer keys,
+  exact expected verdicts, required citations, false-accept/false-flag metrics, stale-clause checks,
+  unsupported-assumption checks, setup time, token/cost metadata, and reproducible run outputs.
+- Add Phoenix only after there are actual vanilla/prose/Caramel agent runs worth tracing. Phoenix is
+  for debugging and demo-quality trace review, not for deciding correctness.
+- Add DeepEval after the exact scorer exists, as CI/regression/reporting wrapper around Caramel's
+  business answer-key benchmark, not as the source of truth.
+- Keep Patronus Lynx optional and later. It may provide an advisory faithfulness signal, but it does
+  not replace human answer keys, deterministic contract-rule checks, or cite-or-flag gates.
+
 The atomic-vs-prose question remains important, but the next serious version should be answered on
 messy private business documents where the decisive facts live in contracts and amendments, not on a
 hand-run science toy problem.
@@ -82,10 +95,12 @@ Proceed with:
 
 1. FINDINGS-SPEC hardening.
 2. Validation/routing/gate core.
-3. Practical construction invoice-checking benchmark.
+3. Native construction invoice-checking benchmark runner/scorer with human answer keys.
 4. Contract/invoice finding authoring, route packets, gate verdicts, and audit reports.
-5. Graphify-compatible graph artifacts where useful for review.
-6. SciCode benchmark integration later, if it helps technical credibility.
+5. Optional benchmark tooling only after need is concrete: Phoenix for traces, DeepEval for
+   regression/reporting, Lynx for advisory faithfulness.
+6. Graphify-compatible graph artifacts where useful for review.
+7. SciCode benchmark integration later, if it helps technical credibility.
 
 Defer:
 
