@@ -1,5 +1,7 @@
 # Research Critique — Stage-01 Domain Research (Jacquard v2 / Caramel)
 
+> 🗄 **ARCHIVED (2026-06-16).** One-time adversarial review; its fixes are folded into the R2 findings (RF-008…015) and [domain.md](domain.md). Kept for history — not a live reference.
+
 _Adversarial review · opus · 2026-06-12_
 _Reviews: research-summary.md, domain.md, INDEX.md, CONCEPTS.md, RF-2026-06-12-001…007, RP-* digests_
 _Method: every load-bearing source re-verified with live WebSearch/WebFetch. IDs were NOT trusted._

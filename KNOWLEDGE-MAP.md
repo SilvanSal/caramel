@@ -46,8 +46,9 @@ flowchart TB
     HOW["how-it-works.md"]:::live
     UC["practical-use-cases.md"]:::live
   end
-  subgraph STRAT["Strategy — 6 sources to merge into 1"]
-    CL["strategy/competitor-landscape.md<br/>(to create)"]:::clutter
+  subgraph STRAT["Strategy — consolidated 6 to 1"]
+    CL["strategy/competitor-landscape.md"]:::live
+    SS["startup-strategy.md (GTM)"]:::live
   end
   subgraph RES["Research / evidence"]
     RF["findings/RF-*.md x24"]:::rec --> IDX["INDEX.md"]:::live --> CON["CONCEPTS.md"]:::live --> DOM["domain.md synthesis"]:::live
@@ -57,8 +58,8 @@ flowchart TB
     ST["STATUS.md"]:::live
     SL["design / requirements / slices"]:::rec
   end
-  subgraph ARCH["Archive — fossils, do not follow"]
-    AR["research-summary, critique, round-R1/R2<br/>gpt_analysis, stage-01-learned"]:::rec
+  subgraph ARCH["Archive — banner-superseded, do not follow"]
+    AR["research-summary, critique, round-R1/R2<br/>gpt_analysis, stage-01-learned, landscape-report, iris-ai"]:::rec
   end
 ```
 
@@ -86,7 +87,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | `specs/current-decisions.md` | **CANONICAL** | What is decided *now*. Wins every conflict with any older doc. |
 | 2 | `specs/product/` *(planned)* — today: `input/FINDINGS-SPEC.md`, `docs/how-it-works.md`, `docs/practical-use-cases.md`, `MVP-VIABILITY.md` | LIVING | What we are building and how it works today. |
-| 3 | `specs/strategy/competitor-landscape.md` *(planned consolidation)* | LIVING | Who we compete with + the moat. |
+| 3 | `specs/strategy/competitor-landscape.md` | LIVING | Who we compete with + the moat (canonical; consolidated 6→1). |
 | 4 | `specs/research/` — `INDEX.md` → `CONCEPTS.md` → `domain.md` → `findings/RF-*`, `papers/RP-*` | EVIDENCE | Why we believe what we believe. |
 | 5 | `specs/knowledge-core/` — `concept.md` → `design.md` → `requirements.md` → `slices/**` | BUILD | The feature being built. |
 | 6 | `TODO.md` | LIVING | What to do next. |
@@ -123,7 +124,7 @@ Each fact below has exactly **one owner**; everywhere else must link, not restat
 | The core thesis ("hard-domain software… compiles, passes shallow tests, silently wrong… atomic verified claims = context compiler") | `input/caramel.md` §1 | link to it (currently copied verbatim in intake-brief, domain.md, research-summary, concept.md, how-it-works — stop doing this) |
 | Current operator decisions / direction | `specs/current-decisions.md` | obey it; never restate a conflicting decision elsewhere |
 | The moat statement | `specs/research/CONCEPTS.md` (moat row) + `domain.md` Implication 7 | link; don't re-coin moat language in strategy docs |
-| Competitive landscape | `specs/strategy/competitor-landscape.md` *(to be created)* | one home; RF competitive findings feed it |
+| Competitive landscape | `specs/strategy/competitor-landscape.md` | one home; RF competitive findings feed it; `landscape-report` + `iris-ai` are banner-superseded into it |
 | FINDINGS-SPEC schema | `input/FINDINGS-SPEC.md` | link; code + examples cite it |
 | What's built / shipped | `specs/knowledge-core/STATUS.md` | link from TODO, how-it-works |
 | Next benchmark / proof target | `specs/current-decisions.md` + `MVP-VIABILITY.md` | TODO mirrors a one-line pointer only |
@@ -145,7 +146,8 @@ in the same change. A change that updates a finding but not its roll-ups is **in
 | **Competitive / positioning insight** | `strategy/competitor-landscape.md` → **if it moves the moat:** `CONCEPTS.md` moat row + `domain.md` Implication 7 | one competitive home, moat stays consistent |
 | **A slice ships** | `knowledge-core/STATUS.md` → `reports/shipped/` entry → `TODO.md` current-state | build status in one chain |
 | **A new product use-case** | `docs/practical-use-cases.md` only | one catalogue |
-| **You supersede any doc** | add `superseded-by:` + a one-line reason header → move file to the nearest `_archive/` → update §5 here | no unmarked fossils |
+| **You supersede any doc** | add a top **banner** (`🗄 SUPERSEDED/ARCHIVED` + reason + canonical pointer) → if it's *not* cross-referenced by sealed artifacts or `input/`, also move it to the nearest `_archive/` → update §5 here | no unmarked fossils; banner-in-place is preferred when the file is referenced elsewhere |
+| **You add / move / archive any `.md`** | rerun `python tools/build_md_index.py` (regenerates `INDEX.md`) | the exhaustive index stays accurate |
 
 ---
 
@@ -157,22 +159,24 @@ in the same change. A change that updates a finding but not its roll-ups is **in
 - 🟢 `specs/current-decisions.md` — operator truth, wins conflicts
 - ⚪ `specs/constitution.md`, `CLAUDE.md`, `tech-stack.md`, `code-style.md`, `best-practices.md` — fixed rules
 - 🔵 `TODO.md` — operating map + pivot work-plan (absorbing `Update_TODO.md`)
-- 🔵 `KNOWLEDGE-MAP.md` — this file
+- 🔵 `KNOWLEDGE-MAP.md` — this file (the *curated* overview)
+- ⚙ `INDEX.md` (root) — exhaustive **auto-generated** `.md` list; rerun `tools/build_md_index.py` after adding/moving files
 
 **Product**
 - 🔵 `input/FINDINGS-SPEC.md` — schema (→ move to `specs/product/`)
 - 🔵 `docs/how-it-works.md`, `docs/practical-use-cases.md`, `MVP-VIABILITY.md` (→ `specs/product/`)
 
 **Strategy / competitive**
-- 🔵 `specs/strategy/competitor-landscape.md` — *to create:* merge of `reports/competitor-research-iris-ai.md` + `input/landscape-report.md` + `domain.md` §2 + RF-005/009/015/022/023/024
-- 🔵 `reports/startup-strategy.md` (→ `specs/strategy/strategy.md`)
+- 🔵 `specs/strategy/competitor-landscape.md` — **canonical** competitive view (consolidated 6→1)
+- 🔵 `reports/startup-strategy.md` — go-to-market strategy (distinct from competition)
+- 🗄 `input/landscape-report.md`, `reports/competitor-research-iris-ai.md` — banner-superseded into competitor-landscape; kept for history
 
 **Research / evidence**
 - 🔵 `research/INDEX.md`, `CONCEPTS.md` — roll-ups (cascade targets)
 - 🔵 `specs/research/domain.md` — the one living synthesis
 - ⚪ `research/findings/RF-*.md` ×24, `papers/RP-*.md` ×17 — records, append-only
 - 🔵 `specs/research/build-vs-integrate.md`, `verification-mechanism.md`, `hallucination-traps.md` — live reference
-- 🟡→🗄 `specs/research/research-summary.md` (Stage-01 closed), `research-critique.md`, `research-round-R1/R2.md`, `research-plan-knowledge-validation.md` — archive
+- 🗄 `specs/research/research-summary.md` (frozen Stage-01), `research-critique.md`, `research-round-R1/R2.md`, `research-plan-knowledge-validation.md` — banner-archived in place (sealed Stage-03 artifacts reference them)
 - ⚪ `input/caramel.md` (brief), `input/landscape-report.md`, `input/update_memo/*` (quarantined future-ingestion track), `specs/intake-brief.md`, `specs/intake-qa.md`
 
 **Build**
@@ -181,7 +185,7 @@ in the same change. A change that updates a finding but not its roll-ups is **in
 
 **Reports (generated)**
 - 🟡 `reports/shipped-*.md` ×7 — build logs (→ `reports/shipped/`)
-- 🗄 `reports/gpt_analysis_report.md`, `reports/stage-01-what-i-learned.md` — archive
+- 🗄 `reports/gpt_analysis_report.md`, `reports/stage-01-what-i-learned.md` — banner-archived
 
 **Runtime / data (not clutter)**
 - `knowledge/findings/F-*.md` (product claims), `demo/**` (benchmark), `tests/fixtures/**`

@@ -1,5 +1,7 @@
 # What I Learned About Your Field — Stage 01, in plain language
 
+> 🟡 **FROZEN — Stage-01 explainer (2026-06).** Historical plain-language summary. Current direction: [current-decisions.md](../specs/current-decisions.md). Do not edit.
+
 _For the operator · 2026-06-13 · the non-jargon companion to `specs/research/research-summary.md`_
 
 You don't need the citations to make the call; here's the whole stage in human terms.

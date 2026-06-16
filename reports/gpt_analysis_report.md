@@ -1,5 +1,7 @@
 ﻿# GPT Analysis Report
 
+> 🗄 **ARCHIVED (2026-06-16).** Critique pass; its main finding (several doc generations live at once) is resolved by [current-decisions.md](../specs/current-decisions.md) and [KNOWLEDGE-MAP](../KNOWLEDGE-MAP.md). Kept for history.
+
 _Date: 2026-06-13_
 _Author: GPT critical-review pass_
 _Scope: Local repository artifacts plus a light external spot-check of the most load-bearing source claims._

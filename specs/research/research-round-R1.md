@@ -1,5 +1,7 @@
 # Research Round R1 — Domain Research: Jacquard v2 (Caramel)
 
+> 🗄 **ARCHIVED (2026-06-16).** Round log. Durable content lives in `input/research-findings/` (RF-*) and [domain.md](domain.md). Kept for history.
+
 _Round: 1 of N · Date: 2026-06-12 · Researcher: Domain-Researcher (inline relay mode)_
 
 **What this round covered:**

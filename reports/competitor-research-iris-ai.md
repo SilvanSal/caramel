@@ -1,5 +1,7 @@
 # Competitor Research - Iris.ai and the Trusted Enterprise Knowledge Layer
 
+> 🗄 **SUPERSEDED (2026-06-16).** Consolidated into the canonical [competitor-landscape.md](../specs/strategy/competitor-landscape.md). Kept for history.
+
 _Created: 2026-06-16._
 
 ## Executive Takeaway

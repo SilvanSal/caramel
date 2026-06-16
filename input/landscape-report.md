@@ -1,5 +1,7 @@
 # The Agentic Pipeline Landscape - Reassessed from the Jacquard v2 Core
 
+> 🗄 **SUPERSEDED (2026-06-16).** Consolidated into the canonical [competitor-landscape.md](../specs/strategy/competitor-landscape.md). Kept in `input/` because sealed Stage-03 artifacts reference it — do not move.
+
 _Companion to the Jacquard v2 Blueprint (rev. 3). Figures and status as of mid-2026. Each entry: what it is, what it proved that we adopted, where it stops short of our thesis, and our relationship to it._
 
 **Sharpened competitive thesis:** "KG + coding agent" is becoming obvious. Caramel's moat is not having a graph; it is the private warrant engine that decides what a coding agent may rely on, routes only eligible claims, and mechanically checks whether the diff honored them.

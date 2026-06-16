@@ -1,5 +1,7 @@
 # Research Summary — Jacquard v2 (Caramel)
 
+> 🟡 **FROZEN — Stage-01 milestone (closed 2026-06-13).** Historical approval-gate record. The living synthesis is [domain.md](domain.md); the current direction is [current-decisions.md](../current-decisions.md). Do not edit. See [KNOWLEDGE-MAP](../../KNOWLEDGE-MAP.md).
+
 _Stage 01 Domain Research · Approval-gate artifact · 2026-06-12 (closed 2026-06-13)_
 _Status: **APPROVED — Stage 01 closed; passed an adversarial Opus 4.8 concept/moat critique (PASS-WITH-CONDITIONS, conditions resolved in §6).** Four rounds: R0 (sonnet, thin/2024) → opus critique → R2 (deep, 2025-26) → R3 (build-vs-integrate) → Opus-4.8 critic gate. Resolved under two new operator pillars: **caramel must be free for every user**, and **cost-democratization** (cheap models reaching frontier-grade domain correctness). See §6._
 

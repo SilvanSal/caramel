@@ -1,5 +1,7 @@
 # Research Plan — Knowledge-Validation Science (Stage 01, deep round)
 
+> 🗄 **ARCHIVED (2026-06-16).** Stage-01 deep-round plan; executed. Outcomes are in RF-2026-06-13-016…021 and [verification-mechanism.md](verification-mechanism.md). Kept for history.
+
 _Created 2026-06-13 · Status: **IN PROGRESS** · Resumable: yes (update the tracker in §6 as findings land)_
 
 ## 0. Research agent brief
