@@ -27,7 +27,7 @@ credibility, but the immediate product proof is customer-facing contract work.
 
 1. Read `Update_TODO.md`.
 2. Gather or redact the construction invoice-checking contract packet.
-3. Create `docs/practical-use-cases.md` with concrete business use cases.
+3. Review `docs/practical-use-cases.md` and choose the first benchmark scenario.
 4. Generate `INDEX.md` for all Markdown files in the project.
 5. Create `demo/construction_invoice/` with:
    - source documents or safe excerpts;
@@ -50,6 +50,7 @@ credibility, but the immediate product proof is customer-facing contract work.
 | Need | Read this |
 |---|---|
 | New practical pivot and implementation plan | `Update_TODO.md` |
+| Concrete business use cases | `docs/practical-use-cases.md` |
 | Canonical operator decisions | `specs/current-decisions.md` |
 | Knowledge-core build status | `specs/knowledge-core/STATUS.md` |
 | Current MVP proof checklist | `MVP-VIABILITY.md` |

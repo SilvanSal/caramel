@@ -17,8 +17,9 @@ Current product question:
 
 ## 1. Concrete Use-Case Examples List
 
-Create a practical catalog of Caramel use cases that business users immediately recognize. The
-catalog should be concrete enough to become demos, sales collateral, and benchmark scenarios.
+Create and maintain a practical catalog of Caramel use cases that business users immediately
+recognize. The catalog should be concrete enough to become demos, sales collateral, and benchmark
+scenarios.
 
 Deliverable:
 
@@ -49,7 +50,7 @@ Initial examples to include:
 
 Acceptance criteria:
 
-- At least 8 use cases.
+- At least 10 use cases.
 - At least 3 use cases must include exact example findings.
 - At least 2 use cases must include a vanilla-agent failure mode and a Caramel-gated failure mode.
 - Construction invoice checking must be first and deepest.
