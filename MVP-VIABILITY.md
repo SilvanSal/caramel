@@ -1,6 +1,20 @@
 # MVP Viability Proof
 
-_Purpose: the fixed proof checklist to run after the P1-P3 MVP exists, before expanding into the memo ingestion layer, Graphify polish, generated indexes, hosted product work, or broader domain packs._
+_Purpose: the fixed proof checklist for practical customer-traction benchmarks. As of 2026-06-16,
+the active proof target is construction invoice checking against private contract documents._
+
+## 2026-06-16 Practical Priority Override
+
+Manual Phase 0 science-demo work is retired as the active priority. The next MVP proof should use
+construction contracts, invoices, amendments, schedules of values, change orders, and payment terms.
+
+The benchmark question is:
+
+> Given the same construction invoice-checking task, does an agent using Caramel make fewer
+> unsupported or contract-wrong decisions than a vanilla/prose/RAG-style agent, while producing a
+> clearer audit trail?
+
+SciCode may return later as a technical credibility benchmark. It is not the immediate product proof.
 
 ## Position
 
@@ -40,22 +54,24 @@ Why this matters:
 
 If the deterministic core is soft, every later layer will launder uncertainty into theater.
 
-### 2. One Hard-Domain Trap Is Demonstrated End-To-End
+### 2. One Practical Contract Trap Is Demonstrated End-To-End
 
 Pass conditions:
 
-- There is one concrete hard-domain trap where wrong code can compile, run, and look plausible.
-- The trap has 3-5 local source excerpts with locators and hashes.
-- The trap has 3-8 atomic findings.
+- There is one concrete construction invoice-checking trap where the wrong decision looks plausible.
+- The trap has local source excerpts with locators and hashes from contracts, invoices, amendments,
+  schedules of values, change orders, or payment terms.
+- The trap has atomic findings for the decisive contract rules.
 - At least one finding is generative and at least one is invariant/constraint.
-- There is a wrong baseline implementation.
-- There is a corrected implementation.
-- At least one invariant/test fails on the wrong implementation and passes on the corrected implementation.
+- There is a wrong baseline decision or checker output.
+- There is a corrected decision or checker output.
+- At least one invoice-checking assertion fails on the wrong output and passes on the corrected output.
 - At least one difficult or ambiguous source case is surfaced as `review_required` rather than green-washed.
 
 Why this matters:
 
-The first proof should be vivid. One prevented silent error is more valuable than a large abstract corpus.
+The first proof should be vivid to a buyer. One prevented overbilling, underbilling, stale-clause use,
+or unsupported invoice approval is more valuable than a large abstract corpus.
 
 ### 3. Same-Agent Before/After Demo Works
 
@@ -77,13 +93,13 @@ This is the product's magic moment. If this is not clear, more infrastructure wi
 Minimum arms:
 
 1. Vanilla agent: task plus repo only.
-2. Prose context: task plus strong unstructured background.
+2. Prose/RAG-style context: task plus strong unstructured retrieved contract context or summary.
 3. Atomic findings only: findings given as context, no gate.
 4. Caramel route + gate: routed eligible claims, assumptions, invariants/tests, cite-or-flag.
 
 Minimum pass conditions:
 
-- Caramel route + gate reduces silent-domain-error risk versus vanilla.
+- Caramel route + gate reduces unsupported or contract-wrong invoice decisions versus vanilla.
 - Caramel route + gate is at least visibly more reviewable than prose.
 - If atomic findings do not beat prose on correctness in the tiny test, the next step is not more infrastructure; it is diagnosis.
 - Results are recorded with the exact task, model, prompt/context, run date, outputs, gate verdicts, and audit notes.
@@ -215,9 +231,9 @@ The viability run should leave behind:
 - prompts/context for each baseline arm;
 - source excerpts and hashes;
 - findings and route packet;
-- wrong implementation;
-- corrected implementation;
-- generated or handwritten invariant/test;
+- wrong invoice decision or checker output;
+- corrected invoice decision or checker output;
+- generated or handwritten invoice-checking assertions;
 - gate verdicts;
 - audit report;
 - short narrative: what failed without Caramel, what changed with Caramel, and what remains unproven.

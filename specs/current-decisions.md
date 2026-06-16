@@ -1,6 +1,6 @@
 # Current Decisions
 
-_Canonical operator decisions as of 2026-06-13. If older artifacts conflict with this file, this file wins._
+_Canonical operator decisions as of 2026-06-16. If older artifacts conflict with this file, this file wins._
 
 ## 1. Graphify
 
@@ -11,19 +11,27 @@ Graphify is still part of the strategy. The current decision is **adopt, do not 
 - No graph database, vector database, RDF store, or server is introduced in the core.
 - `graph/graph.json` is an implementation artifact Graphify may emit, not a mandatory database layer or product dependency.
 
-## 2. SciCode Benchmarking
+## 2. Practical Contract Benchmarking
 
-The old manual Phase-0 ablation is no longer a required pre-build activity. The operator does not have time to manually run vanilla/prose/atomic arms.
+The old manual Phase-0 ablation is retired as an active priority. The operator's current customer
+traction path is practical contract and invoice-checking work, starting with construction industry
+invoice review. SciCode remains useful later as a public technical benchmark, but it is no longer the
+next proof target.
 
 Current direction:
 
-- Build caramel's core enough to run automated benchmarks.
-- Benchmark caramel against SciCode using the public harness, gold solutions, and scientist-written background where useful.
-- Measure whether caramel's verified-knowledge layer improves correctness and cost-democratization versus appropriate baselines.
-- Use the benchmark as evidence and steering signal, not as a manual hard gate that blocks all implementation.
-- Benchmark results may change claims, priority, or positioning, but they are **not** a hard gate that automatically stops implementation.
+- Build practical benchmarks from real or realistically redacted construction contracts, invoices,
+  amendments, payment applications, schedules of values, and change orders.
+- Compare vanilla agents, prose/RAG-style baselines, Caramel routed packets, and Caramel route + gate
+  on the same invoice-checking tasks.
+- Measure correctness, false accepts, false flags, cited clause quality, audit clarity, setup time,
+  stale-term suppression, and whether unsupported assumptions are exposed.
+- Use the benchmark as customer-traction evidence and product steering.
+- Treat SciCode as deferred supporting evidence, not the active benchmark path.
 
-The atomic-vs-prose question remains important, but it is answered by automated caramel-vs-SciCode benchmark runs rather than a hand-run Phase-0 exercise.
+The atomic-vs-prose question remains important, but the next serious version should be answered on
+messy private business documents where the decisive facts live in contracts and amendments, not on a
+hand-run science toy problem.
 
 ## 3. FINDINGS-SPEC Status
 
@@ -74,8 +82,10 @@ Proceed with:
 
 1. FINDINGS-SPEC hardening.
 2. Validation/routing/gate core.
-3. Graphify-compatible graph artifacts where useful.
-4. SciCode benchmark integration.
+3. Practical construction invoice-checking benchmark.
+4. Contract/invoice finding authoring, route packets, gate verdicts, and audit reports.
+5. Graphify-compatible graph artifacts where useful for review.
+6. SciCode benchmark integration later, if it helps technical credibility.
 
 Defer:
 

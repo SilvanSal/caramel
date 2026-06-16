@@ -1,114 +1,103 @@
 # Caramel TODO / Operating Map
 
-_Purpose: one human-facing overview. Keep detailed acceptance criteria in the linked source
-docs instead of duplicating them here._
+_Purpose: one human-facing overview. Keep detailed acceptance criteria in linked source docs instead
+of duplicating every detail here._
 
 ## Current State
 
-- **Active build:** knowledge-core Phase P1.
-- **Current slice:** S03 - Tier-1 structural validators for evidence, entailment verdicts,
-  verifiable/evidence routing, assumptions, and status inference.
+- **Built core:** knowledge-core P1-P3 deterministic warrant core is complete.
 - **Latest generated build status:** see `specs/knowledge-core/STATUS.md`.
-- **Current strategic goal:** Base44-level speed and product clarity, but for a private
-  warrant layer that makes hard-domain coding agents safer.
+- **Current strategic goal:** customer traction through practical contract and invoice-checking work.
+- **Current benchmark direction:** construction invoice checking from real or realistically redacted
+  contracts, invoices, amendments, schedules of values, and change orders.
 
-## ⛔ HUMAN GATE — read before anything else
+## Operator Override - 2026-06-16
 
-**No further ablations, builds, or experiments until I (Silvan, the human) have personally read and
-fully understood the testing logic in [`demo/TESTING-CARAMEL.md`](demo/TESTING-CARAMEL.md). This gate
-applies to agents too: do not proceed past it without explicit human go-ahead.**
+Manual Phase 0 science-demo work is retired as the active priority. Caramel should now be driven by
+super practical business cases where private documents define the correct answer.
 
-**The thing I must resolve for myself — "ablation was absolutely necessary, and now somehow it
-isn't":** it is *not* deprecated, it is **sequenced**. The ablations were necessary and they did their
-job. They showed that **C1 "knowledge helps" is trivially true**, and — by repeatedly collapsing onto
-C1 or the curation trap — they **revealed that Caramel's distinctive claim (C3: produce + verify the
-decisive facts from messy evidence) is not implemented yet** (`route.py` does closure over a hand-named
-manifest; extraction is manual). You cannot know an ablation collapses here until you run it and watch
-it collapse — the collapse *is* the finding. So another ablation right now is premature: it would only
-re-prove C1 or spring the curation trap. **Ablation becomes necessary again — this time against
-model+GraphRAG, on the verification seam — *after* the extraction + cite-or-flag front-end exists.**
-Necessary → ran → told us what to build → resumes after the build. Nothing was wasted; the order is now
-fixed. **Understand this fully before approving the next step.**
+The next benchmark is:
+
+> Vanilla agent vs agent + Caramel on construction-industry invoice checking.
+
+SciCode and similar technical benchmarks are deferred. They may return later for public technical
+credibility, but the immediate product proof is customer-facing contract work.
 
 ## What To Do Next
 
-> **Before designing ANY Caramel experiment, read [`demo/TESTING-CARAMEL.md`](demo/TESTING-CARAMEL.md).**
-> Hard lesson (2026-06-15): every test we ran proved either "knowledge helps" (already known) or
-> sprang the "human curated the facts" trap. The decisive product claim — Caramel produces/selects the
-> right facts from messy evidence — is **not yet implemented** (route.py does closure over a
-> hand-named manifest; extraction is manual). **The next build that can actually prove or kill the
-> value prop is the extraction + relevance-selection layer, not another benchmark arm.**
-
-1. Finish P1 S03 without expanding scope into difficult-source extraction metadata.
-2. Continue P1 slices S04-S07 until the local deterministic core is real.
-3. After P1, build P2 routing/staleness, then P3 cite-or-flag.
-4. Build the five-minute magic demo corpus:
-   - one hard-domain trap
-   - 3-5 local source excerpts
-   - 3-8 atomic findings
-   - wrong baseline implementation
-   - corrected implementation
-   - one test/invariant that fails on the wrong version
-   - one difficult-source example that is escalated for human checking
-5. Run the fixed MVP viability proof in `MVP-VIABILITY.md`.
-6. If the proof passes, use `input/update_memo/memo_research.md` to design the staged ingestion layer.
-7. Start the founder learning phase before broad pitching or architecture delegation.
-8. Keep caramel private; publish proof and positioning only when the demo/benchmark evidence is sharp.
+1. Read `Update_TODO.md`.
+2. Gather or redact the construction invoice-checking contract packet.
+3. Create `docs/practical-use-cases.md` with concrete business use cases.
+4. Generate `INDEX.md` for all Markdown files in the project.
+5. Create `demo/construction_invoice/` with:
+   - source documents or safe excerpts;
+   - task descriptions;
+   - human answer keys;
+   - atomic findings;
+   - slice manifests;
+   - vanilla/prose/Caramel run outputs;
+   - gate verdicts;
+   - results report.
+6. Run the first practical benchmark:
+   - vanilla agent;
+   - strong prose/RAG-style baseline;
+   - Caramel routed packet;
+   - Caramel routed packet plus gate/audit.
+7. Use the results to decide which ingestion/extraction feature to build next.
 
 ## Source-Of-Truth Map
 
 | Need | Read this |
 |---|---|
-| **How to validly test whether Caramel works (and why most tests don't)** | **`demo/TESTING-CARAMEL.md`** |
-| What is happening right now? | `specs/knowledge-core/STATUS.md` |
-| Technical phase roadmap | `specs/knowledge-core/phase-plan.md` |
-| Current P1 slice breakdown | `specs/knowledge-core/slice-plan.md` |
-| Fixed MVP viability proof after P1-P3 | `MVP-VIABILITY.md` |
-| Memo ingestion research plan | `input/update_memo/memo_research.md` |
-| Product/startup shipping roadmap | `reports/startup-strategy.md#shipping-roadmap` |
-| Founder learning phase | `reports/startup-strategy.md#founder-learning-phase` |
-| Startup/IP/product strategy | `reports/startup-strategy.md` |
-| Competitive landscape | `input/landscape-report.md` |
+| New practical pivot and implementation plan | `Update_TODO.md` |
 | Canonical operator decisions | `specs/current-decisions.md` |
+| Knowledge-core build status | `specs/knowledge-core/STATUS.md` |
+| Current MVP proof checklist | `MVP-VIABILITY.md` |
+| Why old tests were insufficient | `demo/TESTING-CARAMEL.md` |
 | Knowledge-core requirements | `specs/knowledge-core/requirements.md` |
 | Knowledge-core architecture | `specs/knowledge-core/design.md` |
+| Product/startup strategy | `reports/startup-strategy.md` |
+| Competitive landscape | `input/landscape-report.md` |
 
-## Document Roles
+## Immediate Practical Benchmark
 
-- `TODO.md` is the overview and next-action map.
-- `STATUS.md` is a generated snapshot of build progress. Do not edit by hand.
-- `phase-plan.md` says which user-visible phases exist.
-- `slice-plan.md` says how the active phase is built.
-- `MVP-VIABILITY.md` is the fixed proof checklist to run after P1-P3 before ingestion or product expansion.
-- `startup-strategy.md` says why the product should exist, how fast to ship, what stays private,
-  and what proof is needed to play with serious competitors.
-- `landscape-report.md` tracks competitors and positioning risks.
+Domain:
 
-## Near-Term Benchmark Targets
+- construction invoice checking.
 
-- P1 deterministic validation: 1000 findings under 2 seconds, zero network/LLM calls.
-- P2 routing/propagation: 1000 findings under 1 second per route/propagate operation.
-- P3 cite-or-flag: blocks uncited or dirty domain logic on declared critical surfaces.
-- Demo benchmark: vanilla/prose/atomic/caramel comparison on one hard-domain trap.
-  **Caveat (see `demo/TESTING-CARAMEL.md`): on a single-formula trap this only proves "knowledge
-  helps" or springs the curation trap. A valid version needs a messy real corpus, an automated
-  extract+route step, and a naive-RAG baseline — not a hand-authored packet.**
-- Product benchmark later: SciCode or comparable hard-domain coding benchmark with saved audits.
+Questions the benchmark should answer:
 
-## Founder Learning Topics
+- Does Caramel reduce false acceptance of invalid invoices?
+- Does Caramel reduce unsupported contract interpretation?
+- Does Caramel produce a clearer audit trail than prose/RAG context?
+- Does cite-or-flag catch missing or stale contract support?
+- Is the finding-authoring burden tolerable for a real customer workflow?
 
-1. FINDINGS-SPEC: findings, sources, evidence, status, confidence, assumptions.
-2. Evidence mechanics: excerpt hashes, locators, local material, parser limits, difficult files.
-3. Entailment: why related text is weaker than source support.
-4. Confidence derivation: why confidence is computed, not self-reported.
-5. Routing: generative vs invariant route packets, eligibility, dirty/flagged claims.
-6. Gates: `verified`, cite-or-flag, non-vacuity, stale-use prevention.
-7. Benchmarks: vanilla/prose/atomic/caramel arms and silent-domain-error rate.
-8. Product strategy: what is exposed, what stays private, and why the magic demo matters.
+Minimum first task set:
 
-## Open Strategic Guardrails
+- one invoice line item overbilling check;
+- one retainage/retention rule check;
+- one change-order authorization check;
+- one unit-rate or quantity-basis check;
+- one stale amendment or superseded clause check.
 
-- Do not turn caramel into generic GraphRAG, generic workflow, or generic memory.
-- Do not expose the full ontology/routing/gating internals publicly now.
-- Do not mistake human-check escalation for weakness; hard domains need honest uncertainty.
-- Do not launch broadly before the five-minute magic demo and benchmark evidence are strong.
+## Near-Term Deliverables
+
+- `docs/practical-use-cases.md`
+- `INDEX.md`
+- `demo/construction_invoice/README.md`
+- `demo/construction_invoice/tasks/*.md`
+- `demo/construction_invoice/findings/F-*.md`
+- `demo/construction_invoice/sources/S-*.md`
+- `demo/construction_invoice/manifests/*.md`
+- `demo/construction_invoice/results.md`
+
+## Guardrails
+
+- Do not ask models to guess hidden facts. The business value is making private facts usable and
+  auditable.
+- Do not make another single-formula toy benchmark the center of gravity.
+- Do not claim Caramel proves code or invoice decisions are universally correct.
+- Do claim Caramel can make private contract rules explicit, routed, cited, stale-aware, and
+  reviewable.
+- Keep SciCode as a later credibility benchmark, not the current traction plan.
