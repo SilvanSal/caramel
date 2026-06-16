@@ -1,7 +1,7 @@
 # Research Findings Index
 
 _Auto-maintained by the Domain-Researcher. Updated after every new finding is written._
-_Last updated: 2026-06-13 (**knowledge-validation round** — verification-mechanism synthesis) · Total findings: 21 · Critical: 15 · With architectural impact: 20_
+_Last updated: 2026-06-16 (**competitive deep-dive round** — Probably/a16z deterministic-validator category, verification-primitive commoditization, build-time-grounding landscape) · Total findings: 24 · Critical: 17 · With architectural impact: 23_
 
 ---
 
@@ -11,6 +11,9 @@ _Last updated: 2026-06-13 (**knowledge-validation round** — verification-mecha
 
 | ID | Title | Category | Confidence | Arch. impact | Provenance | Status |
 |---|---|---|---|---|---|---|
+| RF-2026-06-16-023 | Verification primitives commoditized (FutureAGI/HHEM/Lynx/Luna; Cleanlab TLM self-confidence acqui-hired) — moat = durable corpus + JTMS, not the primitives | competitive-intel | established | yes | domain-intrinsic | active |
+| RF-2026-06-16-024 | Build-time-grounding landscape — Tessl ($125M) double-pivot to SKILL.md package manager (intent/quality/security, not evidence); evidence-verified cell unoccupied; Tessl = only down-stack threat | competitive-intel | established | yes | domain-intrinsic | active |
+| RF-2026-06-16-022 | Deterministic-validator-over-LLM is a funded category (Probably/a16z $9M, Code Metal $125M, AUI) — validates weak-model+strong-harness thesis | competitive-intel | established | yes | domain-intrinsic | active |
 | RF-2026-06-12-001 | PaperQA2 agentic retrieval loop — RCS + citation graph (R2: superseded by PaperQA3/Kosmos; p-value fixed) | algorithmic-constraint | established | yes | domain-intrinsic | active |
 | RF-2026-06-12-002 | ContraCrow contradiction detection — 2.34/paper, 70% validated | algorithmic-constraint | established | yes | domain-intrinsic | active |
 | RF-2026-06-12-003 | SciCode — 4.6% (2024 baseline); ~58% in 2026; knowledge deficits drive failures (R2: author=Tian) | failure-mode | established | yes | domain-intrinsic | active |
@@ -40,7 +43,7 @@ _Last updated: 2026-06-13 (**knowledge-validation round** — verification-mecha
 | algorithmic-constraint | 6 | 5 | RF-2026-06-12-001, RF-2026-06-12-002, RF-2026-06-12-014, RF-2026-06-13-016, RF-2026-06-13-018, RF-2026-06-13-021 |
 | failure-mode | 5 | 5 | RF-2026-06-12-003, RF-2026-06-12-006, RF-2026-06-12-011, RF-2026-06-12-012, RF-2026-06-12-013 |
 | domain-concept | 2 | 1 | RF-2026-06-12-004, RF-2026-06-12-007 |
-| competitive-intel | 3 | 3 | RF-2026-06-12-005, RF-2026-06-12-009, RF-2026-06-12-015 |
+| competitive-intel | 6 | 5 | RF-2026-06-12-005, RF-2026-06-12-009, RF-2026-06-12-015, RF-2026-06-16-022, RF-2026-06-16-023, RF-2026-06-16-024 |
 | data-model | 5 | 2 | RF-2026-06-12-008, RF-2026-06-12-010, RF-2026-06-13-017, RF-2026-06-13-019, RF-2026-06-13-020 |
 | performance-cliff | 0 | 0 | — |
 | processing-pipeline | 0 | 0 | — |
@@ -78,6 +81,13 @@ Subset of findings where `architectural-impact: true`. The Architect (Stage 04) 
 | RF-2026-06-13-019 | `kind: synthesis` adds `derivation_entailment` verdict (claim follows from parents?); neutral/contradict blocks `verified`; keep confidence≤min(parents) | Phase 1 (FINDINGS-SPEC) | corroborated |
 | RF-2026-06-13-020 | Name the Level-2 engine a JTMS; retraction (`disputed`/`superseded`/`integrity:red`/confirmed-contradiction) dirties dependents; `contradicts` inline `{id,status,proposed_by}`, confirm human-only | Phase 1 (schema, propagation) | corroborated |
 | RF-2026-06-13-021 | `implemented_by[]` adds optional `honor_verdict` (review-assist v1, no formal gate); `claim_role: invariant` requires `non_vacuity_check` or `non_vacuity_rationale`; sources INDIRECT (formal-methods) | Phase 1 (schema), Phase 2 (judge) | corroborated |
+| RF-2026-06-16-022 | Moat rests on the verification *oracle* (entailment-over-sources + JTMS), NOT the gate/propose-decide pattern (now commodity across Probably/Code Metal/AUI) | positioning, Phase 1 | established |
+| RF-2026-06-16-023 | Moat language adds the runtime-vs-build-time axis; NLI entailment + contradiction engine specified as a SWAPPABLE component (may wrap DeBERTa/HHEM/Lynx) | positioning, Phase 1 | established |
+| RF-2026-06-16-023 | Confidence-from-evidence-record promoted as a headline differentiator; Cleanlab TLM (model self-confidence) is the named foil | positioning, Phase 1 | established |
+| RF-2026-06-16-023 | `contradicts` JTMS lifecycle (persisted, belief-revising) named a top differentiator vs compute-and-discard competitors (Consensus/Scite/ContraCrow) | Phase 1 (schema), positioning | established |
+| RF-2026-06-16-024 | Positioning re-anchored to evidence-verified + deterministic-gate + regulated-domain; avoid "anti-hallucination for OSS APIs" (Tessl's turf) | positioning | established |
+| RF-2026-06-16-024 | Gate must be deterministic (hard block), explicitly distinct from soft gates (test-pass, quality-score, system-prompt priority) | Phase 1 (gate) | established |
+| RF-2026-06-16-024 | Caramel egress should target SKILL.md / GROUNDING.md-compatible artifacts (ride agent-context rails; emit, don't rival) | Phase 4 (export) | established |
 
 ### Open threads (unresolved questions)
 
@@ -90,6 +100,13 @@ Pulled from each finding's "Open threads" section. R1 answers (2026-06-12) resol
 - [x] SciCode Ising model vs. Haldane model — which is tractable for operator? — **Answer: Ising model (Q-R1-B=A)**
 - [x] Both domains or one domain with 3-5 tasks? — **Answer: both provisionally; final set locked at benchmark-planning time (Q-R1-C=A)**
 - [x] Is a Python-based PK model (PKPy) an acceptable substitute if NONMEM expertise unavailable? — **Answer: yes, PKPy is the popPK framework (Q-R1-A=C)**
+
+**R4-raised (2026-06-16 competitive deep-dive):**
+- [ ] Decide which open NLI engine (DeBERTa-MNLI / Vectara HHEM v1 / Patronus Lynx) caramel's entailment proposer wraps in Phase 1 — from RF-023 — _action: Stage 02 / step-research_
+- [ ] Monitor Tessl Spec/Skill Registry for any factual/citation trust signal (Snyk-pattern extended from security → facts) = the encroachment signal that contests the seam — from RF-024 — _action: monitor / Phase 4_
+- [ ] Monitor Probably's medical/precision roadmap for any move into source-grounded textual verification (only convergence vector narrowing the seam) — from RF-022 — _action: monitor / Phase 4_
+- [ ] Decide Phase-4 egress targets (SKILL.md vs GROUNDING.md vs both) for emitting verified findings into agent context — from RF-024 — _action: Phase 4_
+- [ ] Verify FutureAGI `ClaimSupport`/`ContradictionDetection` are shipped SDK classes vs glossary illustrations; confirm "Galileo AI→Alphabet" is the UI-design company (name-conflation) — from RF-023 — _action: Stage 02_
 
 **Still open / deferred:**
 - [ ] What is the right RCS depth for caramel's research stage given cost constraints (Claude API pricing)? — from RF-2026-06-12-001 — _action: defer to Stage 02_
@@ -123,6 +140,10 @@ RF-2026-06-12-003 (SciCode — silent correctness failure; general pattern)
 └── RF-2026-06-12-007 (benchmark domain candidates — SciCode as candidate B)
 
 RF-2026-06-12-005 (moat) ── RESTATED BY ──> RF-2026-06-12-009 (six-mechanism matrix, GROUNDING.md)
+  └── REINFORCED BY (2026-06-16 competitive deep-dive) ──>
+      RF-2026-06-16-022 (deterministic-validator category: Probably/a16z, Code Metal, AUI — validates weak-model+harness)
+      RF-2026-06-16-023 (verification primitives commoditized: FutureAGI/HHEM/Lynx/Luna; TLM acqui-hired — seam = durable corpus + JTMS)
+      RF-2026-06-16-024 (build-time-grounding landscape: Tessl double-pivot; evidence-verified cell empty; Tessl = down-stack threat)
 RF-2026-06-12-008 (SOTA store) ── feeds ──> RF-2026-06-12-010 (storage format / nanopublications → FINDINGS-SPEC)
 
 RF-2026-06-12-015 (build-vs-integrate) ── synthesizes ──> RF-001 (PaperQA2), RF-005/009 (moat→A), RF-008 (Kosmos), RF-010 (nanopub), RF-014 (relay-vs-shared-store)
