@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Generate INDEX.md: a reproducible index of every Markdown file in the Caramel project.
+
+Scans ``**/*.md`` from the repo root (this file's parent's parent), skipping VCS dirs,
+caches, and the virtualenv. For each file it records the repo-relative path, an inferred
+role (first heading / frontmatter ``title:`` / curated override), the last-modified date,
+and how many Markdown files it links out to / is linked in from.
+
+The curated *overview* and canonicity rules live in ``KNOWLEDGE-MAP.md``; this index is the
+exhaustive, machine-generated companion. Rerun after adding or moving Markdown files::
+
+    python tools/build_md_index.py
+"""
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = REPO_ROOT / "INDEX.md"
+EXCLUDE_DIRS = {".git", ".venv", ".pytest_cache", "node_modules", "__pycache__"}
+
+# High-value files get a hand-written role instead of an inferred heading.
+CURATED: dict[str, str] = {
+    "KNOWLEDGE-MAP.md": "* Overview/index + doc-maintenance cascade (read first)",
+    "specs/current-decisions.md": "* CANONICAL operator decisions - wins all conflicts",
+    "input/FINDINGS-SPEC.md": "* The findings schema (most important spec)",
+    "TODO.md": "Operating map + construction-invoice pivot work-plan",
+    "specs/constitution.md": "Project constitution / non-negotiables",
+    "CLAUDE.md": "Pipeline pointer for Claude sessions",
+    "MVP-VIABILITY.md": "Current MVP proof target (construction invoice checking)",
+    "docs/how-it-works.md": "How the P1-P3 deterministic core works today",
+    "docs/practical-use-cases.md": "Business use-case catalogue (10 cases)",
+    "input/research-findings/INDEX.md": "Research-findings index (evidence base)",
+    "input/research-findings/CONCEPTS.md": "Concept synthesis matrix",
+    "specs/research/domain.md": "Living domain-research synthesis",
+    "reports/competitor-research-iris-ai.md": "Competitive map - practical/contract wedge",
+}
+
+_MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+\.md)[^)]*\)")
+_BARE_MENTION = re.compile(r"(?<![\w(])([\w./-]+\.md)\b")
+
+
+def iter_md_files() -> list[Path]:
+    """All non-excluded Markdown files, sorted by repo-relative POSIX path."""
+    files = [
+        p
+        for p in REPO_ROOT.rglob("*.md")
+        if not (set(p.relative_to(REPO_ROOT).parts) & EXCLUDE_DIRS)
+    ]
+    return sorted(files, key=lambda p: p.relative_to(REPO_ROOT).as_posix())
+
+
+def infer_role(rel: str, text: str) -> str:
+    """Curated override, else first H1, else frontmatter title, else first prose line."""
+    if rel in CURATED:
+        return CURATED[rel]
+    in_frontmatter = False
+    for i, raw in enumerate(text.splitlines()):
+        line = raw.strip()
+        if i == 0 and line == "---":
+            in_frontmatter = True
+            continue
+        if in_frontmatter:
+            if line == "---":
+                in_frontmatter = False
+            elif line.lower().startswith("title:"):
+                return line.split(":", 1)[1].strip().strip("\"'") or "TODO classify"
+            continue
+        if line.startswith("# "):
+            return line[2:].strip()
+        if line and not line.startswith(("---", ">", "_", "|", "```")):
+            return line[:90]
+    return "TODO classify"
+
+
+def resolve_target(src: Path, target: str) -> str | None:
+    """Resolve a Markdown link/mention to a repo-relative path, or None if outside repo."""
+    for base in (src.parent, REPO_ROOT):
+        cand = (base / target).resolve()
+        if cand.exists() and cand.is_file():
+            try:
+                return cand.relative_to(REPO_ROOT).as_posix()
+            except ValueError:
+                return None
+    return None
+
+
+def main() -> None:
+    files = iter_md_files()
+    texts: dict[str, str] = {}
+    roles: dict[str, str] = {}
+    out_links: dict[str, set[str]] = {}
+    in_links: dict[str, set[str]] = defaultdict(set)
+
+    for path in files:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        texts[rel] = text
+        roles[rel] = infer_role(rel, text)
+
+    for path in files:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        targets: set[str] = set()
+        for match in _MD_LINK.findall(texts[rel]) + _BARE_MENTION.findall(texts[rel]):
+            resolved = resolve_target(path, match)
+            if resolved and resolved != rel:
+                targets.add(resolved)
+        out_links[rel] = targets
+        for t in targets:
+            in_links[t].add(rel)
+
+    groups: dict[str, list[str]] = defaultdict(list)
+    for path in files:
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        folder = rel.rsplit("/", 1)[0] + "/" if "/" in rel else "(root)"
+        groups[folder].append(rel)
+
+    lines: list[str] = [
+        "# INDEX - every Markdown file",
+        "",
+        f"_Generated by `tools/build_md_index.py` on {date.today().isoformat()}. "
+        "Do not edit by hand - rerun the script. The curated overview, canonicity, and the "
+        f"doc-maintenance cascade live in `KNOWLEDGE-MAP.md`. Total: {len(files)} files._",
+        "",
+    ]
+
+    for folder in sorted(groups):
+        rels = sorted(groups[folder])
+        lines.append(f"## `{folder}` ({len(rels)})")
+        lines.append("")
+        lines.append("| File | Role | Modified | out/in |")
+        lines.append("|---|---|---|---|")
+        for rel in rels:
+            name = rel.rsplit("/", 1)[-1]
+            role = roles[rel].replace("|", "\\|")
+            modified = date.fromtimestamp((REPO_ROOT / rel).stat().st_mtime).isoformat()
+            lines.append(
+                f"| `{name}` | {role} | {modified} | "
+                f"{len(out_links[rel])}/{len(in_links[rel])} |"
+            )
+        lines.append("")
+
+    OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {OUTPUT.relative_to(REPO_ROOT)} - {len(files)} files indexed.")
+
+
+if __name__ == "__main__":
+    main()
