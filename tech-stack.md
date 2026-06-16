@@ -1,6 +1,6 @@
 # Tech Stack — Caramel (Jacquard v2)
 
-_Last updated: 2026-06-13 · Stage 04 (Architect) + **tech-stack research phase** (`specs/knowledge-core/tech-stack-research.md`)_
+_Last updated: 2026-06-16 · Stage 04 (Architect) + **tech-stack research phase** (`specs/knowledge-core/tech-stack-research.md`)_
 _Versions are research-backed as of 2026-06; exact patch pins live in the `uv` lockfile at install._
 
 > **Pinning is non-negotiable.** Every row below has an exact version once filled.
@@ -39,6 +39,16 @@ _All rows TBD. The Architect will fill this at Stage 04. Constraints noted below
 | `typer` | pin at install (MIT) | Thin CLI wrapper (`validate`/`route`/`gate`/`propagate`) | No server framework. |
 | `pytest` | pin at install | Unit + integration tests; golden-case harness | Domain-specific assertion support. |
 
+## Benchmark / eval / observability tooling
+
+_Approved for benchmark harnesses, demos, CI experiments, and agent-run analysis. These tools are not part of the deterministic Caramel core and must not be required for `validate`/`route`/`propagate`/`gate`._
+
+| Name | Version | Purpose | Notes |
+|---|---|---|---|
+| `deepeval` | pin at first benchmark install (Apache-2.0) | LLM/agent eval tests for practical benchmarks | Default open-source eval harness for vanilla/prose/Caramel comparisons, invoice-checking answer-key tests, citation correctness, task completion, and regression tests. Confident AI cloud is optional only. |
+| Arize Phoenix (`arize-phoenix` / `openinference-*`) | pin at first benchmark install (ELv2) | Local/self-hosted tracing, observability, datasets, experiments | Optional dev/benchmark observability service. Phoenix is source-available under Elastic License 2.0, so it is not bundled into Apache-2.0 core and Caramel must not provide it as a hosted managed service. Use OTEL/OpenInference at adapters. |
+| Patronus Lynx | no direct core package; pin model/API adapter when used (CC-BY-NC-4.0 weights) | Optional RAG faithfulness / hallucination judge for benchmark outputs | Optional evaluator only. Lynx weights are not Apache-2.0-compatible for commercial bundling, so do not ship them in core. Human answer keys and deterministic Caramel findings remain canonical. |
+
 ## Data layer
 
 | Concern | Choice | Notes |
@@ -76,6 +86,9 @@ Third-party APIs that are allowed; all optional unless marked Default.
 
 | API | Purpose | Auth | Default? | Notes |
 |---|---|---|---|---|
+| Confident AI cloud | Hosted DeepEval reporting / collaboration | BYOK / user account | No - opt-in only | Optional reporting layer for DeepEval runs. Local DeepEval remains default. |
+| Arize cloud / hosted Phoenix | Hosted observability | BYOK / user account | No - opt-in only | Optional only. Core and open benchmark runs must work without it. |
+| Patronus API | Hosted Lynx/evaluator access | BYOK user key | No - opt-in only | Optional evaluator access. Results are advisory, not a replacement for human answer keys or deterministic gates. |
 | Semantic Scholar / arXiv | Literature discovery | None / anonymous | **Yes — default free path** | Works-for-everyone discovery path. |
 | Anthropic Claude API | LLM generation (cloud path) | BYOK user API key | **Yes — default cloud LLM** | User must supply key; never bundled. |
 | Ollama (local) | LLM generation (local path) | None (local HTTP) | **Yes — v1 local path** | First-class. User with no API key runs this. |
@@ -94,6 +107,9 @@ Constitution non-goals enforced as hard bans:
 - **Any dependency with license incompatible with Apache-2.0** — GPL-only dependencies are forbidden.
 - **Any paid dependency required to run the core** — constitution non-negotiable #8.
 - **Graphify graph-engine + Tree-sitter AST/concept extraction** — deferred pending graph-engine unlock (Appendix A). Do not introduce until explicitly unlocked. **Clarification (Stage 04):** `networkx` as an *in-memory traversal layer over frontmatter for core routing/propagation* is **permitted** — `specs/current-decisions.md` §1 explicitly keeps "an in-memory graph/traversal layer" in the core and names NetworkX the adopt-not-rebuild substrate. The graph is a derived per-run index, never a persisted store or `graph/graph.json` product dependency. What stays deferred is the **Graphify extraction/visualization engine**, not the traversal primitive.
+
+- **Any benchmark/eval tool as a core dependency** - DeepEval, Phoenix, and Lynx are optional benchmark, observability, and evaluator layers only.
+- **Bundling non-Apache-compatible models in core** - Lynx weights are CC-BY-NC-4.0 and cannot be shipped as a commercial/core Caramel dependency.
 
 ## Version bump policy
 

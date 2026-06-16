@@ -4,6 +4,8 @@ _Independent research phase · 2026-06-13 · supersedes the Architect's offhand 
 
 > **Why this exists.** Per jacquard, library versions are research-driven, not guessed (README §107: the pinned version is the staleness signal; the step-researcher hunts migration guides + breaking changes). The Stage-04 Architect pinned **Python 3.11** (`>=3.11,<3.13`) — stale by ~3 years and, worse, it *excludes* 3.13/3.14. This phase establishes current, evidence-backed targets.
 
+_Updated 2026-06-16 for optional benchmark/eval/observability tooling._
+
 ## Decisions
 
 | Concern | Architect pin (stale) | **Researched target (2026-06)** | Rationale |
@@ -27,12 +29,33 @@ LiteLLM disclosed a **suspected supply-chain incident (March 2026)** (litellm bl
 - Subscribe to litellm security advisories; treat a litellm CVE as a `knowledge.md`-invalidating event.
 - Contingency: the LLM backend is *already abstracted* behind an `EntailmentJudge`/backend interface (design.md) — if litellm risk becomes unacceptable, a thin direct Anthropic+Ollama adapter is a bounded replacement. This is a *point in favor* of the abstraction the design already mandates.
 
+## Addendum - benchmark / eval / observability tooling (2026-06-16)
+
+The practical benchmark pivot needs tooling around the core, not inside it. The construction invoice-checking benchmark should compare vanilla agents, prose-prompted agents, and agent + Caramel with reproducible cases, traces, answer keys, and evaluator disagreement records.
+
+| Tool | Current role | License / constraint | Caramel decision |
+|---|---|---|---|
+| DeepEval | Open-source LLM/agent evaluation framework; useful for Pytest-like eval cases, task completion, answer relevancy, hallucination-style metrics, and regression tests. | Apache-2.0. Hosted Confident AI platform is optional. | Adopt as the default benchmark harness once practical invoice-checking benchmark code starts. Keep the local/open-source path default. |
+| Arize Phoenix | Local/self-hosted AI observability and evaluation platform for traces, datasets, experiments, prompt/version comparison, and OpenTelemetry/OpenInference instrumentation. | Elastic License 2.0. Self-hosting is permitted, but it is not Apache-2.0 and must not be provided by Caramel as a hosted managed service. | Use optionally for benchmark/dev observability. Instrument adapters with OTEL/OpenInference-compatible spans where feasible, but do not make Phoenix a core dependency. |
+| Patronus Lynx | Hallucination/RAG faithfulness judge; given context, question, and answer, it classifies whether the answer is faithful to the supplied document. | Hugging Face Lynx model weights are CC-BY-NC-4.0, not Apache-2.0-compatible for commercial bundling. API usage is BYOK/opt-in. | Use only as an optional advisory evaluator. Do not bundle weights, do not require it for core, and do not treat Lynx verdicts as ground truth. Human answer keys and deterministic Caramel findings win. |
+
+Architecture consequence:
+- Caramel core remains files + frontmatter + in-memory traversal + deterministic gates.
+- DeepEval sits at the benchmark/test harness layer.
+- Phoenix sits at the observability/experiment layer.
+- Lynx sits at the optional evaluator layer.
+- FutureHouse API and similar domain services remain opt-in accelerators, not core.
+
 ## Sources
 - Python releases / EOL: python.org/downloads, endoflife.date/python (3.14.6 & 3.13.14 on 2026-06-10).
 - networkx 3.6.1 release notes (networkx.org, 2025-12-08).
 - pydantic changelog (docs.pydantic.dev) — v2.11.
 - mypy 2.0 (2026-05-06, release notes); ruff v0.15.0 (astral.sh blog).
 - litellm: pypi.org/project/litellm (1.88.1, 2026-06-09); docs.litellm.ai/blog/security-update-march-2026.
+
+- DeepEval: github.com/confident-ai/deepeval; deepeval.com (Apache-2.0 open-source LLM evaluation framework).
+- Arize Phoenix: github.com/Arize-ai/phoenix; arize.com/docs/phoenix; Phoenix license docs (Elastic License 2.0; self-hosting permitted).
+- Patronus Lynx: github.com/patronus-ai/Lynx-hallucination-detection; huggingface.co/PatronusAI/Llama-3-Patronus-Lynx-70B-Instruct; patronus.ai Lynx docs/model cards (RAG faithfulness / hallucination detection; CC-BY-NC-4.0 model weights).
 
 ## Convention
 Exact patch versions live in the **`uv` lockfile** at install (the reproducibility source of truth); `tech-stack.md` records the target floor/range + this research as the staleness baseline. A version change re-triggers `knowledge.md` re-verification (jacquard staleness rule).
