@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    \"\"\"\n    Calculates the DOS relative effective mass of Al_x Ga_{1-x} As for a given aluminum mole fraction x.\n    \n    The valence-band DOS effective mass is computed by combining the heavy-hole (hh) and light-hole (lh)\n    masses according to the standard m^(3/2) rule, and then the reduced effective mass between this\n    combined hole DOS mass and the electron mass is returned.\n\n    Input:\n    x (float): Aluminum mole fraction in AlGaAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n\n    Output:\n    mr (float): DOS relative effective mass of AlGaAs (in units of m0).\n    \"\"\"\n    # Electron effective mass\n    me = (0.0637 + 0.083 * x) * m0\n    # Heavy-hole effective mass\n    mhh = (0.50 + 0.29 * x) * m0\n    # Light-hole effective mass\n    mlh = (0.087 + 0.063 * x) * m0\n\n    # Combined valence-band DOS effective mass\n    # mv_dos = (mhh^(3/2) + mlh^(3/2))^(2/3)\n    mv_dos = (mhh ** (3.0 / 2.0) + mlh ** (3.0 / 2.0)) ** (2.0 / 3.0)\n\n    # Reduced effective mass for the density of states\n    mr = (me * mv_dos) / (me + mv_dos)\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119584,
+  "id": "0fcf5332-630d-4571-81f4-930acf1ab057",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 357,
+    "prompt_cache_hit_tokens": 26752,
+    "prompt_cache_miss_tokens": 127,
+    "prompt_tokens": 26879,
+    "prompt_tokens_details": {
+      "cached_tokens": 26752
+    },
+    "total_tokens": 27236
+  }
+}

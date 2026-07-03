@@ -2,6 +2,35 @@
 
 Decision-relevant findings from the MVP discriminator experiments. Updated as evidence lands.
 
+## 2026-07-04 — v4 Prose Showdown pilot (gaalas_21): format ties, selection wins, prose can hurt
+
+First run under the v4 design (`EXPERIMENT-PROSE-SHOWDOWN.md`): same-source real public corpus
+(4 whole articles), independent SciCode h5 gold, pipeline-produced packet (task-blind deepseek
+extraction → 42 validated findings → keyword-rule manifest → `caramel.route`), same build model
+for the E1 prose arm and the extraction (capability confound closed). All isolation gates green
+(freeze, bundle attestation, canary, packet byte-pin, 25/25 distinct outputs).
+
+**Counted: A 0/5 · B2 0/5 · E1 0/5 · E2 5/5 · C 0/5** — every failure a fully confident silent
+residual. Three takeaways:
+
+1. **Pilot null for the format claim (C2).** Routed atomic claims = model notes = raw corpus. The
+   C-arm code *cited both routed claims* and still assembled them in the wrong order — the
+   assembly convention is stated nowhere in the corpus; only the task-tailored E2 background pins
+   it. Empirical confirmation of `TESTING-CARAMEL.md` §2 on a real corpus: the value must come
+   from producing/selecting task-relevant facts (C3), not from formatting equally-relevant facts.
+2. **Uncapped expert prose actively hurt.** E1 (same model, same corpus, unlimited length)
+   confidently committed to the wrong quantity, argued against the correct path, and dragged the
+   subject to a 7× error — worse than no briefing (A failed at 0.061 vs gold 0.075; E1 at 0.52).
+   Prose launders wrong resolutions with rhetorical confidence; scoped atomic claims degraded far
+   less badly. Weak-but-real evidence for the verification/audit half of the thesis.
+3. **Build implication:** the missing layer is task-aware selection/extraction (L2) plus claims
+   that pin *assembly* (procedure/ordering), not more packet formatting. The v4 machinery itself
+   (freeze/attestation/canary/pin/oracle-tested scorer) worked end-to-end and is reusable for the
+   construction-invoice benchmark as-is.
+
+Full artifacts: `demo/prose_showdown_pilot/gaalas_21/` (results.md, results.json, frozen arms,
+findings, conversion log, run attestations).
+
 ## 2026-06-14 — Where Caramel can and cannot show a correctness lift
 
 Across every **fair, independent-gold** experiment run so far, a capable cheap model

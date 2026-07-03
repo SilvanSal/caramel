@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the density-of-states (DOS) relative effective mass mr\n    (unitless) of Al_xGa_{1-x}As.\n    \n    Given:\n      me  = (0.0637 + 0.083*x) * m0   (electron)\n      mlh = (0.087  + 0.063*x) * m0   (light hole)\n      mhh = (0.50   + 0.29*x)  * m0   (heavy hole)\n    \n    The DOS effective hole mass is defined as\n      m_h = (mhh**(3/2) + mlh**(3/2))**(2/3)\n    and the DOS relative effective mass (often called reduced\n    density-of-states effective mass) is\n      mr = (me * m_h) / (me + m_h) / m0\n    which is dimensionless when m0 is the bare electron mass.\n    \"\"\"\n    me = (0.0637 + 0.083 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n\n    m_h = (mhh**1.5 + mlh**1.5)**(2.0/3.0)\n\n    mr = (me * m_h) / (me + m_h) / m0\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119547,
+  "id": "e7d4aa82-0346-4229-b8c6-51e3d0f42874",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 334,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 56,
+    "prompt_tokens": 24760,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "total_tokens": 25094
+  }
+}

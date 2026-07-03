@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass of Al_xGa_{1-x}As for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): DOS relative effective mass (unitless).\n    \"\"\"\n    # Compute unitless heavy-hole and light-hole effective masses\n    m_hh_prime = 0.50 + 0.29 * x\n    m_lh_prime = 0.087 + 0.063 * x\n    \n    # Combined DOS effective mass for the valence band (Eq. 12-17 from S-002)\n    mr = (m_hh_prime**1.5 + m_lh_prime**1.5)**(2.0/3.0)\n    \n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119611,
+  "id": "8755d519-182e-4fcb-9a61-4fc1901836ab",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 211,
+    "prompt_cache_hit_tokens": 27008,
+    "prompt_cache_miss_tokens": 73,
+    "prompt_tokens": 27081,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "total_tokens": 27292
+  }
+}

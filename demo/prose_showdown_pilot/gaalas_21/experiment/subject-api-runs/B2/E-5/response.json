@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\ndef m_eff(x, m0=1.0):\n    \"\"\"Calculates the density-of-states (DOS) relative effective mass for Al_xGa_{1-x}As.\n\n    The function computes the conduction-band effective mass and combines\n    the heavy-hole and light-hole masses into a valence-band DOS effective mass\n    using the standard m^{3/2} rule, then returns their reduced effective mass.\n\n    Args:\n        x (float): Aluminum mole fraction in AlGaAs.\n        m0 (float): Electron rest mass (default 1.0 for dimensionless ratio).\n\n    Returns:\n        mr (float): DOS relative effective mass.\n    \"\"\"\n    me = (0.0637 + 0.083 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n\n    # Valence-band DOS effective mass from heavy and light hole bands\n    mv_dos = (mhh ** (3.0 / 2.0) + mlh ** (3.0 / 2.0)) ** (2.0 / 3.0)\n\n    # Reduced effective mass for the joint density of states\n    mr = (me * mv_dos) / (me + mv_dos)\n\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119590,
+  "id": "555ee2ce-a0ce-4f69-a4e1-7007775af592",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 291,
+    "prompt_cache_hit_tokens": 26752,
+    "prompt_cache_miss_tokens": 127,
+    "prompt_tokens": 26879,
+    "prompt_tokens_details": {
+      "cached_tokens": 26752
+    },
+    "total_tokens": 27170
+  }
+}

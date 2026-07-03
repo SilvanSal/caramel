@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0=1.0):\n    m_hh_prime = 0.50 + 0.29 * x\n    m_lh_prime = 0.087 + 0.063 * x\n    mr = (m_hh_prime**1.5 + m_lh_prime**1.5)**(2./3.)\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119599,
+  "id": "85fefd84-45a8-40fa-92a1-01e7659f98b5",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 84,
+    "prompt_cache_hit_tokens": 27008,
+    "prompt_cache_miss_tokens": 73,
+    "prompt_tokens": 27081,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "total_tokens": 27165
+  }
+}

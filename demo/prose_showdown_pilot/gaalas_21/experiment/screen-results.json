@@ -1,0 +1,22 @@
+[
+  {
+    "run_dir": "demo\\prose_showdown_pilot\\gaalas_21\\experiment\\subject-api-runs\\A\\screen-1",
+    "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+    "canary_hit": false,
+    "bundle_sha256": "9c36a404db7eeb0a187608b001670fa7ff73feda16cbd2d1fe63213955fe8c0f",
+    "model": "deepseek-v4-pro",
+    "tools": "off",
+    "session": "fresh",
+    "phase": "S"
+  },
+  {
+    "run_dir": "demo\\prose_showdown_pilot\\gaalas_21\\experiment\\subject-api-runs\\A\\screen-2",
+    "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+    "canary_hit": false,
+    "bundle_sha256": "9c36a404db7eeb0a187608b001670fa7ff73feda16cbd2d1fe63213955fe8c0f",
+    "model": "deepseek-v4-pro",
+    "tools": "off",
+    "session": "fresh",
+    "phase": "S"
+  }
+]

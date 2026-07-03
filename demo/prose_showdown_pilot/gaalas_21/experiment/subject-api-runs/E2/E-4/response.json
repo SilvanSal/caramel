@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    \"\"\"\n    Calculates the DOS relative effective mass of GaAlAs for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): Relative effective mass of GaAlAs (unitless, divided by m0).\n    \"\"\"\n    # Effective masses in units of m0\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n    \n    # Reduced effective masses for light hole and heavy hole bands\n    m_r_lh = 1.0 / (1.0/m_e + 1.0/m_lh)\n    m_r_hh = 1.0 / (1.0/m_e + 1.0/m_hh)\n    \n    # DOS relative effective mass\n    m_r = (m_r_lh**(3.0/2.0) + m_r_hh**(3.0/2.0))**(2.0/3.0)\n    \n    # Return unitless relative mass\n    return m_r / m0\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119631,
+  "id": "f0cebbee-72e8-4884-8bf3-eb3d4d12fa2f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 307,
+    "prompt_cache_hit_tokens": 24960,
+    "prompt_cache_miss_tokens": 92,
+    "prompt_tokens": 25052,
+    "prompt_tokens_details": {
+      "cached_tokens": 24960
+    },
+    "total_tokens": 25359
+  }
+}

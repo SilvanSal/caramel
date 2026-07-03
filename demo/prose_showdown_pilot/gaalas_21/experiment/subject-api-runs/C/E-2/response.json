@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x: float, m0: float = 1.0) -> float:\n    \"\"\"\n    Calculates the density-of-states (DOS) relative effective mass of Al_xGa_{1-x}As\n    for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): DOS relative effective mass of GaAlAs (unitless).\n    \"\"\"\n    # Effective masses in units of m0\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n    \n    # Density-of-states effective mass for holes with two degenerate bands\n    # m_h^* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)\n    m_h_dos = (m_hh**(3.0/2.0) + m_lh**(3.0/2.0))**(2.0/3.0)\n    \n    # Reduced effective mass\n    # m_r^* = (m_e^* * m_h^*) / (m_e^* + m_h^*)\n    mr = (m_e * m_h_dos) / (m_e + m_h_dos)\n    \n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119647,
+  "id": "91f018e8-7f2f-49d9-84b7-ce4185574a19",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 339,
+    "prompt_cache_hit_tokens": 25088,
+    "prompt_cache_miss_tokens": 45,
+    "prompt_tokens": 25133,
+    "prompt_tokens_details": {
+      "cached_tokens": 25088
+    },
+    "total_tokens": 25472
+  }
+}

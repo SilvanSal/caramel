@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the density-of-states (DOS) relative effective mass of AlGaAs\n    for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in AlxGa1-xAs.\n    m0 (float): electron rest mass (unitless, default is 1.0).\n    Output:\n    mr (float): DOS relative effective mass (unitless).\n    \"\"\"\n    # Effective masses as functions of x\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n\n    # Density-of-states effective mass for holes\n    # m_h_dos = (m_hh^(3/2) + m_lh^(3/2))^(2/3)\n    m_h_dos = (m_hh**1.5 + m_lh**1.5)**(2.0 / 3.0)\n\n    # Reduced effective mass for the density of states\n    # Usually the DOS relative effective mass mr is defined similarly to the\n    # density-of-states reduced mass used in optical transition theory,\n    # often given as mr = (m_e * m_h_dos) / (m_e + m_h_dos) but\n    # in many contexts (like SciCode DOS effective mass) it is taken as\n    # the combined DOS mass: mr = (m_e * m_h)^(2/3) ? \n    # Let's check standard definitions. Commonly, for the joint density of states,\n    # the reduced mass is m_r = (m_e * m_h) / (m_e + m_h).\n    # However, the task says \"DOS relative effective mass m_r (unitless)\",\n    # \"Take in the functions of the corresponding effective masses in the table.\"\n    # The table formula likely refers to the standard reduced effective mass.\n    mr = (m_e * m_h_dos) / (m_e + m_h_dos)\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119566,
+  "id": "6f6a1dd5-5507-4495-81b9-601f31be057f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 471,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 56,
+    "prompt_tokens": 24760,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "total_tokens": 25231
+  }
+}

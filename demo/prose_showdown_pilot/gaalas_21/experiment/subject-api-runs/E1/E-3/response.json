@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\ndef m_eff(x, m0=1.0):\n    \"\"\"Calculates the effective mass of GaAlAs for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    Output:\n    mr (float): Effective mass of GaAlAs.\n    \"\"\"\n    # Unitless mass ratios\n    m_hh_prime = 0.50 + 0.29 * x\n    m_lh_prime = 0.087 + 0.063 * x\n    \n    # Combined DOS effective mass ratio for holes (unitless)\n    mr = (m_hh_prime**1.5 + m_lh_prime**1.5) ** (2.0/3.0)\n    \n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119602,
+  "id": "25b66b8a-c71e-47be-a9b0-ffba8a3d3718",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 181,
+    "prompt_cache_hit_tokens": 27008,
+    "prompt_cache_miss_tokens": 73,
+    "prompt_tokens": 27081,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "total_tokens": 27262
+  }
+}

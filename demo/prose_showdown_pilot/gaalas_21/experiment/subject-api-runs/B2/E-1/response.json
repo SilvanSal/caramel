@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    me = (0.0637 + 0.083 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n\n    mv_dos = (mhh**(3/2) + mlh**(3/2))**(2/3)\n    mr = (me * mv_dos) / (me + mv_dos)\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783119574,
+  "id": "b6bc6e38-822e-46af-89b2-54eb0ba9e8f6",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 2175,
+    "prompt_tokens": 26879,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "total_tokens": 27005
+  }
+}
