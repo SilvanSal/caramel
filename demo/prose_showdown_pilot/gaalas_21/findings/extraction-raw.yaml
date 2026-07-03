@@ -1,0 +1,341 @@
+```yaml
+- claim: "For a direct band-to-band transition with photon absorption/emission, energy is conserved as `E_2 - E_1 = h * nu` and wavevector is approximately conserved as `k_2 ≈ k_1`."
+  claim_role: invariant
+  scope: "Direct band-to-band optical transitions in semiconductors (with a photon)"
+  source_id: S-001
+  excerpt: |
+    Consequently, the conditions for direct band-to-band transition with the absorption or emission of a photon are
+    \[\tag{13-9}E_2-E_1=h\nu\qquad\text{and}\qquad\mathbf{k}_2=\mathbf{k}_1+\mathbf{k}_\text{photon}\approx\mathbf{k}_1\]
+
+- claim: "For an indirect optical transition assisted by a phonon, energy is conserved as `E_2 - E_1 = h * nu ± ħΩ` and wavevector is conserved as `k_2 = k_1 + k_photon ± K ≈ k_1 ± K`."
+  claim_role: invariant
+  scope: "Indirect optical transitions in an indirect-gap semiconductor requiring phonon participation"
+  source_id: S-001
+  excerpt: |
+    An indirect optical transition between two such states is possible, however, if the process is assisted by the absorption or emission of a phonon of an energy \(\hbar\Omega\) and a wavevector \(\mathbf{K}\) that satisfy the following conditions:
+    \[\tag{13-10}E_2-E_1=h\nu\pm\hbar\Omega\qquad\text{and}\qquad\mathbf{k}_2=\mathbf{k}_1+\mathbf{k}_\text{photon}\pm\mathbf{K}\approx\mathbf{k}_1\pm\mathbf{K}\]
+
+- claim: "Near the band edges, conduction-band energy depends quadratically on wavevector as `E_2 = E_c + (ħ^2 k^2) / (2 m_e^*)` and valence-band energy as `E_1 = E_v - (ħ^2 k^2) / (2 m_h^*)`."
+  claim_role: generative
+  scope: "Conduction-band and valence-band states near the band edges in a direct band-to-band transition"
+  source_id: S-001
+  excerpt: |
+    By taking \(|\mathbf{k}_2|\approx|\mathbf{k}_1|=k\) for momentum conservation and considering the fact that the electron and hole energies vary with the value of \(k\) quadratically near the band edges, we have
+    \[\tag{13-11}E_2=E_\text{c}+\frac{\hbar^2k^2}{2m_\text{e}^*}\]
+    \[\tag{13-12}E_1=E_\text{v}-\frac{\hbar^2k^2}{2m_\text{h}^*}\]
+
+- claim: "For a direct transition at a given photon energy `h*nu`, the specific conduction-band energy is `E_2 = E_c + (m_r^* / m_e^*) * (h * nu - E_g)` and the valence-band energy is `E_1 = E_v - (m_r^* / m_h^*) * (h * nu - E_g)`."
+  claim_role: generative
+  scope: "Specific energy levels involved in a direct band-to-band optical transition in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    By applying the condition \(E_2-E_1=h\nu\) for energy conservation and using the relation of \(E_\text{c}-E_\text{v}=E_\text{g}\), (13-11) and (13-12) can be used to find \(E_2\) and \(E_1\) in terms of the photon energy as
+    \[\tag{13-13}E_2=E_\text{c}+\frac{m_\text{r}^*}{m_\text{e}^*}(h\nu-E_\text{g})\]
+    \[\tag{13-14}E_1=E_\text{v}-\frac{m_\text{r}^*}{m_\text{h}^*}(h\nu-E_\text{g})\]
+
+- claim: "The reduced effective mass for a direct band-to-band transition is `m_r^* = (m_e^* * m_h^*) / (m_e^* + m_h^*)`."
+  claim_role: generative
+  scope: "Electron-hole pair in a direct band-to-band optical transition"
+  source_id: S-001
+  excerpt: |
+    where \(m_\text{r}^*\) is the reduced effective mass defined as
+    \[\tag{13-15}m_\text{r}^*=\frac{m_\text{e}^*m_\text{h}^*}{m_\text{e}^*+m_\text{h}^*}\]
+
+- claim: "The combined density of states per unit volume for direct band-to-band optical transitions is `ρ(ν) dν = (4π (2 m_r^*)^(3/2) / h^2) * (h*nu - E_g)^(1/2) dν` in units of m⁻³."
+  claim_role: generative
+  scope: "Direct band-to-band optical transitions in a semiconductor, for photon frequencies between ν and ν+dν"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-17}\rho(\nu)\text{d}\nu=\frac{4\pi(2m_\text{r}^*)^{3/2}}{h^2}(h\nu-E_\text{g})^{1/2}\text{d}\nu\qquad(\text{m}^{-3})\]
+
+- claim: "The induced optical absorption transition rate per unit volume per spectral bandwidth is `R_a(ν) dν = B_12 * u(ν) * f_v(E_1) * (1 - f_c(E_2)) * ρ(ν) dν` in units of m⁻³ s⁻¹."
+  claim_role: generative
+  scope: "Direct band-to-band optical absorption in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-18}R_\text{a}(\nu)\text{d}\nu=B_{12}u(\nu)f_\text{v}(E_1)[1-f_\text{c}(E_2)]\rho(\nu)\text{d}\nu\qquad(\text{ m}^{-3}\text{ s}^{-1})\]
+
+- claim: "The stimulated emission transition rate per unit volume per spectral bandwidth is `R_e(ν) dν = B_21 * u(ν) * f_c(E_2) * (1 - f_v(E_1)) * ρ(ν) dν` in units of m⁻³ s⁻¹."
+  claim_role: generative
+  scope: "Direct band-to-band stimulated emission in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-19}R_\text{e}(\nu)\text{d}\nu=B_{21}u(\nu)f_\text{c}(E_2)[1-f_\text{v}(E_1)]\rho(\nu)\text{d}\nu\qquad(\text{ m}^{-3}\text{ s}^{-1})\]
+
+- claim: "The spontaneous emission transition rate per unit volume per spectral bandwidth is `R_sp(ν) dν = A_21 * f_c(E_2) * (1 - f_v(E_1)) * ρ(ν) dν` in units of m⁻³ s⁻¹."
+  claim_role: generative
+  scope: "Direct band-to-band spontaneous emission in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-20}R_\text{sp}(\nu)\text{d}\nu=A_{21}f_\text{c}(E_2)[1-f_\text{v}(E_1)]\rho(\nu)\text{d}\nu\qquad(\text{ m}^{-3}\text{ s}^{-1})\]
+
+- claim: "The Einstein A coefficient is related to a spontaneous time constant by `A_21 = 1 / τ_sp`."
+  claim_role: generative
+  scope: "Direct band-to-band spontaneous emission in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-24}A_{21}=\frac{1}{\tau_\text{sp}}\]
+
+- claim: "The Einstein B coefficients satisfy `B_12 = B_21 = c^3 / (8π n^3 h ν^3 τ_sp)`."
+  claim_role: invariant
+  scope: "Direct band-to-band optical transitions in a semiconductor with refractive index n"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-25}B_{12}=B_{21}=\frac{c^3}{8\pi{n}^3h\nu^3\tau_\text{sp}}\]
+
+- claim: "The optical absorption rate per unit volume is `R_a(ν) = (c^3 / (8π n^3 h ν^3 τ_sp)) * u(ν) * f_v(E_1) * (1 - f_c(E_2)) * ρ(ν)` or, in terms of intensity, `R_a(ν) = (c^2 / (8π n^2 h ν^3 τ_sp)) * I(ν) * f_v(E_1) * (1 - f_c(E_2)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Direct band-to-band optical absorption in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-26}\begin{align}R_\text{a}(\nu)&=\frac{c^3}{8\pi{n}^3h\nu^3\tau_\text{sp}}u(\nu)f_\text{v}(E_1)[1-f_\text{c}(E_2)]\rho(\nu)\\&=\frac{c^2}{8\pi{n}^2h\nu^3\tau_\text{sp}}I(\nu)f_\text{v}(E_1)[1-f_\text{c}(E_2)]\rho(\nu)\qquad(\text{ m}^{-3})\end{align}\]
+
+- claim: "The stimulated emission rate per unit volume is `R_e(ν) = (c^3 / (8π n^3 h ν^3 τ_sp)) * u(ν) * f_c(E_2) * (1 - f_v(E_1)) * ρ(ν)` or, in terms of intensity, `R_e(ν) = (c^2 / (8π n^2 h ν^3 τ_sp)) * I(ν) * f_c(E_2) * (1 - f_v(E_1)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Direct band-to-band stimulated emission in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-27}\begin{align}R_\text{e}(\nu)&=\frac{c^3}{8\pi{n}^3h\nu^3\tau_\text{sp}}u(\nu)f_\text{c}(E_2)[1-f_\text{v}(E_1)]\rho(\nu)\\&=\frac{c^2}{8\pi{n}^2h\nu^3\tau_\text{sp}}I(\nu)f_\text{c}(E_2)[1-f_\text{v}(E_1)]\rho(\nu)\qquad(\text{ m}^{-3})\end{align}\]
+
+- claim: "The spontaneous emission rate per unit volume is `R_sp(ν) = (1 / τ_sp) * f_c(E_2) * (1 - f_v(E_1)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Direct band-to-band spontaneous emission in a semiconductor"
+  source_id: S-001
+  excerpt: |
+    \[\tag{13-28}R_\text{sp}(\nu)=\frac{1}{\tau_\text{sp}}f_\text{c}(E_2)[1-f_\text{v}(E_1)]\rho(\nu)\qquad(\text{m}^{-3})\]
+
+- claim: "For an unexcited intrinsic semiconductor with `E_g >> k_B T` and `E_Fi` near the bandgap center, the occupancy factor for a transition at photon energy `h*nu` approximates as `f_c(E_2) * (1 - f_v(E_1)) ≈ e^(-h*nu / (k_B T))`."
+  claim_role: constraint
+  scope: "Un-doped intrinsic semiconductor in thermal equilibrium"
+  source_id: S-001
+  excerpt: |
+    Therefore, for intrinsic GaAs at \(300\text{ K}\), we have
+    \[\tag{13-29}f_\text{c}(E_2)[1-f_\text{v}(E_1)]\approx\text{e}^{(E_1-E_2)/k_\text{B}T}=\text{e}^{-h\nu/k_\text{B}T}\]
+
+- claim: "The density of electron states near the conduction-band edge per unit volume is `ρ_c(E) dE = (4π (2 m_e^*)^(3/2) / h^3) * (E - E_c)^(1/2) dE`."
+  claim_role: generative
+  scope: "Conduction band of a semiconductor, for `E ≥ E_c`"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-15}\rho_\text{c}(E)\text{d}E=\sum_\text{c}\frac{4\pi(2m_\text{c})^{3/2}}{h^3}(E-E_\text{c})^{1/2}\text{d}E=\frac{4\pi(2m_\text{e}^*)^{3/2}}{h^3}(E-E_\text{c})^{1/2}\text{d}E\]
+
+- claim: "The density of hole states near the valence-band edge per unit volume is `ρ_v(E) dE = (4π (2 m_h^*)^(3/2) / h^3) * (E_v - E)^(1/2) dE`."
+  claim_role: generative
+  scope: "Valence band of a semiconductor, for `E ≤ E_v`"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-16}\rho_\text{v}(E)\text{d}E=\sum_\text{v}\frac{4\pi(2m_\text{v})^{3/2}}{h^3}(E_\text{v}-E)^{1/2}\text{d}E=\frac{4\pi(2m_\text{h}^*)^{3/2}}{h^3}(E_\text{v}-E)^{1/2}\text{d}E\]
+
+- claim: "The density-of-states effective mass for two degenerate hole bands is `m_h^* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)`."
+  claim_role: generative
+  scope: "Valence band with heavy-hole and light-hole bands degenerate at the band edge"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-17}m_\text{h}^*=(m_\text{hh}^{3/2}+m_\text{lh}^{3/2})^{2/3}\]
+
+- claim: "In thermal equilibrium, the total electron concentration is `n_0 = N_c(T) * F_1/2((E_F - E_c) / (k_B T))` where `N_c(T) = 2 * (2π m_e^* k_B T / h^2)^(3/2)`."
+  claim_role: generative
+  scope: "Total concentration of conduction electrons in a semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-22}n_0=N_\text{c}(T)F_{1/2}\left(\frac{E_\text{F}-E_\text{c}}{k_\text{B}T}\right)\]
+    \[\tag{12-24}N_\text{c}(T)=2\left(\frac{2\pi{m}_\text{e}^*k_\text{B}T}{h^2}\right)^{3/2},\qquad{N_\text{v}(T)}=2\left(\frac{2\pi{m}_\text{h}^*k_\text{B}T}{h^2}\right)^{3/2}\]
+
+- claim: "In thermal equilibrium, the total hole concentration is `p_0 = N_v(T) * F_1/2((E_v - E_F) / (k_B T))` where `N_v(T) = 2 * (2π m_h^* k_B T / h^2)^(3/2)`."
+  claim_role: generative
+  scope: "Total concentration of holes in a semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-23}p_0=N_\text{v}(T)F_{1/2}\left(\frac{E_\text{v}-E_\text{F}}{k_\text{B}T}\right)\]
+    \[\tag{12-24}N_\text{c}(T)=2\left(\frac{2\pi{m}_\text{e}^*k_\text{B}T}{h^2}\right)^{3/2},\qquad{N_\text{v}(T)}=2\left(\frac{2\pi{m}_\text{h}^*k_\text{B}T}{h^2}\right)^{3/2}\]
+
+- claim: "When the Fermi level is far from both band edges such that `(E_c - E_F) / (k_B T) ≥ 3.6` and `(E_F - E_v) / (k_B T) ≥ 3.6`, the electron concentration is approximated as `n_0 = N_c(T) * e^(-(E_c - E_F) / (k_B T))`."
+  claim_role: constraint
+  scope: "Nondegenerate semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    This approximation has an error of less than \(1\%\) for \(\xi\le-3.6\). Therefore, when the Fermi level is far away from both band edges so that \((E_\text{c}-E_\text{F})/k_\text{B}T\ge3.6\) and \((E_\text{F}-E_\text{v})/k_\text{B}T\ge3.6\), the electron and hole concentrations given in (12-22) and (12-23) can be approximated to an accuracy of better than \(99\%\) by the following expressions:
+    \[\tag{12-26}n_0=N_\text{c}(T)\text{e}^{-(E_\text{c}-E_\text{F})/k_\text{B}T}\]
+
+- claim: "Under the nondegenerate condition, the hole concentration is approximated as `p_0 = N_v(T) * e^(-(E_F - E_v) / (k_B T))`."
+  claim_role: constraint
+  scope: "Nondegenerate semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-27}p_0=N_\text{v}(T)\text{e}^{-(E_\text{F}-E_\text{v})/k_\text{B}T}\]
+
+- claim: "The intrinsic Fermi level for a nondegenerate semiconductor is `E_Fi = (E_c + E_v)/2 + (k_B T)/2 * ln(N_v / N_c)`, which lies very close to the middle of the bandgap."
+  claim_role: generative
+  scope: "Intrinsic semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-28}E_\text{Fi}=\frac{E_\text{c}+E_\text{v}}{2}+\frac{k_\text{B}T}{2}\ln\frac{N_\text{v}}{N_\text{c}}=\frac{E_\text{c}+E_\text{v}}{2}+\frac{3k_\text{B}T}{4}\ln\frac{m_\text{h}^*}{m_\text{e}^*}\]
+
+- claim: "The intrinsic carrier concentration for a nondegenerate semiconductor is `n_i = sqrt(N_c * N_v) * e^(-E_g / (2 k_B T))`."
+  claim_role: generative
+  scope: "Intrinsic semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-29}n_0=p_0=n_\text{i}(T)\approx\sqrt{N_\text{c}N_\text{v}}\text{e}^{-E_\text{g}/2k_\text{B}T}=2\left(\frac{2\pi{k_\text{B}T}}{h^2}\right)^{3/2}(m_\text{e}^*m_\text{h}^*)^{3/4}\text{e}^{-E_\text{g}/2k_\text{B}T}\]
+
+- claim: "Charge neutrality in a semiconductor is given by `n_0 + N_a^- = p_0 + N_d^+`."
+  claim_role: invariant
+  scope: "Semiconductor doped with acceptors and donors in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-30}n_0+N_\text{a}^-=p_0+N_\text{d}^+\]
+
+- claim: "In a nondegenerate semiconductor, the law of mass action holds: `n_0 * p_0 = n_i^2(T)`."
+  claim_role: invariant
+  scope: "Nondegenerate semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-31}n_0p_0=n_\text{i}^2(T)\]
+
+- claim: "The Fermi level of a nondegenerate semiconductor can be expressed as `E_F = E_c - k_B T * ln(N_c / n_0) = E_v + k_B T * ln(N_v / p_0)`."
+  claim_role: generative
+  scope: "Nondegenerate semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-32}E_\text{F}=E_\text{c}-k_\text{B}T\ln\frac{N_\text{c}}{n_0}=E_\text{v}+k_\text{B}T\ln\frac{N_\text{v}}{p_0}\]
+
+- claim: "In a nondegenerate n-type semiconductor where `N_c >> N_d^+ - N_a^- >> n_i`, the Fermi level approximates to `E_F ≈ E_c - k_B T * ln(N_c / (N_d^+ - N_a^-))`."
+  claim_role: constraint
+  scope: "Nondegenerate n-type semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-33}E_\text{F}\approx{E}_\text{c}-k_\text{B}T\ln\frac{N_\text{c}}{N_\text{d}^+-N_\text{a}^-}\]
+
+- claim: "In a nondegenerate p-type semiconductor where `N_v >> N_a^- - N_d^+ >> n_i`, the Fermi level approximates to `E_F ≈ E_v + k_B T * ln(N_v / (N_a^- - N_d^+))`."
+  claim_role: constraint
+  scope: "Nondegenerate p-type semiconductor in thermal equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-34}E_\text{F}\approx{E}_\text{v}+k_\text{B}T\ln\frac{N_\text{v}}{N_\text{a}^--N_\text{d}^+}\]
+
+- claim: "In quasi-equilibrium, the conduction-band occupancy is given by the distribution function `f_c(E) = 1 / (e^((E - E_Fc) / (k_B T)) + 1)` and the valence-band occupancy by `f_v(E) = 1 / (e^((E - E_Fv) / (k_B T)) + 1)`."
+  claim_role: generative
+  scope: "Semiconductor in quasi-equilibrium with separate quasi-Fermi levels"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-35}f_\text{c}(E)=\frac{1}{\text{e}^{(E-E_\text{Fc})/k_\text{B}T}+1}\]
+    \[\tag{12-36}f_\text{v}(E)=\frac{1}{\text{e}^{(E-E_\text{Fv})/k_\text{B}T}+1}\]
+
+- claim: "In quasi-equilibrium, electron concentration is `n = N_c(T) * F_1/2((E_Fc - E_c) / (k_B T))` and hole concentration is `p = N_v(T) * F_1/2((E_v - E_Fv) / (k_B T))`."
+  claim_role: generative
+  scope: "Semiconductor in quasi-equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-41}n=N_\text{c}(T)F_{1/2}\left(\frac{E_\text{Fc}-E_\text{c}}{k_\text{B}T}\right)\]
+    \[\tag{12-42}p=N_\text{v}(T)F_{1/2}\left(\frac{E_\text{v}-E_\text{Fv}}{k_\text{B}T}\right)\]
+
+- claim: "For nondegenerate quasi-equilibrium where `(E_c - E_Fc) / (k_B T) ≥ 3.6` and `(E_Fv - E_v) / (k_B T) ≥ 3.6`, electron concentration simplifies to `n = N_c(T) * e^(-(E_c - E_Fc) / (k_B T))` and hole concentration to `p = N_v(T) * e^(-(E_Fv - E_v) / (k_B T))`."
+  claim_role: constraint
+  scope: "Nondegenerate semiconductor in quasi-equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-44}n=N_\text{c}(T)\text{e}^{-(E_\text{c}-E_\text{Fc})/k_\text{B}T}\]
+    \[\tag{12-45}p=N_\text{v}(T)\text{e}^{-(E_\text{Fv}-E_\text{v})/k_\text{B}T}\]
+
+- claim: "In nondegenerate quasi-equilibrium, the `n*p` product is given by `n * p = n_i^2(T) * e^(ΔE_F / (k_B T))` where `ΔE_F = E_Fc - E_Fv`."
+  claim_role: generative
+  scope: "Nondegenerate semiconductor in quasi-equilibrium"
+  source_id: S-002
+  excerpt: |
+    \[\tag{12-46}np=N_\text{c}(T)N_\text{v}(T)\text{e}^{-(E_\text{g}-\Delta{E}_\text{F})/k_\text{B}T}=n_\text{i}^2(T)\text{e}^{\Delta{E}_\text{F}/k_\text{B}T}=n_0p_0\text{e}^{\Delta{E}_\text{F}/k_\text{B}T}\]
+
+- claim: "For a degenerate n-type semiconductor, the condition is `n_0 ≥ N_c(T) * F_1/2(0) = 0.76515 * N_c(T)`."
+  claim_role: constraint
+  scope: "Degeneracy condition for an n-type semiconductor"
+  source_id: S-002
+  excerpt: |
+    An \(n\)-type semiconductor becomes degenerate when its Fermi level lies at or above its conduction-band edge: \(E_\text{F}\ge{E}_\text{c}\). From (12-22), we find that this condition requires that
+    \[n_0\ge{N}_\text{c}(T)F_{1/2}(0)=0.76515N_\text{c}(T)\]
+
+- claim: "The optical absorption coefficient from direct band-to-band transitions is `α(ν) = (c^2 / (8π n^2 ν^2 τ_sp)) * (f_v(E_1) - f_c(E_2)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Direct band-to-band optical transitions in a semiconductor"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-30}\alpha(\nu)=\frac{h\nu}{I(\nu)}[R_\text{a}(\nu)-R_\text{e}(\nu)]=\frac{c^2}{8\pi{n}^2\nu^2\tau_\text{sp}}[f_\text{v}(E_1)-f_\text{c}(E_2)]\rho(\nu)\]
+
+- claim: "The optical gain coefficient from direct band-to-band transitions is `g(ν) = (c^2 / (8π n^2 ν^2 τ_sp)) * (f_c(E_2) - f_v(E_1)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Direct band-to-band optical transitions in a semiconductor"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-31}g(\nu)=\frac{h\nu}{I(\nu)}[R_\text{e}(\nu)-R_\text{a}(\nu)]=\frac{c^2}{8\pi{n}^2\nu^2\tau_\text{sp}}[f_\text{c}(E_2)-f_\text{v}(E_1)]\rho(\nu)\]
+
+- claim: "The intrinsic absorption spectrum in thermal equilibrium for a semiconductor with `E_g >> k_B T` is `α_0(ν) = (c^2 / (8π n^2 ν^2 τ_sp)) * ρ(ν)`."
+  claim_role: generative
+  scope: "Intrinsic semiconductor in thermal equilibrium"
+  source_id: S-003
+  excerpt: |
+    For an intrinsic semiconductor in thermal equilibrium, \(f(E_1)\approx1\) and \(f(E_2)\approx0\) if the bandgap of the semiconductor is significantly larger than \(k_\text{B}T\). Then, according to (13-30), its intrinsic absorption spectrum is given by
+    \[\tag{13-32}\alpha_0(\nu)=\frac{c^2}{8\pi{n}^2\nu^2\tau_\text{sp}}\rho(\nu)\]
+
+- claim: "The gain or absorption coefficient in any equilibrium or quasi-equilibrium state is `g(ν) = -α(ν) = α_0(ν) * (f_c(E_2) - f_v(E_1))`."
+  claim_role: generative
+  scope: "Direct band-to-band transitions in a semiconductor, valid for `h*nu ≥ E_g >> k_B T`"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-33}g(\nu)=-\alpha(\nu)=\alpha_0(\nu)[f_\text{c}(E_2)-f_\text{v}(E_1)]\]
+
+- claim: "The factor `f_c(E_2) - f_v(E_1)` can be expressed as `f_c(E_2) * (1 - f_v(E_1)) * (1 - e^((h*nu - ΔE_F) / (k_B T)))`."
+  claim_role: invariant
+  scope: "Band-to-band optical transitions in a semiconductor under quasi-equilibrium"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-34}f_\text{c}(E_2)-f_\text{v}(E_1)=f_\text{c}(E_2)[1-f_\text{v}(E_1)]\left[1-\text{e}^{(h\nu-\Delta{E}_\text{F})/k_\text{B}T}\right]\]
+
+- claim: "The condition for positive optical gain (population inversion) at a frequency `ν` is `ΔE_F = E_Fc - E_Fv > h * nu > E_g`."
+  claim_role: constraint
+  scope: "Semiconductor gain medium in quasi-equilibrium"
+  source_id: S-003
+  excerpt: |
+    Therefore, the condition for a positive gain coefficient that \(g(\nu)\gt0\) at any given optical frequency \(\nu\) is that the separation between the quasi-Fermi levels be larger than the photon energy at the frequency \(\nu\):
+    \[\tag{13-35}\Delta{E}_\text{F}=E_\text{Fc}-E_\text{Fv}\gt{h}\nu\gt{E}_\text{g}\]
+
+- claim: "For a high pump level (`n ≈ p ≈ N`), the transparency carrier density `N_tr` is defined by `N_tr = N_c(T) * F_1/2(ξ_tr) = N_v(T) * F_1/2(-ξ_tr)` where `ξ_tr = (E_Fc - E_c) / (k_B T)`."
+  claim_role: generative
+  scope: "Semiconductor at transparency (`ΔE_F = E_g`)"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-37}N_\text{tr}=N_\text{c}(T)F_{1/2}(\xi_\text{tr})=N_\text{v}(T)F_{1/2}(-\xi_\text{tr})\]
+
+- claim: "At transparency, the ratio of the quasi-Fermi energy parameter is determined by the density-of-states effective masses: `F_1/2(ξ_tr) / F_1/2(-ξ_tr) = (m_h^* / m_e^*)^(3/2)`."
+  claim_role: constraint
+  scope: "Semiconductor at transparency"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-38}\frac{F_{1/2}(\xi_\text{tr})}{F_{1/2}(-\xi_\text{tr})}=\left(\frac{m_\text{h}^*}{m_\text{e}^*}\right)^{3/2}\]
+
+- claim: "To find quasi-Fermi levels for a given injected carrier density `N`, the relation `N = N_c(T) * F_1/2(ξ_c) = N_v(T) * F_1/2(ξ_v)` is used, where `ξ_c = (E_Fc - E_c) / (k_B T)` and `ξ_v = (E_v - E_Fv) / (k_B T)`."
+  claim_role: generative
+  scope: "Semiconductor under injection/quasi-equilibrium with injected carrier density N"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-39}N=N_\text{c}(T)F_{1/2}(\xi_\text{c})=N_\text{v}(T)F_{1/2}(\xi_\text{v})\]
+
+- claim: "The peak optical gain coefficient `g_max` depends linearly on the injected carrier density `N` and transparency density `N_tr` as `g_max(N) = σ * (N - N_tr)`."
+  claim_role: generative
+  scope: "Peak gain of a semiconductor gain medium"
+  source_id: S-003
+  excerpt: |
+    \[\tag{13-40}g_\text{max}(N)=\sigma(N-N_\text{tr})\]
+
+- claim: "The spontaneous emission spectrum can be expressed in terms of the absorption spectrum as `R_sp(ν) = (8π n^2 ν^2 / c^2) * α(ν) / (e^((h*nu - ΔE_F) / (k_B T)) - 1)`."
+  claim_role: generative
+  scope: "Spontaneous emission from direct band-to-band transitions in a semiconductor"
+  source_id: S-004
+  excerpt: |
+    \[\tag{13-42}R_\text{sp}(\nu)=\frac{8\pi{n}^2\nu^2}{c^2}\frac{\alpha(\nu)}{\text{e}^{(h\nu-\Delta{E}_\text{F})/k_\text{B}T}-1}=\frac{8\pi{n}^2\nu^2}{c^2}\frac{g(\nu)}{1-\text{e}^{(h\nu-\Delta{E}_\text{F})/k_\text{B}T}}\]
+
+- claim: "The van Roosbroeck-Shockley relation gives the thermal equilibrium spontaneous emission spectrum as `R_sp^0(ν) = (8π n^2 ν^2 / c^2) * α_0(ν) / (e^(h*nu / (k_B T)) - 1)`."
+  claim_role: invariant
+  scope: "Semiconductor in thermal equilibrium"
+  source_id: S-004
+  excerpt: |
+    \[\tag{13-43}R_\text{sp}^0(\nu)=\frac{8\pi{n}^2\nu^2}{c^2}\frac{\alpha_0(\nu)}{\text{e}^{h\nu/k_\text{B}T}-1}\]
+
+- claim: "The total band-to-band spontaneous recombination rate in thermal equilibrium is `R_sp^0 ≈ (2 / τ_sp) * (2π m_r^* k_B T / h^2)^(3/2) * e^(-E_g / (k_B T))

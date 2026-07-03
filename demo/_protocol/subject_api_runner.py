@@ -36,7 +36,7 @@ SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT.md")
 LEGACY_SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT-LEGACY.md")
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
 DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
-ALLOWED_ARMS = {"A", "B1", "B2", "C"}
+ALLOWED_ARMS = {"A", "B1", "B2", "C", "E1", "E2"}
 ALLOWED_BUNDLE_MODES = {"same-source", "legacy-packet-only"}
 DEFAULT_MODELS = {
     "openai": "gpt-5.5",
@@ -95,6 +95,11 @@ def context_for(exp_dir: Path, arm: str, bundle_mode: str) -> tuple[str | None, 
         return name, extract_b2_model_output(exp_dir / name)
     if arm == "C":
         name = "arm-C-context.md"
+        return name, read_text(exp_dir / name)
+    if arm in ("E1", "E2"):
+        # v4 Prose Showdown expert-prose arms: E1 = same-model uncapped briefing,
+        # E2 = independently published expert background (upper bound only).
+        name = f"arm-{arm}-context.md"
         return name, read_text(exp_dir / name)
     raise ValueError(f"unsupported arm: {arm}")
 

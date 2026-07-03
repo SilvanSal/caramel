@@ -1,0 +1,11 @@
+{
+  "kind": "extract",
+  "model": "deepseek-v4-pro",
+  "created_at": "2026-07-03T22:51:03.670992+00:00",
+  "input_sha256": "0388c2115dca408681c5ca06a1de5e0542a9c652a4ffd4aceee97ec91196fc3d",
+  "output_sha256": "b1d3b999e40c5fd060bf3f4c49f10af4884594deafa87a30ed65ce97bb4c980e",
+  "output_file": "demo\\prose_showdown_pilot\\gaalas_21\\findings\\extraction-raw.yaml",
+  "task_blind": true,
+  "tools": "off",
+  "session": "fresh"
+}

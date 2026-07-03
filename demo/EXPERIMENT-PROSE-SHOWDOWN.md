@@ -273,6 +273,37 @@ Cannot conclude, regardless of outcome:
 
 ---
 
+## 9b. Amendments from the 2026-07-04 pre-run audit
+
+A second-pass audit before the first pilot found five real defects in this design. Fixed as
+follows; these amendments are binding.
+
+1. **Capability confound (E1 vs extractor).** As written, E1 could be authored by a frontier model
+   while extraction ran on a cheaper build-side model — then "C loses S1" measures a model gap, not
+   a format gap (and the reverse rigging is possible too). **Fix:** the E1 author model and the
+   extraction model must be the *same model*, pre-registered. The format/machinery is then the only
+   difference between E1 and C's production path.
+2. **Track P blindness as written is impossible.** "Extraction prompt frozen before gold exists"
+   cannot hold when the gold (SciCode h5) predates the experiment. **Fix:** the operative blindness
+   is *task-blindness*: the extractor sees only the corpus — never task.md, the gold, the scorer, or
+   the SciCode background — and the prompt is generic (not per-task), frozen before corpus assembly.
+3. **Corpus-selection is a hidden curation channel.** Whoever assembles the corpus knows the task;
+   choosing exactly the sentence containing the needed formula is curation by another name.
+   **Fix:** (a) selection rule written down before fetching; (b) only real public documents, stored
+   at whole-section granularity with URL + retrieval date; (c) distractor sections included;
+   (d) the decisive-fact mapping check (each decisive fact ↔ a corpus passage) runs as an
+   *admission gate* after assembly — if it fails, the task is inadmissible; the corpus is never
+   retouched after any run.
+4. **E2 is not equal-source.** An independently published expert background is task-tailored and
+   may contain facts absent from the corpus. **Fix:** E2 is labelled upper-bound-only in every
+   table; the C-vs-E2 contrast is interpretable only when the mapping check (#3) confirms the
+   corpus contains the background's decisive facts. E2 never feeds the decision rule directly.
+5. **Pilot scale cannot support the §8 sign test.** A 2–4-task pilot reports per-task tables and
+   effect sizes only, labelled `pilot`; the §8 decision rule activates only at the full ≥8-task
+   battery. No headline claims from a pilot.
+6. **Arm A screening must be re-done under v4 bundles.** Historical "vanilla 0/5" screens were
+   task-only; v4's Arm A includes the corpus. A task screens out if A-with-corpus already passes.
+
 ## 10. Execution order when this is picked up
 
 1. Freeze `E1-PROMPT.md`, `EXTRACT-PROMPT.md`, and the manifest-derivation rule (before any gold exists).
