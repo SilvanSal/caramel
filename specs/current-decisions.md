@@ -1,6 +1,29 @@
 # Current Decisions
 
-_Canonical operator decisions as of 2026-06-16. If older artifacts conflict with this file, this file wins._
+_Canonical operator decisions as of 2026-07-04. If older artifacts conflict with this file, this file wins._
+
+## 0. 2026-07-04 Operator Overrides
+
+These four decisions supersede anything below or in older artifacts that conflicts:
+
+1. **Closed source for now.** Constitution non-negotiable #8 (free for every user, Apache-2.0,
+   OSS) is **suspended**. Caramel is built closed/private, startup-first. Open-sourcing later
+   remains possible; the reverse is not. The abstracted BYOK/LLM-backend design stays as
+   engineering practice — it is no longer an open-source commitment.
+2. **Audit trails are first-class product.** The "audit is a byproduct" stance (the ship-time
+   demotion in non-negotiable #5 and the "no audit-driven design" non-goal) is revised.
+   Reviewable audit trails — which claim, clause, source, or assumption backed each decision —
+   are a core value pillar alongside correctness.
+3. **Real-world first, science later.** Watertight discriminator experiments (A/B/C arms,
+   equal-source protocols, exact answer-key benchmark harnesses) are retired as the *gating*
+   activity — designing airtight experiments consumed more time than they returned. Priority is
+   making real projects work end-to-end and judging by results; scientific benchmarking returns
+   later as validation, never as a precondition to build.
+4. **Ship mode.** Documentation freeze except where docs change as a side effect of shipped
+   work. No new meta-docs (indexes, maps, cascades) until a real-world demo works end-to-end.
+
+**Open question (operator):** whether the construction-invoice framing becomes the primary
+product identity or stays one wedge. Deferred until the operator has re-read the core design.
 
 ## 1. Graphify
 

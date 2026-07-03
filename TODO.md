@@ -7,48 +7,45 @@ of duplicating every detail here._
 
 - **Built core:** knowledge-core P1-P3 deterministic warrant core is complete.
 - **Latest generated build status:** see `specs/knowledge-core/STATUS.md`.
-- **Current strategic goal:** customer traction through practical contract and invoice-checking work.
-- **Current benchmark direction:** construction invoice checking from real or realistically redacted
-  contracts, invoices, amendments, schedules of values, and change orders.
+- **Current strategic goal:** make one real-world project work end-to-end (construction invoice
+  checking); scientific benchmarking deferred until after that.
+- **Mode:** ship mode — doc freeze except as a side effect of shipped work
+  (`specs/current-decisions.md` §0).
 
-## Operator Override - 2026-06-16
+## Operator Override - 2026-07-04
+
+Supersedes the 2026-06-16 override below where they conflict.
+
+1. **Closed source for now** — constitution non-negotiable #8 suspended.
+2. **Audit trails are first-class product**, not a byproduct.
+3. **Real-world first, science later** — watertight A/B/C benchmark experiments are retired as
+   the gating activity; the priority is a working real-world project judged by results. The
+   benchmark harness in `MVP-VIABILITY.md` becomes later validation, not the next step.
+4. **Ship mode** — no new meta-docs (indexes, maps, cascades) until a real-world demo works.
+
+## Operator Override - 2026-06-16 (superseded in part)
 
 Manual Phase 0 science-demo work is retired as the active priority. Caramel should now be driven by
-super practical business cases where private documents define the correct answer.
-
-The next benchmark is:
-
-> Vanilla agent vs agent + Caramel on construction-industry invoice checking.
-
-SciCode and similar technical benchmarks are deferred. They may return later for public technical
-credibility, but the immediate product proof is customer-facing contract work.
+super practical business cases where private documents define the correct answer. SciCode and similar
+technical benchmarks are deferred. _(The four-arm benchmark framing from this override is itself now
+deferred per the 2026-07-04 override — build the working tool first.)_
 
 ## What To Do Next
 
-1. Review the **Pivot work-plan** section at the end of this file (merged from the former `Update_TODO.md`).
+1. **Operator: re-read/understand Caramel** (suggested path: `docs/how-it-works.md` →
+   `input/FINDINGS-SPEC.md` → `specs/knowledge-core/design.md` → `src/caramel/cli.py` + one golden
+   test → `demo/haldane/` for the end-to-end feel). Then decide the open framing question in
+   `specs/current-decisions.md` §0.
 2. Gather or redact the construction invoice-checking contract packet.
-3. Review `docs/practical-use-cases.md` and choose the first benchmark scenario.
-4. Generate `INDEX.md` for all Markdown files in the project.
-5. Create `demo/construction_invoice/` with:
-   - source documents or safe excerpts;
-   - task descriptions;
-   - human answer keys;
-   - deterministic benchmark runner/scorer;
-   - atomic findings;
-   - slice manifests;
-   - vanilla/prose/Caramel run outputs;
-   - gate verdicts;
-   - results report.
-6. Run the first practical benchmark:
-   - vanilla agent;
-   - strong prose/RAG-style baseline;
-   - Caramel routed packet;
-   - Caramel routed packet plus gate/audit.
-7. Add optional tooling only after the exact scorer exists:
-   - Phoenix after there are real traces to inspect;
-   - DeepEval after the benchmark can be wrapped for regression/CI/reporting;
-   - Lynx only later as advisory faithfulness judging.
-8. Use the results to decide which ingestion/extraction feature to build next.
+3. Build `demo/construction_invoice/` as a **working end-to-end tool run**, not a benchmark
+   harness: sources with hashed excerpts → atomic findings → slice manifest → routed packet →
+   agent decision → gate verdict → audit report a construction PM could read.
+4. Judge by results ("does it catch what the contract says it should?"); record informal
+   observations in `demo/construction_invoice/results.md`.
+5. Use what breaks to decide which ingestion/extraction feature to build next.
+6. Later, when the tool works: return to `MVP-VIABILITY.md` for the scientific four-arm
+   benchmark (vanilla / strong prose / packet / packet+gate) and optional tooling
+   (Phoenix, DeepEval, Lynx).
 
 ## Source-Of-Truth Map
 

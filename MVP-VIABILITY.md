@@ -3,6 +3,12 @@
 _Purpose: the fixed proof checklist for practical customer-traction benchmarks. As of 2026-06-16,
 the active proof target is construction invoice checking against private contract documents._
 
+> **2026-07-04 override (`specs/current-decisions.md` §0):** this checklist is **no longer the
+> gating step**. Watertight benchmark experiments are deferred — the priority is making a real
+> project work end-to-end first. This document becomes the *later scientific validation* plan,
+> kept intact for when benchmarking returns. Audit-trail criteria (§7) are promoted: audit is
+> now a first-class product pillar, not a byproduct.
+
 ## 2026-06-16 Practical Priority Override
 
 Manual Phase 0 science-demo work is retired as the active priority. The next MVP proof should use

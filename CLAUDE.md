@@ -19,14 +19,15 @@ domain claims** that acts as a context compiler. At code-generation time, the co
 receives exactly the verified claims the slice depends on and must either cite a claim or
 surface a visible assumption.
 
-**Two value pillars:**
+**Three value pillars:**
 1. **Catch the silent residual** — domain errors that compile, run, and pass generic
    tests but are wrong (e.g. a 3x CFL error, a 10x clinical volume).
 2. **Cost-democratization** — the knowledge layer lets a cheaper/smaller model reach
    frontier-grade domain correctness; correctness is not gated behind frontier-API spend.
+3. **Reviewable audit trail** (added 2026-07-04) — every decision traces to the claim,
+   clause, source, or explicit assumption that backed it; a serious reviewer can check it.
 
-This is **NOT** a general-purpose codegen tool, NOT for throwaway scripts or CRUD apps,
-and NOT an audit/traceability product.
+This is **NOT** a general-purpose codegen tool and NOT for throwaway scripts or CRUD apps.
 
 ## Non-negotiables every coder must honour
 
@@ -41,15 +42,16 @@ These are drawn from `specs/constitution.md` §Non-negotiables and may not be we
    said so.
 4. **No long-lived orchestrator.** Fresh thin coordinator per phase; coordinators route
    and never edit files; handoff files are the only carry-over.
-5. **Build-time payoff test.** Every feature must make the next slice of domain code more
-   correct, or cheaper to verify, at build time. Ship-time-only payoffs are byproducts.
-6. **Correctness is measured, not assumed.** Build the thin core needed to run automated
-   SciCode-style benchmark comparisons; use those results to steer correctness and
-   cost-democratization claims.
+5. **Payoff test.** Every feature must make the next slice of domain work more correct,
+   cheaper to verify, or more reviewable. Audit trails are a first-class pillar
+   (revised 2026-07-04), no longer a byproduct.
+6. **Correctness is measured, not assumed — eventually.** Rigorous benchmarking is
+   deferred behind real-world projects (revised 2026-07-04); until measured results
+   exist, claims stay explicitly labelled unvalidated.
 7. **Stages are reusable units, not a hardcoded chain.**
-8. **Free for every user.** Apache-2.0. No paid dependency required to run core.
-   Inference is BYOK; Ollama/llama.cpp local path ships in v1. Every paid external
-   service is optional, off by default, and requires the user's own key.
+8. **Closed source, startup-first** (suspends the former "free for every user" —
+   2026-07-04). The LLM backend stays abstracted (BYOK-capable, local-model feasible)
+   and no paid service becomes a hard core dependency, as engineering practice.
 
 ## For every coder session, before writing code
 
