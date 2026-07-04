@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    # Electron effective mass\n    m_e = (0.0637 + 0.083 * x) * m0\n    # Light-hole effective mass\n    m_lh = (0.087 + 0.063 * x) * m0\n    # Heavy-hole effective mass\n    m_hh = (0.50 + 0.29 * x) * m0\n\n    # Step 1: Form reduced mass for each hole band separately\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n\n    # Step 2: Combine the two per-band reduced masses with the degenerate-band DOS rule\n    mr = (m_r_lh**(3/2) + m_r_hh**(3/2))**(2/3)\n\n    # Return the unitless relative effective mass (divided by m0)\n    # Since m_e, m_lh, m_hh are all proportional to m0, mr is proportional to m0.\n    # If m0=1.0, mr is the unitless ratio.\n    # If m0 is the actual rest mass (9.11e-31), the output is in kg. The problem\n    # statement says m0 can be reduced to 1 as default, implying unitless output.\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157184,
+  "id": "5085ee85-fe6b-4b46-b7db-12a0c3f39bc7",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 324,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 700,
+    "prompt_tokens": 25404,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "total_tokens": 25728
+  }
+}

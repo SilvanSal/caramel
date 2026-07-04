@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    # ASSUMPTION: The task's \"DOS relative effective mass mr\" is the total\n    # density-of-states effective mass for the combined valence bands\n    # (heavy-hole and light-hole), expressed in units of m0.\n    # The binding claims provide:\n    #   1) m_h* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)  [S-002]\n    #   2) m_r* = (m_e* * m_h*) / (m_e* + m_h*)       [S-001]\n    # However, the claims do NOT state how these compose into a single\n    # unitless \"DOS relative effective mass\" (e.g., whether it should be\n    # m_r*/m0, m_h*/m0, some combination of both, or something else).\n    # ASSUMPTION: The function returns the combined density-of-states\n    # effective mass for holes m_h* divided by m0, i.e., the unitless\n    # hole effective mass, which is the most common interpretation of a\n    # \"DOS effective mass\" when heavy and light holes are given and no\n    # explicit reduction with the electron mass is specified.\n\n    # electron effective mass\n    me = (0.0637 + 0.083 * x) * m0\n\n    # light-hole effective mass\n    mlh = (0.087 + 0.063 * x) * m0\n\n    # heavy-hole effective mass\n    mhh = (0.50 + 0.29 * x) * m0\n\n    # combined DOS effective mass for the two degenerate hole bands\n    # (binding claim from S-002)\n    mh_star = (mhh**(3.0/2.0) + mlh**(3.0/2.0))**(2.0/3.0)\n\n    # Unitless relative effective mass\n    mr = mh_star / m0\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157133,
+  "id": "38824a99-cd1b-4822-9fad-428900ca493f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 454,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 10,
+    "prompt_tokens": 25354,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25808
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass (unitless) of Al_xGa_{1-x}As.\n    \n    Parameters\n    ----------\n    x : float\n        Aluminum mole fraction in AlGaAs.\n    m0 : float\n        Electron rest mass (can be reduced to 1 as default, yielding unitless result).\n    \n    Returns\n    -------\n    mr : float\n        Density of states relative effective mass of AlGaAs (unitless if m0=1).\n        This is the mass entering the joint density of states for direct transitions,\n        combining the light-hole and heavy-hole bands appropriately per arm-F-context.\n    \"\"\"\n    # Effective masses in units of m0 (from task.md)\n    me = (0.0637 + 0.083 * x) * m0      # electron\n    mlh = (0.087 + 0.063 * x) * m0      # light hole\n    mhh = (0.50 + 0.29 * x) * m0        # heavy hole\n\n    # Step 1: per-band electron-hole reduced masses (arm-F-context step 1)\n    # 1/m_r_i = 1/me + 1/m_i\n    m_r_lh = 1.0 / (1.0 / me + 1.0 / mlh)\n    m_r_hh = 1.0 / (1.0 / me + 1.0 / mhh)\n\n    # Step 2: combine using the degenerate-band density-of-states rule (arm-F-context step 2)\n    # m_r = (m_r_lh^(3/2) + m_r_hh^(3/2))^(2/3)\n    mr = (m_r_lh**(1.5) + m_r_hh**(1.5))**(2.0/3.0)\n\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157209,
+  "id": "644f052e-189a-462f-aaf4-8f3c5e5b2359",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 423,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 60,
+    "prompt_tokens": 25404,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25827
+  }
+}

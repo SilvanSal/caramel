@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    # Calculations of the constituent effective masses\n    me = (0.0637 + 0.083 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n\n    # Density-of-states effective mass for the degenerate valence bands\n    mh = (mhh**(3/2) + mlh**(3/2))**(2/3)\n\n    # ASSUMPTION: The task's target \"DOS relative effective mass m_r\" is the reduced effective mass\n    # for a direct band-to-band transition, composed as m_r = (me * mh) / (me + mh).\n    # This interpretation is consistent with the binding claim in S-001#p5 describing m_r^*.\n    mr = (me * mh) / (me + mh)\n\n    # ASSUMPTION: The output is required to be unitless as defined in the task instruction.\n    # The masses m0 cancel out in the ratio, leaving a unitless value.\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157147,
+  "id": "1fc20403-8fa1-42da-9776-3f6cd2f8e9da",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 266,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 10,
+    "prompt_tokens": 25354,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25620
+  }
+}

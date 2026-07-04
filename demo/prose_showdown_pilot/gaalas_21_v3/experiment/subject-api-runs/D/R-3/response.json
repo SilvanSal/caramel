@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0=1.0):\n    '''\n    Calculates the density-of-states relative effective mass of AlGaAs for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in AlGaAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    Output:\n    mr (float): DOS relative effective mass of AlGaAs (unitless).\n    '''\n    # Band effective masses in units of m0\n    m_e = 0.0637 + 0.083 * x\n    m_lh = 0.087 + 0.063 * x\n    m_hh = 0.50 + 0.29 * x\n\n    # ASSUMPTION: The hole density-of-states effective mass for the degenerate\n    # heavy-hole and light-hole bands is combined via\n    # m_h = (m_{hh}^{3/2} + m_{lh}^{3/2})^{2/3}\n    # as given in the source S-002.\n    m_h = (m_hh**(3.0/2.0) + m_lh**(3.0/2.0))**(2.0/3.0)\n\n    # ASSUMPTION: The \"DOS relative effective mass\" requested is the\n    # combined reduced effective mass for the electron and the combined hole\n    # density of states, defined as m_r^* = (m_e^* * m_h^*) / (m_e^* + m_h^*),\n    # normalized by m0. Since the input masses are already in units of m0\n    # and m0 defaults to 1, the result is directly the unitless relative mass.\n    mr = (m_e * m_h) / (m_e + m_h)\n\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157140,
+  "id": "ede47576-48fe-428d-a44a-0ea635162f82",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 393,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 10,
+    "prompt_tokens": 25354,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25747
+  }
+}

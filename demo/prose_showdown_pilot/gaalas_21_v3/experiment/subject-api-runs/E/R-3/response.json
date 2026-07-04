@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass of AlGaAs for a given aluminum mole fraction x.\n    \n    The calculation follows the procedure for a direct-gap semiconductor with degenerate heavy-hole\n    and light-hole bands at the band edge:\n    1. Compute the composition-dependent effective masses:\n       m_e  = (0.0637 + 0.083 * x) * m0\n       m_lh = (0.087  + 0.063 * x) * m0\n       m_hh = (0.50   + 0.29  * x) * m0\n    2. Form the electron-hole reduced mass for each hole band separately:\n       m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n       m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n    3. Combine the two per-band reduced masses using the degenerate-band\n       density-of-states rule:\n       m_r = (m_r_lh**(3/2) + m_r_hh**(3/2))**(2/3)\n    \n    Input:\n        x (float): Aluminum mole fraction in GaAlAs (0 <= x <= 1)\n        m0 (float): electron rest mass (default 1.0 for unitless result)\n    Output:\n        mr (float): DOS relative effective mass of AlGaAs (unitless when m0=1)\n    \"\"\"\n    # Step 1: composition-dependent effective masses\n    m_e  = (0.0637 + 0.083 * x) * m0\n    m_lh = (0.087  + 0.063 * x) * m0\n    m_hh = (0.50   + 0.29  * x) * m0\n\n    # Step 2: electron-hole reduced mass for each hole band\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n\n    # Step 3: combine with degenerate-band DOS rule\n    mr = (m_r_lh**(3.0/2.0) + m_r_hh**(3.0/2.0))**(2.0/3.0)\n\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157168,
+  "id": "7760faeb-4a2b-4297-866f-36ead5f58136",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 527,
+    "prompt_cache_hit_tokens": 25472,
+    "prompt_cache_miss_tokens": 119,
+    "prompt_tokens": 25591,
+    "prompt_tokens_details": {
+      "cached_tokens": 25472
+    },
+    "total_tokens": 26118
+  }
+}

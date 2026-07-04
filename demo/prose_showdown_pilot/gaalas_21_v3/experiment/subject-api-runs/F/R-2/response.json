@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass of GaAlAs for a given aluminum mole fraction x.\n    \n    The DOS relative effective mass includes contributions from electron, heavy hole, and light hole bands.\n    It is computed by first forming the reduced mass of the electron with each hole band separately,\n    then combining the two per-band reduced masses using the degenerate-band density-of-states rule:\n    m_r = ( m_{r,lh}^{3/2} + m_{r,hh}^{3/2} )^{2/3}\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs (0 <= x <= 1).\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): DOS relative effective mass of GaAlAs (unitless, scaled by m0).\n    \"\"\"\n    # Effective masses in units of m0\n    me = 0.0637 + 0.083 * x\n    mlh = 0.087 + 0.063 * x\n    mhh = 0.50 + 0.29 * x\n    \n    # Reduced mass m_r_i for each hole band:\n    # m_{r,i} = (m_e * m_i) / (m_e + m_i)\n    mr_lh = (me * mlh) / (me + mlh)\n    mr_hh = (me * mhh) / (me + mhh)\n    \n    # Combine using the 3/2 power DOS rule for two degenerate bands:\n    mr = (mr_lh**1.5 + mr_hh**1.5)**(2.0/3.0)\n    \n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157190,
+  "id": "5302379d-a640-441e-9c77-afa377e9d09c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 385,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 60,
+    "prompt_tokens": 25404,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25789
+  }
+}

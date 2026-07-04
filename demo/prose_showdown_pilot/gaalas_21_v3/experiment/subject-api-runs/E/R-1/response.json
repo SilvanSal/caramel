@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    # Electron effective mass (as given in the task)\n    m_e = (0.0637 + 0.083 * x) * m0\n\n    # Light-hole effective mass (as given in the task)\n    m_lh = (0.087 + 0.063 * x) * m0\n\n    # Heavy-hole effective mass (as given in the task)\n    m_hh = (0.50 + 0.29 * x) * m0\n\n    # Step 1: Form electron-hole reduced mass for each hole band pairwise.\n    # Reduced mass rule: m_r_i = (m_e * m_i) / (m_e + m_i)\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n\n    # Step 2: Combine the two per-band reduced masses using the\n    # degenerate-band density-of-states rule:\n    # m_r = (m_r_lh^(3/2) + m_r_hh^(3/2))^(2/3)\n    m_r_lh_term = np.power(m_r_lh, 1.5)\n    m_r_hh_term = np.power(m_r_hh, 1.5)\n\n    mr = np.power(m_r_lh_term + m_r_hh_term, 2.0 / 3.0)\n\n    # Return the unitless relative effective mass\n    if m0 != 0.0:\n        # Ensure the output unit is relative to m0\n        return mr / m0\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157157,
+  "id": "37e024b2-b054-4e9b-9791-01a6367bc365",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 373,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 887,
+    "prompt_tokens": 25591,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "total_tokens": 25964
+  }
+}

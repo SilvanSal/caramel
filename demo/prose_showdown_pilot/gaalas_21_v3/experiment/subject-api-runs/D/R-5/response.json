@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0):\n    # Electron effective mass given by the task\n    m_e = (0.0637 + 0.083 * x) * m0\n    # Heavy hole mass\n    m_hh = (0.50 + 0.29 * x) * m0\n    # Light hole mass\n    m_lh = (0.087 + 0.063 * x) * m0\n\n    # Density-of-states effective mass for the two degenerate hole bands (heavy and light)\n    # Claim: m_h^* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)  (cite: S-002#p3)\n    m_h = np.power(np.power(m_hh, 1.5) + np.power(m_lh, 1.5), 2.0/3.0)\n\n    # Reduced effective mass for direct band-to-band transition\n    # Claim: m_r^* = (m_e^* * m_h^*) / (m_e^* + m_h^*)  (cite: S-001#p5)\n    # ASSUMPTION: The requested unitless relative effective mass mr is defined as m_r^* / m0.\n    m_r_actual = (m_e * m_h) / (m_e + m_h)\n    mr = m_r_actual / m0\n\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157152,
+  "id": "66d5e31a-7720-446c-a870-a7b1aa760d81",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 311,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 10,
+    "prompt_tokens": 25354,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25665
+  }
+}

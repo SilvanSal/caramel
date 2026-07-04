@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the density of states (DOS) relative effective mass of Al_x Ga_{1-x} As.\n    Uses the pairwise reduced mass rule for degenerate bands.\n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    Output:\n    mr (float): DOS relative effective mass of GaAlAs (unitless).\n    \"\"\"\n    # Effective masses in units of m0\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n    \n    # Pairwise electron-hole reduced masses for each hole band\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n    \n    # Combine the two per-band reduced masses with the degenerate-band rule\n    m_r = (m_r_lh**(3/2) + m_r_hh**(3/2))**(2/3)\n    \n    # Return unitless relative effective mass\n    return m_r / m0",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157196,
+  "id": "3b9b96f7-9819-476b-852f-3fa11543017e",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 305,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 60,
+    "prompt_tokens": 25404,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25709
+  }
+}

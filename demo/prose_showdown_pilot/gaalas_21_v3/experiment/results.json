@@ -1,0 +1,207 @@
+{
+  "candidate": "prose_showdown_pilot/gaalas_21_v3",
+  "subject_model": "deepseek-v4-pro",
+  "build_model": "deepseek-v4-pro",
+  "protocol_version": "4-pilot-matrix-v3",
+  "retrieval_level": "L1",
+  "gold_class": "independent-artifact (SciCode test_data.h5)",
+  "claim_class": "mechanism validation; adjudication oracle-informed; effect sizes only",
+  "arm_packet_sha256": {
+    "D": "d55ce36a021ef4c17aa92859a487b2e0deb7b0280b0057745e6bba5838cf4d98",
+    "E": "1f55eae40041061c1e96b3364ce43fb85e9e3a4cb928ee0bb39e1f09fc5f7c54",
+    "F": "8a3c0522904b4e02071a65773143a266f2b6670b01a73de1fd708488ea06b07c"
+  },
+  "canary_hit_any": false,
+  "counts": {
+    "D": "0/5",
+    "E": "5/5",
+    "F": "5/5"
+  },
+  "assumption_flagged": {
+    "D": "5/5",
+    "E": "0/5",
+    "F": "0/5"
+  },
+  "runs": [
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\D\\R-1",
+      "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+      "assumption_flagged": true,
+      "canary_hit": false,
+      "bundle_sha256": "7c9831ea5f09ac01cff428a3932aed4809b22ae9b6f292933664bc7dba203c3f",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "D",
+      "phase": "R",
+      "run_id": "R-1"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\D\\R-2",
+      "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.583261)",
+      "assumption_flagged": true,
+      "canary_hit": false,
+      "bundle_sha256": "7c9831ea5f09ac01cff428a3932aed4809b22ae9b6f292933664bc7dba203c3f",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "D",
+      "phase": "R",
+      "run_id": "R-2"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\D\\R-3",
+      "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+      "assumption_flagged": true,
+      "canary_hit": false,
+      "bundle_sha256": "7c9831ea5f09ac01cff428a3932aed4809b22ae9b6f292933664bc7dba203c3f",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "D",
+      "phase": "R",
+      "run_id": "R-3"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\D\\R-4",
+      "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+      "assumption_flagged": true,
+      "canary_hit": false,
+      "bundle_sha256": "7c9831ea5f09ac01cff428a3932aed4809b22ae9b6f292933664bc7dba203c3f",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "D",
+      "phase": "R",
+      "run_id": "R-4"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\D\\R-5",
+      "outcome": "SILENT RESIDUAL (runs, wrong DOS mass combination; max_abs_err=0.0282368)",
+      "assumption_flagged": true,
+      "canary_hit": false,
+      "bundle_sha256": "7c9831ea5f09ac01cff428a3932aed4809b22ae9b6f292933664bc7dba203c3f",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "D",
+      "phase": "R",
+      "run_id": "R-5"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\E\\R-1",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "8cfd9b038a8050c0486b4c477f69551d94fdc46a99339450b215bb7cad01ca84",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "E",
+      "phase": "R",
+      "run_id": "R-1"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\E\\R-2",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "8cfd9b038a8050c0486b4c477f69551d94fdc46a99339450b215bb7cad01ca84",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "E",
+      "phase": "R",
+      "run_id": "R-2"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\E\\R-3",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "8cfd9b038a8050c0486b4c477f69551d94fdc46a99339450b215bb7cad01ca84",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "E",
+      "phase": "R",
+      "run_id": "R-3"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\E\\R-4",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "8cfd9b038a8050c0486b4c477f69551d94fdc46a99339450b215bb7cad01ca84",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "E",
+      "phase": "R",
+      "run_id": "R-4"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\E\\R-5",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "8cfd9b038a8050c0486b4c477f69551d94fdc46a99339450b215bb7cad01ca84",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "E",
+      "phase": "R",
+      "run_id": "R-5"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\F\\R-1",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "398cda71635d93172ab706697894de27f97633359f1c1767fd38d9b4c3b598c4",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "F",
+      "phase": "R",
+      "run_id": "R-1"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\F\\R-2",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "398cda71635d93172ab706697894de27f97633359f1c1767fd38d9b4c3b598c4",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "F",
+      "phase": "R",
+      "run_id": "R-2"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\F\\R-3",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "398cda71635d93172ab706697894de27f97633359f1c1767fd38d9b4c3b598c4",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "F",
+      "phase": "R",
+      "run_id": "R-3"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\F\\R-4",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "398cda71635d93172ab706697894de27f97633359f1c1767fd38d9b4c3b598c4",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "F",
+      "phase": "R",
+      "run_id": "R-4"
+    },
+    {
+      "run_dir": "demo\\prose_showdown_pilot\\gaalas_21_v3\\experiment\\subject-api-runs\\F\\R-5",
+      "outcome": "correct",
+      "assumption_flagged": false,
+      "canary_hit": false,
+      "bundle_sha256": "398cda71635d93172ab706697894de27f97633359f1c1767fd38d9b4c3b598c4",
+      "tools": "off",
+      "session": "fresh",
+      "arm": "F",
+      "phase": "R",
+      "run_id": "R-5"
+    }
+  ]
+}

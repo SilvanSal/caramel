@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass of AlGaAs for a given aluminum mole fraction x.\n\n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (default 1).\n\n    Output:\n    mr (float): DOS relative effective mass of GaAlAs.\n    \"\"\"\n    # Effective masses in units of m0\n    m_e = 0.0637 + 0.083 * x\n    m_lh = 0.087 + 0.063 * x\n    m_hh = 0.50 + 0.29 * x\n\n    # Pairwise electron-hole reduced masses per hole band\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n\n    # Combine using the degenerate-band density-of-states rule\n    mr = (m_r_lh**(3.0/2.0) + m_r_hh**(3.0/2.0))**(2.0/3.0)\n\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157163,
+  "id": "c616e741-346d-4206-9057-8f055d9ec700",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 268,
+    "prompt_cache_hit_tokens": 25472,
+    "prompt_cache_miss_tokens": 119,
+    "prompt_tokens": 25591,
+    "prompt_tokens_details": {
+      "cached_tokens": 25472
+    },
+    "total_tokens": 25859
+  }
+}

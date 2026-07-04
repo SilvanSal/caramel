@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    \"\"\"\n    Calculates the DOS relative effective mass of AlGaAs for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): DOS relative effective mass of GaAlAs (unitless).\n    \"\"\"\n    # Electron effective mass\n    m_e = (0.0637 + 0.083 * x) * m0\n    \n    # Light hole effective mass\n    m_lh = (0.087 + 0.063 * x) * m0\n    \n    # Heavy hole effective mass\n    m_hh = (0.50 + 0.29 * x) * m0\n    \n    # Reduced effective mass for electron-light hole pair\n    m_r_lh = (m_e * m_lh) / (m_e + m_lh)\n    \n    # Reduced effective mass for electron-heavy hole pair\n    m_r_hh = (m_e * m_hh) / (m_e + m_hh)\n    \n    # DOS relative effective mass combining the two degenerate hole bands\n    mr = (m_r_lh**(1.5) + m_r_hh**(1.5))**(2.0/3.0)\n    \n    # Return unitless value (normalized by m0 if m0 was given in physical units)\n    if m0 != 1.0:\n        mr = mr / m0\n        \n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783157178,
+  "id": "93783c47-b192-43aa-a5e9-6020cb1e423d",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 345,
+    "prompt_cache_hit_tokens": 25472,
+    "prompt_cache_miss_tokens": 119,
+    "prompt_tokens": 25591,
+    "prompt_tokens_details": {
+      "cached_tokens": 25472
+    },
+    "total_tokens": 25936
+  }
+}
