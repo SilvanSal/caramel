@@ -1,0 +1,54 @@
+{
+  "arms": [
+    "A",
+    "RAG",
+    "GRAG"
+  ],
+  "grag_query_mode": "local",
+  "n": 3,
+  "qualification_rule": "qualifies iff RAG pass_count == 0 and GRAG pass_count == 0; A pass_count should be 0 as a contamination check",
+  "rag_k": 12,
+  "subject_model": "deepseek-v4-pro",
+  "tasks": {
+    "T1": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 2
+    },
+    "T2": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 0
+    },
+    "T3": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 2
+    },
+    "T4": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 3
+    },
+    "T5": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 3
+    },
+    "T6": {
+      "A": 0,
+      "GRAG": 3,
+      "RAG": 0
+    },
+    "T7": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 3
+    },
+    "T8": {
+      "A": 0,
+      "GRAG": 0,
+      "RAG": 2
+    }
+  }
+}
