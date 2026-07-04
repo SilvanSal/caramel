@@ -1,0 +1,17 @@
+{
+  "note": "Vendor HAL clones live untracked under demo/mcu_errata/vendor/ (223MB); pinned here by commit. Re-clone at these exact commits to reproduce reference traces.",
+  "repos": {
+    "asf3-sam-mirror": {
+      "url": "https://github.com/avrxml/asf.git",
+      "commit": "68cddb46ae5ebc24ef8287a8d4c61a6efa5e2848",
+      "path": "demo/mcu_errata/vendor/microchip/asf3-sam-mirror",
+      "relevant": "sam/drivers/{mcan,pmc,rstc,supc,twihs,usbhs,wdt,xdmac}"
+    },
+    "harmony-csp": {
+      "url": "https://github.com/Microchip-MPLAB-Harmony/csp.git",
+      "commit": "7eff5d08ae40b22c441e13da696f321023effb28",
+      "path": "demo/mcu_errata/vendor/microchip/harmony-csp",
+      "relevant": "peripheral/"
+    }
+  }
+}
