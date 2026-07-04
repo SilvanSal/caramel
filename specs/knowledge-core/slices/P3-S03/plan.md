@@ -22,10 +22,10 @@ Contract: `specs/knowledge-core/slices/P3-S03/step-spec.md` (evals E-08.1…E-08
 |---|---|---|---|
 | 1 | `model.py` | `ClaimRole.procedure`; `ProcedureStep`; `Finding.steps` + Level-1 rules (procedure ⇒ non-empty strictly-ascending steps; steps illegal elsewhere); `BindingKind`, `SliceBinding`, `CoverageEnum`, `SliceManifest` | **DONE** |
 | 2 | `route.py` | `load_manifest → SliceManifest` (decisive API change, no dual path); `RouteResult += adjacent, binding_status, coverage, coverage_note`; `step_cites` edges in corpus graph; quarantine after dirty logic (dirty wins); procedures route generative | **DONE** |
-| 3 | `citegate.py` | `check_cite_or_flag(..., adjacent=frozenset(), coverage="unassessed")`; citing relation to adjacent finding ⇒ symbol status `out_of_scope` (blocking); `coverage == incomplete` and symbol cited without assumption ⇒ `coverage_assumption_missing` (blocking); both statuses in verdict file; `passed` updated | todo |
-| 4 | `cli.py` | route command prints adjacent/binding_status/coverage; gate cite-or-flag accepts `--slice-manifest` (optional) to source adjacent set + coverage; exit semantics unchanged (fail on any blocking status) | todo |
-| 5 | callers | update `demo/scicode_psd/experiment/build_packet.py` + `demo/prose_showdown_pilot/gaalas_21/experiment/build_packet.py` to the new `load_manifest`; regenerate both packets to temp and assert byte-identity with committed files (pin must hold — no-bindings manifests route identically) | todo |
-| 6 | tests | new `tests/test_scope_binding.py` with E-08.1…E-08.7; run it plus existing route/citegate/model/golden tests; fix regressions the API change causes in existing tests (mechanical: seeds list → SliceManifest) | todo |
+| 3 | `citegate.py` | `check_cite_or_flag(..., adjacent=frozenset(), coverage="unassessed")`; citing relation to adjacent finding ⇒ symbol status `out_of_scope` (blocking); `coverage == incomplete` and symbol cited without assumption ⇒ `coverage_assumption_missing` (blocking); both statuses in verdict file; `passed` updated | **DONE** |
+| 4 | `cli.py` | route command prints adjacent/binding_status/coverage; gate cite-or-flag accepts `--slice-manifest` (optional) to source adjacent set + coverage; exit semantics unchanged (fail on any blocking status) | **DONE** |
+| 5 | callers | update `demo/scicode_psd/experiment/build_packet.py` + `demo/prose_showdown_pilot/gaalas_21/experiment/build_packet.py` to the new `load_manifest`; regenerate both packets to temp and assert byte-identity with committed files (pin must hold — no-bindings manifests route identically) | **DONE** |
+| 6 | tests | new `tests/test_scope_binding.py` with E-08.1…E-08.7; run it plus existing route/citegate/model/golden tests; fix regressions the API change causes in existing tests (mechanical: seeds list → SliceManifest) | **DONE** |
 
 Scope guards (from step-spec): Tier-1 stays deterministic/offline — bindings are *declared*
 adjudications, enforcement only; no new node types; absence of bindings = `unadjudicated`, never
@@ -98,6 +98,37 @@ manifest input, determinism of new outputs. Commit after fixes; update
 4. WS3 build candidate → freeze (predictions finalized) → screen nothing (Phase S already
    informed by v1) → counted 4×5 → collect → results.md + EXPERIMENT-INSIGHTS entry → commit
 5. Memory update (discriminator-thesis file) with matrix outcome.
+
+## WS5 — Right-way quarantine matrix (gaalas_21_v3; added 2026-07-04 after WS3 results)
+
+WS3 measured only R2's failure side (the selector adjudicated wrong). WS5 measures the untested
+sides with `demo/prose_showdown_pilot/gaalas_21_v3/`: corpus/gold/scorer byte-identical to v2,
+plus F-ga21-047 — the first `claim_role: procedure` exemplar (task-tailored, oracle-informed
+expert authorship; passes Tier-1 + eligibility gate).
+
+| Arm | Packet | Coverage | Isolates |
+|---|---|---|---|
+| D | right-way human adjudication (005+018 applies, 006+042 adjacent) | incomplete | R2 success side |
+| E | D + procedure claim F-ga21-047 applies | complete | R3 outcome level |
+| F | same claims incl. procedure, flat packet (no bindings) | unassessed | E−F = quarantine's marginal value |
+
+Pre-registered in v3 `README.md` before any counted run: D 0–1/5 correct & ≥4/5 flagged with
+errors below C2's 8.15-class; E ≥4/5 correct; F ≥3/5 with E>F as the quarantine-still-matters
+read. Runner: generic D/E/F arms in `_protocol/subject_api_runner.py`, v3-local
+`run_matrix_v3.py`; packets render procedure steps with source-locator cites so no finding id
+reaches the subject (preserves the contamination canary). Results:
+`gaalas_21_v3/experiment/results.md`.
+
+## Open problems & proposals (2026-07-04, post-WS3 overview)
+
+| # | Problem | Proposal | Status |
+|---|---|---|---|
+| P1 | R2 success side unmeasured — right-way quarantine untested | WS5 arm D (oracle-informed adjudication; mechanism test, not selector validation) | **WS5** |
+| P2 | R3 never validated at outcome level | WS5 arms E/F; F-ga21-047 is the first procedure exemplar | **WS5** |
+| P3 | Selector unreliability (lexical scope trap; 2/4 bindings wrong at N=1) | Production default stands: selector proposes, human reviews. No prompt iteration on n=1 (ship mode). Measure selector accuracy on the construction-invoice corpus, where scope binding is textual | deferred |
+| P4 | Scale: 1 task / 1 model / N=5 pilot | Construction-invoice benchmark (current-decisions build priority #3); v3/v4 machinery (freeze/attestation/canary/oracle-tested scorer) reusable as-is | next project |
+| P5 | Validated packet-renderer behavior (the coverage-obligation wording that produced 10/10 flag conversion) lives in demo scripts, not core | P3-S04 proposal: promote to `src/caramel/packet.py` + `caramel packet` CLI — deterministic, no LLM, needs step-spec + review cluster | proposed (operator deferred 2026-07-04) |
+| P6 | No procedure-claim authoring pattern existed | F-ga21-047 serves as the template (synthesis + derived_from parents + derivation_entailment + steps citing parents) | done in WS5 |
 
 ## Risks / honesty notes
 
