@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from caramel.model import (
     BindingKind,
@@ -189,3 +190,141 @@ def test_packet_and_gap_spec_deterministic():
     assert j1 == j2
     assert j1.endswith("\n")
     json.loads(j1)  # valid JSON
+
+
+# --- review fixes: manifest Level-1 coverage rules ------------------------------
+
+
+def test_manifest_coverage_requires_bindings():
+    with pytest.raises(ValidationError, match="requires a binding adjudication"):
+        SliceManifest(slice="t", seeds=["F-right"], coverage=CoverageEnum.incomplete,
+                      coverage_note="missing rule")
+    with pytest.raises(ValidationError, match="requires a binding adjudication"):
+        SliceManifest(slice="t", seeds=["F-right"], coverage=CoverageEnum.complete)
+
+
+def test_manifest_incomplete_requires_note():
+    with pytest.raises(ValidationError, match="requires a coverage_note"):
+        SliceManifest(
+            slice="t",
+            seeds=["F-right"],
+            bindings=[SliceBinding(id="F-right", binding=BindingKind.applies, reason="r")],
+            coverage=CoverageEnum.incomplete,
+        )
+
+
+# --- review fixes: flagged never dropped, unassessed note ------------------------
+
+
+def test_flagged_findings_render_withheld_section():
+    corpus = _corpus(_evidence("F-right", "p5"), _evidence("F-dirty", "p7", status="draft"))
+    flat = SliceManifest(slice="t", seeds=["F-right", "F-dirty"])
+    text = render_packet(corpus, flat, _routed(corpus, flat))
+    assert "## WITHHELD" in text and "- F-dirty" in text
+
+    bound = SliceManifest(
+        slice="t",
+        seeds=["F-right", "F-dirty"],
+        bindings=[SliceBinding(id="F-right", binding=BindingKind.applies, reason="r")],
+    )
+    text = render_packet(corpus, bound, _routed(corpus, bound))
+    assert "## WITHHELD" in text and "- F-dirty" in text
+
+
+def test_bound_unassessed_coverage_carries_instruction():
+    bound = SliceManifest(
+        slice="t",
+        seeds=["F-right"],
+        bindings=[SliceBinding(id="F-right", binding=BindingKind.applies, reason="r")],
+    )
+    text = render_packet(CORPUS, bound, _routed(CORPUS, bound))
+    assert "## COVERAGE VERDICT: unassessed" in text
+    assert "Coverage of this slice was NOT adjudicated" in text
+
+
+# --- review fixes: locator flattening, cycle safety, unresolved step cites -------
+
+
+def test_nested_derivation_flattens_locators():
+    corpus = _corpus(
+        _evidence("F-leaf", "p5"),
+        _f("F-mid", kind="synthesis", derived_from=["F-leaf"]),
+        _f("F-top", kind="synthesis", derived_from=["F-mid"]),
+    )
+    manifest = SliceManifest(slice="t", seeds=["F-top"])
+    text = render_packet(corpus, manifest, _routed(corpus, manifest), id_style="locator")
+    assert "(cite: derived from S-001#p5)" in text
+    assert "derived from derived from" not in text
+
+
+def test_derivation_cycle_does_not_crash():
+    corpus = _corpus(
+        _f("F-a", kind="synthesis", derived_from=["F-b"]),
+        _f("F-b", kind="synthesis", derived_from=["F-a"]),
+    )
+    manifest = SliceManifest(slice="t", seeds=["F-a"])
+    text = render_packet(corpus, manifest, _routed(corpus, manifest), id_style="locator")
+    assert "(cite: (no source))" in text
+
+
+def test_unresolved_step_cite_marked_not_dropped():
+    corpus = _corpus(
+        _f(
+            "F-proc",
+            kind="synthesis",
+            claim_role="procedure",
+            derived_from=["F-gone"],
+            steps=[ProcedureStep(order=1, text="use the rule", cites=["F-gone"])],
+        ),
+    )
+    manifest = SliceManifest(slice="t", seeds=["F-proc"])
+    result = _routed(corpus, manifest)
+    assert "(step cite: (unresolved))" in render_packet(corpus, manifest, result, id_style="locator")
+    assert "(step cite: F-gone)" in render_packet(corpus, manifest, result, id_style="finding")
+
+
+# --- E-09.7: CLI round-trip -------------------------------------------------------
+
+
+def test_cli_packet_round_trip(tmp_path):
+    from typer.testing import CliRunner
+
+    from caramel.cli import app
+
+    findings = tmp_path / "findings"
+    findings.mkdir()
+    (findings / "F-right.md").write_text(
+        "---\nid: F-right\ntype: finding\nkind: convention\nclaim_role: generative\n"
+        'claim: "the rule"\nverifiable: true\nstatus: verified\nnamespace: build\n'
+        'created_at_graph: "2026-07-04"\n---\n',
+        encoding="utf-8",
+    )
+    slice_md = tmp_path / "slice.md"
+    slice_md.write_text("---\nslice: t\nseeds:\n  - F-right\n---\n", encoding="utf-8")
+    out, gaps = tmp_path / "packet.md", tmp_path / "gaps.json"
+
+    runner = CliRunner()
+    res = runner.invoke(
+        app,
+        ["packet", "--slice", str(slice_md), "--findings-dir", str(findings),
+         "--sources-dir", str(tmp_path / "nosrc"), "--out", str(out), "--gaps-out", str(gaps)],
+    )
+    assert res.exit_code == 0, res.output
+    assert b"\r" not in out.read_bytes()  # LF-pinned across platforms
+    assert "the rule" in out.read_text(encoding="utf-8")
+    assert json.loads(gaps.read_text(encoding="utf-8"))["gaps"][0]["kind"] == "coverage_unassessed"
+
+    # clean errors, not tracebacks
+    assert runner.invoke(app, ["packet", "--slice", str(tmp_path / "nope.md")]).exit_code == 1
+    assert (
+        runner.invoke(
+            app, ["packet", "--slice", str(slice_md), "--findings-dir", str(findings), "--ids", "locators"]
+        ).exit_code
+        == 1
+    )
+    assert (
+        runner.invoke(
+            app, ["packet", "--slice", str(slice_md), "--findings-dir", str(tmp_path / "empty")]
+        ).exit_code
+        == 1
+    )

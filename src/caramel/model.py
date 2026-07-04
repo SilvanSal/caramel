@@ -176,6 +176,17 @@ class CoverageEnum(str, Enum):
     unassessed = "unassessed"
 
 
+class BindingStatus(str, Enum):
+    """Whether a slice's manifest carries binding adjudications (P3-S04 anchor).
+
+    Producer (`route`) and consumers (`packet`, gap-spec dispatch) both key off this value;
+    anchoring it here prevents the silent-format-fallback drift a raw string invites.
+    """
+
+    bound = "bound"
+    unadjudicated = "unadjudicated"
+
+
 # ---------------------------------------------------------------------------
 # Nested sub-models
 # ---------------------------------------------------------------------------
@@ -264,7 +275,13 @@ class SliceBinding(BaseModel):
 
 
 class SliceManifest(BaseModel):
-    """A slice manifest: seeds plus optional binding/coverage adjudications (P3-S03)."""
+    """A slice manifest: seeds plus optional binding/coverage adjudications (P3-S03).
+
+    Level-1 rules (P3-S04): a coverage adjudication (`complete`/`incomplete`) requires a binding
+    pass — otherwise the flat packet and the coverage-enforcing gate would contradict each other;
+    `incomplete` requires a `coverage_note` naming exactly what is missing (it becomes the
+    gap-spec research question, so a blank note would surface a meaningless question).
+    """
 
     slice: str = ""
     seeds: list[str] = Field(default_factory=list)
@@ -272,8 +289,27 @@ class SliceManifest(BaseModel):
     coverage: CoverageEnum = CoverageEnum.unassessed
     coverage_note: str | None = None
 
+    @model_validator(mode="after")
+    def _check_coverage_rules(self) -> Self:
+        errors = []
+        if self.coverage != CoverageEnum.unassessed and not self.bindings:
+            errors.append(
+                f"coverage '{self.coverage.value}' requires a binding adjudication "
+                "(bindings[] non-empty); an unbound slice is 'unassessed'"
+            )
+        if self.coverage == CoverageEnum.incomplete and not (
+            self.coverage_note and self.coverage_note.strip()
+        ):
+            errors.append("coverage 'incomplete' requires a coverage_note naming what is missing")
+        if errors:
+            raise ValueError("; ".join(errors))
+        return self
+
     def adjacent_ids(self) -> set[str]:
         return {b.id for b in self.bindings if b.binding == BindingKind.adjacent}
+
+    def binding_reasons(self) -> dict[str, str]:
+        return {b.id: b.reason for b in self.bindings}
 
 
 # ---------------------------------------------------------------------------

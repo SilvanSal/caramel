@@ -57,6 +57,26 @@ _SOURCES_DIR_OPTION = typer.Option(
 )
 
 
+def _route_slice(slice_manifest: Path, findings_dir: Path, sources_dir: Path):
+    """Load a slice manifest + corpus, compute dirty, and route — the shared slice pipeline.
+
+    Trust boundary for the slice-consuming commands: a missing manifest file or an empty/missing
+    findings dir is a clean CLI error, never a traceback or a silently empty packet.
+    """
+    if not slice_manifest.exists():
+        typer.echo(f"ERROR: slice manifest not found: {slice_manifest}", err=True)
+        raise typer.Exit(code=1)
+    corpus = load_corpus(findings_dir) if Path(findings_dir).is_dir() else {}
+    if not corpus:
+        typer.echo(f"ERROR: no findings loaded from: {findings_dir}", err=True)
+        raise typer.Exit(code=1)
+    slice_meta = load_manifest(slice_manifest)
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    dirty = compute_dirty(corpus, sources, sources_dir)
+    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    return slice_meta, corpus, result
+
+
 @app.command(name="validate")
 def validate_cmd(
     path: Path = typer.Argument(..., help="Path to a finding .md file"),
@@ -167,11 +187,7 @@ def route_cmd(
     ),
 ) -> None:
     """Route a slice: generative/invariant closure + flagged + quarantined adjacent (P3-S03)."""
-    slice_meta = load_manifest(slice_manifest)
-    corpus = load_corpus(findings_dir)
-    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
-    dirty = compute_dirty(corpus, sources, sources_dir)
-    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    slice_meta, _corpus, result = _route_slice(slice_manifest, findings_dir, sources_dir)
     typer.echo(
         f"[caramel] route {slice_manifest.name} | seeds={slice_meta.seeds} "
         f"| bindings={result.binding_status} | coverage={result.coverage}"
@@ -193,27 +209,28 @@ def packet_cmd(
     sources_dir: Path = typer.Option(
         DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
     ),
-    title: str = typer.Option(None, "--title", help="Packet heading (default: the slice name)."),
+    title: str | None = typer.Option(None, "--title", help="Packet heading (default: the slice name)."),
     ids: str = typer.Option(
         "finding", "--ids", help="Claim citation style: 'finding' (id, product) or 'locator'."
     ),
-    out: Path = typer.Option(None, "--out", help="Write the packet markdown here (default: stdout)."),
-    gaps_out: Path = typer.Option(None, "--gaps-out", help="Write the gap-spec JSON here."),
+    out: Path | None = typer.Option(None, "--out", help="Write the packet markdown here (default: stdout)."),
+    gaps_out: Path | None = typer.Option(None, "--gaps-out", help="Write the gap-spec JSON here."),
 ) -> None:
     """Render the coder-facing packet (and optionally the gap spec) for a slice (P3-S04)."""
-    slice_meta = load_manifest(slice_manifest)
-    corpus = load_corpus(findings_dir)
-    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
-    dirty = compute_dirty(corpus, sources, sources_dir)
-    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    if ids not in ("finding", "locator"):
+        typer.echo(f"ERROR: --ids must be 'finding' or 'locator': {ids}", err=True)
+        raise typer.Exit(code=1)
+    slice_meta, corpus, result = _route_slice(slice_manifest, findings_dir, sources_dir)
     packet = render_packet(corpus, slice_meta, result, title=title, id_style=ids)
+    # newline="\n" pins byte-identical output across platforms (E-09.6); default translation
+    # would write CRLF on Windows and break hash/freeze comparisons.
     if out is not None:
-        out.write_text(packet, encoding="utf-8")
+        out.write_text(packet, encoding="utf-8", newline="\n")
         typer.echo(f"[caramel] packet {slice_manifest.name} | wrote {out} | coverage={result.coverage}")
     else:
         typer.echo(packet, nl=False)
     if gaps_out is not None:
-        gaps_out.write_text(render_gap_spec(slice_meta, result), encoding="utf-8")
+        gaps_out.write_text(render_gap_spec(slice_meta, result), encoding="utf-8", newline="\n")
         typer.echo(f"[caramel] gap-spec {slice_manifest.name} | wrote {gaps_out}")
 
 

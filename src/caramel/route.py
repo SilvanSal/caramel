@@ -15,7 +15,14 @@ from pathlib import Path
 import frontmatter
 import networkx as nx
 
-from caramel.model import ClaimRole, CoverageEnum, Finding, SliceManifest, StatusEnum
+from caramel.model import (
+    BindingStatus,
+    ClaimRole,
+    CoverageEnum,
+    Finding,
+    SliceManifest,
+    StatusEnum,
+)
 
 
 @dataclass
@@ -26,7 +33,7 @@ class RouteResult:
     # P3-S03: verified findings adjudicated NOT applicable to this slice — quarantined,
     # never routed. Citing one is gate-blocking (citegate `out_of_scope`).
     adjacent: list[str] = field(default_factory=list)
-    binding_status: str = "unadjudicated"  # "bound" when the manifest carries bindings
+    binding_status: str = BindingStatus.unadjudicated.value  # BindingStatus values
     coverage: str = CoverageEnum.unassessed.value
     coverage_note: str | None = None
 
@@ -122,7 +129,9 @@ def route(
     dirty = dirty or set()
     quarantined = manifest.adjacent_ids()
     result = RouteResult(
-        binding_status="bound" if manifest.bindings else "unadjudicated",
+        binding_status=(
+            BindingStatus.bound if manifest.bindings else BindingStatus.unadjudicated
+        ).value,
         coverage=manifest.coverage.value,
         coverage_note=manifest.coverage_note,
     )
