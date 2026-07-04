@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from caramel.model import Finding
+from caramel.model import Finding, SliceManifest
 from caramel.propagate import compute_dirty
 from caramel.route import build_corpus_graph, route
 
@@ -29,7 +29,7 @@ def _f(fid, *, status="verified", kind="convention", claim_role="generative",
 def test_g04_invariant_routes_to_invariant_set() -> None:
     corpus = {"F-inv": _f("F-inv", claim_role="invariant",
                           non_vacuity_check={"result": "fails on mutant"})}
-    r = route(build_corpus_graph(corpus), ["F-inv"])
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-inv"]))
     assert r.invariant == ["F-inv"] and r.generative == []
 
 
@@ -39,7 +39,7 @@ def test_g06_retraction_dirties_synthesis() -> None:
         "F-syn": _f("F-syn", kind="synthesis", derived_from=["F-a"]),
     }
     dirty = compute_dirty(corpus, {})
-    r = route(build_corpus_graph(corpus), ["F-syn"], dirty=dirty)
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-syn"]), dirty=dirty)
     assert "F-syn" in r.flagged and "F-syn" not in r.generative
 
 
@@ -49,7 +49,7 @@ def test_g07_confirmed_contradiction_both_flagged() -> None:
         "F-y": _f("F-y", contradicts=[{"id": "F-x", "status": "confirmed"}]),
     }
     dirty = compute_dirty(corpus, {})
-    r = route(build_corpus_graph(corpus), ["F-x", "F-y"], dirty=dirty)
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-x", "F-y"]), dirty=dirty)
     assert set(r.flagged) == {"F-x", "F-y"}
 
 
@@ -58,7 +58,7 @@ def test_g09_dual_set_partition() -> None:
         "F-method": _f("F-method", claim_role="generative"),
         "F-tc": _f("F-tc", claim_role="invariant", non_vacuity_check={"result": "x"}),
     }
-    r = route(build_corpus_graph(corpus), ["F-method", "F-tc"])
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-method", "F-tc"]))
     assert r.generative == ["F-method"]
     assert r.invariant == ["F-tc"]
     assert r.flagged == []
@@ -70,7 +70,7 @@ def test_g12_dirty_excluded_but_flagged() -> None:
         "F-bad": _f("F-bad", status="draft"),
         "F-syn": _f("F-syn", kind="synthesis", derived_from=["F-ok", "F-bad"]),
     }
-    r = route(build_corpus_graph(corpus), ["F-syn"])
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-syn"]))
     assert "F-bad" in r.flagged
     assert "F-bad" not in r.generative and "F-bad" not in r.invariant
 
@@ -86,5 +86,5 @@ def test_g13_broken_evidence_not_routable() -> None:
     }
     dirty = compute_dirty(corpus, {}, SOURCES)
     assert "F-stale" in dirty
-    r = route(build_corpus_graph(corpus), ["F-stale"], dirty=dirty)
+    r = route(build_corpus_graph(corpus), SliceManifest(seeds=["F-stale"]), dirty=dirty)
     assert "F-stale" in r.flagged

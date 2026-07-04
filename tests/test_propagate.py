@@ -5,7 +5,7 @@ E-05.4 (synthesis floor), E-05.5 (cycle), E-05.6 (no verified survives retractio
 """
 from __future__ import annotations
 
-from caramel.model import Finding, Source
+from caramel.model import Finding, Source, SliceManifest
 from caramel.propagate import (
     check_synthesis_floor,
     compute_dirty,
@@ -93,7 +93,7 @@ class TestNoVerifiedSurvivesRetraction:
             "F-syn": _f("F-syn", status="verified", kind="synthesis", derived_from=["F-a"]),
         }
         dirty = compute_dirty(findings, {})
-        r = route(build_corpus_graph(findings), ["F-syn"], dirty=dirty)
+        r = route(build_corpus_graph(findings), SliceManifest(seeds=["F-syn"]), dirty=dirty)
         # the verified synthesis is dirtied and must NOT appear in a routed set
         assert "F-syn" not in r.generative and "F-syn" not in r.invariant
         assert "F-syn" in r.flagged

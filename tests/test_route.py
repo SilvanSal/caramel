@@ -9,7 +9,7 @@ import random
 
 from pathlib import Path
 
-from caramel.model import Finding
+from caramel.model import Finding, SliceManifest
 from caramel.route import (
     RouteResult,
     build_corpus_graph,
@@ -52,32 +52,32 @@ def _corpus() -> dict[str, Finding]:
 class TestRoute:
     def test_route_returns_transitive_closure(self) -> None:
         g = build_corpus_graph(_corpus())
-        r = route(g, ["F-syn"])
+        r = route(g, SliceManifest(seeds=["F-syn"]))
         # closure reaches F-gen and F-draft via derived_from
         reached = set(r.generative) | set(r.invariant) | set(r.flagged)
         assert {"F-syn", "F-gen", "F-draft"} <= reached
 
     def test_route_excludes_unverified_and_dirty_surfaces_flagged(self) -> None:
         g = build_corpus_graph(_corpus())
-        r = route(g, ["F-syn", "F-inv"])
+        r = route(g, SliceManifest(seeds=["F-syn", "F-inv"]))
         assert "F-draft" in r.flagged
         assert "F-draft" not in r.generative and "F-draft" not in r.invariant
 
     def test_route_separates_generative_and_invariant_sets(self) -> None:
         g = build_corpus_graph(_corpus())
-        r = route(g, ["F-syn", "F-inv"])
+        r = route(g, SliceManifest(seeds=["F-syn", "F-inv"]))
         assert r.generative == ["F-gen", "F-syn"]
         assert r.invariant == ["F-inv"]
 
     def test_route_output_is_deterministic(self) -> None:
         corpus = _corpus()
         seeds = ["F-syn", "F-inv"]
-        baseline = route(build_corpus_graph(corpus), seeds)
+        baseline = route(build_corpus_graph(corpus), SliceManifest(seeds=seeds))
         for _ in range(10):
             items = list(corpus.items())
             random.shuffle(items)
             shuffled = dict(items)
-            r = route(build_corpus_graph(shuffled), list(reversed(seeds)))
+            r = route(build_corpus_graph(shuffled), SliceManifest(seeds=list(reversed(seeds))))
             assert isinstance(r, RouteResult)
             assert r.generative == baseline.generative
             assert r.invariant == baseline.invariant
@@ -88,9 +88,10 @@ class TestRouteFromDisk:
     def test_load_corpus_and_manifest_and_route(self) -> None:
         corpus = load_corpus(FIXTURES / "corpus")
         assert {"F-gen", "F-draft", "F-syn"} <= set(corpus)
-        seeds = load_manifest(FIXTURES / "manifests" / "slice-a.md")
-        assert seeds == ["F-syn"]
-        r = route(build_corpus_graph(corpus), seeds)
+        manifest = load_manifest(FIXTURES / "manifests" / "slice-a.md")
+        assert manifest.seeds == ["F-syn"]
+        assert manifest.bindings == []
+        r = route(build_corpus_graph(corpus), manifest)
         assert r.generative == ["F-gen"]
         assert r.invariant == ["F-syn"]
         assert r.flagged == ["F-draft"]

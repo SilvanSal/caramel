@@ -33,6 +33,12 @@ class CiteFlagResult:
     flagged: list[str] = field(default_factory=list)
     uncited: list[str] = field(default_factory=list)
     blocked: list[str] = field(default_factory=list)
+    # P3-S03: citations of quarantined (adjacent-bound) findings — blocking. A verified claim
+    # cited outside its adjudicated scope is not warrant (pilot evidence: subjects cited routed
+    # claims and still shipped wrong code).
+    out_of_scope: list[str] = field(default_factory=list)
+    # P3-S03: symbols cited-only under a slice declared `coverage: incomplete` — blocking.
+    coverage_missing: list[str] = field(default_factory=list)
     review_notes: list[str] = field(default_factory=list)
     # per-symbol status, for the verdict file
     symbols: list[dict] = field(default_factory=list)
@@ -54,8 +60,21 @@ def check_cite_or_flag(
     symbols: list[Symbol],
     findings: dict[str, Finding],
     dirty: set[str],
+    adjacent: frozenset[str] | set[str] = frozenset(),
+    coverage: str = "unassessed",
 ) -> CiteFlagResult:
-    """Run the cite-or-flag gate over the declared *symbols*. Deterministic; sorted outputs."""
+    """Run the cite-or-flag gate over the declared *symbols*. Deterministic; sorted outputs.
+
+    P3-S03 additions:
+    - *adjacent*: finding ids quarantined by the slice manifest (`binding: adjacent`). A citing
+      relation to one is blocking (`out_of_scope`) even when the finding is verified and clean —
+      true-in-its-own-scope is not warrant for this slice.
+    - *coverage*: the slice's declared coverage. When `"incomplete"`, a symbol that only cites
+      (no assumption flag) is blocking (`coverage_assumption_missing`): the routed claims do not
+      determine the implementation, so the residue must be a visible assumption, not silent
+      invention.
+    """
+    adjacent = frozenset(adjacent)
     result = CiteFlagResult()
     for sym in sorted(set(symbols)):
         path, name = sym
@@ -63,6 +82,7 @@ def check_cite_or_flag(
         cite_impl: list[str] = []
         assume_impl: list[str] = []
         dirty_impl: list[str] = []
+        scope_impl: list[str] = []
         for fid in sorted(findings):
             finding = findings[fid]
             entries = _matches(finding, sym)
@@ -78,11 +98,25 @@ def check_cite_or_flag(
                     if verified_clean or finding.type == NodeType.assumption:
                         assume_impl.append(fid)
                 elif ib.relation in _CITING_RELATIONS:
-                    (cite_impl if verified_clean else dirty_impl).append(fid)
+                    if fid in adjacent:
+                        scope_impl.append(fid)
+                    elif verified_clean:
+                        cite_impl.append(fid)
+                    else:
+                        dirty_impl.append(fid)
 
-        if cite_impl:
-            status = "cited"
-            result.cited.append(label)
+        if scope_impl:
+            # Out-of-scope citation blocks regardless of other links: the diff relied on a
+            # quarantined claim, and that reliance must be removed or re-adjudicated.
+            status = "out_of_scope"
+            result.out_of_scope.append(label)
+        elif cite_impl:
+            if coverage == "incomplete" and not assume_impl:
+                status = "coverage_assumption_missing"
+                result.coverage_missing.append(label)
+            else:
+                status = "cited"
+                result.cited.append(label)
         elif dirty_impl:
             status = "blocked"
             result.blocked.append(label)
@@ -94,7 +128,12 @@ def check_cite_or_flag(
             result.uncited.append(label)
         result.symbols.append({"path": path, "symbol": name, "status": status})
 
-    result.passed = not result.uncited and not result.blocked
+    result.passed = (
+        not result.uncited
+        and not result.blocked
+        and not result.out_of_scope
+        and not result.coverage_missing
+    )
     return result
 
 

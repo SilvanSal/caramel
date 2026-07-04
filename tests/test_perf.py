@@ -12,7 +12,7 @@ from pathlib import Path
 import frontmatter
 
 from caramel.graph import build_graph
-from caramel.model import Finding
+from caramel.model import Finding, SliceManifest
 from caramel.validate import validate
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -53,7 +53,7 @@ def test_route_and_propagate_under_budget() -> None:
     seeds = [f"F-perf-{i:05d}" for i in range(0, 1000, 100)]
 
     start = time.perf_counter()
-    route(graph, seeds)
+    route(graph, SliceManifest(seeds=seeds))
     route_elapsed = time.perf_counter() - start
     assert route_elapsed < 1.0, f"route took {route_elapsed:.3f}s (budget 1.0s)"
 

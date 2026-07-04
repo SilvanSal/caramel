@@ -118,6 +118,11 @@ def gate_cite_or_flag_cmd(
     sources_dir: Path = typer.Option(
         DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
     ),
+    slice_manifest: Path = typer.Option(
+        None,
+        "--slice-manifest",
+        help="Slice manifest supplying binding quarantine + coverage (P3-S03). Optional.",
+    ),
     out: Path = typer.Option(None, "--out", help="Write the machine-readable verdict file here."),
 ) -> None:
     """Block code whose domain-critical symbols neither cite a verified finding nor flag an assumption."""
@@ -125,15 +130,25 @@ def gate_cite_or_flag_cmd(
     corpus = load_corpus(findings_dir)
     sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
     dirty = compute_dirty(corpus, sources, sources_dir)
-    result = check_cite_or_flag(symbols, corpus, dirty)
+    adjacent: frozenset[str] = frozenset()
+    coverage = "unassessed"
+    if slice_manifest is not None:
+        slice_meta = load_manifest(slice_manifest)
+        adjacent = frozenset(slice_meta.adjacent_ids())
+        coverage = slice_meta.coverage.value
+    result = check_cite_or_flag(symbols, corpus, dirty, adjacent=adjacent, coverage=coverage)
     verdict = "pass" if result.passed else "FAIL"
-    typer.echo(f"[caramel] cite-or-flag {manifest.name} | {verdict}")
+    typer.echo(f"[caramel] cite-or-flag {manifest.name} | {verdict} | coverage={coverage}")
     for note in result.review_notes:
         typer.echo(f"  ! {note}", err=True)
     for label in result.uncited:
         typer.echo(f"  - uncited: {label}", err=True)
     for label in result.blocked:
         typer.echo(f"  - blocked (dirty/unverified finding): {label}", err=True)
+    for label in result.out_of_scope:
+        typer.echo(f"  - out_of_scope (cites a quarantined adjacent-bound finding): {label}", err=True)
+    for label in result.coverage_missing:
+        typer.echo(f"  - coverage_assumption_missing (coverage incomplete, no assumption flag): {label}", err=True)
     if out is not None:
         write_verdict_file(result, out)
     if not result.passed:
@@ -151,15 +166,21 @@ def route_cmd(
     ),
 ) -> None:
     """Route a slice: return the verified-claim closure split into generative/invariant + flagged."""
-    seeds = load_manifest(slice_manifest)
+    slice_meta = load_manifest(slice_manifest)
     corpus = load_corpus(findings_dir)
     sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
     dirty = compute_dirty(corpus, sources, sources_dir)
-    result = route(build_corpus_graph(corpus), seeds, dirty=dirty)
-    typer.echo(f"[caramel] route {slice_manifest.name} | seeds={seeds}")
+    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    typer.echo(
+        f"[caramel] route {slice_manifest.name} | seeds={slice_meta.seeds} "
+        f"| bindings={result.binding_status} | coverage={result.coverage}"
+    )
     typer.echo(f"  generative: {result.generative}")
     typer.echo(f"  invariant:  {result.invariant}")
     typer.echo(f"  flagged:    {result.flagged}")
+    typer.echo(f"  adjacent:   {result.adjacent}")
+    if result.coverage_note:
+        typer.echo(f"  coverage_note: {result.coverage_note}")
 
 
 @app.command(name="propagate")
