@@ -1,0 +1,10 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 32768
+    }
+  ]
+}
