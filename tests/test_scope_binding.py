@@ -126,7 +126,7 @@ def test_citegate_coverage_incomplete_requires_assumption():
     findings = _corpus(_implemented("F-good"))
     result = check_cite_or_flag(SYM, findings, dirty=set(), coverage="incomplete")
     assert not result.passed
-    assert result.coverage_missing == ["src/x.py::compute"]
+    assert result.coverage_assumption_missing == ["src/x.py::compute"]
 
     # cited + assumption flag -> passes (visible assumption satisfies coverage honesty)
     findings2 = _corpus(

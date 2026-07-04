@@ -1,0 +1,17 @@
+```yaml
+bindings:
+  - id: S-003#p8
+    binding: adjacent
+    reason: "The claim concerns the ratio of Fermi-energy parameters at transparency, which is not the quantity this task computes; this task computes a relative effective mass for the DOS."
+  - id: S-001#p5
+    binding: adjacent
+    reason: "The claim defines a reduced effective mass for direct band-to-band transitions (optical joint density of states), but this task defines a different quantity: the density-of-states relative effective mass combining electron and hole DOS masses."
+  - id: S-001#p6
+    binding: adjacent
+    reason: "The claim gives the combined optical DOS per unit volume using m_r, which is not the unitless relative effective mass this task computes."
+  - id: S-002#p3
+    binding: applies
+    reason: "The claim defines the density-of-states effective mass for two degenerate hole bands using m_hh and m_lh, which directly matches one component the task needs to combine with m_e to compute the relative DOS effective mass."
+coverage: incomplete
+coverage_note: "No claim defines how to combine m_e and m_h into the final unitless relative effective mass m_r; the task requires a rule (e.g., sum, ratio, or product) that is not provided."
+```

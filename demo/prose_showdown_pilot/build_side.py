@@ -68,6 +68,18 @@ def main() -> int:
         out_name = "extraction-raw.yaml"
         header = ""
         max_tokens = 8000
+    elif kind == "select":
+        # R2 applicability adjudication: task (BARE) + routed claim list ONLY — no sources,
+        # no gold, no scorer. Claim list = the frozen flat packet (exactly what route emitted).
+        meta_prompt = prompt_body(DEMO / "_protocol" / "SELECT-PROMPT.md")
+        claims = read_text(exp_dir / "arm-C-context.md")
+        payload_input = (
+            f"{meta_prompt}\n\n----- BEGIN task.md -----\n{read_text(exp_dir / 'task.md')}\n"
+            f"----- END task.md -----\n\n----- BEGIN routed claims -----\n{claims}\n----- END routed claims -----"
+        )
+        out_name = "selection-raw.yaml"
+        header = ""
+        max_tokens = 2000
     else:
         raise SystemExit(f"unknown kind: {kind}")
 
@@ -92,7 +104,12 @@ def main() -> int:
     else:
         body = text.strip() + "\n"
 
-    out = exp_dir / out_name if kind != "extract" else candidate_dir / "findings" / out_name
+    if kind == "extract":
+        out = candidate_dir / "findings" / out_name
+    elif kind == "select":
+        out = candidate_dir / "manifests" / out_name
+    else:
+        out = exp_dir / out_name
     out.write_text(body, encoding="utf-8")
 
     meta = {

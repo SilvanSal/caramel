@@ -36,7 +36,7 @@ SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT.md")
 LEGACY_SUBJECT_PROMPT = Path(__file__).with_name("SUBJECT-PROMPT-LEGACY.md")
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1/responses"
 DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
-ALLOWED_ARMS = {"A", "B1", "B2", "C", "E1", "E2"}
+ALLOWED_ARMS = {"A", "B1", "B2", "C", "C2", "E1", "E2"}
 ALLOWED_BUNDLE_MODES = {"same-source", "legacy-packet-only"}
 DEFAULT_MODELS = {
     "openai": "gpt-5.5",
@@ -96,6 +96,10 @@ def context_for(exp_dir: Path, arm: str, bundle_mode: str) -> tuple[str | None, 
     if arm == "C":
         name = "arm-C-context.md"
         return name, read_text(exp_dir / name)
+    if arm == "C2":
+        # v4 R2: adjudicated packet (binds/adjacent split + coverage verdict, P3-S03)
+        name = "arm-C2-context.md"
+        return name, read_text(exp_dir / name)
     if arm in ("E1", "E2"):
         # v4 Prose Showdown expert-prose arms: E1 = same-model uncapped briefing,
         # E2 = independently published expert background (upper bound only).
@@ -111,7 +115,12 @@ def source_parts(candidate_dir: Path) -> list[tuple[str, str]]:
     ]
 
 
-def build_bundle(candidate: str, arm: str, bundle_mode: str = "same-source") -> dict[str, Any]:
+def build_bundle(
+    candidate: str,
+    arm: str,
+    bundle_mode: str = "same-source",
+    task_file: str = "task.md",
+) -> dict[str, Any]:
     if arm not in ALLOWED_ARMS:
         raise ValueError(f"arm must be one of {sorted(ALLOWED_ARMS)}")
     if bundle_mode not in ALLOWED_BUNDLE_MODES:
@@ -122,13 +131,15 @@ def build_bundle(candidate: str, arm: str, bundle_mode: str = "same-source") -> 
     if not exp_dir.is_dir():
         raise FileNotFoundError(f"no experiment dir: {exp_dir}")
 
-    task_path = exp_dir / "task.md"
+    if "/" in task_file or "\\" in task_file or ".." in task_file:
+        raise ValueError(f"task_file must be a bare filename inside experiment/: {task_file}")
+    task_path = exp_dir / task_file
     context_name, context_text = context_for(exp_dir, arm, bundle_mode)
 
     subject_prompt_path = LEGACY_SUBJECT_PROMPT if bundle_mode == "legacy-packet-only" else SUBJECT_PROMPT
     parts = [
         ("SUBJECT-PROMPT.md", read_text(subject_prompt_path)),
-        ("task.md", read_text(task_path)),
+        (task_file, read_text(task_path)),
     ]
     if bundle_mode == "same-source":
         sources = source_parts(candidate_dir)
@@ -227,6 +238,11 @@ def main(argv: list[str]) -> int:
         default=os.environ.get("SUBJECT_BUNDLE_MODE", "same-source"),
         help="same-source is the current protocol; legacy-packet-only is audit-only",
     )
+    parser.add_argument(
+        "--task-file",
+        default="task.md",
+        help="bare filename of the task file inside experiment/ (v4 matrix ctx variants)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="write bundle/request/attestation without calling API")
     args = parser.parse_args(argv[1:])
 
@@ -237,7 +253,7 @@ def main(argv: list[str]) -> int:
         print(f"{api_key_env} is required unless --dry-run is set", file=sys.stderr)
         return 2
 
-    bundle = build_bundle(args.candidate, args.arm, args.bundle_mode)
+    bundle = build_bundle(args.candidate, args.arm, args.bundle_mode, task_file=args.task_file)
     out_dir = args.out_dir or (DEMO / args.candidate / "experiment" / "subject-api-runs" / args.arm / str(args.run_id))
     out_dir.mkdir(parents=True, exist_ok=True)
 

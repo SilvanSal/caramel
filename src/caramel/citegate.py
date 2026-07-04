@@ -14,7 +14,7 @@ from pathlib import Path
 
 import frontmatter
 
-from caramel.model import Finding, ImplementedByRelation, NodeType, StatusEnum
+from caramel.model import CoverageEnum, Finding, ImplementedByRelation, NodeType, StatusEnum
 
 Symbol = tuple[str, str]  # (path, symbol)
 
@@ -38,7 +38,7 @@ class CiteFlagResult:
     # claims and still shipped wrong code).
     out_of_scope: list[str] = field(default_factory=list)
     # P3-S03: symbols cited-only under a slice declared `coverage: incomplete` — blocking.
-    coverage_missing: list[str] = field(default_factory=list)
+    coverage_assumption_missing: list[str] = field(default_factory=list)
     review_notes: list[str] = field(default_factory=list)
     # per-symbol status, for the verdict file
     symbols: list[dict] = field(default_factory=list)
@@ -61,7 +61,7 @@ def check_cite_or_flag(
     findings: dict[str, Finding],
     dirty: set[str],
     adjacent: frozenset[str] | set[str] = frozenset(),
-    coverage: str = "unassessed",
+    coverage: str = CoverageEnum.unassessed.value,
 ) -> CiteFlagResult:
     """Run the cite-or-flag gate over the declared *symbols*. Deterministic; sorted outputs.
 
@@ -111,9 +111,9 @@ def check_cite_or_flag(
             status = "out_of_scope"
             result.out_of_scope.append(label)
         elif cite_impl:
-            if coverage == "incomplete" and not assume_impl:
+            if coverage == CoverageEnum.incomplete.value and not assume_impl:
                 status = "coverage_assumption_missing"
-                result.coverage_missing.append(label)
+                result.coverage_assumption_missing.append(label)
             else:
                 status = "cited"
                 result.cited.append(label)
@@ -132,7 +132,7 @@ def check_cite_or_flag(
         not result.uncited
         and not result.blocked
         and not result.out_of_scope
-        and not result.coverage_missing
+        and not result.coverage_assumption_missing
     )
     return result
 

@@ -1,0 +1,21 @@
+{
+  "kept": [
+    {
+      "id": "F-ga21-042",
+      "binding": "adjacent"
+    },
+    {
+      "id": "F-ga21-005",
+      "binding": "adjacent"
+    },
+    {
+      "id": "F-ga21-006",
+      "binding": "adjacent"
+    },
+    {
+      "id": "F-ga21-018",
+      "binding": "applies"
+    }
+  ],
+  "dropped": []
+}
