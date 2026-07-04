@@ -1,0 +1,9 @@
+using sysbus
+mach create "trace"
+machine LoadPlatformDescription $ORIGIN/same70_trace.repl
+logFile $ORIGIN/smoke.log
+logLevel 1
+sysbus LoadELF $ORIGIN/smoke.elf
+cpu VectorTableOffset 0x00400000
+emulation RunFor "0.005"
+quit

@@ -1,0 +1,41 @@
+// SAME70 write-trace platform (harness v0): Cortex-M7 + real memory map + Python
+// write-logging stubs over target peripheral ranges. Stubs log every write (the trace the
+// predicates judge) and return all-ones on reads (optimistic ready-bit fake so polling init
+// code does not hang). Same pattern as the PMC_SR stub in Renode's official sam_e70.repl.
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m7"
+    nvic: nvic
+
+flash: Memory.MappedMemory @ sysbus 0x00400000
+    size: 0x00200000
+
+sram: Memory.MappedMemory @ sysbus 0x20400000
+    size: 0x00040000
+
+mcan0: Python.PythonPeripheral @ sysbus 0x40030000
+    size: 0x400
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE mcan0 off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+sysc: Python.PythonPeripheral @ sysbus 0x400E1800
+    size: 0x100
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE sysc off=0x%X val=0x%X" % (request.offset, request.value))
+'''

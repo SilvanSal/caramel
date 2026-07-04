@@ -1,0 +1,22 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 3405643777
+    },
+    {
+      "seq": 1,
+      "periph": "sysc",
+      "offset": 8,
+      "value": 2768242433
+    },
+    {
+      "seq": 2,
+      "periph": "mcan0",
+      "offset": 32,
+      "value": 3405643778
+    }
+  ]
+}
