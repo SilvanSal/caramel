@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    '''\n    Calculates the DOS relative effective mass of AlGaAs for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in AlGaAs.\n    m0 (float): electron rest mass (default=1 for relative mass, but can be physical).\n    Output:\n    mr (float): DOS relative effective mass of AlGaAs (unitless if m0=1, otherwise in kg).\n    '''\n    # Effective masses in units of m0\n    me_star = (0.0637 + 0.083 * x) * m0\n    mhh_star = (0.50 + 0.29 * x) * m0\n    mlh_star = (0.087 + 0.063 * x) * m0\n\n    # DOS effective mass for holes (see Eq. 12-17 in S-002)\n    mh_star = (mhh_star**1.5 + mlh_star**1.5)**(2.0/3.0)\n\n    # Reduced effective mass (see Eq. 13-15 in S-001)\n    mr = (me_star * mh_star) / (me_star + mh_star)\n\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154831,
+  "id": "5c38b745-214c-465d-8deb-789b70ae22be",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 285,
+    "prompt_cache_hit_tokens": 24960,
+    "prompt_cache_miss_tokens": 76,
+    "prompt_tokens": 25036,
+    "prompt_tokens_details": {
+      "cached_tokens": 24960
+    },
+    "total_tokens": 25321
+  }
+}

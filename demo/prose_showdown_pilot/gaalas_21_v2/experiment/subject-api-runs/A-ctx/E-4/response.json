@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    \"\"\"\n    Calculates the density of states relative effective mass (unitless)\n    of GaAlAs for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): Effective mass of GaAlAs divided by m0.\n    \"\"\"\n    me = (0.0637 + 0.083 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n    \n    # density of states effective mass for holes\n    mh = (mhh**1.5 + mlh**1.5)**(2.0/3.0)\n    \n    # density of states relative effective mass (unitless) is m_r^* / m0\n    mr = (me**1.5 * mh**1.5)**(2.0/3.0) / m0\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154837,
+  "id": "eecc0fb8-f405-4a4a-9c87-7ac97c4fa0e9",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 258,
+    "prompt_cache_hit_tokens": 24960,
+    "prompt_cache_miss_tokens": 76,
+    "prompt_tokens": 25036,
+    "prompt_tokens_details": {
+      "cached_tokens": 24960
+    },
+    "total_tokens": 25294
+  }
+}

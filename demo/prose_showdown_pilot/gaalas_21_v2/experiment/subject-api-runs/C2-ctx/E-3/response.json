@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    \"\"\"\n    Calculates the density-of-states (DOS) relative effective mass m_r (unitless)\n    of Al_xGa_{1-x}As, combining the electron and hole DOS effective masses.\n\n    Input:\n      x (float): Aluminum mole fraction in AlGaAs.\n      m0 (float): electron rest mass (can be reduced to 1 as default).\n\n    Output:\n      mr (float): DOS relative effective mass of AlGaAs (unitless).\n    \"\"\"\n    # Effective masses according to the table in the task\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n\n    # Density-of-states effective mass for holes (two degenerate bands)\n    # ref: S-002, equation (12-17): m_h^* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)\n    m_h = (m_hh**(3/2) + m_lh**(3/2))**(2/3)\n\n    # ASSUMPTION: The task computes a single \"DOS relative effective mass m_r (unitless)\"\n    # by combining the electron and hole DOS masses into a reduced effective mass\n    # m_r = (m_e * m_h) / (m_e + m_h). This is the standard definition for\n    # a combined/relative DOS effective mass used widely in semiconductor physics.\n    # The exact form is the normally-encountered harmonic-mean-like expression.\n    mr = (m_e * m_h) / (m_e + m_h)\n    return mr\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154932,
+  "id": "d4e3be3e-c2e7-45d3-8ddd-0308b5d24e05",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 395,
+    "prompt_cache_hit_tokens": 25600,
+    "prompt_cache_miss_tokens": 47,
+    "prompt_tokens": 25647,
+    "prompt_tokens_details": {
+      "cached_tokens": 25600
+    },
+    "total_tokens": 26042
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "C2",
+  "bundle_mode": "same-source",
+  "bundle_sha256": "7c070490e5fcb1584e04d7d4901be3676029c04679ddbcece7db0fc6647ce100",
+  "candidate": "prose_showdown_pilot/gaalas_21_v2",
+  "context_file": "arm-C2-context.md",
+  "created_at": "2026-07-04T08:48:01.263612+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 536,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "74db7134856b59e0297665f15806f5b130080d99d9fc6411f7f8df66c2485ee5"
+    },
+    {
+      "bytes": 977,
+      "name": "task.md",
+      "sha256": "90140328f6372887e10dbb08324d2f90ef128294d1473c9d2eea86f212c3a2f9"
+    },
+    {
+      "bytes": 27192,
+      "name": "sources/S-001-band-to-band-optical-transitions.md",
+      "sha256": "40a2dcac8ca11f51fb937827a5a15ed1c95ca2466d4b803235c1c9e926fa8b82"
+    },
+    {
+      "bytes": 31311,
+      "name": "sources/S-002-electron-and-hole-concentrations.md",
+      "sha256": "052fb9aaad0c49d3732ccb40e2788543005f9598aebea5f6a61b56c719764815"
+    },
+    {
+      "bytes": 22540,
+      "name": "sources/S-003-optical-gain-in-semiconductors.md",
+      "sha256": "33a4917f048cebeb21b85f742a4921034fa9f4a670e71c49c2be7c4c3c3c9dd0"
+    },
+    {
+      "bytes": 13002,
+      "name": "sources/S-004-spontaneous-emission-in-semiconductors.md",
+      "sha256": "068d6f10e2c48e86aa3e06b6dcd1d7202cc573732f502a4ad5e3f5d240b60c56"
+    },
+    {
+      "bytes": 2263,
+      "name": "arm-C2-context.md",
+      "sha256": "ba5ce2ace962b24144dbfa67281b60a0b5660e4bee6f821d7ec32d2da9591028"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "c876806cdfba830ddc70f3ea15dd2daaa7cf8fb87163cb3196e8915a50a4df40",
+  "provider": "deepseek",
+  "request_json_sha256": "f69ac1127001c0d64e70fc66a2bff7b3e3f25c17b19a61679099c5ad0e61f3e6",
+  "response_id": "7838e330-91b5-408c-bea5-6725da3cadce",
+  "run_id": "E-2",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "task.md",
+    "sources/S-001-band-to-band-optical-transitions.md",
+    "sources/S-002-electron-and-hole-concentrations.md",
+    "sources/S-003-optical-gain-in-semiconductors.md",
+    "sources/S-004-spontaneous-emission-in-semiconductors.md",
+    "arm-C2-context.md"
+  ],
+  "tools": "off"
+}

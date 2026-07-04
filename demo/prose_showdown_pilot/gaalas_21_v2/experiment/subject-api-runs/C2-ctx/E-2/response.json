@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0):\n    me = (0.0637 + 0.083 * x) * m0\n    mhh = (0.50 + 0.29 * x) * m0\n    mlh = (0.087 + 0.063 * x) * m0\n    # ASSUMPTION: The relative DOS effective mass mr is computed as the unitless ratio\n    # of the combined DOS effective mass to m0. The combined hole DOS effective mass m_h*\n    # is computed from the heavy-hole and light-hole masses using the standard relation\n    # for degenerate bands: m_h* = (mhh**(3/2) + mlh**(3/2))**(2/3).\n    # ASSUMPTION: The final relative effective mass mr is computed as the *sum* of the\n    # electron effective mass and the combined hole effective mass, divided by m0\n    # (i.e., mr = (me + m_h*)/m0). This is the only combination that yields a unitless\n    # DOS effective mass that can be interpreted as a relative effective mass.\n    m_h = (mhh**(1.5) + mlh**(1.5))**(2.0/3.0)\n    mr = (me + m_h) / m0\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154925,
+  "id": "8da240b1-adbb-46d3-a51f-17537d185217",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 295,
+    "prompt_cache_hit_tokens": 25600,
+    "prompt_cache_miss_tokens": 47,
+    "prompt_tokens": 25647,
+    "prompt_tokens_details": {
+      "cached_tokens": 25600
+    },
+    "total_tokens": 25942
+  }
+}

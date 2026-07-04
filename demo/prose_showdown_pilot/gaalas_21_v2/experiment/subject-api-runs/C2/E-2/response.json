@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "import numpy as np\n\ndef m_eff(x, m0=1.0):\n    '''Calculates the effective mass of GaAlAs for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    Output:\n    mr (float): Effective mass of GaAlAs.\n    '''\n    # effective electron mass\n    m_e = (0.0637 + 0.083 * x) * m0\n    # light hole mass\n    m_lh = (0.087 + 0.063 * x) * m0\n    # heavy hole mass\n    m_hh = (0.50 + 0.29 * x) * m0\n    \n    # density-of-states effective mass for the two degenerate hole bands\n    # (S-002#p3)\n    m_h = (m_hh**(3.0/2.0) + m_lh**(3.0/2.0))**(2.0/3.0)\n    \n    # ASSUMPTION: The relative DOS effective mass is taken as the ratio of the \n    # electron DOS effective mass to the hole DOS effective mass. An alternative\n    # plausible definition (product) is not uniquely determined by the provided claims.\n    mr = m_e / m_h\n    return mr",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154882,
+  "id": "7838e330-91b5-408c-bea5-6725da3cadce",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 299,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 27,
+    "prompt_tokens": 25371,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25670
+  }
+}

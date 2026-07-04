@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0):\n    \"\"\"\n    Calculates the density-of-states (DOS) relative effective mass of AlGaAs\n    for a given aluminum mole fraction x.\n    \n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    \n    Output:\n    mr (float): DOS relative effective mass (unitless) of GaAlAs.\n    \"\"\"\n    # Effective masses from the task description\n    m_e = (0.0637 + 0.083 * x) * m0\n    m_hh = (0.50 + 0.29 * x) * m0\n    m_lh = (0.087 + 0.063 * x) * m0\n    \n    # Density-of-states effective mass for holes (from S-002#p3)\n    m_h = (m_hh**(3/2) + m_lh**(3/2))**(2/3)\n    \n    # Reduced effective mass (from S-001#p5)\n    mr = (m_e * m_h) / (m_e + m_h)\n    \n    return mr / m0  # Return unitless relative effective mass\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154853,
+  "id": "e8f6aaf0-ae59-4886-a14e-9a14030959d8",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 273,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 65,
+    "prompt_tokens": 25409,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25682
+  }
+}

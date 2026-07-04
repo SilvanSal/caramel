@@ -1,0 +1,61 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "A",
+  "bundle_mode": "same-source",
+  "bundle_sha256": "c5c1ce851bcaa84415e71b622f96705eaa9a4077ad6d512c1958269efa7efbe7",
+  "candidate": "prose_showdown_pilot/gaalas_21_v2",
+  "context_file": null,
+  "created_at": "2026-07-04T08:47:16.711628+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 536,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "74db7134856b59e0297665f15806f5b130080d99d9fc6411f7f8df66c2485ee5"
+    },
+    {
+      "bytes": 1867,
+      "name": "task-ctx.md",
+      "sha256": "6ce29c2341640ea49b7f4b2e3ce41c20d3242a86ac7eaba58c1cee7492c09da6"
+    },
+    {
+      "bytes": 27192,
+      "name": "sources/S-001-band-to-band-optical-transitions.md",
+      "sha256": "40a2dcac8ca11f51fb937827a5a15ed1c95ca2466d4b803235c1c9e926fa8b82"
+    },
+    {
+      "bytes": 31311,
+      "name": "sources/S-002-electron-and-hole-concentrations.md",
+      "sha256": "052fb9aaad0c49d3732ccb40e2788543005f9598aebea5f6a61b56c719764815"
+    },
+    {
+      "bytes": 22540,
+      "name": "sources/S-003-optical-gain-in-semiconductors.md",
+      "sha256": "33a4917f048cebeb21b85f742a4921034fa9f4a670e71c49c2be7c4c3c3c9dd0"
+    },
+    {
+      "bytes": 13002,
+      "name": "sources/S-004-spontaneous-emission-in-semiconductors.md",
+      "sha256": "068d6f10e2c48e86aa3e06b6dcd1d7202cc573732f502a4ad5e3f5d240b60c56"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "bd805487719e5798887f7e6b6631b12776bea8a481c084b0abf70661d6a8e299",
+  "provider": "deepseek",
+  "request_json_sha256": "a8c7ce51c320010f5a7cc0d1597a8f835f138a9fbecf0b43f3fd4abc32ee8aa4",
+  "response_id": "eecc0fb8-f405-4a4a-9c87-7ac97c4fa0e9",
+  "run_id": "E-4",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "task-ctx.md",
+    "sources/S-001-band-to-band-optical-transitions.md",
+    "sources/S-002-electron-and-hole-concentrations.md",
+    "sources/S-003-optical-gain-in-semiconductors.md",
+    "sources/S-004-spontaneous-emission-in-semiconductors.md"
+  ],
+  "tools": "off"
+}

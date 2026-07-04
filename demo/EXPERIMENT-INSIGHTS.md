@@ -2,6 +2,31 @@
 
 Decision-relevant findings from the MVP discriminator experiments. Updated as evidence lands.
 
+## 2026-07-04 (later) — fix-validation matrix (gaalas_21_v2): silent→flagged at 100%; ambiguity ruled out
+
+Follow-up to the pilot below, testing the same-day fixes (P3-S03 core: bindings quarantine +
+coverage gate + procedure claims; R2 selector; R1 context control). Counted, frozen,
+pre-registered: **A-ctx 0/5 · C-ctx 0/5 · C2 0/5 · C2-ctx 0/5 correct — but C2 arms 10/10
+assumption-flagged vs 0/30 hedging in every other arm ever run on this task.**
+
+1. **Ambiguity ruled out (R1).** Parent absorption context did not rescue the baseline (0/5) —
+   the v1 null was caused by the genuinely absent bridging rule, not task wording. Retracts the
+   v1 caveat.
+2. **Coverage honesty works (R5).** The one-shot selector adjudicated the bindings WRONG (same
+   lexical trap as E1) yet honestly declared coverage incomplete — and that obligation converted
+   100% of failures into explicit `# ASSUMPTION:` declarations. Under the new gate these are
+   `flagged`/blocked, not mergeable. **Caramel cannot make a model know what no source states;
+   it can make the model's ignorance visible and blockable — with counted evidence.**
+3. **Wrong adjudication cuts both ways (R2).** Explicit wrong quarantine misled magnitude-wise
+   like wrong prose (errors up to 8.15 vs E1's 0.52-class) — but every misled run self-flagged,
+   and the binding is a named, reasoned, reviewable object. Production default: selector
+   proposes, human reviews bindings before routing. Right-way quarantine still untested.
+4. **The correctness path on absent-claim traps is the new `procedure` claim kind** (expert
+   authors the recipe once, routes forever) — the expert-promotion story, deliberately not
+   simulated in the matrix.
+
+Artifacts: `demo/prose_showdown_pilot/gaalas_21_v2/` · core slice: `specs/knowledge-core/slices/P3-S03/`.
+
 ## 2026-07-04 — v4 Prose Showdown pilot (gaalas_21): format ties, selection wins, prose can hurt
 
 First run under the v4 design (`EXPERIMENT-PROSE-SHOWDOWN.md`): same-source real public corpus

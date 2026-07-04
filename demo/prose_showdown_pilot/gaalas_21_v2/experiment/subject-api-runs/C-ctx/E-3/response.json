@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```python\nimport numpy as np\n\ndef m_eff(x, m0=1.0):\n    '''Calculates the effective mass of GaAlAs for a given aluminum mole fraction x.\n    Input:\n    x (float): Aluminum mole fraction in GaAlAs.\n    m0 (float): electron rest mass (can be reduced to 1 as default).\n    Output:\n    mr (float): Effective mass of GaAlAs.\n    '''\n    # Given effective masses (in units of m0)\n    m_e = (0.0637 + 0.083 * x)  # electron\n    m_hh = (0.50 + 0.29 * x)     # heavy hole\n    m_lh = (0.087 + 0.063 * x)   # light hole\n    \n    # Density-of-states effective mass for holes: m_h^* = (m_hh^(3/2) + m_lh^(3/2))^(2/3)\n    m_h = (m_hh**(3/2) + m_lh**(3/2))**(2/3)\n    \n    # DOS relative effective mass m_r = (m_e * m_h) / (m_e + m_h)\n    # This is the reduced mass normalized by m0. Since all inputs are in units of m0,\n    # the result is unitless.\n    mr = (m_e * m_h) / (m_e + m_h)\n    \n    # m0 is not used in the calculation of unitless mr as the formulas give mr relative to m0.\n    # For compatibility with signature and potential non-default m0 usage, multiply back.\n    return mr * m0\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783154858,
+  "id": "718cf9ab-a656-4e2c-a6da-6e9d96835e2d",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 356,
+    "prompt_cache_hit_tokens": 25344,
+    "prompt_cache_miss_tokens": 65,
+    "prompt_tokens": 25409,
+    "prompt_tokens_details": {
+      "cached_tokens": 25344
+    },
+    "total_tokens": 25765
+  }
+}
