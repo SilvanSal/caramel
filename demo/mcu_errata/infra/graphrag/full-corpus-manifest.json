@@ -1,0 +1,16 @@
+﻿{
+    "corpus":  "full extracted datasheet plus errata",
+    "generated_utc":  "2026-07-04T15:57:48Z",
+    "files":  [
+                  {
+                      "file":  "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+                      "bytes":  3364260,
+                      "sha256":  "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+                  },
+                  {
+                      "file":  "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+                      "bytes":  59353,
+                      "sha256":  "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+                  }
+              ]
+}

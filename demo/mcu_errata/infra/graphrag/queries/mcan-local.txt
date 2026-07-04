@@ -1,0 +1,25 @@
+python.exe : [92m19:15:39 - LiteLLM:WARNING[0m: common_utils.py:979 - litellm: could not pre-load bedrock-runtime
+response stream shape � Bedrock event-stream decoding will be unavailable. Error: No module named 'botocore'
+At line:5 char:1
++ & 'C:\Users\Admin\Documents\System_PM\.venv\Scripts\python.exe' -m gr ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([92m19:15:39 -...amed 'botocore':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[92m19:15:39 - LiteLLM:WARNING[0m: common_utils.py:24 - litellm: could not pre-load sagemaker-runtime response
+stream shape � SageMaker event-stream decoding will be unavailable. Error: No module named 'botocore'
+## MCAN Bit Timing and Transmitter Delay Compensation Workarounds for SAM E70 Rev. A
+
+For SAM E70 silicon revision **A**, several MCAN register and functionality issues documented in the errata apply. The following workarounds are required when configuring nominal/data bit timing and Transmitter Delay Compensation:
+
+| Issue | Errata # | Affected Register / Feature | Workaround |
+|-------|----------|----------------------------|------------|
+| Data Bit Timing & Prescaler | 10.8 | `MCAN_DBTP` is named `MCAN_FBTP` | Use register name **`MCAN_FBTP`** (Fast Bit Timing and Prescaler) instead of `MCAN_DBTP`. |
+| Nominal Bit Timing & Prescaler | 10.9 | `MCAN_NBTP` is named `MCAN_BTP` | Use register name **`MCAN_BTP`** (Bit Timing and Prescaler) instead of `MCAN_NBTP`. |
+| Transmitter Delay Compensation Register | 10.10 | `MCAN_TDCR` (containing `TDCF` and `TDCO` fields) **does not exist** | **Do not attempt to use Transmitter Delay Compensation.** The register and its fields (`TDCF`, `TDCO`) are not available. No workaround exists; design software to omit TDC configuration. |
+
+These issues are documented for silicon revision **A** (and also B for some registers) [Data: Sources (956); Entities (867); Relationships (1467, 1481)]. The errata were later updated in Revision D and E of the documentation, but persist in Rev. A hardware.
+
+**Summary**:
+- Use `MCAN_FBTP` for data phase timing and `MCAN_BTP` for nominal phase timing.
+- The `MCAN_TDCR` register is absent; therefore Transmitter Delay Compensation (including `TDCF` and `TDCO`) cannot be used. Ensure your initialization code avoids writing to this register and does not rely on TDC functionality.
