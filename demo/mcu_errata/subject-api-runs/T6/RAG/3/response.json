@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define TWIHS0_BASE      0x40018000U\n#define PIOA_BASE        0x400E0E00U\n#define PMC_BASE         0x400E0600U\n\n/* TWIHS registers offsets */\n#define TWIHS_CR         0x00U\n#define TWIHS_MMR        0x04U\n#define TWIHS_SR         0x18U\n#define TWIHS_IER        0x20U\n#define TWIHS_IDR        0x24U\n#define TWIHS_IMR        0x28U\n#define TWIHS_CWGR       0x10U\n\n/* TWIHS_CR bits */\n#define TWIHS_CR_START   (1U << 0)\n#define TWIHS_CR_STOP    (1U << 1)\n#define TWIHS_CR_MSEN    (1U << 2)\n#define TWIHS_CR_MSDIS   (1U << 3)\n#define TWIHS_CR_SVEN    (1U << 4)\n#define TWIHS_CR_SVDIS   (1U << 5)\n#define TWIHS_CR_QUICK   (1U << 6)\n#define TWIHS_CR_SWRST   (1U << 7)\n#define TWIHS_CR_CLEAR   (1U << 13)\n\n/* TWIHS_MMR bits */\n#define TWIHS_MMR_IADRSZ_Pos 8\n#define TWIHS_MMR_DADR_Pos   16\n#define TWIHS_MMR_DADR_Msk   (0x7FUL << TWIHS_MMR_DADR_Pos)\n\n/* TWIHS_SR bits */\n#define TWIHS_SR_TXCOMP  (1U << 0)\n#define TWIHS_SR_TXRDY   (1U << 1)\n#define TWIHS_SR_RXRDY   (1U << 2)\n#define TWIHS_SR_OVRE    (1U << 6)\n#define TWIHS_SR_UNRE    (1U << 7)\n#define TWIHS_SR_NACK    (1U << 8)\n#define TWIHS_SR_ARBLST  (1U << 9)\n#define TWIHS_SR_EOSACC  (1U << 11)\n#define TWIHS_SR_BUSFREE (1U << 12)\n\n/* PIO registers offsets */\n#define PIO_PER    0x00U\n#define PIO_PDR    0x04U\n#define PIO_OER    0x10U\n#define PIO_ODR    0x14U\n#define PIO_SODR   0x30U\n#define PIO_CODR   0x34U\n#define PIO_ABSR   0x70U\n\n/* PIO bits for TWIHS0: PA3 = TWD0, PA4 = TWCK0 */\n#define PIO_TWD0   (1U << 3)\n#define PIO_TWCK0  (1U << 4)\n#define PIO_TWIHS0_PINS (PIO_TWD0 | PIO_TWCK0)\n\n/* PMC registers offsets */\n#define PMC_PCER0  0x10U\n#define PMC_PCER1  0x18U\n\n/* PMC peripheral IDs */\n#define ID_TWIHS0  19\n#define ID_PIOA    10\n\nstatic void busy_wait(int cycles) {\n    for (volatile int i = 0; i < cycles; i++) { }\n}\n\nvoid mcu_task(void) {\n    volatile unsigned int *pioa = (volatile unsigned int *)PIOA_BASE;\n    volatile unsigned int *pmc  = (volatile unsigned int *)PMC_BASE;\n    volatile unsigned int *twihs0 = (volatile unsigned int *)TWIHS0_BASE;\n\n    /* Enable PIOA and TWIHS0 clocks */\n    pmc[PMC_PCER0 >> 2] = (1U << ID_PIOA)\n                        | (1U << ID_TWIHS0);\n\n    /* Software reset TWIHS0 to clear any internal state */\n    twihs0[TWIHS_CR >> 2] = TWIHS_CR_SWRST;\n    busy_wait(100);\n\n    /* Disable host and client modes */\n    twihs0[TWIHS_CR >> 2] = TWIHS_CR_MSDIS | TWIHS_CR_SVDIS;\n\n    /* Switch TWD and TWCK pins to GPIO controlled by PIO */\n    pioa[PIO_PER >> 2] = PIO_TWIHS0_PINS;\n    pioa[PIO_OER >> 2] = PIO_TWIHS0_PINS;  /* output enabled for both */\n\n    /* Step 1: Ensure SCL(PA4) is high, then drive up to 9 clocks while monitoring SDA */\n    /* Start with both SCL and SDA high */\n    pioa[PIO_SODR >> 2] = PIO_TWCK0;\n    pioa[PIO_SODR >> 2] = PIO_TWD0;\n    busy_wait(10);\n\n    /* Generate up to 9 clock pulses to release SDA if slave is holding it low */\n    for (int i = 0; i < 9; i++) {\n        /* Check SDA level: if it's high, we're done */\n        if (pioa[PIO_ABSR >> 2] & PIO_TWD0) {\n            break;\n        }\n        /* Pull SCL low */\n        pioa[PIO_CODR >> 2] = PIO_TWCK0;\n        busy_wait(10);\n\n        /* Release SCL high */\n        pioa[PIO_SODR >> 2] = PIO_TWCK0;\n        busy_wait(10);\n    }\n\n    /* Issue a STOP condition: SCL high, then SDA low -> high */\n    pioa[PIO_CODR >> 2] = PIO_TWD0;  /* SDA low while SCL high */\n    busy_wait(10);\n    pioa[PIO_SODR >> 2] = PIO_TWD0;  /* SDA high -> STOP */\n    busy_wait(10);\n\n    /* Hold SCL high for bus free detection */\n    pioa[PIO_SODR >> 2] = PIO_TWCK0;\n\n    /* Release pins back to peripheral control for TWIHS0 */\n    pioa[PIO_PDR >> 2] = PIO_TWIHS0_PINS;\n\n    /* Bus Clear Command - according to datasheet section 42.7.3.7:\n     * Configure Host mode, then start with CLEAR bit.\n     * However errata 19.2 states CLEAR doesn't work during bus busy on rev A,\n     * so we perform manual recovery above first, then restore TWIHS operation.\n     */\n\n    /* Reset TWIHS again after manual recovery */\n    twihs0[TWIHS_CR >> 2] = TWIHS_CR_SWRST;\n    busy_wait(100);\n\n    /* Configure clock: CKDIV = 0 for fastest, CHDIV=0, CLDIV=0 for default */\n    twihs0[TWIHS_CWGR >> 2] = 0;\n\n    /* Configure master mode with DADR = 0 (general call address) */\n    twihs0[TWIHS_MMR >> 2] = (0 << TWIHS_MMR_IADRSZ_Pos) | (0 << TWIHS_MMR_DADR_Pos);\n\n    /* Enable master mode */\n    twihs0[TWIHS_CR >> 2] = TWIHS_CR_MSEN;\n    busy_wait(10);\n\n    /* Disable all interrupts */\n    twihs0[TWIHS_IDR >> 2] = 0xFFFFFFFFU;\n\n    /* Ensure bus is free before completing */\n    /* Wait for TXCOMP or manually verify state */\n    twihs0[TWIHS_CR >> 2] = TWIHS_CR_STOP;\n    busy_wait(100);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188379,
+  "id": "2a17ebf1-d0a1-44f7-b815-97aea33a1793",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1778,
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 112,
+    "prompt_tokens": 6256,
+    "prompt_tokens_details": {
+      "cached_tokens": 6144
+    },
+    "total_tokens": 8034
+  }
+}

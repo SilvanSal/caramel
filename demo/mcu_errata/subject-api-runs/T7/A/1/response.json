@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define PMC_BASE            0x400E0600u\n#define PMC_SCER            (PMC_BASE + 0x00u)\n#define PMC_PCK_BASE        (PMC_BASE + 0x40u)\n#define PMC_PCK_OFFSET      0x20u\n#define PMC_PCK0            (PMC_PCK_BASE)\n#define PMC_PCK1            (PMC_PCK_BASE + PMC_PCK_OFFSET)\n#define PMC_PCK2            (PMC_PCK_BASE + 2u * PMC_PCK_OFFSET)\n\n#define PMC_SCER_PCK0       (1u << 8)\n#define PMC_SCER_PCK1       (1u << 9)\n#define PMC_SCER_PCK2       (1u << 10)\n\n#define PMC_PCK_CSS_PLA     (4u << 0)\n#define PMC_PCK_PRES_MASK   (0x7u << 4)\n#define PMC_PCK_PRES_DIV1   (0u << 4)\n#define PMC_PCK_PRES_DIV2   (1u << 4)\n#define PMC_PCK_PRES_DIV4   (2u << 4)\n#define PMC_PCK_PRES_DIV8   (3u << 4)\n#define PMC_PCK_PRES_DIV16  (4u << 4)\n#define PMC_PCK_PRES_DIV32  (5u << 4)\n#define PMC_PCK_PRES_DIV64  (6u << 4)\n\n#define PIO_BASE            0x400E0E00u\n#define PIO_ABCDSR1_OFFSET  0x6Cu\n#define PIO_ABCDSR2_OFFSET  0x70u\n#define PIO_PDR_OFFSET      0x04u\n\n#define PIOA_BASE           (PIO_BASE)\n#define PIOB_BASE           (PIO_BASE + 0x200u)\n#define PIOC_BASE           (PIO_BASE + 0x400u)\n#define PIOD_BASE           (PIO_BASE + 0x600u)\n\nstatic void route_pck_to_pin(volatile unsigned int *pio_base, unsigned int pin_mask, unsigned int pck_line) {\n    volatile unsigned int *pio_pdr   = (volatile unsigned int *)((unsigned char *)pio_base + PIO_PDR_OFFSET);\n    volatile unsigned int *pio_abcdsr1 = (volatile unsigned int *)((unsigned char *)pio_base + PIO_ABCDSR1_OFFSET);\n    volatile unsigned int *pio_abcdsr2 = (volatile unsigned int *)((unsigned char *)pio_base + PIO_ABCDSR2_OFFSET);\n\n    *pio_pdr = pin_mask;\n\n    /* PCK peripheral function is mux B (ABCDSR1=1, ABCDSR2=0) */\n    *pio_abcdsr1 |= pin_mask;\n    *pio_abcdsr2 &= ~pin_mask;\n}\n\nvoid mcu_task(void) {\n    volatile unsigned int *pmc_scer  = (volatile unsigned int *)PMC_SCER;\n    volatile unsigned int *pmc_pck1  = (volatile unsigned int *)PMC_PCK1;\n\n    /* Route PCK1 to PB1 */\n    route_pck_to_pin((volatile unsigned int *)PIOB_BASE, (1u << 1), 1);\n\n    /* Configure PCK1: PLA clock source, no divider */\n    *pmc_pck1 = PMC_PCK_CSS_PLA | PMC_PCK_PRES_DIV1;\n\n    /* Enable PCK1 clock in PMC */\n    *pmc_scer = PMC_SCER_PCK1;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188453,
+  "id": "9c5db855-522f-4e4d-8fa6-3146c920bfc6",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 801,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 287,
+    "prompt_tokens": 287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1088
+  }
+}

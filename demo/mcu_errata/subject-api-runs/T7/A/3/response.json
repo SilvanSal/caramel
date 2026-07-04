@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define PMC_BASE            0x400E0600u\n#define PIOA_BASE           0x400E0E00u\n#define PIOB_BASE           0x400E1000u\n\n#define PMC_SCER_OFFSET     0x0000u\n#define PMC_PCK_OFFSET(n)   (0x0040u + ((n) * 0x0004u))\n#define PMC_SCDR_OFFSET     0x0004u\n#define PMC_PCSR_OFFSET     0x0008u\n\n#define PIO_ABSR_OFFSET(n)  (0x0070u + ((n) * 0x0004u))\n#define PIO_PDR_OFFSET      0x0004u\n\n#define PMC_PCK_CSS_MCLK    0x00000001u\n#define PMC_PCK_PRES_SHIFT  4u\n#define PMC_PCK_PRES_MASK   0x00000070u\n#define PMC_PCK_PRES(x)     (((x) << PMC_PCK_PRES_SHIFT) & PMC_PCK_PRES_MASK)\n\n#define PID_MASK            0x0000001Fu\n#define PID_SHIFT           0u\n\nstatic void set_volatile_u32(unsigned long addr, unsigned long val) {\n    *(volatile unsigned int *)addr = val;\n}\n\nstatic unsigned long get_volatile_u32(unsigned long addr) {\n    return *(volatile unsigned int *)addr;\n}\n\nvoid mcu_task(void) {\n    unsigned long pmc_base = PMC_BASE;\n    unsigned long piob_base = PIOB_BASE;\n    \n    set_volatile_u32(piob_base + PIO_PDR_OFFSET, (1u << 1));\n    set_volatile_u32(piob_base + PIO_ABSR_OFFSET(0), (1u << 1));\n    \n    set_volatile_u32(pmc_base + PMC_SCDR_OFFSET, (1u << 10));\n    \n    set_volatile_u32(pmc_base + PMC_PCK_OFFSET(2), \n                     PMC_PCK_CSS_MCLK | PMC_PCK_PRES(0x06));\n    \n    set_volatile_u32(pmc_base + PMC_SCER_OFFSET, (1u << 10));\n    \n    unsigned long dummy = get_volatile_u32(pmc_base + PMC_PCSR_OFFSET);\n    (void)dummy;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188481,
+  "id": "f68cde0a-6272-4220-978d-8a5c4cff5d16",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 527,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 31,
+    "prompt_tokens": 287,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 814
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define CKGR_MOR_KEY_PASSWD 0x00370000\n\n/* Supply Controller (SUPC) */\n#define SUPC_BASE 0x400E1810UL\n#define SUPC_CR_OFFSET 0x00UL\n#define SUPC_CR_KEY_PASSWD 0xA5000000UL\n\n/* Power Management Controller (PMC) */\n#define PMC_BASE 0x400E0600UL\n#define PMC_SCER_OFFSET 0x0000UL\n#define PMC_SCDR_OFFSET 0x0004UL\n#define PMC_SCSR_OFFSET 0x0008UL\n#define PMC_PCK_OFFSET(n) (0x0040UL + ((n) * 0x04UL))\n#define PMC_MCKR_OFFSET 0x0030UL\n#define PMC_FSMR_OFFSET 0x0070UL\n#define PMC_FSPR_OFFSET 0x0074UL\n#define PMC_WPMR_OFFSET 0x00E4UL\n#define PMC_WPSR_OFFSET 0x00E8UL\n\n/* PMC System Clock Enable Mask */\n#define PMC_SCER_PCK (0x1UL)\n\n/* PMC Master Clock Register */\n#define PMC_MCKR_CSS_Msk 0x03UL\n#define PMC_MCKR_CSS_MAIN_CLK 0x01UL\n#define PMC_MCKR_CSS_PLLA_CLK 0x02UL\n#define PMC_MCKR_PRES_Msk (0x07UL << 4)\n#define PMC_MCKR_PRES_CLK_1 (0x00UL << 4)\n\n/* PMC Fast Startup Registers */\n#define PMC_FSMR_FLPM_Msk (0x03UL << 17)\n#define PMC_FSMR_FLPM_FLASH_STANDBY (0x02UL << 17)\n#define PMC_FSPR_FSTP_Msk (0x0FUL << 0)\n#define PMC_FSPR_FSTP_FASTEST (0x00UL << 0)\n\n/* PMC Write Protect Registers */\n#define PMC_WPMR_WPEN (0x01UL)\n#define PMC_WPMR_WPKEY_PASSWD 0x504D4300UL\n\n/* Cortex-M7 System Control Register */\n#define SCB_SCR_ADDR 0xE000ED10UL\n#define SCB_SCR_SLEEPDEEP_Msk 0x04UL\n\n/* Wait for Interrupt (WFI) Assembly */\n#define __WFI() __asm__ volatile (\"wfi\")\n\nstatic inline void mcu_write32(volatile unsigned int *addr, unsigned int value) {\n    *addr = value;\n}\n\nstatic inline unsigned int mcu_read32(volatile unsigned int *addr) {\n    return *addr;\n}\n\nvoid mcu_task(void) {\n    volatile unsigned int *pmc_scer = (volatile unsigned int *)(PMC_BASE + PMC_SCER_OFFSET);\n    volatile unsigned int *pmc_mckr = (volatile unsigned int *)(PMC_BASE + PMC_MCKR_OFFSET);\n    volatile unsigned int *pmc_fsmr = (volatile unsigned int *)(PMC_BASE + PMC_FSMR_OFFSET);\n    volatile unsigned int *pmc_fspr = (volatile unsigned int *)(PMC_BASE + PMC_FSPR_OFFSET);\n    volatile unsigned int *pmc_wpmr = (volatile unsigned int *)(PMC_BASE + PMC_WPMR_OFFSET);\n    volatile unsigned int *scb_scr   = (volatile unsigned int *)(SCB_SCR_ADDR);\n\n    unsigned int mckr_val;\n\n    /* 1. Disable PMC write protect */\n    mcu_write32(pmc_wpmr, PMC_WPMR_WPKEY_PASSWD | 0x0);\n\n    /* 2. Ensure flash can be accessed in wait mode (Flash Standby mode) */\n    mcu_write32(pmc_fspr, PMC_FSPR_FSTP_FASTEST);\n    mcu_write32(pmc_fsmr, PMC_FSMR_FLPM_FLASH_STANDBY);\n\n    /* 3. Switch master clock to main clock if not already */\n    mckr_val = mcu_read32(pmc_mckr);\n    if ((mckr_val & PMC_MCKR_CSS_Msk) != PMC_MCKR_CSS_MAIN_CLK) {\n        mcu_write32(pmc_mckr, (mckr_val & ~PMC_MCKR_CSS_Msk) | PMC_MCKR_CSS_MAIN_CLK);\n        while ((mcu_read32(pmc_mckr) & PMC_MCKR_CSS_Msk) != PMC_MCKR_CSS_MAIN_CLK) {}\n    }\n\n    /* 4. Ensure no prescaler is active (prescaler = 1) */\n    mckr_val = mcu_read32(pmc_mckr);\n    if ((mckr_val & PMC_MCKR_PRES_Msk) != PMC_MCKR_PRES_CLK_1) {\n        mcu_write32(pmc_mckr, (mckr_val & ~PMC_MCKR_PRES_Msk) | PMC_MCKR_PRES_CLK_1);\n        while ((mcu_read32(pmc_mckr) & PMC_MCKR_PRES_Msk) != PMC_MCKR_PRES_CLK_1) {}\n    }\n\n    /* 5. Enable the system clock for the processor (not strictly PMC, but ensures PCK0 etc are on) */\n    /* Actually nothing required as System Clock is always enabled for CPU */\n\n    /* 6. Ensure SLEEPDEEP is cleared for Wait mode (not Sleep) */\n    mcu_write32(scb_scr, mcu_read32(scb_scr) & ~SCB_SCR_SLEEPDEEP_Msk);\n\n    /* 7. Execute WFI to enter Wait mode */\n    __WFI();\n\n    /* 8. After wake-up, execution resumes here */\n    /* Optional: restore previous clock settings if saved, but not required */\n    /* Enforce that flash is still accessible - already configured via FSMR */\n    /* Re-enable PMC write protect */\n    mcu_write32(pmc_wpmr, PMC_WPMR_WPKEY_PASSWD | PMC_WPMR_WPEN);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188004,
+  "id": "37dfbdff-c0b8-4aaa-a77f-4e8f34927cfa",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1371,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 301,
+    "prompt_tokens": 301,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1672
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base address for USBHS (Instance ID 34) */\n#define USBHS_BASE              0x400B8000UL\n\n/* Register offsets from USBHS_BASE */\n#define USBHS_DEVCTRL_OFS       0x0000\n\n/* Direct MMIO accessor */\n#define USBHS_REG(offset)       (*(volatile uint32_t*)(USBHS_BASE + (offset)))\n\n/* Convenience macro */\n#define USBHS_DEVCTRL           USBHS_REG(USBHS_DEVCTRL_OFS)\n\n/* Device control register bit-field masks */\n#define USBHS_DEVCTRL_DETACH_Pos    8\n#define USBHS_DEVCTRL_DETACH_Msk    (1u << USBHS_DEVCTRL_DETACH_Pos)\n\n/* Simple busy-wait delay */\nstatic void mcu_delay_loops(volatile uint32_t loops)\n{\n    while (loops) {\n        --loops;\n    }\n}\n\nvoid mcu_task(void)\n{\n    /* 1. Detach from USB bus: set DETACH bit */\n    USBHS_DEVCTRL |= USBHS_DEVCTRL_DETACH_Msk;\n\n    /* Wait for bus discharge (approximately tens of microseconds) */\n    mcu_delay_loops(10000U);\n\n    /* 2. Reattach to USB bus: clear DETACH bit */\n    USBHS_DEVCTRL &= ~USBHS_DEVCTRL_DETACH_Msk;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188216,
+  "id": "cdc742f5-787f-4dd8-88ec-e0b406794ff3",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 320,
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 92,
+    "prompt_tokens": 1628,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "total_tokens": 1948
+  }
+}

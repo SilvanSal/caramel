@@ -1,0 +1,10 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "pmc",
+      "offset": 256,
+      "value": 271847424
+    }
+  ]
+}

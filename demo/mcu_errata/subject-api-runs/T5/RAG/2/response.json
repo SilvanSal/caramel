@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* USBHS Base Address */\n#define USBHS_BASE 0x400E0000u\n\n/* USBHS CTRL Register */\n#define USBHS_CTRL_OFFSET      0x00u\n#define USBHS_CTRL             (*(volatile uint32_t *)(USBHS_BASE + USBHS_CTRL_OFFSET))\n#define USBHS_CTRL_USBE_Pos    0\n#define USBHS_CTRL_USBE_Msk    (1u << USBHS_CTRL_USBE_Pos)\n#define USBHS_CTRL_UIMOD_Pos   25\n#define USBHS_CTRL_UIMOD_Msk   (1u << USBHS_CTRL_UIMOD_Pos)\n\n/* USBHS DEVCTRL Register */\n#define USBHS_DEVCTRL_OFFSET   0x04u\n#define USBHS_DEVCTRL          (*(volatile uint32_t *)(USBHS_BASE + USBHS_DEVCTRL_OFFSET))\n#define USBHS_DEVCTRL_DETACH_Pos 8\n#define USBHS_DEVCTRL_DETACH_Msk (1u << USBHS_DEVCTRL_DETACH_Pos)\n\nvoid mcu_task(void)\n{\n    uint32_t ctrl_val;\n\n    /* 1. Set device mode if not already set. UIMOD=1 for device. Keep USBE state. */\n    ctrl_val = USBHS_CTRL;\n    if (!(ctrl_val & USBHS_CTRL_UIMOD_Msk))\n    {\n        USBHS_CTRL = ctrl_val | USBHS_CTRL_UIMOD_Msk;\n        /* Wait for mode to take effect. A DSB is not strictly required but good practice. */\n        __asm__ volatile (\"dsb\" : : : \"memory\");\n    }\n\n    /*\n     * 2. Errata 21.4 workaround: Detach device.\n     * Write DETACH=1. Reset value is 1, but we ensure it is set.\n     */\n    USBHS_DEVCTRL |= USBHS_DEVCTRL_DETACH_Msk;\n\n    /*\n     * 3. Disable USB module (USBE=0) while DETACH=1, as required by errata.\n     */\n    USBHS_CTRL &= ~USBHS_CTRL_USBE_Msk;\n    __asm__ volatile (\"dsb\" : : : \"memory\");\n\n    /*\n     * 4. Re-enable USB module (USBE=1) in device mode (UIMOD already 1).\n     * The datasheet indicates that after USBE=1 in device mode, the controller\n     * enters Idle state with DETACH still 1.\n     */\n    USBHS_CTRL |= USBHS_CTRL_USBE_Msk;\n    __asm__ volatile (\"dsb\" : : : \"memory\");\n\n    /*\n     * 5. Clear DETACH bit to reattach device.\n     * This connects the internal pull-up resistor to D+/D-.\n     */\n    USBHS_DEVCTRL &= ~USBHS_DEVCTRL_DETACH_Msk;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188178,
+  "id": "0c2dd715-ca39-4174-8124-b59c167259f5",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 674,
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 29,
+    "prompt_tokens": 6813,
+    "prompt_tokens_details": {
+      "cached_tokens": 6784
+    },
+    "total_tokens": 7487
+  }
+}

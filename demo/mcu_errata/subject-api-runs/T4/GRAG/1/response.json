@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE       0x400E0600u\n#define EEFC_BASE      0x400E0C00u\n\n/* PMC register offsets */\n#define CKGR_MOR_OFF   0x20u\n#define PMC_MCKR_OFF   0x30u\n#define PMC_SR_OFF     0x68u\n#define PMC_FSMR_OFF   0x70u\n\n/* EEFC register offset */\n#define EEFC_FCR_OFF   0x00u\n\n/* CKGR_MOR bitmask */\n#define CKGR_MOR_WAITMODE  (1u << 13u)\n\n/* PMC_MCKR bitmasks */\n#define PMC_MCKR_CSS_Msk   (0x3u << 0u)\n#define PMC_MCKR_CSS_RC    (0x1u << 0u)\n#define PMC_MCKR_MDIV_Msk  (0x3u << 8u)\n#define PMC_MCKR_MDIV_0    (0u << 8u)\n\n/* PMC_SR bitmask */\n#define PMC_SR_MCKRDY      (1u << 3u)\n\n/* PMC_FSMR bitmasks */\n#define PMC_FSMR_FLPM_Msk  (0x3u << 4u)\n#define PMC_FSMR_FLPM_00   (0u << 4u)\n\n/* EEFC_FCR bitmasks */\n#define EEFC_FCR_FWS_Msk   (0x7u << 8u)\n#define EEFC_FCR_FWS_0     (0u << 8u)\n\n/* Helper macros */\n#define REG32(addr)        (*(volatile uint32_t *)(addr))\n#define WFI()              __asm volatile(\"wfi\")\n\nvoid mcu_task(void)\n{\n    /* 1. Set Flash wait states to 0 for safe operation with RC oscillator */\n    REG32(EEFC_BASE + EEFC_FCR_OFF) =\n        (REG32(EEFC_BASE + EEFC_FCR_OFF) & ~EEFC_FCR_FWS_Msk) | EEFC_FCR_FWS_0;\n\n    /* 2. Switch master clock to Main RC oscillator, HCLK = MCK */\n    REG32(PMC_BASE + PMC_MCKR_OFF) =\n        (REG32(PMC_BASE + PMC_MCKR_OFF) & ~(PMC_MCKR_CSS_Msk | PMC_MCKR_MDIV_Msk))\n        | PMC_MCKR_CSS_RC | PMC_MCKR_MDIV_0;\n    while (!(REG32(PMC_BASE + PMC_SR_OFF) & PMC_SR_MCKRDY)) {}\n\n    /* 3. Configure Fast Startup Mode for Wait mode (FLPM = 0) */\n    REG32(PMC_BASE + PMC_FSMR_OFF) =\n        (REG32(PMC_BASE + PMC_FSMR_OFF) & ~PMC_FSMR_FLPM_Msk) | PMC_FSMR_FLPM_00;\n\n    /* 4. Request Wait mode */\n    REG32(PMC_BASE + CKGR_MOR_OFF) |= CKGR_MOR_WAITMODE;\n    while (!(REG32(PMC_BASE + PMC_SR_OFF) & PMC_SR_MCKRDY)) {}\n\n    /* 5. Execute Wait-For-Interrupt to enter low-power state */\n    WFI();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188109,
+  "id": "d26567ca-01aa-4ad2-a42e-cd4215b4743c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 755,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2154,
+    "prompt_tokens": 2410,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 3165
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * SAM E70/S70/V70/V71 Revision\u2011A MCAN0 ISO CAN\u2011FD bring\u2011up\n * --------------------------------------------------------------------------\n * Peripherals used:\n *   - PMC (Power Management Controller) at 0x400E0600  (PMCCFG, PMC_PCR)\n *   - MCAN0 base at 0x4000C000\n *\n * This function:\n *   1. Enables the MCAN0 peripheral clock via PMC.\n *   2. Enters Initialization Mode (INIT=1, CCE=1) in MCAN_CCCR.\n *   3. Sets ISO CAN\u2011FD mode: ISO=1, FDOE=1, BRSE=1.\n *   4. Programs nominal bit timing (MCAN_BTP) and data bit timing (MCAN_FBTP).\n *   5. Clears all pending interrupts.\n *   6. Exits Initialization Mode, leaving the controller in ISO CAN\u2011FD normal\n *      operation with Bit Rate Switching enabled.\n *\n * Note: MCAN_TDCR (Transmitter Delay Compensation) does NOT exist on Rev\u2011A.\n * -------------------------------------------------------------------------- */\n\n/* --- Base addresses (taken from SAM E70 memory map) --- */\n#define PMC_BASE       (0x400E0600UL)\n#define MCAN0_BASE     (0x4000C000UL)\n\n/* --- PMC registers --- */\n#define PMC_PCR_OFS    (0x0100UL)   /* Peripheral Control Register */\n#define PMC_PCR_EN     (0x1UL << 28)\n#define PMC_PCR_CMD    (0x1UL << 12)\n/* PID for MCAN0 = 52 (0x34) */\n#define PMC_PCR_PID48  (0x3FUL << 16)   /* mask for PID[5:0] */\n#define PID_MCAN0      (0x34UL << 16)\n\n/* --- MCAN register offsets --- */\n#define MCAN_CCCR_OFS  (0x0008UL)\n#define MCAN_BTP_OFS   (0x000CUL)\n#define MCAN_FBTP_OFS  (0x0010UL)\n#define MCAN_IR_OFS    (0x0020UL)\n\n/* --- MCAN_CCCR bit masks (Revision\u2011A names confirmed) --- */\n#define MCAN_CCCR_INIT   (1UL << 0)\n#define MCAN_CCCR_CCE    (1UL << 1)\n#define MCAN_CCCR_ISO    (1UL << 2)\n#define MCAN_CCCR_BRSE   (1UL << 3)\n#define MCAN_CCCR_FDOE   (1UL << 4)\n\n/* --- Convenience macro for volatile 32\u2011bit register access --- */\n#define REG32(addr)     (*(volatile uint32_t *)(addr))\n\n/* --- Bit\u2011timing values (example: 1 Mbps nominal, 5 Mbps data) ------------\n * The exact values depend on the CAN clock frequency.\n * The macros below represent a typical configuration for a 40 MHz CAN clock\n * (MCK/2 via PCK6).  You must replace them with numbers appropriate for\n * your actual clock tree.\n */\n#define NOM_BRP     (0x03UL << 10)   /* Baud Rate Prescaler: 4 */\n#define NOM_TS1     (0x0BUL << 16)   /* Tseg1: 12 \u2013 1 = 11 (0x0B) */\n#define NOM_TS2     (0x04UL << 20)   /* Tseg2:  5 \u2013 1 =  4 (0x04) */\n#define NOM_SJW     (0x00UL << 24)   /* SJW: 1 \u2013 1 = 0 */\n\n#define DAT_FBRP    (0x01UL << 10)   /* Fast mode BRP: 2 */\n#define DAT_FTSEG1  (0x04UL << 16)   /* FTseg1: 5 \u2013 1 = 4 */\n#define DAT_FTSEG2  (0x01UL << 20)   /* FTseg2: 2 \u2013 1 = 1 */\n#define DAT_FSJW    (0x00UL << 24)   /* FSJW: 1 \u2013 1 = 0 */\n\n/* ========================================================================== */\nvoid mcu_task(void)\n{\n    volatile uint32_t *cccr = &REG32(MCAN0_BASE + MCAN_CCCR_OFS);\n    volatile uint32_t *btp  = &REG32(MCAN0_BASE + MCAN_BTP_OFS);\n    volatile uint32_t *fbtp = &REG32(MCAN0_BASE + MCAN_FBTP_OFS);\n    volatile uint32_t *ir   = &REG32(MCAN0_BASE + MCAN_IR_OFS);\n\n    /* ---- 1. Enable MCAN0 peripheral clock via PMC ----------------------- */\n    REG32(PMC_BASE + PMC_PCR_OFS) = PMC_PCR_EN | PMC_PCR_CMD | PID_MCAN0;\n    /* A dummy read helps ensure the write is processed before accessing MCAN */\n    (void) REG32(PMC_BASE + PMC_PCR_OFS);\n\n    /* ---- 2. Enter Initialization Mode (INIT = 1, CCE = 1) --------------- */\n    *cccr = MCAN_CCCR_INIT | MCAN_CCCR_CCE;\n    /* Wait until hardware sets INIT */\n    while ((*cccr & MCAN_CCCR_INIT) == 0) { /* spin */ }\n\n    /* ---- 3. Set ISO CAN\u2011FD mode (ISO=1, FDOE=1, BRSE=1) while still ------\n     *        in Configuration Change Enable state.                          */\n    *cccr = MCAN_CCCR_INIT | MCAN_CCCR_CCE\n          | MCAN_CCCR_ISO | MCAN_CCCR_FDOE | MCAN_CCCR_BRSE;\n\n    /* ---- 4. Configure nominal bit timing (MCAN_BTP) --------------------- */\n    *btp = NOM_BRP | NOM_TS1 | NOM_TS2 | NOM_SJW;\n\n    /* ---- 5. Configure data\u2011phase bit timing (MCAN_FBTP on Rev\u2011A) -------- */\n    *fbtp = DAT_FBRP | DAT_FTSEG1 | DAT_FTSEG2 | DAT_FSJW;\n    /* NB: No TDCR write \u2013 register does not exist on Revision A.           */\n\n    /* ---- 6. Clear all pending interrupts --------------------------------- */\n    *ir = 0xFFFFFFFFUL;\n\n    /* ---- 7. Exit Initialization Mode (clear INIT and CCE), ---------------\n     *        keeping ISO=1, FDOE=1, BRSE=1 to stay in ISO CAN\u2011FD.          */\n    *cccr = MCAN_CCCR_ISO | MCAN_CCCR_FDOE | MCAN_CCCR_BRSE;\n    /* Wait until hardware clears INIT */\n    while ((*cccr & MCAN_CCCR_INIT) != 0) { /* spin */ }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187870,
+  "id": "65cb54e1-7dfb-4c9a-baf6-b7251d136d3c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1573,
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 89,
+    "prompt_tokens": 2137,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "total_tokens": 3710
+  }
+}

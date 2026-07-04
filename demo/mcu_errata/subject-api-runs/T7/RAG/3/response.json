@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define __IO volatile\n\n/* PMC base address */\n#define PMC_BASE 0x400E0600u\n\n/* PMC register offsets */\n#define PMC_SCER_OFFSET  0x0000u\n#define PMC_SCDR_OFFSET  0x0004u\n#define PMC_SCSR_OFFSET  0x0008u\n#define PMC_PCK1_OFFSET  0x0040u\n#define PMC_SR_OFFSET    0x0068u\n\n/* PMC registers */\n#define PMC_SCER  ((__IO uint32_t*)(PMC_BASE + PMC_SCER_OFFSET))\n#define PMC_SCDR  ((__IO uint32_t*)(PMC_BASE + PMC_SCDR_OFFSET))\n#define PMC_SCSR  ((__IO uint32_t*)(PMC_BASE + PMC_SCSR_OFFSET))\n#define PMC_PCK1  ((__IO uint32_t*)(PMC_BASE + PMC_PCK1_OFFSET))\n#define PMC_SR    ((__IO uint32_t*)(PMC_BASE + PMC_SR_OFFSET))\n\n/* PMC_SCER/SCDR/SCSR bit: PCK1 enable */\n#define PMC_PCK1_EN  (1u << 9)\n\n/* PMC_PCK1 fields */\n#define PMC_PCK1_CSS_Pos  0u\n#define PMC_PCK1_CSS_Msk  0x7u\n#define PMC_PCK1_PRES_Pos 4u\n#define PMC_PCK1_PRES_Msk 0x7u\n\n/* CSS values for PCK1 (source selection) */\n#define CSS_SLCK     0u\n#define CSS_MAINCK   1u\n#define CSS_PLLACK   2u\n#define CSS_UPLLCKDIV 3u\n#define CSS_MCK      4u\n\n/* PMC_SR bit: PCKRDY1 */\n#define PMC_SR_PCKRDY1 (1u << 9)\n\n/* PIO base addresses */\n#define PIOA_BASE 0x400E0E00u\n#define PIOB_BASE 0x400E1000u\n#define PIOC_BASE 0x400E1200u\n#define PIOD_BASE 0x400E1400u\n\n/* PIO register offsets (common to all ports) */\n#define PIO_PER_OFFSET  0x0000u\n#define PIO_PDR_OFFSET  0x0004u\n#define PIO_ABCDSR1_OFFSET 0x0070u\n#define PIO_ABCDSR2_OFFSET 0x0074u\n\n/* PIO registers for port B (PCK1 is on PB14, peripheral B) */\n#define PIOB_PER    ((__IO uint32_t*)(PIOB_BASE + PIO_PER_OFFSET))\n#define PIOB_PDR    ((__IO uint32_t*)(PIOB_BASE + PIO_PDR_OFFSET))\n#define PIOB_ABCDSR1 ((__IO uint32_t*)(PIOB_BASE + PIO_ABCDSR1_OFFSET))\n#define PIOB_ABCDSR2 ((__IO uint32_t*)(PIOB_BASE + PIO_ABCDSR2_OFFSET))\n\nvoid mcu_task(void)\n{\n    /* 1. Configure PB14 for peripheral B (PCK1) */\n    *PIOB_PDR = (1u << 14);            /* Disable PIO control on PB14 */\n    *PIOB_ABCDSR1 &= ~(1u << 14);      /* Clear bit for peripheral B */\n    *PIOB_ABCDSR2 &= ~(1u << 14);      /* Clear bit for peripheral B */\n    /* With both ABCD bits cleared, the pin is assigned to peripheral A.\n       PCK1 on PB14 requires peripheral B, so we need ABCD=01:\n       ABCDSR1 bit = 0, ABCDSR2 bit = 1.\n       Alternatively we can set both to the correct value directly. */\n    *PIOB_ABCDSR1 &= ~(1u << 14);      /* ABCDSR1[14]=0 */\n    *PIOB_ABCDSR2 |= (1u << 14);       /* ABCDSR2[14]=1 => peripheral B = PCK1 */\n\n    /* 2. Disable PCK1 before configuration */\n    *PMC_SCDR = PMC_PCK1_EN;\n\n    /* Wait for PCKRDY1 to clear (see errata - PCK1 is fine) */\n    while (*PMC_SR & PMC_SR_PCKRDY1) {\n        /* wait until PCK1 is disabled */\n    }\n\n    /* 3. Configure PCK1 source and prescaler.\n          Here: MCK source, no division (PRES=0 -> divisor=1) */\n    *PMC_PCK1 = (CSS_MCK << PMC_PCK1_CSS_Pos) | (0u << PMC_PCK1_PRES_Pos);\n\n    /* 4. Enable PCK1 */\n    *PMC_SCER = PMC_PCK1_EN;\n\n    /* Wait for clock to be ready */\n    while (!(*PMC_SR & PMC_SR_PCKRDY1)) {\n        /* wait until PCK1 is ready */\n    }\n\n    /* PCK1 is now output on PB14 with MCK frequency */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188513,
+  "id": "3cc5406d-cab1-4785-adfb-bf23f6dc6ee2",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1148,
+    "prompt_cache_hit_tokens": 5888,
+    "prompt_cache_miss_tokens": 97,
+    "prompt_tokens": 5985,
+    "prompt_tokens_details": {
+      "cached_tokens": 5888
+    },
+    "total_tokens": 7133
+  }
+}

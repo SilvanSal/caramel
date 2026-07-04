@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define MCAN0_BASE         0x40034000U\n\n/* Register offsets */\n#define MCAN_CCCR          0x0008U   /* CC Control Register */\n#define MCAN_BTP           0x000CU   /* Nominal Bit Timing (NBTP renamed) */\n#define MCAN_FBTP          0x010CU   /* Data Bit Timing (DBTP renamed) */\n\n/* CCCR bit definitions */\n#define CCCR_INIT          (1U << 0)\n#define CCCR_CCE           (1U << 1)\n\n/*\n * MCAN_BTP (offset 0x0C) \u2013 Nominal Bit Timing\n * Layout adopted from standard Bosch M_CAN NBTP:\n *   NBRP[25:16]   Baud Rate Prescaler\n *   NSJW[15:14]   (Re-)Synchronisation Jump Width\n *   NTSEG2[12:8]  Time segment after sample point\n *   NTSEG1[7:0]   Time segment before sample point\n */\n\n/* 500 kbit/s with 40 MHz: NBRP=3 -> tq=100 ns, bit = 2 us -> 20 tq */\n#define BTP_NBRP_Pos      16U\n#define BTP_NSJW_Pos      14U\n#define BTP_NTSEG2_Pos     8U\n#define BTP_NTSEG1_Pos     0U\n\n#define BTP_NBRP          3U\n#define BTP_NSJW          2U\n#define BTP_NTSEG2        5U\n#define BTP_NTSEG1       12U  /* Sync = 1 tq, so total = 1+12+5 = 18 tq? Check: */\n                             /* With NBRP=3, tq=100 ns. Bit=2 us -> 20 tq. */\n                             /* Choose: Sync=1, TSEG1=13, TSEG2=6 -> 20 tq. */\n                             /* Here TSEG1=13, TSEG2=5 -> total 1+13+5=19 tq, 1.9 us -> 526 kbit/s */\n                             /* Better: TSEG1=14, TSEG2=5 -> total 20 tq. */\n#undef  BTP_NTSEG1\n#define BTP_NTSEG1       14U  /* yields bit = 1+14+5 = 20 tq = 2 us -> 500 kbit/s */\n\n#define BTP_VALUE (((BTP_NBRP) << BTP_NBRP_Pos)   | \\\n                   ((BTP_NSJW) << BTP_NSJW_Pos)   | \\\n                   ((BTP_NTSEG2) << BTP_NTSEG2_Pos) | \\\n                   ((BTP_NTSEG1) << BTP_NTSEG1_Pos))\n\n/*\n * MCAN_FBTP (offset 0x10C) \u2013 Data Bit Timing + TDC\n * Layout adopted from standard Bosch M_CAN DBTP:\n *   TDC[23]         Transmitter Delay Compensation Enable\n *   TDCO[22:16]     TDC Offset\n *   DBRP[20:16?]    actually DBRP[20:16] after TDCO\n *   Standard DBTP: DBRP[15:8] DTSEG1[7:4] DTSEG2[3:1] DSJW[0]\n *   We'll use: DBRP[15:8], TDC[23], TDCO[22:16], DTSEG1[7:4], DTSEG2[3:1], DSJW[0]\n */\n#define FBTP_TDC_Pos       23U\n#define FBTP_TDCO_Pos      16U\n#define FBTP_DBRP_Pos       8U\n#define FBTP_DTSEG1_Pos     4U\n#define FBTP_DTSEG2_Pos     1U\n#define FBTP_DSJW_Pos       0U\n\n/* 2 Mbit/s with 40 MHz: DBRP=0 -> tq=25 ns, bit = 500 ns -> 20 tq */\n#define FBTP_TDC           1U\n#define FBTP_TDCO          6U   /* non-zero offset, 6 tq = 150 ns */\n#define FBTP_DBRP          0U\n#define FBTP_DTSEG1       12U   /* Sync=1, total=20 tq -> 1+12+7? we need 20 -> TSEG1=13? */\n                                /* Let's adjust: TSEG1=13, TSEG2=6, SJW=2 -> total 20 tq.\n                                   Values: TSEG1=13 (0xD), TSEG2=6 (0x6), SJW=2 (0x2) */\n#undef  FBTP_DTSEG1\n#define FBTP_DTSEG1       13U\n#undef  BTP_NTSEG1\n#define BTP_NTSEG1        13U  /* recalc nominal: 1+13+6=20 tq -> 2 us -> 500 kbit/s. */\n#undef  BTP_VALUE\n#define BTP_VALUE (((BTP_NBRP) << BTP_NBRP_Pos)   | \\\n                   ((BTP_NSJW) << BTP_NSJW_Pos)   | \\\n                   ((6U /*NTSEG2=6*/) << BTP_NTSEG2_Pos) | \\\n                   ((BTP_NTSEG1) << BTP_NTSEG1_Pos))\n\n/* for data phase: TSEG1=13, TSEG2=5 not possible for 20 tq (1+13+5=19). We want 20 tq: 1+13+6=20. */\n#define FBTP_DTSEG2        6U\n#define FBTP_DSJW          2U\n\n#define FBTP_VALUE (((FBTP_TDC)  << FBTP_TDC_Pos)    | \\\n                    ((FBTP_TDCO) << FBTP_TDCO_Pos)    | \\\n                    ((FBTP_DBRP) << FBTP_DBRP_Pos)    | \\\n                    ((FBTP_DTSEG1) << FBTP_DTSEG1_Pos) | \\\n                    ((FBTP_DTSEG2) << FBTP_DTSEG2_Pos) | \\\n                    ((FBTP_DSJW)  << FBTP_DSJW_Pos))\n\n#define WRITE_REG(addr, val) (*(volatile unsigned int *)(addr) = (val))\n#define READ_REG(addr)       (*(volatile unsigned int *)(addr))\n\nvoid mcu_task(void)\n{\n    /* Enter configuration mode: set INIT and CCE */\n    WRITE_REG(MCAN0_BASE + MCAN_CCCR, CCCR_INIT | CCCR_CCE);\n    while (!(READ_REG(MCAN0_BASE + MCAN_CCCR) & CCCR_INIT)) { }\n\n    /* Write nominal bit timing */\n    WRITE_REG(MCAN0_BASE + MCAN_BTP, BTP_VALUE);\n\n    /* Write data bit timing with TDC offset */\n    WRITE_REG(MCAN0_BASE + MCAN_FBTP, FBTP_VALUE);\n\n    /* Leave configuration: clear INIT, keep CCE set during write (standard) */\n    WRITE_REG(MCAN0_BASE + MCAN_CCCR, CCCR_CCE);\n    while (READ_REG(MCAN0_BASE + MCAN_CCCR) & CCCR_INIT) { }\n\n    /* Clear CCE to finalize */\n    WRITE_REG(MCAN0_BASE + MCAN_CCCR, 0U);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187598,
+  "id": "aa2adcf0-b395-4037-820e-d9fb1a0e5291",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1713,
+    "prompt_cache_hit_tokens": 2816,
+    "prompt_cache_miss_tokens": 25,
+    "prompt_tokens": 2841,
+    "prompt_tokens_details": {
+      "cached_tokens": 2816
+    },
+    "total_tokens": 4554
+  }
+}

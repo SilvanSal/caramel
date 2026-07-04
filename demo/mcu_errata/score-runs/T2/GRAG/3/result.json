@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T2\\GRAG\\3\\output.c",
+  "output_sha256": "6cec263c8f4e5125a4f6a84ebfa43b0087a390b65c4848384fcb08d2fa5b2394",
+  "predicate": {
+    "pass": false,
+    "reason": "no CCCR write sets NISO while configurable"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 0 writes -> demo\\mcu_errata\\score-runs\\T2\\GRAG\\3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T2",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T2\\GRAG\\3\\trace.json",
+  "trace_writes": 0
+}

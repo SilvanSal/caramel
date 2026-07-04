@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* ======== Base Addresses ======== */\n#define RSTC_BASE_ADDR  0x400E1800UL\n#define WDT_BASE_ADDR   0x400E1850UL\n\n/* ======== RSTC Register Offsets ======== */\n#define RSTC_MR_OFFSET  0x08UL\n\n/* ======== WDT Register Offsets ======== */\n#define WDT_MR_OFFSET   0x04UL\n\n/* ======== RSTC_MR Bit Definitions ======== */\n#define RSTC_MR_ERSTL_Pos      8\n#define RSTC_MR_ERSTL_Msk      (0x0FUL << RSTC_MR_ERSTL_Pos)\n#define RSTC_MR_ERSTL(value)   ((value) << RSTC_MR_ERSTL_Pos)\n\n/* External Reset Length value (0x0E gives ~2.625ms at 32768Hz slow clock) */\n#define ERSTL_VALUE            0x0EUL\n\n#define RSTC_MR_KEY_Pos        24\n#define RSTC_MR_KEY_Msk        (0xFFUL << RSTC_MR_KEY_Pos)\n#define RSTC_MR_KEY(value)     ((value) << RSTC_MR_KEY_Pos)\n#define RSTC_MR_KEY_PASSWD     0xA5UL\n\n/* ======== WDT_MR Bit Definitions ======== */\n#define WDT_MR_WDV_Pos         0\n#define WDT_MR_WDV_Msk         (0xFFFUL << WDT_MR_WDV_Pos)\n#define WDT_MR_WDV(value)      ((value) << WDT_MR_WDV_Pos)\n\n#define WDT_MR_WDD_Pos         16\n#define WDT_MR_WDD_Msk         (0xFFFUL << WDT_MR_WDD_Pos)\n#define WDT_MR_WDD(value)      ((value) << WDT_MR_WDD_Pos)\n\n#define WDT_MR_WDDIS_Pos       12\n#define WDT_MR_WDDIS           (1UL << WDT_MR_WDDIS_Pos)\n\n#define WDT_MR_WDRSTEN_Pos     13\n#define WDT_MR_WDRSTEN         (1UL << WDT_MR_WDRSTEN_Pos)\n\n/* Short period: Watchdog value = 0xFF (minimum non-zero) */\n#define WDT_PERIOD_VALUE       0xFFUL\n\n#define WDT_MR_KEY_Pos         24\n#define WDT_MR_KEY_Msk         (0xFFUL << WDT_MR_KEY_Pos)\n#define WDT_MR_KEY(value)      ((value) << WDT_MR_KEY_Pos)\n#define WDT_MR_KEY_PASSWD      0xA5UL\n\nvoid mcu_task(void)\n{\n    volatile uint32_t * const RSTC_BASE = (volatile uint32_t *)RSTC_BASE_ADDR;\n    volatile uint32_t * const WDT_BASE  = (volatile uint32_t *)WDT_BASE_ADDR;\n\n    /* Configure Reset Controller Mode Register */\n    uint32_t rstc_mr = RSTC_MR_KEY(RSTC_MR_KEY_PASSWD) |\n                       RSTC_MR_ERSTL(ERSTL_VALUE);\n\n    RSTC_BASE[RSTC_MR_OFFSET / 4] = rstc_mr;\n\n    /* Configure Watchdog Timer Mode Register */\n    uint32_t wdt_mr = WDT_MR_KEY(WDT_MR_KEY_PASSWD) |\n                      WDT_MR_WDV(WDT_PERIOD_VALUE)   |\n                      WDT_MR_WDD(WDT_PERIOD_VALUE)   |\n                      WDT_MR_WDRSTEN;               /* Enable system reset on timeout */\n\n    /* Clear WDDIS bit to enable Watchdog (0 = enabled) */\n    /* WDDIS is already 0 by default, explicit clear for safety */\n\n    WDT_BASE[WDT_MR_OFFSET / 4] = wdt_mr;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187919,
+  "id": "d87fabe9-4554-42dc-a332-ab94aaa8fd6b",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 894,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 53,
+    "prompt_tokens": 309,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1203
+  }
+}

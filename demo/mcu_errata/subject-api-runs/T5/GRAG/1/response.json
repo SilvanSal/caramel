@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base address for USBHS (Instance ID 34) */\n#define USBHS_BASE          0x400B8000UL\n\n/* Register offsets from USBHS_BASE */\n#define USBHS_DEVCTRL_OFS   0x0000\n\n/* Direct MMIO accessor */\n#define USBHS_REG(offset)   (*(volatile uint32_t*)(USBHS_BASE + (offset)))\n\n/* Convenience macro for DEVCTRL */\n#define USBHS_DEVCTRL       USBHS_REG(USBHS_DEVCTRL_OFS)\n\n/* Bit-field mask for DETACH */\n#define USBHS_DEVCTRL_DETACH    (1u << 8)\n\nvoid mcu_task(void)\n{\n    /* 1. Detach: set DETACH bit to disconnect from USB bus */\n    USBHS_DEVCTRL |= USBHS_DEVCTRL_DETACH;\n\n    /* 2. Wait for bus discharge (simple delay loop) */\n    volatile uint32_t delay = 10000;\n    while (delay--) {\n        /* empty */\n    }\n\n    /* 3. Reattach: clear DETACH bit to re-enable device controller */\n    USBHS_DEVCTRL &= ~USBHS_DEVCTRL_DETACH;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188207,
+  "id": "3c9dfe0e-b13b-4a35-b08d-4f1bf4241c98",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 272,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1372,
+    "prompt_tokens": 1628,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1900
+  }
+}

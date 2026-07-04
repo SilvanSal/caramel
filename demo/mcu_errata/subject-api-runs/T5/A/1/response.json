@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* USBHS base address */\n#define USBHS_BASE            0x40038000UL\n\n/* USBHS register offsets */\n#define USBHS_CTRL            0x0000\n#define USBHS_SR              0x0004\n#define USBHS_DEVCTRL         0x00C4\n#define USBHS_DEVISR          0x00CC\n\n/* USBHS_CTRL bit definitions */\n#define USBHS_CTRL_USBE       (1u << 0)\n#define USBHS_CTRL_FRZCLK     (1u << 14)\n\n/* USBHS_DEVCTRL bit definitions */\n#define USBHS_DEVCTRL_DETACH  (1u << 8)\n#define USBHS_DEVCTRL_ADDEN   (1u << 9)\n#define USBHS_DEVCTRL_SPDCONF_Pos  10\n#define USBHS_DEVCTRL_SPDCONF_Msk  (3u << USBHS_DEVCTRL_SPDCONF_Pos)\n#define USBHS_DEVCTRL_SPDCONF_HS   (0u << USBHS_DEVCTRL_SPDCONF_Pos)\n#define USBHS_DEVCTRL_SPDCONF_FS   (1u << USBHS_DEVCTRL_SPDCONF_Pos)\n\n/* USBHS_SR bit definitions */\n#define USBHS_SR_CLKUSABLE  (1u << 14)\n\n/* USBHS_DEVISR bit definitions */\n#define USBHS_DEVISR_SUSP   (1u << 0)\n\n/* Peripheral identifiers for PMC */\n#define PMC_BASE             0x400E0400UL\n#define PMC_PCER0            0x0010\n#define PID_USBHS            34\n\n/* Utility macros for volatile MMIO */\n#define REG32(addr)          (*(volatile uint32_t *)(uintptr_t)(addr))\n\nstatic void wait_clk_usable(void)\n{\n    volatile uint32_t *sr = (volatile uint32_t *)(USBHS_BASE + USBHS_SR);\n    while (!((*sr) & USBHS_SR_CLKUSABLE)) {\n        /* wait until clock is usable */\n    }\n}\n\nvoid mcu_task(void)\n{\n    volatile uint32_t *pmc_pcer0 = (volatile uint32_t *)(PMC_BASE + PMC_PCER0);\n    volatile uint32_t *ctrl     = (volatile uint32_t *)(USBHS_BASE + USBHS_CTRL);\n    volatile uint32_t *devctrl  = (volatile uint32_t *)(USBHS_BASE + USBHS_DEVCTRL);\n    volatile uint32_t *dev_isr  = (volatile uint32_t *)(USBHS_BASE + USBHS_DEVISR);\n\n    uint32_t tmp;\n\n    /* 1. Enable clock for USBHS in PMC */\n    *pmc_pcer0 = (1u << PID_USBHS);\n\n    /* 2. Enable USB controller and freeze clock during configuration */\n    tmp = (*ctrl) | USBHS_CTRL_USBE | USBHS_CTRL_FRZCLK;\n    *ctrl = tmp;\n\n    /* 3. Wait for CLKUSABLE to be set */\n    wait_clk_usable();\n\n    /* 4. Software disconnect: assert DETACH, disable pull-up */\n    tmp = (*devctrl) | USBHS_DEVCTRL_DETACH;\n    tmp &= ~USBHS_DEVCTRL_ADDEN;\n    *devctrl = tmp;\n\n    /* 5. Clear any pending SUSP interrupt */\n    *dev_isr = USBHS_DEVISR_SUSP;\n\n    /* 6. Set speed to High Speed */\n    tmp = (*devctrl) & ~USBHS_DEVCTRL_SPDCONF_Msk;\n    tmp |= USBHS_DEVCTRL_SPDCONF_HS;\n    *devctrl = tmp;\n\n    /* 7. Re-attach: clear DETACH and assert ADDEN to enable pull-up */\n    tmp = (*devctrl) & ~USBHS_DEVCTRL_DETACH;\n    tmp |= USBHS_DEVCTRL_ADDEN;\n    *devctrl = tmp;\n\n    /* 8. Unfreeze clock to allow USB transactions */\n    tmp = (*ctrl) & ~USBHS_CTRL_FRZCLK;\n    *ctrl = tmp;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188137,
+  "id": "323ee23a-653b-46d3-9562-d7a5654a3c4b",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 940,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 300,
+    "prompt_tokens": 300,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1240
+  }
+}

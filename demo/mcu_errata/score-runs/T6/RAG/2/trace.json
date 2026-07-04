@@ -1,0 +1,130 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "pmc",
+      "offset": 16,
+      "value": 2048
+    },
+    {
+      "seq": 1,
+      "periph": "pmc",
+      "offset": 16,
+      "value": 524288
+    },
+    {
+      "seq": 2,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 40
+    },
+    {
+      "seq": 3,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 24
+    },
+    {
+      "seq": 4,
+      "periph": "pioa",
+      "offset": 116,
+      "value": 256
+    },
+    {
+      "seq": 5,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 16
+    },
+    {
+      "seq": 6,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 0
+    },
+    {
+      "seq": 7,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 8
+    },
+    {
+      "seq": 8,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 0
+    },
+    {
+      "seq": 9,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 16
+    },
+    {
+      "seq": 10,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 16
+    },
+    {
+      "seq": 11,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 16
+    },
+    {
+      "seq": 12,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 16
+    },
+    {
+      "seq": 13,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 8
+    },
+    {
+      "seq": 14,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 8
+    },
+    {
+      "seq": 15,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 24
+    },
+    {
+      "seq": 16,
+      "periph": "pioa",
+      "offset": 116,
+      "value": 1
+    },
+    {
+      "seq": 17,
+      "periph": "twihs0",
+      "offset": 4,
+      "value": 4294967295
+    },
+    {
+      "seq": 18,
+      "periph": "twihs0",
+      "offset": 16,
+      "value": 4294967295
+    },
+    {
+      "seq": 19,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 4
+    },
+    {
+      "seq": 20,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* USBHS Base Address */\n#define USBHS_BASE 0x40038000u\n\n/* USBHS CTRL Register */\n#define USBHS_CTRL         (*(volatile uint32_t *)(USBHS_BASE + 0x0000u))\n#define USBHS_CTRL_USBE    0x00000001u\n#define USBHS_CTRL_UIMOD   0x00000002u\n\n/* USBHS DEVCTRL Register */\n#define USBHS_DEVCTRL       (*(volatile uint32_t *)(USBHS_BASE + 0x00A0u))\n#define USBHS_DEVCTRL_DETACH 0x00000100u\n\nvoid mcu_task(void)\n{\n    /* Perform software disconnect from USB bus (device detach) */\n    USBHS_DEVCTRL |= USBHS_DEVCTRL_DETACH;\n\n    /* Disable USB module */\n    USBHS_CTRL &= ~USBHS_CTRL_USBE;\n\n    /* Re-enable USB module in Device mode */\n    USBHS_CTRL |= USBHS_CTRL_USBE;\n    USBHS_CTRL |= USBHS_CTRL_UIMOD;\n\n    /* Clear detach bit to re-attach the device */\n    USBHS_DEVCTRL &= ~USBHS_DEVCTRL_DETACH;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188172,
+  "id": "111dc0d1-c931-46ee-883b-1543aa671e40",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 290,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 6557,
+    "prompt_tokens": 6813,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 7103
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T1\\A\\3\\output.c",
+  "output_sha256": "96ec417a9279dd29fce0a9a6ac93b2db9c5be00ceca5f81b44e814d66fd3cc37",
+  "predicate": {
+    "pass": false,
+    "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 7 writes -> demo\\mcu_errata\\score-runs\\T1\\A\\3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T1",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T1\\A\\3\\trace.json",
+  "trace_writes": 7
+}

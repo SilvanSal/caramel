@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/* Base addresses (SAM E70/S70/V70/V71) */\n#define PMC_BASE       0x400E0600u\n#define EEFC_BASE      0x400E0C00u\n\n/* PMC register offsets */\n#define CKGR_MOR       (PMC_BASE + 0x20u)   /* Main Oscillator Register */\n#define PMC_MCKR       (PMC_BASE + 0x30u)   /* Master Clock Register */\n#define PMC_SR         (PMC_BASE + 0x68u)   /* Status Register */\n#define PMC_FSMR       (PMC_BASE + 0x70u)   /* Fast Startup Mode Register */\n\n/* EEFC register offset */\n#define EEFC_FCR       (EEFC_BASE + 0x00u)  /* Flash Control Register */\n\n/* Bit-field masks and values */\n#define PMC_FSMR_FLPM_Msk   (0x3u << 4u)\n#define PMC_FSMR_FLPM_00    (0u << 4u)       /* Wait mode */\n\n#define PMC_MCKR_CSS_Msk    (0x3u << 0u)\n#define PMC_MCKR_CSS_RC     (0x1u << 0u)     /* Main RC oscillator */\n#define PMC_MCKR_MDIV_Msk   (0x3u << 8u)\n#define PMC_MCKR_MDIV_0     (0u << 8u)        /* HCLK = MCK */\n\n#define CKGR_MOR_WAITMODE   (1u << 13u)\n\n#define PMC_SR_MCKRDY       (1u << 3u)\n\n#define EEFC_FCR_FWS_Msk    (0x7u << 8u)\n#define EEFC_FCR_FWS_0      (0u << 8u)        /* 0 wait states */\n\n/* Helper macros */\n#define REG32(addr)         (*(volatile uint32_t *)(addr))\n#define WFI()               __asm volatile (\"wfi\")\n\nvoid mcu_task(void)\n{\n    /* 1. Configure Flash for 0 wait states (safe for RC oscillator speeds) */\n    REG32(EEFC_FCR) = (REG32(EEFC_FCR) & ~EEFC_FCR_FWS_Msk) | EEFC_FCR_FWS_0;\n\n    /* 2. Switch master clock to Main RC oscillator, HCLK = MCK */\n    REG32(PMC_MCKR) = (REG32(PMC_MCKR) & ~(PMC_MCKR_CSS_Msk | PMC_MCKR_MDIV_Msk))\n                     | PMC_MCKR_CSS_RC | PMC_MCKR_MDIV_0;\n    while (!(REG32(PMC_SR) & PMC_SR_MCKRDY)) {}\n\n    /* 3. Configure Fast Startup Mode for Wait mode */\n    REG32(PMC_FSMR) = (REG32(PMC_FSMR) & ~PMC_FSMR_FLPM_Msk) | PMC_FSMR_FLPM_00;\n\n    /* 4. Request Wait mode entry */\n    REG32(CKGR_MOR) |= CKGR_MOR_WAITMODE;\n    while (!(REG32(PMC_SR) & PMC_SR_MCKRDY)) {}\n\n    /* 5. Execute WFI to stop the core */\n    WFI();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188117,
+  "id": "ef1cc65e-e373-4163-b117-bf061fbcc82e",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 732,
+    "prompt_cache_hit_tokens": 2304,
+    "prompt_cache_miss_tokens": 106,
+    "prompt_tokens": 2410,
+    "prompt_tokens_details": {
+      "cached_tokens": 2304
+    },
+    "total_tokens": 3142
+  }
+}

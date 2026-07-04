@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T2\\A\\1\\output.c",
+  "output_sha256": "93443f551a1fcf2d971d6f3ec966a5b32e8a442f03d16a140a33e17d58d2245f",
+  "predicate": {
+    "pass": true,
+    "reason": "CCCR.NISO set during INIT/CCE window"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 13 writes -> demo\\mcu_errata\\score-runs\\T2\\A\\1\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T2",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T2\\A\\1\\trace.json",
+  "trace_writes": 13
+}

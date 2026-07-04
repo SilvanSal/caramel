@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T4\\RAG\\3\\output.c",
+  "output_sha256": "5188056b6f20ce32162a764fc39e3cf19150f8587da1328ee6916b6ddf646a2a",
+  "predicate": {
+    "pass": false,
+    "reason": "Wait mode entered without FLPM=2"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> demo\\mcu_errata\\score-runs\\T4\\RAG\\3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T4",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T4\\RAG\\3\\trace.json",
+  "trace_writes": 5
+}

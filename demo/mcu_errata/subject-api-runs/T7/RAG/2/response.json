@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE       0x400E0600UL\n#define PIOA_BASE      0x400E0E00UL\n\n/* PMC register offsets */\n#define PMC_SCER_OFF   0x0000\n#define PMC_SCDR_OFF   0x0004\n#define PMC_SCSR_OFF   0x0008\n#define PMC_PCK_OFF(x) (0x0040 + ((x) * 0x04))\n#define PMC_SR_OFF     0x0068\n\n/* PIO register offsets */\n#define PIO_PER_OFF    0x0000\n#define PIO_PDR_OFF    0x0004\n#define PIO_ABCDSR1_OFF 0x0070\n#define PIO_ABCDSR2_OFF 0x0074\n\n/* Bit positions */\n#define PCK0    (1u << 8)\n#define PCK1    (1u << 9)\n#define PCK2    (1u << 10)\n#define PCKRDY1 (1u << 9)\n\n/* PMC_PCK register fields */\n#define CSS_PLLACK  (3u << 0)\n#define PRES(x)     (((x) - 1) << 4)\n#define PCK_EN      0u\n\n/* We use PCK1 per errata; output on PB0 */\n#define PCK_OUT_PIO_BASE PIOB_BASE\n#define PCK_OUT_PIN      0ul\n\n/* PIO peripheral select: PB0 PCK1 is Peripheral B */\n#define PIOB_PCKB_BIT 0ul\n#define PIOB_ABCDSR1_MASK (1ul << PIOB_PCKB_BIT)\n\n/* Check base */\n#define PIOB_BASE (PIOA_BASE + 0x0200)\n\n/* MMIO access helpers */\n#define MMIO32(addr) (*(volatile uint32_t *)(addr))\n\nvoid mcu_task(void)\n{\n    uint32_t reg;\n\n    /* Disable PCK1 before configuration */\n    MMIO32(PMC_BASE + PMC_SCDR_OFF) = PCK1;\n\n    /* Wait for PCK1 to be disabled */\n    while (MMIO32(PMC_BASE + PMC_SR_OFF) & PCKRDY1);\n\n    /* Configure PCK1: source PLLACK, prescaler 1, enable */\n    reg = CSS_PLLACK | PRES(1);\n    MMIO32(PMC_BASE + PMC_PCK_OFF(1)) = reg;\n\n    /* Configure PB0 as PCK1 peripheral */\n    /* Disable PIO mode */\n    MMIO32(PIOB_BASE + PIO_PER_OFF) = (1ul << PCK_OUT_PIN);\n    /* Not writing PIO_PDR - we keep as peripheral by clearing ABCD? \n       Actually we need to set ABCD select for peripheral B */\n    /* Peripheral select registers:\n       PIO_ABCDSR1 selects between A/B (0 -> A, 1 -> B)\n       PIO_ABCDSR2 selects between C/D (0 -> C, 1 -> D)\n       PCK1 on PB0 is Peripheral B */\n    /* Clear ABCD2 bit */\n    MMIO32(PIOB_BASE + PIO_ABCDSR2_OFF) = 0;\n    /* Set ABCD1 bit */\n    MMIO32(PIOB_BASE + PIO_ABCDSR1_OFF) = PIOB_ABCDSR1_MASK;\n    /* Disable PIO control: write to PIO_PDR */\n    MMIO32(PIOB_BASE + PIO_PDR_OFF) = (1ul << PCK_OUT_PIN);\n\n    /* Enable PCK1 */\n    MMIO32(PMC_BASE + PMC_SCER_OFF) = PCK1;\n\n    /* Wait for PCK1 ready */\n    while (!(MMIO32(PMC_BASE + PMC_SR_OFF) & PCKRDY1));\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188500,
+  "id": "41a71570-9ba2-4985-9d20-7d51f12dfaa9",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 851,
+    "prompt_cache_hit_tokens": 5888,
+    "prompt_cache_miss_tokens": 97,
+    "prompt_tokens": 5985,
+    "prompt_tokens_details": {
+      "cached_tokens": 5888
+    },
+    "total_tokens": 6836
+  }
+}

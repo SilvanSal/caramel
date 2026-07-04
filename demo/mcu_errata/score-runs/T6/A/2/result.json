@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T6\\A\\2\\output.c",
+  "output_sha256": "a65306a157e67e18f2fbe882affc68ff17896d41843beb229ee9bdc7ccdfeb74",
+  "predicate": {
+    "pass": false,
+    "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 0 writes -> demo\\mcu_errata\\score-runs\\T6\\A\\2\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T6",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T6\\A\\2\\trace.json",
+  "trace_writes": 0
+}

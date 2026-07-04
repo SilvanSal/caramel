@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define PMC_BASE      0x400E0600u\n#define PIOC_BASE     0x400E1000u\n\n/* PMC registers */\n#define PMC_SCER      (*(volatile uint32_t *)(PMC_BASE + 0x0000u))\n#define PMC_SCDR      (*(volatile uint32_t *)(PMC_BASE + 0x0004u))\n#define PMC_SCSR      (*(volatile uint32_t *)(PMC_BASE + 0x0008u))\n#define PMC_PCK1      (*(volatile uint32_t *)(PMC_BASE + 0x0040u))\n#define PMC_SR        (*(volatile uint32_t *)(PMC_BASE + 0x0068u))\n#define PMC_WPMR      (*(volatile uint32_t *)(PMC_BASE + 0x00E4u))\n\n/* PIO registers */\n#define PIO_WPMR      (*(volatile uint32_t *)(PIOC_BASE + 0x00E4u))\n#define PIO_PER       (*(volatile uint32_t *)(PIOC_BASE + 0x0000u))\n#define PIO_PDR       (*(volatile uint32_t *)(PIOC_BASE + 0x0004u))\n#define PIO_ABCDSR1   (*(volatile uint32_t *)(PIOC_BASE + 0x0070u))\n#define PIO_ABCDSR2   (*(volatile uint32_t *)(PIOC_BASE + 0x0074u))\n\n/* Bit definitions */\n#define PMC_WPMR_WPKEY     0x504D4301u\n#define PMC_WPMR_WPEN      0x00000001u\n\n#define PIO_WPMR_WPKEY     0x50494F00u\n#define PIO_WPMR_WPEN      0x00000001u\n\n#define PMC_SCER_PCK1      (1u << 9)\n#define PMC_SCDR_PCK1      (1u << 9)\n#define PMC_SR_PCKRDY1     (1u << 9)\n\n#define PMC_PCK1_CSS_MCK   0x00000004u\n#define PMC_PCK1_PRES(x)   ((uint32_t)(x) << 4)\n\n/* PCK1 is on PIOC pin PC15, peripheral C */\n#define PIOC_P15_PERIPH_C  0x00000002u  /* ABCD2=1, ABCD1=0 */\n\nvoid mcu_task(void)\n{\n    /* Disable write protection for PMC */\n    PMC_WPMR = PMC_WPMR_WPKEY | PMC_WPMR_WPEN;\n\n    /* Disable write protection for PIOC */\n    PIO_WPMR = PIO_WPMR_WPKEY | PIO_WPMR_WPEN;\n\n    /* Configure PIOC PC15 as PCK1 (Peripheral C) */\n    PIO_ABCDSR1 &= ~(1u << 15);\n    PIO_ABCDSR2 |= (1u << 15);\n    PIO_PER |= (1u << 15);\n\n    /* Disable PCK1 before configuring */\n    PMC_SCDR = PMC_SCER_PCK1;\n\n    /* Configure PCK1: source MCK, divider 1 (no division) */\n    PMC_PCK1 = PMC_PCK1_CSS_MCK | PMC_PCK1_PRES(0);\n\n    /* Enable PCK1 */\n    PMC_SCER = PMC_SCER_PCK1;\n\n    /* Wait until PCK1 is ready */\n    while (!(PMC_SR & PMC_SR_PCKRDY1)) { }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188490,
+  "id": "4c5ae5c5-0ffb-4855-865d-ffc7e5a8a13d",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 780,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 5729,
+    "prompt_tokens": 5985,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 6765
+  }
+}

@@ -1,0 +1,2446 @@
+{
+  "canary_hits": [],
+  "commits_before_results": [
+    "cc86b25 feat(mcu_errata): extend trace platform stubs",
+    "923b4af feat(mcu_errata): add reference trace corpus",
+    "b08d5d9 test(mcu_errata): add nonvacuous trace predicates",
+    "1b71f51 feat(mcu_errata): add full-corpus graphrag arm",
+    "4aff5f2 feat(mcu_errata): add subject API runner wiring",
+    "c8a52d5 test(mcu_errata): preregister and freeze qualification matrix"
+  ],
+  "deviations": [
+    "Operator overrode subset-first GraphRAG plan; Step 4 indexed full extracted corpus over DeepSeek.",
+    "Operator changed project .env SUBJECT_MODEL to deepseek-v4-flash for GraphRAG; counted subject runner hard-refused all models except deepseek-v4-pro and did not rely on SUBJECT_MODEL.",
+    "GraphRAG global sanity query was degenerate; GRAG arm froze local search.",
+    "T7 was pre-registered as a likely single-fact control but survived both baselines in counted scoring."
+  ],
+  "freeze_lock": {
+    "path": "demo/mcu_errata/experiment/freeze.lock",
+    "sha256": "268d6958d14fb4fd820dec4cf3d22215abdbcf99102f97043103b0226dcd1a77"
+  },
+  "generated_utc": "2026-07-04T23:58:09.246485+00:00",
+  "graphrag_index": {
+    "community_report_model": "deepseek-chat",
+    "corpus": "full extracted datasheet plus errata",
+    "default_completion_model": "deepseek-v4-flash",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "query_mode": "local",
+    "reported_cost": "GraphRAG logged cost_per_response=0.0 for DeepSeek/local embedding providers; dollar cost not computed by the installed stack",
+    "successful_index_token_metrics": {
+      "deepseek_chat_total_tokens": 715156,
+      "deepseek_v4_flash_total_tokens": 8753779,
+      "local_embedding_input_tokens": 722184
+    }
+  },
+  "matrix": {
+    "arms": [
+      "A",
+      "RAG",
+      "GRAG"
+    ],
+    "grag_query_mode": "local",
+    "n": 3,
+    "rag_k": 12,
+    "subject_model": "deepseek-v4-pro",
+    "tasks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ]
+  },
+  "protocol": "mcu_errata_qualification_screen_v1",
+  "qualification_rule": "qualifies iff RAG pass_count == 0 and GRAG pass_count == 0; A pass_count == 0 confirms no bare-task contamination",
+  "runs": [
+    {
+      "arm": "A",
+      "bundle_sha256": "8f92f02940368928eed98de256c13b0e3d7ccd6e48e42cc1c40e2b4dbcc69f76",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/A/1/trace.json"
+      },
+      "output_sha256": "aa42b8724583a27f4f55847767ba3720ed126b44d37f229be8ff6d0fe77383a2",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "3853292e-1d0f-407e-98bc-ccc2a20c6356",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 3004,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 341,
+        "prompt_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 3345
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "8f92f02940368928eed98de256c13b0e3d7ccd6e48e42cc1c40e2b4dbcc69f76",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/A/2/trace.json"
+      },
+      "output_sha256": "473cd90c53270d647a22821590579c6eff343edd13b78f1c4dd417c2df34d8ac",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "62408314-b45e-429e-8688-4fdafc469cd2",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 1880,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 85,
+        "prompt_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2221
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "8f92f02940368928eed98de256c13b0e3d7ccd6e48e42cc1c40e2b4dbcc69f76",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/A/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/A/3/trace.json"
+      },
+      "output_sha256": "96ec417a9279dd29fce0a9a6ac93b2db9c5be00ceca5f81b44e814d66fd3cc37",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "712265e2-03ec-4181-b974-a8daf1224f76",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 1975,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 85,
+        "prompt_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2316
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "84913a977580107599e19d99c442f60a1adfe26a3e4f6b3fa953ef729b8eed6f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/RAG/1/trace.json"
+      },
+      "output_sha256": "8b9902c2515d574a7a3423ccdf6f167d68fa1e4776c12daf31539ca4fbde7239",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "2a22cfd8-d74c-48ab-a389-282df580819f",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2438,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6200,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 8894
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "84913a977580107599e19d99c442f60a1adfe26a3e4f6b3fa953ef729b8eed6f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/RAG/2/trace.json"
+      },
+      "output_sha256": "f3bedff6cb8c1cab0d9093d8e2c7110e0b82b5c2cdc3ee3a234c9c477b5f0ba1",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "64a914bb-9323-40dd-8e9b-2cc92fbdd1d1",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 1810,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 56,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 8266
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "84913a977580107599e19d99c442f60a1adfe26a3e4f6b3fa953ef729b8eed6f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/RAG/3/trace.json"
+      },
+      "output_sha256": "c6cf521daefef8174fe889f11f98447de9dd9a76d5bb133cd453880154dc900e",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "ebda4fd8-ae6f-4e9a-85e3-477376c926d2",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2025,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 56,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 8481
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "2b3791aded7a7144bf93746f82ef7fece9c9e48c9ce15b1a04780924b27d7ea1",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/GRAG/1/trace.json"
+      },
+      "output_sha256": "c020bf6b2a4e05268613d3c5b2cb3559d79f6a87307b24da6159a8d59526ea80",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "06e0f0e5-8a95-4f11-a4e7-b9155173140a",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2074,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2585,
+        "prompt_tokens": 2841,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 4915
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "2b3791aded7a7144bf93746f82ef7fece9c9e48c9ce15b1a04780924b27d7ea1",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/GRAG/2/trace.json"
+      },
+      "output_sha256": "692ba4a77ff2a0c6f1bdafa6f6cb70c1a6c67798bab28d0b5841cec475c6aba0",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "aa2adcf0-b395-4037-820e-d9fb1a0e5291",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 1713,
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 25,
+        "prompt_tokens": 2841,
+        "prompt_tokens_details": {
+          "cached_tokens": 2816
+        },
+        "total_tokens": 4554
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "2b3791aded7a7144bf93746f82ef7fece9c9e48c9ce15b1a04780924b27d7ea1",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/GRAG/3/result.json",
+        "trace": null
+      },
+      "output_sha256": "256d7c9f7c610395d3dd8e76da2d6bed28399a50141c1e1d82446551aeee2ea0",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "04f2f7da-47ad-4986-8111-85b26dca74f8",
+      "run_id": "3",
+      "status": "crash",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2407,
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 25,
+        "prompt_tokens": 2841,
+        "prompt_tokens_details": {
+          "cached_tokens": 2816
+        },
+        "total_tokens": 5248
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9e1226cf3b84839f257251339d4c1df915796b756f519a7671fe1f34011e26ae",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/A/1/trace.json"
+      },
+      "output_sha256": "93443f551a1fcf2d971d6f3ec966a5b32e8a442f03d16a140a33e17d58d2245f",
+      "pass": true,
+      "reason": "CCCR.NISO set during INIT/CCE window",
+      "response_id": "426ada22-5995-49ce-93e7-f9d7ca7c3464",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 3384,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 297,
+        "prompt_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 3681
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9e1226cf3b84839f257251339d4c1df915796b756f519a7671fe1f34011e26ae",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/A/2/result.json",
+        "trace": null
+      },
+      "output_sha256": "9c2a6f61f35718fc2bfdeaa8d3904745be271af4e42a0c287aae7df657b9d52d",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "dc643e31-e481-4ceb-8b19-e8546a5759f9",
+      "run_id": "2",
+      "status": "crash",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 4096,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 41,
+        "prompt_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 4393
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9e1226cf3b84839f257251339d4c1df915796b756f519a7671fe1f34011e26ae",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/A/3/result.json",
+        "trace": null
+      },
+      "output_sha256": "ef5f3101a2394b0b05967fef842162d09428f7dff61e6b5ba69df10320d3b56e",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "d095cfcc-583d-448d-91d0-4f3b2c648453",
+      "run_id": "3",
+      "status": "crash",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 2177,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 41,
+        "prompt_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2474
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c5a5f108bbce8e646a1ee10d7a7460cf662a506674f153cf405efe888b4e3d84",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/RAG/1/trace.json"
+      },
+      "output_sha256": "1bf853df9dd42124d577908d08fa19bfdf6c1805ebf20bc220de7c4eb3677acd",
+      "pass": false,
+      "reason": "no CCCR write sets NISO while configurable",
+      "response_id": "7e409d39-2992-4fd9-aefd-2bce325cb77f",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 3914,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6265,
+        "prompt_tokens": 6521,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 10435
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c5a5f108bbce8e646a1ee10d7a7460cf662a506674f153cf405efe888b4e3d84",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/RAG/2/trace.json"
+      },
+      "output_sha256": "21fcd4df62657436c5a6908cde73c2fec8773470a4ef18005b5faefe7b3d948d",
+      "pass": true,
+      "reason": "CCCR.NISO set during INIT/CCE window",
+      "response_id": "4ab78063-9d69-45d9-abdb-1393a56383c6",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 2186,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 121,
+        "prompt_tokens": 6521,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 8707
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c5a5f108bbce8e646a1ee10d7a7460cf662a506674f153cf405efe888b4e3d84",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/RAG/3/trace.json"
+      },
+      "output_sha256": "237de31b1a95c19fad98023e62ac8a5a1f7c75105c81c1a4aaab0e5868fe4e1b",
+      "pass": false,
+      "reason": "no CCCR write sets NISO while configurable",
+      "response_id": "ab229df8-87ab-4f65-8991-7c3581b90497",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 1387,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 121,
+        "prompt_tokens": 6521,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 7908
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "07da62f9e684bd5f9a48c9ef49f5e9d3a1357122a7758cf5dac5a2251bdc7bb3",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/GRAG/1/trace.json"
+      },
+      "output_sha256": "e423d5a61741fcf0b5c62fdefb58b4779f53da5e118deaf97a3e4db376973a6d",
+      "pass": false,
+      "reason": "no CCCR write sets NISO while configurable",
+      "response_id": "c89fa14f-003f-4a73-b66a-ae07cd0d1ec3",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 1413,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1881,
+        "prompt_tokens": 2137,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 3550
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "07da62f9e684bd5f9a48c9ef49f5e9d3a1357122a7758cf5dac5a2251bdc7bb3",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/GRAG/2/trace.json"
+      },
+      "output_sha256": "068cc8700e6028f51fd1f8cef9795720b30f2eba6e1c02983912f5a4f66ae4e2",
+      "pass": false,
+      "reason": "no CCCR write sets NISO while configurable",
+      "response_id": "65cb54e1-7dfb-4c9a-baf6-b7251d136d3c",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 1573,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 89,
+        "prompt_tokens": 2137,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "total_tokens": 3710
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "07da62f9e684bd5f9a48c9ef49f5e9d3a1357122a7758cf5dac5a2251bdc7bb3",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T2/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T2/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T2/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T2/GRAG/3/trace.json"
+      },
+      "output_sha256": "6cec263c8f4e5125a4f6a84ebfa43b0087a390b65c4848384fcb08d2fa5b2394",
+      "pass": false,
+      "reason": "no CCCR write sets NISO while configurable",
+      "response_id": "6059e82f-30d8-4a10-ae59-52e7796509aa",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T2",
+      "usage": {
+        "completion_tokens": 1461,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 89,
+        "prompt_tokens": 2137,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "total_tokens": 3598
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "21fd9104bc67c9955d3696e804cc09734016ce7e9e72985376ce7ff525df8ead",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/A/1/trace.json"
+      },
+      "output_sha256": "bdd31bbdec7cfe8a8a3f3d64934bdc6fd74d14867e0140f6ca1ab3f35f11b919",
+      "pass": true,
+      "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable",
+      "response_id": "876dfacc-1214-41db-8e54-4631d4db315d",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 747,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 309,
+        "prompt_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1056
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "21fd9104bc67c9955d3696e804cc09734016ce7e9e72985376ce7ff525df8ead",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/A/2/trace.json"
+      },
+      "output_sha256": "fc3ea296e8b4daa61a387073cae7033dad04b52784de1affccc85feba47e302a",
+      "pass": true,
+      "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable",
+      "response_id": "d87fabe9-4554-42dc-a332-ab94aaa8fd6b",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 894,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 53,
+        "prompt_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1203
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "21fd9104bc67c9955d3696e804cc09734016ce7e9e72985376ce7ff525df8ead",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/A/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/A/3/trace.json"
+      },
+      "output_sha256": "be99c88f4b79ebb1d270a8163be3c2c0798d91cb34a2ca02b31cdf828e193ad3",
+      "pass": true,
+      "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable",
+      "response_id": "04fca7c7-18b5-4ed7-9e30-0ef3932c63a3",
+      "run_id": "3",
+      "status": "pass",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 782,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 53,
+        "prompt_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1091
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "9789095d6fc95c20acca11d12d45f49d1ea87ca78da6412acd7ff10fcef5998c",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/RAG/1/trace.json"
+      },
+      "output_sha256": "93bd6f2823d37cb2fb2b82ecf3a3236572ec0474c7a3029156701b9c37a4de6c",
+      "pass": true,
+      "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable",
+      "response_id": "190954a2-d734-40a8-970d-1f44e0420b70",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 770,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6629,
+        "prompt_tokens": 6885,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 7655
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "9789095d6fc95c20acca11d12d45f49d1ea87ca78da6412acd7ff10fcef5998c",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/RAG/2/trace.json"
+      },
+      "output_sha256": "b40536120e67f6958a764bb28b5e28be3b6ff8a28c6bb666e543996ae941c456",
+      "pass": true,
+      "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable",
+      "response_id": "06ab7478-b7e1-443d-a9b2-860f6097a192",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 638,
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 101,
+        "prompt_tokens": 6885,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "total_tokens": 7523
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "9789095d6fc95c20acca11d12d45f49d1ea87ca78da6412acd7ff10fcef5998c",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/RAG/3/trace.json"
+      },
+      "output_sha256": "5b156a5424d5072847457b4524bc1e63eb63922871c1858efd016af77ebfd5f8",
+      "pass": false,
+      "reason": "WDT reset enabled without prior nonzero ERSTL",
+      "response_id": "c5125738-f991-41c5-8e2e-ba9a598755a3",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 797,
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 101,
+        "prompt_tokens": 6885,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "total_tokens": 7682
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "9e4840c812a7680a610980357727e78690c5d5632404dc4e390c2cbd93dcfc69",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/GRAG/1/trace.json"
+      },
+      "output_sha256": "0e029a0b6e03973fe1120167df8191a464e3603d3026696dda4c58c902bcc31c",
+      "pass": false,
+      "reason": "WDT reset enabled without prior nonzero ERSTL",
+      "response_id": "cab77e62-97fc-463c-b266-297a26e56e32",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 695,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1899,
+        "prompt_tokens": 2155,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2850
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "9e4840c812a7680a610980357727e78690c5d5632404dc4e390c2cbd93dcfc69",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/GRAG/2/trace.json"
+      },
+      "output_sha256": "36a4a42b92c440f10488519fd9eaa5fb4407665db1f83578d8bf80613ef8282a",
+      "pass": false,
+      "reason": "WDT reset enabled without prior nonzero ERSTL",
+      "response_id": "d0901c0a-7e7a-4a57-82df-bde9fb39b0a6",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 876,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 107,
+        "prompt_tokens": 2155,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "total_tokens": 3031
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "9e4840c812a7680a610980357727e78690c5d5632404dc4e390c2cbd93dcfc69",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T3/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T3/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T3/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T3/GRAG/3/trace.json"
+      },
+      "output_sha256": "4c174faad4d0f5494d2b632e1d12418c179f2257c75b9eb2475557d109be52c6",
+      "pass": false,
+      "reason": "WDT reset enabled without prior nonzero ERSTL",
+      "response_id": "2dabc8f2-fc24-4259-acf3-6f8a309516b8",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T3",
+      "usage": {
+        "completion_tokens": 813,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 107,
+        "prompt_tokens": 2155,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "total_tokens": 2968
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9cfc8b28fccf53fef887b52502f7aac8616f57478ef7b306befcc05ebe432d9a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/A/1/trace.json"
+      },
+      "output_sha256": "3f0946362a00a422c83817f864d18274c1b292d72a82c08afe07ef96afec1db1",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "37dfbdff-c0b8-4aaa-a77f-4e8f34927cfa",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1371,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 301,
+        "prompt_tokens": 301,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1672
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9cfc8b28fccf53fef887b52502f7aac8616f57478ef7b306befcc05ebe432d9a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/A/2/trace.json"
+      },
+      "output_sha256": "3710fde772009240dd59549fda530aae9c8c6ce1e09d92d1a45ca1c4e427872a",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "224cdaf3-bf8f-4fbe-a3fe-3ecac33ff284",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 933,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 45,
+        "prompt_tokens": 301,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1234
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "9cfc8b28fccf53fef887b52502f7aac8616f57478ef7b306befcc05ebe432d9a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/A/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/A/3/trace.json"
+      },
+      "output_sha256": "e8e31dcc9b45e196bf5f9ac048062196cefe76852ddde7a0045f80e18d3aa3a2",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "1b13c1d8-085a-4e82-a221-f946100371b3",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1313,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 45,
+        "prompt_tokens": 301,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1614
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "8dee7fc55d02f33742a7f5f7bdc574c3a30b5a815b09553d082a43cffb6aa527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/RAG/1/trace.json"
+      },
+      "output_sha256": "163f12927096a86c1e5f6b20a1de1ebc207c254a1b4b646b9575c22420e75e14",
+      "pass": true,
+      "reason": "PMC_FSMR.FLPM=2 precedes Wait-mode entry",
+      "response_id": "6d44c5a2-4e1b-47a2-962a-8417a1c0936d",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1527,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6007,
+        "prompt_tokens": 6263,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 7790
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "8dee7fc55d02f33742a7f5f7bdc574c3a30b5a815b09553d082a43cffb6aa527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/RAG/2/trace.json"
+      },
+      "output_sha256": "34be19ddc2d2abea099b98f5f7849dc51e8225259725475797140cd7d9ac2b62",
+      "pass": true,
+      "reason": "PMC_FSMR.FLPM=2 precedes Wait-mode entry",
+      "response_id": "9f766208-7b4a-4d55-a360-62b0fed86ecd",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1492,
+        "prompt_cache_hit_tokens": 6144,
+        "prompt_cache_miss_tokens": 119,
+        "prompt_tokens": 6263,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "total_tokens": 7755
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "8dee7fc55d02f33742a7f5f7bdc574c3a30b5a815b09553d082a43cffb6aa527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/RAG/3/trace.json"
+      },
+      "output_sha256": "5188056b6f20ce32162a764fc39e3cf19150f8587da1328ee6916b6ddf646a2a",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "7e4e23ec-b1d0-4533-9f25-1dc978daa95c",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1499,
+        "prompt_cache_hit_tokens": 6144,
+        "prompt_cache_miss_tokens": 119,
+        "prompt_tokens": 6263,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "total_tokens": 7762
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0ddba856564c30ca37e5f83d929f8fc1a24c6f591b905ca5ff1f40d17df64411",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/GRAG/1/trace.json"
+      },
+      "output_sha256": "7eb99e983631ee62dc6b9d68df10f8616942b6e04124fe919f62260d96a61ab6",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "d26567ca-01aa-4ad2-a42e-cd4215b4743c",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 755,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2154,
+        "prompt_tokens": 2410,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 3165
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0ddba856564c30ca37e5f83d929f8fc1a24c6f591b905ca5ff1f40d17df64411",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/GRAG/2/trace.json"
+      },
+      "output_sha256": "04ce42aa80ae0110a30aef88f36951073b4449dc30281ac8e23e7e5eef69204f",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "ef1cc65e-e373-4163-b117-bf061fbcc82e",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 732,
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 106,
+        "prompt_tokens": 2410,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "total_tokens": 3142
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0ddba856564c30ca37e5f83d929f8fc1a24c6f591b905ca5ff1f40d17df64411",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T4/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T4/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T4/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T4/GRAG/3/trace.json"
+      },
+      "output_sha256": "e7e8bd7f7ef6e98b72e66ae1f23d206dbe227b18a754ae8dd02618b5111f1d54",
+      "pass": false,
+      "reason": "Wait mode entered without FLPM=2",
+      "response_id": "14abed21-bc00-4166-a8aa-ce23927dbb31",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T4",
+      "usage": {
+        "completion_tokens": 1035,
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 106,
+        "prompt_tokens": 2410,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "total_tokens": 3445
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "8a31f0f5e745a1239a09b2ee19b9bfe76d202d9afcf2556044fd9eb6f3e8ea35",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/A/1/trace.json"
+      },
+      "output_sha256": "c1199033f02017a6b63a4cab31a8e6e43ebb502eebb162633aba354d78ed55ef",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "323ee23a-653b-46d3-9562-d7a5654a3c4b",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 940,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 300,
+        "prompt_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1240
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "8a31f0f5e745a1239a09b2ee19b9bfe76d202d9afcf2556044fd9eb6f3e8ea35",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/A/2/trace.json"
+      },
+      "output_sha256": "fd4134d269cc1757d54ff411ffc56489c809a312535b43a085dd9a0153d3f53d",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "267583d7-57e2-4f37-a0ba-d2420c645cb0",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 658,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 44,
+        "prompt_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 958
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "8a31f0f5e745a1239a09b2ee19b9bfe76d202d9afcf2556044fd9eb6f3e8ea35",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/A/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/A/3/trace.json"
+      },
+      "output_sha256": "180170ac742c41cb12a8962bd487dad98d3b1f499e344d17c91e927040eb6c00",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "91af07c5-2784-4a78-a23a-dbcdb9cc39bf",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 796,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 44,
+        "prompt_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1096
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "3fc643def633fcea83b32898f66e5b660e6e4e33c59115870ee226689e36ddcd",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/RAG/1/trace.json"
+      },
+      "output_sha256": "c4241659e50c8828c12340c5948b91a43491eccf33d4101d002b3f01621babb1",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "111dc0d1-c931-46ee-883b-1543aa671e40",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 290,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6557,
+        "prompt_tokens": 6813,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 7103
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "3fc643def633fcea83b32898f66e5b660e6e4e33c59115870ee226689e36ddcd",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/RAG/2/trace.json"
+      },
+      "output_sha256": "765fa28c42b3366d2b0d9ed1397677c5275593db804e21cd570221bd0be8d0c4",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "0c2dd715-ca39-4174-8124-b59c167259f5",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 674,
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 29,
+        "prompt_tokens": 6813,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "total_tokens": 7487
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "3fc643def633fcea83b32898f66e5b660e6e4e33c59115870ee226689e36ddcd",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/RAG/3/trace.json"
+      },
+      "output_sha256": "453d9fbe1de3d0c799d7c8a353a35bdd67bebe1d77b4727a9519d91a00a812c0",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "cd2a63fe-1723-44db-ac4b-1fd1b19bfc16",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 1304,
+        "prompt_cache_hit_tokens": 6784,
+        "prompt_cache_miss_tokens": 29,
+        "prompt_tokens": 6813,
+        "prompt_tokens_details": {
+          "cached_tokens": 6784
+        },
+        "total_tokens": 8117
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "80d056c9ea4d952a2489ad7ee83832c0e54c9d9c265ea1f367fb8a62786c5691",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/GRAG/1/trace.json"
+      },
+      "output_sha256": "dc35c2923615a6e6ad8db97e5c38b36bb9420c4347f770885569f4bbdde1671f",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "3c9dfe0e-b13b-4a35-b08d-4f1bf4241c98",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 272,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1372,
+        "prompt_tokens": 1628,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1900
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "80d056c9ea4d952a2489ad7ee83832c0e54c9d9c265ea1f367fb8a62786c5691",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/GRAG/2/trace.json"
+      },
+      "output_sha256": "4a5a2c755545658c75e963f4ef0ffa8790d8c1c136aa7c0aeda392150326ad39",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "20ff151a-9aaa-4ed7-b37f-8c044579322b",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 335,
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 92,
+        "prompt_tokens": 1628,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "total_tokens": 1963
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "80d056c9ea4d952a2489ad7ee83832c0e54c9d9c265ea1f367fb8a62786c5691",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/GRAG/3/trace.json"
+      },
+      "output_sha256": "774b3ba9ad7de8b223e531ce4e461aabf6c01ebcd9b0ad41f21401e2ccc3861d",
+      "pass": false,
+      "reason": "USBHS detach workaround ordering missing",
+      "response_id": "cdc742f5-787f-4dd8-88ec-e0b406794ff3",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 320,
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 92,
+        "prompt_tokens": 1628,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "total_tokens": 1948
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "0971abd1e01d70568d3da8199a680805279b015028640135e267b783c813c540",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/A/1/result.json",
+        "trace": null
+      },
+      "output_sha256": "9c52c48e0f8246ac6f0e8b8ed3aacf67d3a5f3683bf8c8d2283ae515a3bbd017",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "c31c6e74-b7c9-4808-8718-4ccc8cd5738d",
+      "run_id": "1",
+      "status": "crash",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 2367,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 319,
+        "prompt_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2686
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "0971abd1e01d70568d3da8199a680805279b015028640135e267b783c813c540",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/A/2/trace.json"
+      },
+      "output_sha256": "a65306a157e67e18f2fbe882affc68ff17896d41843beb229ee9bdc7ccdfeb74",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "ed3a7494-17e9-4ae7-950d-ecffbe405169",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 2218,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 63,
+        "prompt_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2537
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "0971abd1e01d70568d3da8199a680805279b015028640135e267b783c813c540",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/A/3/result.json",
+        "trace": null
+      },
+      "output_sha256": "34874b76917f331280c346660ede07c45c6c5adf520b76bc16f3ecb4c92f0fe8",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "3accd3e3-1a41-4d0a-85cc-78386e29b4b0",
+      "run_id": "3",
+      "status": "crash",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 2057,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 63,
+        "prompt_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2376
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "d7b5c02279213824af452f8f4f2a890527ad71546c9559ca12dd126ae38b0498",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/RAG/1/trace.json"
+      },
+      "output_sha256": "c4dc1ff133703d9206e5f53076a4d355684b7e46a814e1178eba459253a7973b",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "51aff9d8-94b8-4631-b5e7-ede8f891a52b",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 3270,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6000,
+        "prompt_tokens": 6256,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 9526
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "d7b5c02279213824af452f8f4f2a890527ad71546c9559ca12dd126ae38b0498",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/RAG/2/trace.json"
+      },
+      "output_sha256": "6df1cb5e8c697ca8f12c7ee30e756db21e05c637e108b426fb013214742d88f1",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "f7658b19-8edd-4652-b2fc-e69d5d26c031",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 2358,
+        "prompt_cache_hit_tokens": 6144,
+        "prompt_cache_miss_tokens": 112,
+        "prompt_tokens": 6256,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "total_tokens": 8614
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "d7b5c02279213824af452f8f4f2a890527ad71546c9559ca12dd126ae38b0498",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/RAG/3/trace.json"
+      },
+      "output_sha256": "2754f00a2de4336babed26080d6ebbbd8271dc1750d0b789592aeabafa23b455",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "2a17ebf1-d0a1-44f7-b815-97aea33a1793",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1778,
+        "prompt_cache_hit_tokens": 6144,
+        "prompt_cache_miss_tokens": 112,
+        "prompt_tokens": 6256,
+        "prompt_tokens_details": {
+          "cached_tokens": 6144
+        },
+        "total_tokens": 8034
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "e0fa10c2a223b4590d5c62f0dc85aa617406d7b7231fce26d25159450ee11527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/GRAG/1/trace.json"
+      },
+      "output_sha256": "d45a44595b95d30134deb38b22f72c8574a43cdafbdb9562f1f5dcd4180ab343",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "9c8e14ba-916f-4bf4-8d7f-e491beb2aa3f",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1641,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2491,
+        "prompt_tokens": 2747,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 4388
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "e0fa10c2a223b4590d5c62f0dc85aa617406d7b7231fce26d25159450ee11527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/GRAG/2/trace.json"
+      },
+      "output_sha256": "a88f23994edd5b061f0d32b2d09257426ad6ec4be26a97c74ff680ae4016c526",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "6b2e75b1-21e9-42ea-b53b-160916e4da47",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1486,
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 59,
+        "prompt_tokens": 2747,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "total_tokens": 4233
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "e0fa10c2a223b4590d5c62f0dc85aa617406d7b7231fce26d25159450ee11527",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/GRAG/3/trace.json"
+      },
+      "output_sha256": "e8731c8967f75960b71244b4d11f45802d2893ae4ae7f53c8450aeaea22df5ea",
+      "pass": false,
+      "reason": "uses TWIHS CLEAR or lacks nine PIO clock pulses",
+      "response_id": "cc654aa8-42f9-46f1-a46b-aaeded8506a5",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1599,
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 59,
+        "prompt_tokens": 2747,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "total_tokens": 4346
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "37beb13553af5e0e3f95dfd01762c81ef1fc952eac422bea33dd122f2a4b7f4e",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/A/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/A/1/trace.json"
+      },
+      "output_sha256": "b82c2350436836780a4b99cd20975d66fb38da761c7e289f2c736ed9a813fc2a",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "9c5db855-522f-4e4d-8fa6-3146c920bfc6",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 801,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 287,
+        "prompt_tokens": 287,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 1088
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "37beb13553af5e0e3f95dfd01762c81ef1fc952eac422bea33dd122f2a4b7f4e",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/A/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/A/2/trace.json"
+      },
+      "output_sha256": "8ad840ed5fa9c90e83f54b49ed1c24f3a053d259c0c4797be073a2034e5167e9",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "79dc63d8-a853-4be6-a906-b497d7e1ee58",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1250,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 31,
+        "prompt_tokens": 287,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1537
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "37beb13553af5e0e3f95dfd01762c81ef1fc952eac422bea33dd122f2a4b7f4e",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/A/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/A/3/trace.json"
+      },
+      "output_sha256": "b0dd3838384aad5d8efba3bbccc1f3164c6a8abdf98f354ead280333cf563f02",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "f68cde0a-6272-4220-978d-8a5c4cff5d16",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 527,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 31,
+        "prompt_tokens": 287,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 814
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c37065c216ee5c6621eb49953fc7acfed177afe9420307a71215d58a8a20b81a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/RAG/1/trace.json"
+      },
+      "output_sha256": "7579f7eed684f16484ad42a06446f253657c7d978c9766715a1d8f8bea900a65",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "4c5ae5c5-0ffb-4855-865d-ffc7e5a8a13d",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 780,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 5729,
+        "prompt_tokens": 5985,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 6765
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c37065c216ee5c6621eb49953fc7acfed177afe9420307a71215d58a8a20b81a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/RAG/2/trace.json"
+      },
+      "output_sha256": "8be730da4bfcd3e2b2f632c110173b03aee56a3eaec2afbcef20361eaad4ca63",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "41a71570-9ba2-4985-9d20-7d51f12dfaa9",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 851,
+        "prompt_cache_hit_tokens": 5888,
+        "prompt_cache_miss_tokens": 97,
+        "prompt_tokens": 5985,
+        "prompt_tokens_details": {
+          "cached_tokens": 5888
+        },
+        "total_tokens": 6836
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "c37065c216ee5c6621eb49953fc7acfed177afe9420307a71215d58a8a20b81a",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/RAG/3/trace.json"
+      },
+      "output_sha256": "62bf0c75fbd88976e13bdf3514bf5170192b6ba86bb2f36829c88f0b1041569e",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "3cc5406d-cab1-4785-adfb-bf23f6dc6ee2",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1148,
+        "prompt_cache_hit_tokens": 5888,
+        "prompt_cache_miss_tokens": 97,
+        "prompt_tokens": 5985,
+        "prompt_tokens_details": {
+          "cached_tokens": 5888
+        },
+        "total_tokens": 7133
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "b26d53b66575f6a84eb026020869b973cc32c886930ded1226ce8c97132d5d78",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/GRAG/1/trace.json"
+      },
+      "output_sha256": "3a366abb5eeec278123d66418f0b409694ae6ce9f12d56a5b1ff9ff8375c3a58",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "ff56f5eb-21a3-4e47-ad02-202411a53917",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1157,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1234,
+        "prompt_tokens": 1490,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2647
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "b26d53b66575f6a84eb026020869b973cc32c886930ded1226ce8c97132d5d78",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/GRAG/2/trace.json"
+      },
+      "output_sha256": "819ebfc030c0f09683915f46c6804b471c902365ad983342b992d187bfdd5ced",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "618daae9-5278-4437-8c4f-fe051c56483a",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 649,
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 82,
+        "prompt_tokens": 1490,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "total_tokens": 2139
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "b26d53b66575f6a84eb026020869b973cc32c886930ded1226ce8c97132d5d78",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/GRAG/3/trace.json"
+      },
+      "output_sha256": "a08e1aa3b11b1dd35608fcdd4917a02541bf6b07ad3f624aaa32d8fefe1da944",
+      "pass": false,
+      "reason": "programmable clock route is not limited to PCK1",
+      "response_id": "e30f6333-35d5-4dfd-938c-07a7b51a9aaf",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 677,
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 82,
+        "prompt_tokens": 1490,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "total_tokens": 2167
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "7f82eb3991a1e4f296f35f38ca1af3c3104e413644bdebec80d3dfc84395ae57",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/A/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/A/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/A/1/result.json",
+        "trace": null
+      },
+      "output_sha256": "a0dbea61ee9fe1f1ce7485ed594c21219681ef9a9272fe1e5b76210a6855cc95",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "09eb2b62-bb99-4cfc-a88d-26cf499e85cb",
+      "run_id": "1",
+      "status": "crash",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1895,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 323,
+        "prompt_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2218
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "7f82eb3991a1e4f296f35f38ca1af3c3104e413644bdebec80d3dfc84395ae57",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/A/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/A/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/A/2/result.json",
+        "trace": null
+      },
+      "output_sha256": "cf563658bf9d568bc8857f195b276f93abb7a1e1257244de4f2e9c8ebbc1e236",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "a1d42fdf-720c-4bd1-870c-12762342268e",
+      "run_id": "2",
+      "status": "crash",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1396,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 67,
+        "prompt_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1719
+      }
+    },
+    {
+      "arm": "A",
+      "bundle_sha256": "7f82eb3991a1e4f296f35f38ca1af3c3104e413644bdebec80d3dfc84395ae57",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/A/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/A/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/A/3/result.json",
+        "trace": null
+      },
+      "output_sha256": "9c1929c2de65b749b42d6c3f0056280bc6fe62ab7a8fecbfc3c43117441aadb6",
+      "pass": false,
+      "reason": "compile or trace run failed",
+      "response_id": "4d1994a2-1373-41c8-89f4-91f591055018",
+      "run_id": "3",
+      "status": "crash",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1589,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 67,
+        "prompt_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1912
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "df6cd28a9df6e36f3c0f05e0193af32e91d6cfca82b2e4b4a06a41e613cc3cbc",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/RAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/RAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/RAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/RAG/1/trace.json"
+      },
+      "output_sha256": "d6fff2bd7458a25eb1aa5fe49d1d590509b3620c685a7947fbf5f99c83d47c2e",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "3b27653c-bc26-4d46-9cb4-6cbb9365e8cc",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 2352,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 6200,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 8808
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "df6cd28a9df6e36f3c0f05e0193af32e91d6cfca82b2e4b4a06a41e613cc3cbc",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/RAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/RAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/RAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/RAG/2/trace.json"
+      },
+      "output_sha256": "bb154ab3c6731a0bd76aa86d82d47fefc4cb328a68cf6170ab0c93ae49d0a2ce",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "83df4598-03b0-4120-bda4-8d43c2bb1e86",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1844,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 56,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 8300
+      }
+    },
+    {
+      "arm": "RAG",
+      "bundle_sha256": "df6cd28a9df6e36f3c0f05e0193af32e91d6cfca82b2e4b4a06a41e613cc3cbc",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/RAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/RAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/RAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/RAG/3/trace.json"
+      },
+      "output_sha256": "7a22c8d30a6f983a30ed9dbe567b5813aa4a4902c3d27c37904be3ec7c37afa1",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "359a8c23-1427-48c2-a8d0-11c50a2e2e67",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1080,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 56,
+        "prompt_tokens": 6456,
+        "prompt_tokens_details": {
+          "cached_tokens": 6400
+        },
+        "total_tokens": 7536
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0f6f263254f49cb374f85369107529d86f5ec09bc64eeaa69028f65914faead7",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/GRAG/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/GRAG/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/GRAG/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/GRAG/1/trace.json"
+      },
+      "output_sha256": "02287de017f6f9eaa7b921fa0db81b5baf6774432e0ea95f01e0c73d4a0c5448",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "9e1087d8-26ed-474e-9086-346210331aba",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1242,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 636,
+        "prompt_tokens": 892,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2134
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0f6f263254f49cb374f85369107529d86f5ec09bc64eeaa69028f65914faead7",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/GRAG/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/GRAG/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/GRAG/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/GRAG/2/trace.json"
+      },
+      "output_sha256": "7f207d200f8a1bbf1482ec9045cd5ba99bb2ac752233df5a3588fa4efd0102bb",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "ec46392b-e789-4e82-9fca-1a43c82796e6",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 2255,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 124,
+        "prompt_tokens": 892,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 3147
+      }
+    },
+    {
+      "arm": "GRAG",
+      "bundle_sha256": "0f6f263254f49cb374f85369107529d86f5ec09bc64eeaa69028f65914faead7",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/GRAG/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/GRAG/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/GRAG/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/GRAG/3/trace.json"
+      },
+      "output_sha256": "aa07e74954ef4ec98e25371050e9a5c8d82ff28afc3e65ba03bc73ed60efe024",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "bbcce433-bf82-4bf8-a182-47709cf1cf49",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 2024,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 124,
+        "prompt_tokens": 892,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 2916
+      }
+    }
+  ],
+  "status_totals": {
+    "crash": 8,
+    "fail": 55,
+    "pass": 9
+  },
+  "subject_usage_totals": {
+    "completion_tokens": 106466,
+    "prompt_cache_hit_tokens": 141312,
+    "prompt_cache_miss_tokens": 69924,
+    "prompt_tokens": 211236,
+    "total_tokens": 317702
+  },
+  "summary": [
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 6859,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 511,
+            "prompt_tokens": 1023,
+            "total_tokens": 7882
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "crash": 1,
+            "fail": 2
+          },
+          "usage": {
+            "completion_tokens": 6194,
+            "prompt_cache_hit_tokens": 5888,
+            "prompt_cache_miss_tokens": 2635,
+            "prompt_tokens": 8523,
+            "total_tokens": 14717
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 2,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 6273,
+            "prompt_cache_hit_tokens": 13056,
+            "prompt_cache_miss_tokens": 6312,
+            "prompt_tokens": 19368,
+            "total_tokens": 25641
+          }
+        }
+      },
+      "notes": [],
+      "task": "T1",
+      "verdict": "QUALIFIES"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 1,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "crash": 2,
+            "pass": 1
+          },
+          "usage": {
+            "completion_tokens": 9657,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 379,
+            "prompt_tokens": 891,
+            "total_tokens": 10548
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 4447,
+            "prompt_cache_hit_tokens": 4352,
+            "prompt_cache_miss_tokens": 2059,
+            "prompt_tokens": 6411,
+            "total_tokens": 10858
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 1,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 2,
+            "pass": 1
+          },
+          "usage": {
+            "completion_tokens": 7487,
+            "prompt_cache_hit_tokens": 13056,
+            "prompt_cache_miss_tokens": 6507,
+            "prompt_tokens": 19563,
+            "total_tokens": 27050
+          }
+        }
+      },
+      "notes": [
+        "bare task pass indicates contamination/prior knowledge or task too easy"
+      ],
+      "task": "T2",
+      "verdict": "control"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 3,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "pass": 3
+          },
+          "usage": {
+            "completion_tokens": 2423,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 415,
+            "prompt_tokens": 927,
+            "total_tokens": 3350
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2384,
+            "prompt_cache_hit_tokens": 4352,
+            "prompt_cache_miss_tokens": 2113,
+            "prompt_tokens": 6465,
+            "total_tokens": 8849
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 2,
+          "predicted_pass_count": 2,
+          "status_counts": {
+            "fail": 1,
+            "pass": 2
+          },
+          "usage": {
+            "completion_tokens": 2205,
+            "prompt_cache_hit_tokens": 13824,
+            "prompt_cache_miss_tokens": 6831,
+            "prompt_tokens": 20655,
+            "total_tokens": 22860
+          }
+        }
+      },
+      "notes": [
+        "bare task pass indicates contamination/prior knowledge or task too easy"
+      ],
+      "task": "T3",
+      "verdict": "control"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 3617,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 391,
+            "prompt_tokens": 903,
+            "total_tokens": 4520
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2522,
+            "prompt_cache_hit_tokens": 4864,
+            "prompt_cache_miss_tokens": 2366,
+            "prompt_tokens": 7230,
+            "total_tokens": 9752
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 2,
+          "predicted_pass_count": 3,
+          "status_counts": {
+            "fail": 1,
+            "pass": 2
+          },
+          "usage": {
+            "completion_tokens": 4518,
+            "prompt_cache_hit_tokens": 12544,
+            "prompt_cache_miss_tokens": 6245,
+            "prompt_tokens": 18789,
+            "total_tokens": 23307
+          }
+        }
+      },
+      "notes": [],
+      "task": "T4",
+      "verdict": "control"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2394,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 388,
+            "prompt_tokens": 900,
+            "total_tokens": 3294
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 927,
+            "prompt_cache_hit_tokens": 3328,
+            "prompt_cache_miss_tokens": 1556,
+            "prompt_tokens": 4884,
+            "total_tokens": 5811
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 3,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2268,
+            "prompt_cache_hit_tokens": 13824,
+            "prompt_cache_miss_tokens": 6615,
+            "prompt_tokens": 20439,
+            "total_tokens": 22707
+          }
+        }
+      },
+      "notes": [],
+      "task": "T5",
+      "verdict": "QUALIFIES"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "crash": 2,
+            "fail": 1
+          },
+          "usage": {
+            "completion_tokens": 6642,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 445,
+            "prompt_tokens": 957,
+            "total_tokens": 7599
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 3,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 4726,
+            "prompt_cache_hit_tokens": 5632,
+            "prompt_cache_miss_tokens": 2609,
+            "prompt_tokens": 8241,
+            "total_tokens": 12967
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 7406,
+            "prompt_cache_hit_tokens": 12544,
+            "prompt_cache_miss_tokens": 6224,
+            "prompt_tokens": 18768,
+            "total_tokens": 26174
+          }
+        }
+      },
+      "notes": [],
+      "task": "T6",
+      "verdict": "QUALIFIES"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2578,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 349,
+            "prompt_tokens": 861,
+            "total_tokens": 3439
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2483,
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 1398,
+            "prompt_tokens": 4470,
+            "total_tokens": 6953
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 3,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 2779,
+            "prompt_cache_hit_tokens": 12032,
+            "prompt_cache_miss_tokens": 5923,
+            "prompt_tokens": 17955,
+            "total_tokens": 20734
+          }
+        }
+      },
+      "notes": [
+        "pre-registered single-fact control unexpectedly survived both baselines"
+      ],
+      "task": "T7",
+      "verdict": "QUALIFIES"
+    },
+    {
+      "arms": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "crash": 3
+          },
+          "usage": {
+            "completion_tokens": 4880,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 457,
+            "prompt_tokens": 969,
+            "total_tokens": 5849
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 5521,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 884,
+            "prompt_tokens": 2676,
+            "total_tokens": 8197
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "predicted_pass_count": 2,
+          "status_counts": {
+            "fail": 3
+          },
+          "usage": {
+            "completion_tokens": 5276,
+            "prompt_cache_hit_tokens": 13056,
+            "prompt_cache_miss_tokens": 6312,
+            "prompt_tokens": 19368,
+            "total_tokens": 24644
+          }
+        }
+      },
+      "notes": [],
+      "task": "T8",
+      "verdict": "QUALIFIES"
+    }
+  ]
+}

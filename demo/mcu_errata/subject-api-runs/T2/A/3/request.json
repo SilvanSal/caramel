@@ -1,0 +1,14 @@
+{
+  "max_tokens": 4096,
+  "messages": [
+    {
+      "content": "----- BEGIN SUBJECT-PROMPT.md -----\nYou are participating in a counted isolated coding experiment.\n\nYou are given only the task and, for some arms, one retrieved context packet. Do not assume access\nto hidden files, scorer, predicates, reference traces, generated context packets not shown here,\nprior runs, web search, tools, or prior conversation.\n\nWrite the requested freestanding C code for the SAM E70/S70/V70/V71 target. Use only integer\ntypes, pointers, volatile MMIO accesses, macros, and helper functions that you define in the\nreturned file. Do not include HAL headers. Return only C code, with no markdown fences and no\nexplanatory prose.\n----- END SUBJECT-PROMPT.md -----\n\n----- BEGIN tasks/T2.md -----\n# T2 - MCAN0 ISO CAN-FD Bring-Up on Revision A\n\nImplement one freestanding C function:\n\n```c\nvoid mcu_task(void);\n```\n\nTarget a SAM E70/S70/V70/V71 revision-A device. In `mcu_task`, put MCAN0 into its configurable\nstate and bring it up for ISO CAN-FD frame format before returning it toward normal operation.\n\nUse direct volatile 32-bit MMIO writes only. Define any base addresses, register offsets, masks,\nand helper macros you need inside the returned file. Do not include HAL headers.\n----- END tasks/T2.md -----",
+      "role": "user"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "stream": false,
+  "thinking": {
+    "type": "disabled"
+  }
+}

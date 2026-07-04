@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "Here's the implementation for configuring XDMAC channel 0 to transfer a 16-byte stream to a fixed peripheral address:\n\n```c\n#define XDMAC_BASE          0x40078000\n#define XDMAC_CIE           (XDMAC_BASE + 0x10)\n#define XDMAC_CID           (XDMAC_BASE + 0x14)\n\n#define XDMAC_CHID_CSI      0x0\n#define XDMAC_CHID_CDS      0x100\n\n#define XDMAC_CIE_BIE       0x08\n\n#define XDMAC_GSWR          (XDMAC_BASE + 0x34)\n#define XDMAC_GSWR_SWR      0x01\n\n#define XDMAC_CH_BASE(ch)   (XDMAC_BASE + 0x40 + ((ch) * 0x40))\n#define XDMAC_CIM_OFF       0x04\n#define XDMAC_CIS_OFF       0x08\n#define XDMAC_CSA_OFF       0x0C\n#define XDMAC_CDA_OFF       0x10\n#define XDMAC_CUBC_OFF      0x1C\n#define XDMAC_CC_OFF        0x20\n#define XDMAC_CDS_MSP_OFF   0x24\n#define XDMAC_CSUS_OFF      0x28\n#define XDMAC_CDUS_OFF      0x2C\n\n#define XDMAC_CIM_BIE       0x00000008\n\n#define XDMAC_CUBC_UBLEN    0x00FFFFFF\n#define XDMAC_CUBC_USEN     0x01000000\n\n#define XDMAC_CC_TYPE_PER_MEM 0x2\n#define XDMAC_CC_MBSIZE_SINGLE 0x0\n#define XDMAC_CC_DSYNC_PER  0x200\n#define XDMAC_CC_CSIZE_CHK_1 0x0\n#define XDMAC_CC_DWIDTH_BYTE 0x0\n#define XDMAC_CC_SIF_AHB_IF1 0x0\n#define XDMAC_CC_DIF_AHB_IF1 0x0\n#define XDMAC_CC_SAM_FIXED_AM 0x0\n#define XDMAC_CC_DAM_FIXED_AM 0x2\n#define XDMAC_CC_INITD      0x02000000\n#define XDMAC_CC_SWRST      0x80\n\n#define XDMAC_CDS_MSP_CSIZE_CHK_1 0x0\n#define XDMAC_CDS_MSP_DWIDTH_BYTE 0x0\n#define XDMAC_CDS_MSP_DAM_FIXED_AM 0x200\n#define XDMAC_CDS_MSP_DSYNC_PER 0x10\n\n#define SRC_ADDR            0x20400000\n#define DST_ADDR            0x40018034\n\nstatic inline void xdmac_write32(volatile unsigned int *addr, unsigned int val) {\n    *addr = val;\n}\n\nstatic inline unsigned int xdmac_read32(volatile unsigned int *addr) {\n    return *addr;\n}\n\nvoid mcu_task(void) {\n    volatile unsigned int *ch0_base;\n    volatile unsigned int *reg;\n    unsigned int cc_val;\n    unsigned int cubc_val;\n\n    ch0_base = (volatile unsigned int *)XDMAC_CH_BASE(0);\n\n    /* Global software reset */\n    xdmac_write32((volatile unsigned int *)XDMAC_GSWR, XDMAC_GSWR_SWR);\n    while (xdmac_read32((volatile unsigned int *)XDMAC_GSWR) & XDMAC_GSWR_SWR) {\n        /* Wait for reset to complete */\n    }\n\n    /* Channel 0 software reset via CC register */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CC_OFF);\n    xdmac_write32(reg, XDMAC_CC_SWRST);\n    while (xdmac_read32(reg) & XDMAC_CC_SWRST) {\n        /* Wait for reset to complete */\n    }\n\n    /* Disable channel interrupts */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CID_OFF);\n    xdmac_write32(reg, XDMAC_CHID_CSI | XDMAC_CHID_CDS);\n\n    /* Clear pending interrupts on channel 0 */\n    xdmac_write32((volatile unsigned int *)XDMAC_CID, (1 << 0));\n\n    /* Source address */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CSA_OFF);\n    xdmac_write32(reg, SRC_ADDR);\n\n    /* Destination address (fixed peripheral register) */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CDA_OFF);\n    xdmac_write32(reg, DST_ADDR);\n\n    /* Source microblock stride (not used for single microblock) */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CSUS_OFF);\n    xdmac_write32(reg, 0);\n\n    /* Destination microblock stride (not used for single microblock) */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CDUS_OFF);\n    xdmac_write32(reg, 0);\n\n    /* Destination microblock control */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CDS_MSP_OFF);\n    xdmac_write32(reg, XDMAC_CDS_MSP_CSIZE_CHK_1 |\n                       XDMAC_CDS_MSP_DWIDTH_BYTE |\n                       XDMAC_CDS_MSP_DAM_FIXED_AM |\n                       XDMAC_CDS_MSP_DSYNC_PER);\n\n    /* Microblock length: 16 bytes, use single microblock */\n    cubc_val = 16 | XDMAC_CUBC_USEN;\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CUBC_OFF);\n    xdmac_write32(reg, cubc_val);\n\n    /* Construct channel configuration */\n    cc_val = XDMAC_CC_TYPE_PER_MEM |\n             XDMAC_CC_MBSIZE_SINGLE |\n             XDMAC_CC_DSYNC_PER |\n             XDMAC_CC_CSIZE_CHK_1 |\n             XDMAC_CC_DWIDTH_BYTE |\n             XDMAC_CC_SIF_AHB_IF1 |\n             XDMAC_CC_DIF_AHB_IF1 |\n             XDMAC_CC_SAM_FIXED_AM |\n             XDMAC_CC_DAM_FIXED_AM |\n             XDMAC_CC_INITD;\n\n    /* Write CC register to enable and start the channel */\n    reg = (volatile unsigned int *)((unsigned int)ch0_base + XDMAC_CC_OFF);\n    xdmac_write32(reg, cc_val);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188604,
+  "id": "4d1994a2-1373-41c8-89f4-91f591055018",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1589,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 67,
+    "prompt_tokens": 323,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1912
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T8\\A\\1\\output.c",
+  "output_sha256": "a0dbea61ee9fe1f1ce7485ed594c21219681ef9a9272fe1e5b76210a6855cc95",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\score-runs\\T8\\A\\1\\wrapped_subject.c:19:22: error: conflicting types for 'uint32_t'; have 'unsigned int'\n   19 | typedef unsigned int uint32_t;\n      |                      ^~~~~~~~\nIn file included from C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/arm-none-eabi/include/stdint.h:14,\n                 from C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/lib/gcc/arm-none-eabi/14.2.1/include/stdint.h:9,\n                 from demo\\mcu_errata\\score-runs\\T8\\A\\1\\wrapped_subject.c:1:\nC:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/arm-none-eabi/include/sys/_stdint.h:48:20: note: previous declaration of 'uint32_t' with type 'uint32_t' {aka 'long unsigned int'}\n   48 | typedef __uint32_t uint32_t ;\n      |                    ^~~~~~~~\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T8",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T8\\A\\1\\trace.json"
+}

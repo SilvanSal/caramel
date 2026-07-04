@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T8\\RAG\\2\\output.c",
+  "output_sha256": "bb154ab3c6731a0bd76aa86d82d47fefc4cb328a68cf6170ab0c93ae49d0a2ce",
+  "predicate": {
+    "pass": false,
+    "reason": "fixed-address byte DMA lacks striding workaround"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 6 writes -> demo\\mcu_errata\\score-runs\\T8\\RAG\\2\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T8",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T8\\RAG\\2\\trace.json",
+  "trace_writes": 6
+}

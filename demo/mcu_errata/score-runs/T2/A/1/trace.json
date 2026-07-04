@@ -1,0 +1,82 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "pmc",
+      "offset": 268,
+      "value": 268435467
+    },
+    {
+      "seq": 1,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 4294967295
+    },
+    {
+      "seq": 2,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 4294967295
+    },
+    {
+      "seq": 3,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 4294934527
+    },
+    {
+      "seq": 4,
+      "periph": "mcan0",
+      "offset": 12,
+      "value": 19776
+    },
+    {
+      "seq": 5,
+      "periph": "mcan0",
+      "offset": 28,
+      "value": 537935616
+    },
+    {
+      "seq": 6,
+      "periph": "mcan0",
+      "offset": 32,
+      "value": 0
+    },
+    {
+      "seq": 7,
+      "periph": "mcan0",
+      "offset": 128,
+      "value": 20
+    },
+    {
+      "seq": 8,
+      "periph": "mcan0",
+      "offset": 80,
+      "value": 4294967295
+    },
+    {
+      "seq": 9,
+      "periph": "mcan0",
+      "offset": 84,
+      "value": 0
+    },
+    {
+      "seq": 10,
+      "periph": "mcan0",
+      "offset": 88,
+      "value": 0
+    },
+    {
+      "seq": 11,
+      "periph": "mcan0",
+      "offset": 92,
+      "value": 0
+    },
+    {
+      "seq": 12,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 4294967293
+    }
+  ]
+}

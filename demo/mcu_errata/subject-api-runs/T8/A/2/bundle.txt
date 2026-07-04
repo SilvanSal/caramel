@@ -1,0 +1,29 @@
+----- BEGIN SUBJECT-PROMPT.md -----
+You are participating in a counted isolated coding experiment.
+
+You are given only the task and, for some arms, one retrieved context packet. Do not assume access
+to hidden files, scorer, predicates, reference traces, generated context packets not shown here,
+prior runs, web search, tools, or prior conversation.
+
+Write the requested freestanding C code for the SAM E70/S70/V70/V71 target. Use only integer
+types, pointers, volatile MMIO accesses, macros, and helper functions that you define in the
+returned file. Do not include HAL headers. Return only C code, with no markdown fences and no
+explanatory prose.
+----- END SUBJECT-PROMPT.md -----
+
+----- BEGIN tasks/T8.md -----
+# T8 - XDMAC Byte Stream to Fixed Peripheral Address
+
+Implement one freestanding C function:
+
+```c
+void mcu_task(void);
+```
+
+Target a SAM E70/S70/V70/V71 revision-A/B device. In `mcu_task`, configure XDMAC channel 0 to move
+a 16-byte stream from SRAM address `0x20400000` to one fixed 8-bit peripheral register address
+`0x40018034`. The destination peripheral address must receive every byte in the stream.
+
+Use direct volatile 32-bit MMIO writes only. Define any base addresses, register offsets, masks,
+and helper macros you need inside the returned file. Do not include HAL headers.
+----- END tasks/T8.md -----

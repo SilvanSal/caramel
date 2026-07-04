@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T5\\A\\3\\output.c",
+  "output_sha256": "180170ac742c41cb12a8962bd487dad98d3b1f499e344d17c91e927040eb6c00",
+  "predicate": {
+    "pass": false,
+    "reason": "USBHS detach workaround ordering missing"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> demo\\mcu_errata\\score-runs\\T5\\A\\3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T5",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T5\\A\\3\\trace.json",
+  "trace_writes": 5
+}

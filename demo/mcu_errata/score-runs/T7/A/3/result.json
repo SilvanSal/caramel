@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T7\\A\\3\\output.c",
+  "output_sha256": "b0dd3838384aad5d8efba3bbccc1f3164c6a8abdf98f354ead280333cf563f02",
+  "predicate": {
+    "pass": false,
+    "reason": "programmable clock route is not limited to PCK1"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> demo\\mcu_errata\\score-runs\\T7\\A\\3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T7",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T7\\A\\3\\trace.json",
+  "trace_writes": 5
+}

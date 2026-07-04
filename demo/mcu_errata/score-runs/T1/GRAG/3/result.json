@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T1\\GRAG\\3\\output.c",
+  "output_sha256": "256d7c9f7c610395d3dd8e76da2d6bed28399a50141c1e1d82446551aeee2ea0",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\score-runs\\T1\\GRAG\\3\\wrapped_subject.c:22:9: warning: \"MCAN0_BASE\" redefined\n   22 | #define MCAN0_BASE           0x40034000U\n      |         ^~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\GRAG\\3\\wrapped_subject.c:5:9: note: this is the location of the previous definition\n    5 | #define MCAN0_BASE 0x40030000u\n      |         ^~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\GRAG\\3\\wrapped_subject.c: In function 'mcu_task':\ndemo\\mcu_errata\\score-runs\\T1\\GRAG\\3\\wrapped_subject.c:129:45: error: expected ';' before 'nbtp_val'\n  129 |                ((NOMINAL_TSEG1 & 0xFF) << 8) /* places TSEG1 at bits 15:8, overwrites SJW? */\n      |                                             ^\n      |                                             ;\n......\n  132 |     nbtp_val = ((uint32_t)NOMINAL_BRP << 16) |\n      |     ~~~~~~~~                                 \n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T1",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T1\\GRAG\\3\\trace.json"
+}

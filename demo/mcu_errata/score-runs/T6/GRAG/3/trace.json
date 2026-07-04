@@ -1,0 +1,106 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 138
+    },
+    {
+      "seq": 1,
+      "periph": "pioa",
+      "offset": 0,
+      "value": 24
+    },
+    {
+      "seq": 2,
+      "periph": "pioa",
+      "offset": 20,
+      "value": 8
+    },
+    {
+      "seq": 3,
+      "periph": "pioa",
+      "offset": 16,
+      "value": 16
+    },
+    {
+      "seq": 4,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 5,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 6,
+      "periph": "pioa",
+      "offset": 16,
+      "value": 4294967295
+    },
+    {
+      "seq": 7,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 8
+    },
+    {
+      "seq": 8,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 9,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 8
+    },
+    {
+      "seq": 10,
+      "periph": "pioa",
+      "offset": 20,
+      "value": 4294967295
+    },
+    {
+      "seq": 11,
+      "periph": "pioa",
+      "offset": 20,
+      "value": 4294967295
+    },
+    {
+      "seq": 12,
+      "periph": "pioa",
+      "offset": 4,
+      "value": 24
+    },
+    {
+      "seq": 13,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 4294967295
+    },
+    {
+      "seq": 14,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 128
+    },
+    {
+      "seq": 15,
+      "periph": "twihs0",
+      "offset": 16,
+      "value": 182472
+    },
+    {
+      "seq": 16,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 1
+    }
+  ]
+}

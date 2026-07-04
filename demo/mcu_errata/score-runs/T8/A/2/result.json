@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T8\\A\\2\\output.c",
+  "output_sha256": "cf563658bf9d568bc8857f195b276f93abb7a1e1257244de4f2e9c8ebbc1e236",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:90:9: warning: \"REG32\" redefined\n   90 | #define REG32(addr)  (*(volatile uint32_t *)(uintptr_t)(addr))\n      |         ^~~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:3:9: note: this is the location of the previous definition\n    3 | #define REG32(a) (*(volatile uint32_t *)(uintptr_t)(a))\n      |         ^~~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c: In function 'mcu_task':\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:130:20: error: 'XDMAC_CIS' undeclared (first use in this function); did you mean 'XDMAC_CID'?\n  130 |     (void)XDMAC_CH(XDMAC_CIS);\n      |                    ^~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:90:57: note: in definition of macro 'REG32'\n   90 | #define REG32(addr)  (*(volatile uint32_t *)(uintptr_t)(addr))\n      |                                                         ^~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:130:11: note: in expansion of macro 'XDMAC_CH'\n  130 |     (void)XDMAC_CH(XDMAC_CIS);\n      |           ^~~~~~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:130:20: note: each undeclared identifier is reported only once for each function it appears in\n  130 |     (void)XDMAC_CH(XDMAC_CIS);\n      |                    ^~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:90:57: note: in definition of macro 'REG32'\n   90 | #define REG32(addr)  (*(volatile uint32_t *)(uintptr_t)(addr))\n      |                                                         ^~~~\ndemo\\mcu_errata\\score-runs\\T8\\A\\2\\wrapped_subject.c:130:11: note: in expansion of macro 'XDMAC_CH'\n  130 |     (void)XDMAC_CH(XDMAC_CIS);\n      |           ^~~~~~~~\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T8",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T8\\A\\2\\trace.json"
+}

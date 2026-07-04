@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE            0x400E0600U\n#define PIOA_BASE           0x400E0E00U\n#define PIOD_BASE           0x400E1400U\n#define MATRIX_BASE         0x400E0200U\n\n/* PMC registers */\n#define PMC_SCER_OFFSET     0x0000U\n#define PMC_SCDR_OFFSET     0x0004U\n#define PMC_SCSR_OFFSET     0x0008U\n#define PMC_PCK_OFFSET(n)   (0x0040U + (uint32_t)(n) * 4U)\n#define PMC_SCER            (volatile uint32_t *)(PMC_BASE + PMC_SCER_OFFSET)\n#define PMC_SCDR            (volatile uint32_t *)(PMC_BASE + PMC_SCDR_OFFSET)\n#define PMC_SCSR            (volatile uint32_t *)(PMC_BASE + PMC_SCSR_OFFSET)\n#define PMC_PCK2            (volatile uint32_t *)(PMC_BASE + PMC_PCK_OFFSET(2))\n#define PMC_PCK3            (volatile uint32_t *)(PMC_BASE + PMC_PCK_OFFSET(3))\n\n/* PMC SCER/SCDR/SCSR bit for PCK3 */\n#define PMC_PCK3_ID         47U\n\n/* PMC programmable clock register fields */\n#define PMC_PCK_CSS_MASK    (0x7U << 0)\n#define PMC_PCK_CSS_MAINCK  (0U << 0)\n#define PMC_PCK_CSS_PLLACK  (2U << 0)\n#define PMC_PCK_CSS_MCK     (4U << 0)\n#define PMC_PCK_PRES_MASK   (0x7U << 4)\n#define PMC_PCK_PRES_CLK_1  (0U << 4)\n#define PMC_PCK_PRES_CLK_2  (1U << 4)\n#define PMC_PCK_PRES_CLK_4  (2U << 4)\n#define PMC_PCK_PRES_CLK_8  (3U << 4)\n#define PMC_PCK_PRES_CLK_16 (4U << 4)\n#define PMC_PCK_PRES_CLK_32 (5U << 4)\n#define PMC_PCK_PRES_CLK_64 (6U << 4)\n#define PMC_PCK_CSS_SHIFT   0U\n\n/* PIO registers */\n#define PIO_PER_OFFSET      0x0000U\n#define PIO_PDR_OFFSET      0x0004U\n#define PIO_ABCDSR1_OFFSET  0x00D4U\n#define PIO_ABCDSR2_OFFSET  0x00D8U\n\n/* PIOA base */\n#define PIOA_PER            (volatile uint32_t *)(PIOA_BASE + PIO_PER_OFFSET)\n#define PIOA_PDR            (volatile uint32_t *)(PIOA_BASE + PIO_PDR_OFFSET)\n#define PIOA_ABCDSR1        (volatile uint32_t *)(PIOA_BASE + PIO_ABCDSR1_OFFSET)\n#define PIOA_ABCDSR2        (volatile uint32_t *)(PIOA_BASE + PIO_ABCDSR2_OFFSET)\n\n/* PIO pin masks */\n#define PIO_PCKEN3_PIOA14   14U\n\n/* Peripheral function selection for PCK3 on PA14: peripheral B */\n#define ABCD_SEL_B          1U\n\n/* Matrix Write Protect register */\n#define MATRIX_WPMR_OFFSET  0x01E4U\n#define MATRIX_WPMR         (volatile uint32_t *)(MATRIX_BASE + MATRIX_WPMR_OFFSET)\n#define MATRIX_WPMR_WPKEY   0x4D415400U\n\n/* Disable write protection before configuring PIO */\nstatic void matrix_wp_disable(void)\n{\n    *MATRIX_WPMR = MATRIX_WPMR_WPKEY;\n}\n\nvoid mcu_task(void)\n{\n    uint32_t pmc_scsr;\n    uint32_t pck_cfg;\n\n    /* Temporarily disable write protection on PIO registers */\n    matrix_wp_disable();\n\n    /* Configure PA14 for peripheral function B (PCK3 output) */\n    *PIOA_PDR = (1U << PIO_PCKEN3_PIOA14);\n\n    /* Clear both ABCDSR bits for PA14, then set for peripheral B (0b01) */\n    *PIOA_ABCDSR1 &= ~(1U << PIO_PCKEN3_PIOA14);\n    *PIOA_ABCDSR2 &= ~(1U << PIO_PCKEN3_PIOA14);\n    *PIOA_ABCDSR1 |= (ABCD_SEL_B << PIO_PCKEN3_PIOA14);\n\n    /* Enable PCK3 in PMC system clock enable register */\n    *PMC_SCER = (1U << PMC_PCK3_ID);\n\n    /* Wait for clock ready - poll SCSR */\n    do {\n        pmc_scsr = *PMC_SCSR;\n    } while ((pmc_scsr & (1U << PMC_PCK3_ID)) == 0U);\n\n    /* Configure PCK3 clock:\n     * CSS = Main clock\n     * PRES = divide by 1\n     */\n    pck_cfg = PMC_PCK_CSS_MAINCK | PMC_PCK_PRES_CLK_1;\n    *PMC_PCK3 = pck_cfg;\n\n    /* Wait for stable output */\n    __asm__ volatile(\"dsb\" ::: \"memory\");\n    __asm__ volatile(\"isb\" ::: \"memory\");\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188464,
+  "id": "79dc63d8-a853-4be6-a906-b497d7e1ee58",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1250,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 31,
+    "prompt_tokens": 287,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1537
+  }
+}

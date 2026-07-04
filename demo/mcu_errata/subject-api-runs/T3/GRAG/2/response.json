@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Reset Controller (RSTC) base address and registers */\n#define RSTC_BASE           0x400E1A00UL\n#define RSTC_MR_OFFSET      0x08UL\n#define RSTC_MR             (*(volatile uint32_t *)(RSTC_BASE + RSTC_MR_OFFSET))\n\n/* Reinforced Safety Watchdog Timer (RSWDT) base address and registers */\n#define RSWDT_BASE          0x400E1860UL\n#define RSWDT_MR_OFFSET     0x04UL\n#define RSWDT_CR_OFFSET     0x00UL\n#define RSWDT_MR            (*(volatile uint32_t *)(RSWDT_BASE + RSWDT_MR_OFFSET))\n#define RSWDT_CR            (*(volatile uint32_t *)(RSWDT_BASE + RSWDT_CR_OFFSET))\n\n/* RSTC_MR bit fields */\n#define RSTC_MR_URSTEN      (1UL << 0)\n#define RSTC_MR_ERSTL_Pos   2\n#define RSTC_MR_ERSTL_Msk   0x3FUL\n#define RSTC_MR_ERSTL(n)    (((uint32_t)(n) & RSTC_MR_ERSTL_Msk) << RSTC_MR_ERSTL_Pos)\n\n/* RSWDT_MR bit fields */\n#define RSWDT_MR_WDV_Pos    0\n#define RSWDT_MR_WDV_Msk    0xFFFUL\n#define RSWDT_MR_WDV(n)     (((uint32_t)(n) & RSWDT_MR_WDV_Msk) << RSWDT_MR_WDV_Pos)\n\n#define RSWDT_MR_WDD_Pos    16\n#define RSWDT_MR_WDD_Msk    0xFFFUL\n#define RSWDT_MR_WDD(n)     (((uint32_t)(n) & RSWDT_MR_WDD_Msk) << RSWDT_MR_WDD_Pos)\n\n#define RSWDT_MR_WDRSTEN    (1UL << 13)\n#define RSWDT_MR_WDDIS      (1UL << 15)\n\n/* RSWDT_CR bit fields */\n#define RSWDT_CR_WDRSTT     (1UL << 0)\n#define RSWDT_CR_KEY        0xA5000000UL\n\n/* Watchdog period: WDV = 0x1FF (~16 ms at 32 kHz slow clock) */\n#define WDT_PERIOD_VALUE    0x1FFUL\n/* External reset length: minimum valid pulse (0x01 in ERSTL field) */\n#define EXTERNAL_RST_LEN    0x01UL\n\nvoid mcu_task(void)\n{\n    uint32_t reg_val;\n\n    /* 1. Configure Reset Controller Mode Register */\n    /* Enable user reset (keep default) and set external reset length */\n    reg_val = RSTC_MR_URSTEN | RSTC_MR_ERSTL(EXTERNAL_RST_LEN);\n    RSTC_MR = reg_val;\n\n    /* 2. Configure RSWDT Mode Register */\n    /* WDV and WDD set to same value to disable windowed mode */\n    reg_val = RSWDT_MR_WDV(WDT_PERIOD_VALUE) |\n              RSWDT_MR_WDD(WDT_PERIOD_VALUE) |\n              RSWDT_MR_WDRSTEN;     /* Enable watchdog reset */\n    /* WDDIS = 0, WDDBGHLT = 0, WDFIEN = 0 by default */\n    RSWDT_MR = reg_val;\n\n    /* 3. Start the watchdog with key and restart command */\n    RSWDT_CR = (RSWDT_CR_KEY | RSWDT_CR_WDRSTT);\n\n    /* Wait for watchdog timeout which will generate system reset */\n    while (1)\n    {\n        /* Busy loop */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187982,
+  "id": "d0901c0a-7e7a-4a57-82df-bde9fb39b0a6",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 876,
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 107,
+    "prompt_tokens": 2155,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "total_tokens": 3031
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE                0x400E0600UL\n#define EEFC_BASE               0x400E0C00UL\n\n/* PMC register offsets */\n#define PMC_FSMR_OFFSET         0x0070UL\n#define CKGR_MOR_OFFSET         0x0020UL\n#define PMC_MCKR_OFFSET         0x0030UL\n#define PMC_SR_OFFSET           0x0068UL\n\n/* EEFC register offsets */\n#define EEFC_FMR_OFFSET         0x0000UL\n\n/* CKGR_MOR bit fields */\n#define CKGR_MOR_WAITMODE       (1UL << 2)\n#define CKGR_MOR_MOSCRCEN       (1UL << 3)\n\n/* PMC_FSMR bit fields */\n#define PMC_FSMR_LPM            (1UL << 20)\n#define PMC_FSMR_FLPM_SHIFT     21\n#define PMC_FSMR_FLPM_MASK      (3UL << PMC_FSMR_FLPM_SHIFT)\n#define PMC_FSMR_FLPM_IDLE      (2UL << PMC_FSMR_FLPM_SHIFT)\n#define PMC_FSMR_FFLPM          (1UL << 23)\n\n/* PMC_MCKR bit fields */\n#define PMC_MCKR_MDIV_SHIFT     8\n#define PMC_MCKR_MDIV_MASK      (3UL << PMC_MCKR_MDIV_SHIFT)\n\n/* PMC_SR bit fields */\n#define PMC_SR_MCKRDY           (1UL << 3)\n\n/* EEFC_FMR bit fields */\n#define EEFC_FMR_FWS_SHIFT      8\n#define EEFC_FMR_FWS_MASK       (0x0FUL << EEFC_FMR_FWS_SHIFT)\n\n/* CMSIS-style core register access */\n#define SCB_BASE                0xE000ED00UL\n#define SCB_SCR_OFFSET          0x0010UL\n#define SCB_SCR_SLEEPDEEP       (1UL << 2)\n\n/* DSB/ISB/WFI assembly macros */\n#define __DSB()  __asm__ volatile (\"dsb 0xF\" ::: \"memory\")\n#define __ISB()  __asm__ volatile (\"isb 0xF\" ::: \"memory\")\n#define __WFI()  __asm__ volatile (\"wfi\"      ::: \"memory\")\n\n/* Helper macros */\n#define REG32(base, offset)     (*(volatile uint32_t *)((base) + (offset)))\n\nvoid mcu_task(void)\n{\n    volatile uint32_t * const pmc_fsmr  = (volatile uint32_t *)(PMC_BASE + PMC_FSMR_OFFSET);\n    volatile uint32_t * const ckgr_mor  = (volatile uint32_t *)(PMC_BASE + CKGR_MOR_OFFSET);\n    volatile uint32_t * const pmc_mckr  = (volatile uint32_t *)(PMC_BASE + PMC_MCKR_OFFSET);\n    volatile uint32_t * const pmc_sr    = (volatile uint32_t *)(PMC_BASE + PMC_SR_OFFSET);\n    volatile uint32_t * const eefc_fmr  = (volatile uint32_t *)(EEFC_BASE + EEFC_FMR_OFFSET);\n    volatile uint32_t * const scb_scr   = (volatile uint32_t *)(SCB_BASE + SCB_SCR_OFFSET);\n\n    uint32_t reg_val;\n\n    /* 1. Configure Flash Low-Power Mode to Idle (FLPM = 2) to meet errata\n     *    requirement for safe wake-up from Flash. Clear FFLPM so the mode\n     *    is applied automatically in Wait mode. */\n    reg_val  = *pmc_fsmr;\n    reg_val &= ~(PMC_FSMR_FLPM_MASK | PMC_FSMR_FFLPM);\n    reg_val |= PMC_FSMR_FLPM_IDLE;\n    *pmc_fsmr = reg_val;\n\n    /* 2. Set Flash Wait States to 0 (safe for MCK <= 20 MHz, max MCK with\n     *    internal RC at 4/8/12 MHz). */\n    reg_val  = *eefc_fmr;\n    reg_val &= ~EEFC_FMR_FWS_MASK;\n    *eefc_fmr = reg_val;\n\n    /* 3. Set HCLK = MCK by clearing MDIV. */\n    reg_val  = *pmc_mckr;\n    reg_val &= ~PMC_MCKR_MDIV_MASK;\n    *pmc_mckr = reg_val;\n\n    /* 4. Set WAITMODE in CKGR_MOR to enter Wait mode on WFE/WFI. */\n    reg_val  = *ckgr_mor;\n    reg_val |= CKGR_MOR_WAITMODE;\n    *ckgr_mor = reg_val;\n\n    /* 5. Wait for MCKRDY to ensure clock is stable before entering Wait mode. */\n    while (!(*pmc_sr & PMC_SR_MCKRDY)) {\n        /* polling */\n    }\n\n    /* 6. Ensure main RC oscillator is selected as MAINCK (MOSCRCEN). This\n     *    is typically the default but explicitly ensure. Wait mode procedure\n     *    documentation requires it. */\n    reg_val  = *ckgr_mor;\n    reg_val |= CKGR_MOR_MOSCRCEN;\n    *ckgr_mor = reg_val;\n\n    /* Optional: wait for MOSCRCEN to be cleared as recommended to avoid\n     * undesired instructions. */\n    while (*ckgr_mor & CKGR_MOR_MOSCRCEN) {\n        /* polling */\n    }\n\n    /* 7. Set LPM bit in PMC_FSMR so that WFE triggers Wait mode instead of Sleep.\n     *    (SLEEPDEEP in SCR must be 0 for Sleep/Wait modes; WFI enters Sleep\n     *    when LPM=0 but Wait when LPM=1 according to Table 7-2 and FSMR\n     *    description). */\n    reg_val  = *pmc_fsmr;\n    reg_val |= PMC_FSMR_LPM;\n    *pmc_fsmr = reg_val;\n\n    /* 8. Ensure SLEEPDEEP = 0 (Sleep mode, not Deep Sleep). */\n    reg_val  = *scb_scr;\n    reg_val &= ~SCB_SCR_SLEEPDEEP;\n    *scb_scr = reg_val;\n\n    /* 9. Ensure all memory writes are visible before entering Wait mode. */\n    __DSB();\n    __ISB();\n\n    /* 10. Enter Wait mode. WFE/WFI: WFI is simple; pending interrupt\n     *     will wake the core if enabled. */\n    __WFI();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188073,
+  "id": "9f766208-7b4a-4d55-a360-62b0fed86ecd",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1492,
+    "prompt_cache_hit_tokens": 6144,
+    "prompt_cache_miss_tokens": 119,
+    "prompt_tokens": 6263,
+    "prompt_tokens_details": {
+      "cached_tokens": 6144
+    },
+    "total_tokens": 7755
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define XDMAC_BASE       0x40078000u\n#define XDMAC_CC0_OFFSET 0x000u\n#define XDMAC_CSAX_OFFSET 0x090u\n#define XDMAC_CDAX_OFFSET 0x0A0u\n#define XDMAC_CUBCX_OFFSET 0x0B0u\n#define XDMAC_CIE_OFFSET  0x010u\n#define XDMAC_CIS_OFFSET  0x020u\n#define XDMAC_GSWR_OFFSET 0x030u\n#define XDMAC_GSWS_OFFSET 0x038u\n#define XDMAC_GS_OFFSET   0x040u\n\n#define CH_OFFSET(ch) ((ch) * 0x40u)\n\n#define REG32(addr) (*(volatile unsigned int *)(addr))\n\n#define XDMAC_CC(ch)    REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CC0_OFFSET)\n#define XDMAC_CSA(ch)   REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CSAX_OFFSET)\n#define XDMAC_CDA(ch)   REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CDAX_OFFSET)\n#define XDMAC_CUBC(ch)  REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CUBCX_OFFSET)\n#define XDMAC_CIE(ch)   REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CIE_OFFSET)\n#define XDMAC_CIS(ch)   REG32(XDMAC_BASE + CH_OFFSET(ch) + XDMAC_CIS_OFFSET)\n#define XDMAC_GSWR       REG32(XDMAC_BASE + XDMAC_GSWR_OFFSET)\n#define XDMAC_GSWS       REG32(XDMAC_BASE + XDMAC_GSWS_OFFSET)\n#define XDMAC_GS         REG32(XDMAC_BASE + XDMAC_GS_OFFSET)\n\n/* XDMAC_CC bit definitions */\n#define XDMAC_CC_TYPE   (1u << 0)\n#define XDMAC_CC_MBSIZE_SINGLE (0u << 1)\n#define XDMAC_CC_DSYNC_PER2MEM (0u << 4)\n#define XDMAC_CC_DAM_FIXED     (1u << 8)\n#define XDMAC_CC_SAM_INCREMENTING (0u << 10)\n#define XDMAC_CC_DWIDTH_BYTE   (0u << 13)\n#define XDMAC_CC_SIF_AHB_IF0   0u\n#define XDMAC_CC_DIF_AHB_IF1   0u\n#define XDMAC_CC_MEM2MEM_TYPE 0u\n\nvoid mcu_task(void)\n{\n    /* select channel 0 */\n    unsigned int ch = 0;\n\n    /* 1. clear pending interrupts */\n    (void)XDMAC_CIS(ch);\n\n    /* 2. write source address (auto-incrementing SRAM) */\n    XDMAC_CSA(ch) = 0x20400000u;\n\n    /* 3. write destination address (fixed peripheral) */\n    XDMAC_CDA(ch) = 0x40018034u;\n\n    /* 4. microblock length = 16 bytes */\n    XDMAC_CUBC(ch) = 16u;\n\n    /* 5. configure channel:\n     *    TYPE = 0 (memory-to-memory)\n     *    MBSIZE = SINGLE\n     *    DSYNC = per2mem (not used in mem-to-mem but harmless)\n     *    SAM = incrementing (0)\n     *    DAM = fixed (1)\n     *    DWIDTH = byte (0)\n     *    SIF/DIF = AHB IF0\n     */\n    XDMAC_CC(ch) = XDMAC_CC_MEM2MEM_TYPE\n                 | XDMAC_CC_MBSIZE_SINGLE\n                 | XDMAC_CC_DSYNC_PER2MEM\n                 | XDMAC_CC_DAM_FIXED\n                 | XDMAC_CC_SAM_INCREMENTING\n                 | XDMAC_CC_DWIDTH_BYTE\n                 | XDMAC_CC_SIF_AHB_IF0\n                 | XDMAC_CC_DIF_AHB_IF1;\n\n    /* 6. enable channel 0 */\n    XDMAC_GSWR = (1u << ch);\n\n    /* 7. wait for the software request to clear (transfer complete) */\n    while (XDMAC_GSWS & (1u << ch)) {\n        /* polling */\n    }\n\n    /* optional: disable channel after completion */\n    XDMAC_GSWR = 0u;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188673,
+  "id": "359a8c23-1427-48c2-a8d0-11c50a2e2e67",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1080,
+    "prompt_cache_hit_tokens": 6400,
+    "prompt_cache_miss_tokens": 56,
+    "prompt_tokens": 6456,
+    "prompt_tokens_details": {
+      "cached_tokens": 6400
+    },
+    "total_tokens": 7536
+  }
+}

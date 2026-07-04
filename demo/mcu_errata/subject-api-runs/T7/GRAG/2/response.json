@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses for PMC and PIOA (standard for SAM E70/S70/V70/V71) */\n#define PMC_BASE   ((volatile uint32_t *)0x400E0600UL)\n#define PIOA_BASE  ((volatile uint32_t *)0x400E0E00UL)\n\n/* PMC register offsets */\n#define PMC_SCER   (0x00U / 4U)   /* System Clock Enable Register */\n#define PMC_SCDR   (0x04U / 4U)   /* System Clock Disable Register */\n#define PMC_PCK0   (0x50U / 4U)   /* Programmable Clock 0 register */\n#define PMC_SR     (0x68U / 4U)   /* Status Register */\n\n/* PMC_SCER / PMC_SR bit for PCK0 */\n#define PMC_PCK0_POS    (8U)\n#define PMC_PCK0_MASK   (1UL << PMC_PCK0_POS)\n\n/* PMC_PCK0 bit fields */\n#define PMC_PCK_CSS_POS   (0U)\n#define PMC_PCK_CSS_MASK  (7UL << PMC_PCK_CSS_POS)\n#define PMC_PCK_CSS_MAIN  (0UL << PMC_PCK_CSS_POS)  /* Main clock */\n\n#define PMC_PCK_PRES_POS  (8U)\n#define PMC_PCK_PRES_MASK (7UL << PMC_PCK_PRES_POS)\n#define PMC_PCK_PRES_DIV1 (0UL << PMC_PCK_PRES_POS) /* Master clock divider 1 */\n\n/* PIOA register offsets */\n#define PIO_PDR     (0x04U / 4U)   /* PIO Disable Register */\n#define PIO_ABCDSR0 (0x70U / 4U)   /* ABCD Select Register 1 (first half) */\n\n/* Choose PCK0 on PA2 \u2013 peripheral function B */\n#define PCK0_PIN    (2U)\n\nstatic void mcu_task(void)\n{\n    /* 1. Route PCK0 to PA2 as peripheral B */\n    PIOA_BASE[PIO_PDR] = (1UL << PCK0_PIN);       /* Release from PIO control */\n    PIOA_BASE[PIO_ABCDSR0] = (1UL << PCK0_PIN);   /* Select peripheral B */\n\n    /* 2. Configure PMC_PCK0: main clock, no prescaler */\n    PIOA_BASE[PMC_PCK0] = PMC_PCK_CSS_MAIN | PMC_PCK_PRES_DIV1;\n\n    /* 3. Enable PCK0 clock output */\n    PIOA_BASE[PMC_SCER] = PMC_PCK0_MASK;\n\n    /* 4. Wait until PCK0 is ready */\n    while (!(PIOA_BASE[PMC_SR] & PMC_PCK0_MASK)) {\n        /* Busy-wait for PCKRDY0 */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188543,
+  "id": "618daae9-5278-4437-8c4f-fe051c56483a",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 649,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 82,
+    "prompt_tokens": 1490,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2139
+  }
+}

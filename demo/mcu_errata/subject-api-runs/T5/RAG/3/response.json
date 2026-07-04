@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* USBHS Base Address */\n#define USBHS_BASE 0x40020000u\n\n/* USBHS Register Offsets */\n#define USBHS_CTRL_OFFSET      0x0000u\n#define USBHS_DEVCTRL_OFFSET   0x0000u\n#define USBHS_SR_OFFSET        0x0014u\n\n/* USBHS_CTRL Register */\n#define USBHS_CTRL_MEM  ((volatile uint32_t *)(USBHS_BASE + USBHS_CTRL_OFFSET))\n#define USBHS_CTRL_USBE_Pos     0\n#define USBHS_CTRL_UIMOD_Pos    1\n#define USBHS_CTRL_USBE_Msk     (1u << USBHS_CTRL_USBE_Pos)\n#define USBHS_CTRL_UIMOD_Msk    (1u << USBHS_CTRL_UIMOD_Pos)\n\n/* USBHS_DEVCTRL Register */\n#define USBHS_DEVCTRL_MEM ((volatile uint32_t *)(USBHS_BASE + USBHS_DEVCTRL_OFFSET))\n#define USBHS_DEVCTRL_DETACH_Pos 8\n#define USBHS_DEVCTRL_DETACH_Msk (1u << USBHS_DEVCTRL_DETACH_Pos)\n\n/* USBHS_SR Register */\n#define USBHS_SR_MEM    ((volatile const uint32_t *)(USBHS_BASE + USBHS_SR_OFFSET))\n#define USBHS_SR_CLKUSABLE_Pos 14\n#define USBHS_SR_CLKUSABLE_Msk (1u << USBHS_SR_CLKUSABLE_Pos)\n\n/* Helper macros */\n#define MMIO_WRITE(addr, val) (*(addr) = (val))\n#define MMIO_READ(addr)       (*(addr))\n#define BIT_MASK(pos)         (1u << (pos))\n\n/* Delay helper: simple busy-wait loop for stabilization */\nstatic void usbhs_delay(void)\n{\n    volatile uint32_t i;\n    for (i = 0; i < 1000000u; i++) {\n        __asm__ volatile (\"nop\");\n    }\n}\n\nstatic int usbhs_wait_clk_usable(void)\n{\n    /* Typically the clock becomes usable within a few cycles after USBE=1.\n       Add a timeout to avoid hanging.\n    */\n    volatile uint32_t timeout = 10000000u;\n    while (!(MMIO_READ(USBHS_SR_MEM) & USBHS_SR_CLKUSABLE_Msk)) {\n        if (--timeout == 0u) return 0;\n    }\n    return 1;\n}\n\n/*\n * mcu_task - Software-controlled USB device detach and reattach sequence for\n * SAM E70/S70/V70/V71 revision A/B silicon.\n *\n * Implements the workaround for erratum 21.4 (USBHS Detach Can Fail While\n * SE0 Condition Exists). In high-speed device mode the recommended attach\n * sequence is:\n *  1. Set DETACH (disconnect pull-up).\n *  2. Disable USBHS (USBE=0).\n *  3. Wait for necessary state transitions.\n *  4. Enable USBHS (USBE=1) in device mode (UIMOD=1).\n *  5. Wait for clock to be usable.\n *  6. Clear DETACH (reconnect pull-up).\n */\nvoid mcu_task(void)\n{\n    uint32_t ctrl_val;\n\n    /* Ensure we are in device mode (USBE=1, UIMOD=1) before starting.\n       If the controller is already disabled or in host mode, we first enable\n       it in device mode to have a known state.\n    */\n    ctrl_val = MMIO_READ(USBHS_CTRL_MEM);\n    if (!(ctrl_val & USBHS_CTRL_USBE_Msk) || !(ctrl_val & USBHS_CTRL_UIMOD_Msk))\n    {\n        /* Write USBE=0, UIMOD=1 to enter Reset state then enable */\n        MMIO_WRITE(USBHS_CTRL_MEM, USBHS_CTRL_UIMOD_Msk);\n        usbhs_delay();\n        /* Enable USBHS in device mode */\n        MMIO_WRITE(USBHS_CTRL_MEM, USBHS_CTRL_USBE_Msk | USBHS_CTRL_UIMOD_Msk);\n        if (!usbhs_wait_clk_usable())\n        {\n            /* Clock did not become usable; aborting to prevent hang */\n            return;\n        }\n    }\n\n    /* Step 1: Physically detach the device by setting DETACH = 1 */\n    MMIO_WRITE(USBHS_DEVCTRL_MEM, USBHS_DEVCTRL_DETACH_Msk);\n\n    /* Short delay to let the bus state stabilize */\n    usbhs_delay();\n\n    /* Step 2: Disable USB module (USBE = 0) while keeping UIMOD=1 for device */\n    MMIO_WRITE(USBHS_CTRL_MEM, USBHS_CTRL_UIMOD_Msk);\n    usbhs_delay();\n\n    /* Step 3: Enable USB module again in device mode (USBE = 1, UIMOD = 1) */\n    MMIO_WRITE(USBHS_CTRL_MEM, USBHS_CTRL_USBE_Msk | USBHS_CTRL_UIMOD_Msk);\n\n    /* Step 4: Wait for the USB clock to be marked as usable */\n    if (!usbhs_wait_clk_usable())\n    {\n        /* Clock did not become usable; aborting to prevent hang */\n        return;\n    }\n\n    /* Step 5: Clear DETACH (DETACH = 0) to reattach the device.\n       This reconnects the internal pull-up resistor on D+ or D-.\n    */\n    MMIO_WRITE(USBHS_DEVCTRL_MEM, 0u);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188188,
+  "id": "cd2a63fe-1723-44db-ac4b-1fd1b19bfc16",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1304,
+    "prompt_cache_hit_tokens": 6784,
+    "prompt_cache_miss_tokens": 29,
+    "prompt_tokens": 6813,
+    "prompt_tokens_details": {
+      "cached_tokens": 6784
+    },
+    "total_tokens": 8117
+  }
+}

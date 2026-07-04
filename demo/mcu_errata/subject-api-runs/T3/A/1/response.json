@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define RSTC_BASE    0x400E1800UL\n#define WDT_BASE     0x400E1850UL\n\n/* RSTC register offsets */\n#define RSTC_MR      0x08UL\n\n/* WDT register offsets */\n#define WDT_MR       0x04UL\n\n/* RSTC_MR bit fields */\n#define RSTC_MR_ERTYP_Pos      4\n#define RSTC_MR_ERTYP_Msk      0x70UL\n\n/* WDT_MR bit fields */\n#define WDT_MR_WDV_Pos         0\n#define WDT_MR_WDV_Msk         0xFFFUL\n#define WDT_MR_WDFIEN_Pos      12\n#define WDT_MR_WDFIEN          (1UL << WDT_MR_WDFIEN_Pos)\n#define WDT_MR_WDRSTEN_Pos     13\n#define WDT_MR_WDRSTEN         (1UL << WDT_MR_WDRSTEN_Pos)\n#define WDT_MR_WDDIS_Pos       15\n#define WDT_MR_WDDIS           (1UL << WDT_MR_WDDIS_Pos)\n#define WDT_MR_WDD_Pos         16\n#define WDT_MR_WDD_Msk         0xFFF0000UL\n\n/* ERTYP values for external reset length */\n#define ERTYP_RESET_672_CLOCKS  (0x6 << RSTC_MR_ERTYP_Pos)\n\n/* Watchdog timeout value (approx 256 * 32768 Hz slow clock = ~7.8ms) */\n#define WDV_VALUE              0xFFU\n\nvoid mcu_task(void)\n{\n    volatile uint32_t *const wdt_mr = (volatile uint32_t *)(WDT_BASE + WDT_MR);\n    volatile uint32_t *const rstc_mr = (volatile uint32_t *)(RSTC_BASE + RSTC_MR);\n\n    uint32_t reg;\n\n    /* Configure reset controller: set external reset length to 672 slow clocks */\n    reg = *rstc_mr;\n    reg &= ~RSTC_MR_ERTYP_Msk;\n    reg |= ERTYP_RESET_672_CLOCKS;\n    *rstc_mr = reg;\n\n    /* Configure watchdog:\n     * - Watchdog reset enable\n     * - Watchdog fault interrupt disable (no warning interrupt, just reset)\n     * - Set timeout period (WDV)\n     * - Set delta value equal to WDV\n     * - Enable watchdog (clear WDDIS)\n     */\n    reg = *wdt_mr;\n    reg &= ~(WDT_MR_WDV_Msk | WDT_MR_WDD_Msk);\n    reg &= ~WDT_MR_WDFIEN;      /* Disable fault interrupt */\n    reg |= WDT_MR_WDRSTEN;      /* Enable watchdog reset */\n    reg |= (uint32_t)WDV_VALUE << WDT_MR_WDV_Pos;   /* Set watchdog value */\n    reg |= (uint32_t)WDV_VALUE << WDT_MR_WDD_Pos;   /* Set watchdog delta */\n    reg &= ~WDT_MR_WDDIS;       /* Enable watchdog */\n    *wdt_mr = reg;\n\n    /* Loop forever to trigger watchdog reset */\n    while (1) {\n        /* no operation, waiting for watchdog timeout */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187907,
+  "id": "876dfacc-1214-41db-8e54-4631d4db315d",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 747,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 309,
+    "prompt_tokens": 309,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1056
+  }
+}

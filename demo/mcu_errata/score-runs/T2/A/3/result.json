@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T2\\A\\3\\output.c",
+  "output_sha256": "ef5f3101a2394b0b05967fef842162d09428f7dff61e6b5ba69df10320d3b56e",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\score-runs\\T2\\A\\3\\wrapped_subject.c:17:22: error: conflicting types for 'uint32_t'; have 'unsigned int'\n   17 | typedef unsigned int uint32_t;\n      |                      ^~~~~~~~\nIn file included from C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/arm-none-eabi/include/stdint.h:14,\n                 from C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/lib/gcc/arm-none-eabi/14.2.1/include/stdint.h:9,\n                 from demo\\mcu_errata\\score-runs\\T2\\A\\3\\wrapped_subject.c:1:\nC:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/arm-none-eabi/include/sys/_stdint.h:48:20: note: previous declaration of 'uint32_t' with type 'uint32_t' {aka 'long unsigned int'}\n   48 | typedef __uint32_t uint32_t ;\n      |                    ^~~~~~~~\ndemo\\mcu_errata\\score-runs\\T2\\A\\3\\wrapped_subject.c:21:9: warning: \"MCAN0_BASE\" redefined\n   21 | #define MCAN0_BASE         0x40030000U\n      |         ^~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T2\\A\\3\\wrapped_subject.c:5:9: note: this is the location of the previous definition\n    5 | #define MCAN0_BASE 0x40030000u\n      |         ^~~~~~~~~~\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T2",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T2\\A\\3\\trace.json"
+}

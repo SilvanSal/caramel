@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base address of XDMAC */\n#define XDMAC_BASE              0x40078000u\n\n/* Write-only control registers */\n#define XDMAC_GE_OFFSET         0x00u\n#define XDMAC_GE                (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_GE_OFFSET))\n#define XDMAC_GE_ENABLE         0x00000001u\n\n/* Channel 0 registers */\n#define XDMAC_CH0_SA_OFFSET     0x10u\n#define XDMAC_CH0_SA            (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_SA_OFFSET))\n\n#define XDMAC_CH0_DA_OFFSET     0x14u\n#define XDMAC_CH0_DA            (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_DA_OFFSET))\n\n/* Next Descriptor Address, channel 0 */\n#define XDMAC_CH0_NDA_OFFSET    0x18u\n#define XDMAC_CH0_NDA           (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_NDA_OFFSET))\n\n/* Channel Control Register A, channel 0 */\n#define XDMAC_CH0_CC_OFFSET     0x1Cu\n#define XDMAC_CH0_CC            (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_CC_OFFSET))\n\n/* Channel Control Register B, channel 0 */\n#define XDMAC_CH0_CS_OFFSET     0x30u\n#define XDMAC_CH0_CS            (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_CS_OFFSET))\n\n/* Channel Control Register D */\n#define XDMAC_CH0_CTRL_D_OFFSET 0x3Cu\n#define XDMAC_CH0_CTRL_D        (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_CH0_CTRL_D_OFFSET))\n\n/* Global Channel Enable Register */\n#define XDMAC_GD_OFFSET         0x50u\n#define XDMAC_GD                (*(volatile uint32_t *)(XDMAC_BASE + XDMAC_GD_OFFSET))\n\n/* Channel Control Register A fields */\n#define XDMAC_CC_TYPE_PER_TRAN  (0u << 0)\n#define XDMAC_CC_DSYNC_PER2MEM (1u << 4)\n#define XDMAC_CC_SAM_INCREMENT (0u << 9)\n#define XDMAC_CC_DAM_FIXED     (3u << 12)\n#define XDMAC_CC_PERID_SHIFT   17u\n#define XDMAC_CC_PERID(x)      (((x) & 0x7Fu) << XDMAC_CC_PERID_SHIFT)\n\n/* Channel Control Register D fields */\n#define XDMAC_CTRL_D_DSCEN     (1u << 0)\n#define XDMAC_CTRL_D_DBDS      (0u << 2)\n\n/* Macro for XDMAC_CS field */\n#define XDMAC_CS_DBLSIZE_SHIFT  0u\n#define XDMAC_CS_DBLSIZE(x)    (((x) & 0x3Fu) << XDMAC_CS_DBLSIZE_SHIFT)\n\nvoid mcu_task(void)\n{\n    /* Globally enable XDMAC */\n    XDMAC_GE = XDMAC_GE_ENABLE;\n\n    /* Disable channel 0 via XDMAC_GD (write 0 to corresponding bit) */\n    XDMAC_GD = (uint32_t)(~(1u << 0));\n\n    /* Source address */\n    XDMAC_CH0_SA = 0x20400000u;\n\n    /* Destination address (fixed) */\n    XDMAC_CH0_DA = 0x40018034u;\n\n    /* No descriptor list */\n    XDMAC_CH0_NDA = 0u;\n\n    /*\n     * Setup Channel Control Register A\n     * - TYPE = 0 (memory to peripheral)\n     * - DSYNC = peripheral-to-memory (hardware handshake, used to pace transfer)\n     *   Note: For SAM E70, peripheral triggered transfers use DSYNC selection\n     *   based on flow; here PER2MEM matches requirement of peripheral receiving bytes.\n     * - SAM = incrementing source\n     * - DAM = fixed destination\n     * - PERID = 0 (peripheral ID for hardware handshake, user-provided value needed)\n     */\n    XDMAC_CH0_CC = XDMAC_CC_TYPE_PER_TRAN\n                 | XDMAC_CC_DSYNC_PER2MEM\n                 | XDMAC_CC_SAM_INCREMENT\n                 | XDMAC_CC_DAM_FIXED\n                 | XDMAC_CC_PERID(0);\n\n    /*\n     * Setup Channel Control Register D\n     * - DBDS = 0 (single AMBA burst per microblock)\n     * - DSCEN = 1 (descriptor fetch disabled, using channel registers directly)\n     */\n    XDMAC_CH0_CTRL_D = XDMAC_CTRL_D_DSCEN;\n\n    /*\n     * Setup Channel Control Register B (microblock length)\n     * Transfer 16 bytes in a single microblock. DBLSIZE field holds microblock length - 1.\n     */\n    XDMAC_CH0_CS = XDMAC_CS_DBLSIZE(16u - 1u);\n\n    /* Enable channel 0 */\n    XDMAC_GD = (uint32_t)(1u << 0);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188686,
+  "id": "9e1087d8-26ed-474e-9086-346210331aba",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1242,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 636,
+    "prompt_tokens": 892,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2134
+  }
+}

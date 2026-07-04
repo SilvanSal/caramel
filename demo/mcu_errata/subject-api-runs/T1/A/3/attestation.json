@@ -1,0 +1,38 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "A",
+  "bundle_mode": "mcu-context-only",
+  "bundle_sha256": "8f92f02940368928eed98de256c13b0e3d7ccd6e48e42cc1c40e2b4dbcc69f76",
+  "candidate": "mcu_errata",
+  "context_file": null,
+  "created_at": "2026-07-04T17:51:04.641189+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 613,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "448761ba38edfb3fe1e30fd74812e400fcda9cf58b4a4bab604615e607550560"
+    },
+    {
+      "bytes": 695,
+      "name": "tasks/T1.md",
+      "sha256": "3b785a274068dd0750e2cb9a24cdbf01c9f19545c5c9257e61f2d949f0a281dd"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "96ec417a9279dd29fce0a9a6ac93b2db9c5be00ceca5f81b44e814d66fd3cc37",
+  "provider": "deepseek",
+  "request_json_sha256": "33adf973eb411c6567d5a7edf0589ac42624c3379f588dfcc6bb4b68d8e65f4e",
+  "response_id": "712265e2-03ec-4181-b974-a8daf1224f76",
+  "run_id": "3",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "tasks/T1.md"
+  ],
+  "task_id": "T1",
+  "tools": "off"
+}

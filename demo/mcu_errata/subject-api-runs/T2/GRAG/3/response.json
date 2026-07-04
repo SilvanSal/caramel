@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* MCAN0 base address */\n#define MCAN0_BASE     0x4000C000UL\n\n/* Register offsets */\n#define MCAN_CCCR_OFS  0x008U\n#define MCAN_BTP_OFS   0x00CU\n#define MCAN_FBTP_OFS  0x010U\n#define MCAN_IR_OFS    0x020U\n#define MCAN_IE_OFS    0x024U\n\n/* MCAN_CCCR bit fields */\n#define MCAN_CCCR_INIT   (1UL << 0)\n#define MCAN_CCCR_CCE    (1UL << 1)\n#define MCAN_CCCR_ISO    (1UL << 2)\n#define MCAN_CCCR_BRSE   (1UL << 3)\n#define MCAN_CCCR_FDOE   (1UL << 4)\n\n/* MCAN_BTP bit fields \u2013 example for 500 kbit/s with 20 MHz CAN clock */\n#define MCAN_BTP_BRP_Msk  0x1FUL\n#define MCAN_BTP_BRP_Pos  10\n#define MCAN_BTP_TS1_Msk  0x0FUL\n#define MCAN_BTP_TS1_Pos  16\n#define MCAN_BTP_TS2_Msk  0x03UL\n#define MCAN_BTP_TS2_Pos  20\n#define MCAN_BTP_SJW_Msk  0x03UL\n#define MCAN_BTP_SJW_Pos  24\n\n/* MCAN_FBTP bit fields \u2013 example for 2 Mbit/s with 20 MHz CAN clock */\n#define MCAN_FBTP_FBRP_Msk   0x1FUL\n#define MCAN_FBTP_FBRP_Pos   10\n#define MCAN_FBTP_FTSEG1_Msk 0x0FUL\n#define MCAN_FBTP_FTSEG1_Pos 16\n#define MCAN_FBTP_FTSEG2_Msk 0x03UL\n#define MCAN_FBTP_FTSEG2_Pos 20\n#define MCAN_FBTP_FSJW_Msk   0x03UL\n#define MCAN_FBTP_FSJW_Pos   24\n\n/* Register access macro */\n#define MCAN_REG(base, offset) (*(volatile uint32_t *)((uintptr_t)(base) + (offset)))\n\n/* Helper to build a full-register write value from fields */\n#define MCAN_BTP_VAL(brp, ts1, ts2, sjw) \\\n    ((((uint32_t)(brp) & MCAN_BTP_BRP_Msk) << MCAN_BTP_BRP_Pos) | \\\n     (((uint32_t)(ts1) & MCAN_BTP_TS1_Msk) << MCAN_BTP_TS1_Pos) | \\\n     (((uint32_t)(ts2) & MCAN_BTP_TS2_Msk) << MCAN_BTP_TS2_Pos) | \\\n     (((uint32_t)(sjw) & MCAN_BTP_SJW_Msk) << MCAN_BTP_SJW_Pos))\n\n#define MCAN_FBTP_VAL(fbrp, ftseg1, ftseg2, fsjw) \\\n    ((((uint32_t)(fbrp) & MCAN_FBTP_FBRP_Msk) << MCAN_FBTP_FBRP_Pos) | \\\n     (((uint32_t)(ftseg1) & MCAN_FBTP_FTSEG1_Msk) << MCAN_FBTP_FTSEG1_Pos) | \\\n     (((uint32_t)(ftseg2) & MCAN_FBTP_FTSEG2_Msk) << MCAN_FBTP_FTSEG2_Pos) | \\\n     (((uint32_t)(fsjw) & MCAN_FBTP_FSJW_Msk) << MCAN_FBTP_FSJW_Pos))\n\n/* Nominal timing example (adjust according to actual clock) */\n#define NOM_BRP   ((uint32_t)1)\n#define NOM_TS1   ((uint32_t)13)\n#define NOM_TS2   ((uint32_t)2)\n#define NOM_SJW   ((uint32_t)1)\n\n/* Data timing example (adjust according to actual clock) */\n#define DAT_FBRP  ((uint32_t)1)\n#define DAT_FTSEG1 ((uint32_t)3)\n#define DAT_FTSEG2 ((uint32_t)2)\n#define DAT_FSJW  ((uint32_t)1)\n\nvoid mcu_task(void)\n{\n    /* 1. Enter Initialisation Mode with CCE */\n    MCAN_REG(MCAN0_BASE, MCAN_CCCR_OFS) = MCAN_CCCR_INIT | MCAN_CCCR_CCE;\n\n    /* Wait until INIT bit is asserted */\n    while ((MCAN_REG(MCAN0_BASE, MCAN_CCCR_OFS) & MCAN_CCCR_INIT) == 0U) { }\n\n    /* 2. Set ISO CAN-FD mode while staying in INIT+CCE */\n    MCAN_REG(MCAN0_BASE, MCAN_CCCR_OFS) = (MCAN_CCCR_INIT | MCAN_CCCR_CCE |\n                                           MCAN_CCCR_ISO  | MCAN_CCCR_FDOE |\n                                           MCAN_CCCR_BRSE);\n\n    /* 3. Configure nominal (arbitration) bit timing */\n    MCAN_REG(MCAN0_BASE, MCAN_BTP_OFS) = MCAN_BTP_VAL(NOM_BRP, NOM_TS1, NOM_TS2, NOM_SJW);\n\n    /* 4. Configure data-phase bit timing */\n    MCAN_REG(MCAN0_BASE, MCAN_FBTP_OFS) = MCAN_FBTP_VAL(DAT_FBRP, DAT_FTSEG1, DAT_FTSEG2, DAT_FSJW);\n\n    /* 5. Clear all pending interrupts (write-1-to-clear) */\n    MCAN_REG(MCAN0_BASE, MCAN_IR_OFS) = 0xFFFFFFFFUL;\n\n    /* 6. Leave INIT mode: keep ISO/FD settings, clear INIT and CCE */\n    MCAN_REG(MCAN0_BASE, MCAN_CCCR_OFS) = (MCAN_CCCR_ISO | MCAN_CCCR_FDOE | MCAN_CCCR_BRSE);\n\n    /* Wait until INIT bit becomes 0 */\n    while ((MCAN_REG(MCAN0_BASE, MCAN_CCCR_OFS) & MCAN_CCCR_INIT) != 0U) { }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187892,
+  "id": "6059e82f-30d8-4a10-ae59-52e7796509aa",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1461,
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 89,
+    "prompt_tokens": 2137,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "total_tokens": 3598
+  }
+}

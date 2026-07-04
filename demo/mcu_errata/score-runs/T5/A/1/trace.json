@@ -1,0 +1,40 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "usbhs",
+      "offset": 0,
+      "value": 4294967295
+    },
+    {
+      "seq": 1,
+      "periph": "usbhs",
+      "offset": 196,
+      "value": 4294966783
+    },
+    {
+      "seq": 2,
+      "periph": "usbhs",
+      "offset": 204,
+      "value": 1
+    },
+    {
+      "seq": 3,
+      "periph": "usbhs",
+      "offset": 196,
+      "value": 4294964223
+    },
+    {
+      "seq": 4,
+      "periph": "usbhs",
+      "offset": 196,
+      "value": 4294967039
+    },
+    {
+      "seq": 5,
+      "periph": "usbhs",
+      "offset": 0,
+      "value": 4294950911
+    }
+  ]
+}

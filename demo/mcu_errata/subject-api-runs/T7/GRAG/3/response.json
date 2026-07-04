@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE        0x400E0600u\n#define PIOA_BASE       0x400E0E00u\n\n/* PMC registers */\n#define PMC_SCER        (*(volatile uint32_t *)(PMC_BASE + 0x0000u))\n#define PMC_SCDR        (*(volatile uint32_t *)(PMC_BASE + 0x0004u))\n#define PMC_SR          (*(volatile uint32_t *)(PMC_BASE + 0x0068u))\n#define PMC_PCK0        (*(volatile uint32_t *)(PMC_BASE + 0x0050u))\n\n/* PMC_SR bit */\n#define PMC_SR_PCKRDY0  8u\n\n/* PMC_SCER/SCDR bits */\n#define PMC_SCER_PCK0   8u\n\n/* PMC_PCK0 fields */\n#define PMC_PCK0_CSS_Msk   0x00000007u\n#define PMC_PCK0_CSS_Pos   0u\n#define PMC_PCK0_PRES_Msk  0x00000700u\n#define PMC_PCK0_PRES_Pos  8u\n\n/* Clock source selection values */\n#define CSS_MAIN_CLK    0u\n#define CSS_SLOW_CLK    1u\n#define CSS_PLLA_CLK    2u\n#define CSS_UPLL_CLK    3u\n\n/* PIO registers (Bank A) */\n#define PIOA_PDR        (*(volatile uint32_t *)(PIOA_BASE + 0x0004u))\n#define PIOA_ABCDSR0    (*(volatile uint32_t *)(PIOA_BASE + 0x0070u))\n\n/* Pin selection: PCK0 on PA2 (Peripheral B) */\n#define PCK0_PIN_BIT    2u\n\nvoid mcu_task(void)\n{\n    uint32_t tmp;\n\n    /* 1. Configure PIO: Disable PIO control on PA2 and select peripheral B */\n    PIOA_PDR = (1u << PCK0_PIN_BIT);         /* Disable PIO, enable peripheral */\n    PIOA_ABCDSR0 = (1u << PCK0_PIN_BIT);      /* Select peripheral B function */\n\n    /* 2. Program PCK0 with desired clock source and prescaler.\n       Example: Main Clock as source, no prescaler (div by 1) */\n    tmp = PMC_PCK0;\n    tmp &= ~(PMC_PCK0_CSS_Msk | PMC_PCK0_PRES_Msk);\n    tmp |= (CSS_MAIN_CLK << PMC_PCK0_CSS_Pos); /* CSS = 0 */\n    /* PRES bits default cleared -> prescaler = /1 */\n    PMC_PCK0 = tmp;\n\n    /* 3. Enable the PCK0 clock output */\n    PMC_SCER = (1u << PMC_SCER_PCK0);\n\n    /* 4. Wait until PCK0 is ready */\n    while (!(PMC_SR & (1u << PMC_SR_PCKRDY0))) { /* spin */ }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188552,
+  "id": "e30f6333-35d5-4dfd-938c-07a7b51a9aaf",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 677,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 82,
+    "prompt_tokens": 1490,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2167
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define PMC_BASE        0x400E0600u\n\n/* Register offsets */\n#define PMC_FSMR_OFFSET    0x0070u\n#define PMC_PMR_OFFSET     0x0160u\n\n#define SCB_BASE           0xE000ED00u\n#define SCR_OFFSET         0x0010u\n\n/* Register addresses */\n#define PMC_FSMR    (*((volatile uint32_t *)(PMC_BASE + PMC_FSMR_OFFSET)))\n#define PMC_PMR     (*((volatile uint32_t *)(PMC_BASE + PMC_PMR_OFFSET)))\n#define SCB_SCR     (*((volatile uint32_t *)(SCB_BASE  + SCR_OFFSET)))\n\n/* PMC Fast Startup Mode Register masks */\n#define PMC_FSMR_LPM_MASK    0x00000040u\n#define PMC_FSMR_FLPM_SHIFT  8\n#define PMC_FSMR_FLPM_MASK   (0x3u << PMC_FSMR_FLPM_SHIFT)\n#define PMC_FSMR_FLPM_FLASH_STANDBY  (0x3u << PMC_FSMR_FLPM_SHIFT)\n\n/* PMC Power Management Register masks */\n#define PMC_PMR_CPCKCSS_MASK     0x00000007u\n#define PMC_PMR_CPCKCSS_MAINCK   0u\n#define PMC_PMR_CPCKCSS_UPLLCK   0x03u\n\n/* SCB System Control Register masks */\n#define SCB_SCR_SLEEPDEEP_MASK  0x00000004u\n#define SCB_SCR_SEVONPEND_MASK  0x00000010u\n\n/* Instruction synchronization barrier macros */\n#define __DSB() __asm__ volatile (\"dsb 0xF\" ::: \"memory\")\n#define __ISB() __asm__ volatile (\"isb 0xF\" ::: \"memory\")\n#define __SEV() __asm__ volatile (\"sev\" ::: \"memory\")\n#define __WFE() __asm__ volatile (\"wfe\" ::: \"memory\")\n\nvoid mcu_task(void)\n{\n    uint32_t reg;\n\n    /*\n     * Step 1: Configure PMC Fast Startup Mode Register.\n     * Set LPM bit to enable low-power mode handling in PMC.\n     * Set FLPM field to Flash Standby mode (0x3) so that Flash\n     * enters standby during wait mode and can be re-awakened\n     * for subsequent instruction fetch.\n     */\n    reg = PMC_FSMR;\n    reg &= ~PMC_FSMR_FLPM_MASK;\n    reg |= PMC_FSMR_LPM_MASK | PMC_FSMR_FLPM_FLASH_STANDBY;\n    PMC_FSMR = reg;\n\n    /*\n     * Step 2: Optionally configure the processor clock source\n     * in PMC_PMR. Ensure a valid clock source is selected\n     * for wake-up. Here we verify main clock is selected.\n     * This write is safe even if already configured.\n     */\n    reg = PMC_PMR;\n    reg &= ~PMC_PMR_CPCKCSS_MASK;\n    reg |= PMC_PMR_CPCKCSS_MAINCK;\n    PMC_PMR = reg;\n\n    /*\n     * Step 3: Ensure SCB->SCR SLEEPDEEP is clear so that\n     * a WFE/WFI enters Wait mode (not Deep Sleep).\n     * SEVONPEND set ensures the core wakes from WFE\n     * on any pending interrupt, increasing robustness.\n     */\n    reg = SCB_SCR;\n    reg &= ~SCB_SCR_SLEEPDEEP_MASK;\n    reg |= SCB_SCR_SEVONPEND_MASK;\n    SCB_SCR = reg;\n\n    /* Data and instruction barriers to ensure all writes complete */\n    __DSB();\n    __ISB();\n\n    /*\n     * Step 4: Execute Wait-for-Event. The device enters Wait mode.\n     * Flash standby is active. Any interrupt, event, or debug\n     * request will wake the core. Flash will automatically restart.\n     */\n    __WFE();\n\n    /*\n     * After wake-up, the CPU continues here.\n     * No explicit cache or Flash re-enable required for SAM E70\n     * when exiting Wait mode using Flash Standby.\n     * Instruction fetch from Flash resumes automatically.\n     */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188023,
+  "id": "224cdaf3-bf8f-4fbe-a3fe-3ecac33ff284",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 933,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 45,
+    "prompt_tokens": 301,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1234
+  }
+}

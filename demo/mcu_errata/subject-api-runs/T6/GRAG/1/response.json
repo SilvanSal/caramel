@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define TWIHS0_BASE        0x40018000UL\n#define PIOA_BASE          0x400E0E00UL\n\n/* TWIHS register offsets */\n#define TWIHS_CR_OFFSET    0x00UL\n#define TWIHS_MMR_OFFSET   0x04UL\n#define TWIHS_SR_OFFSET    0x20UL\n#define TWIHS_CWGR_OFFSET  0x10UL\n\n/* TWIHS register macros */\n#define TWIHS_CR           (*(volatile uint32_t *)(TWIHS0_BASE + TWIHS_CR_OFFSET))\n#define TWIHS_MMR          (*(volatile uint32_t *)(TWIHS0_BASE + TWIHS_MMR_OFFSET))\n#define TWIHS_SR           (*(volatile uint32_t *)(TWIHS0_BASE + TWIHS_SR_OFFSET))\n#define TWIHS_CWGR         (*(volatile uint32_t *)(TWIHS0_BASE + TWIHS_CWGR_OFFSET))\n\n/* TWIHS_CR bit definitions */\n#define TWIHS_CR_SWRST     (1UL << 7)\n#define TWIHS_CR_MSEN      (1UL << 0)\n#define TWIHS_CR_MSDIS     (1UL << 1)\n#define TWIHS_CR_SVDIS     (1UL << 3)\n\n/* TWIHS_SR bit definitions */\n#define TWIHS_SR_TXRDY     (1UL << 1)\n\n/* TWIHS_MMR bit definitions */\n#define TWIHS_MMR_DADR_Pos  16UL\n#define TWIHS_MMR_DADR_Msk  (0x7FUL << TWIHS_MMR_DADR_Pos)\n\n/* PIO register offsets */\n#define PIO_PER_OFFSET     0x00UL\n#define PIO_PDR_OFFSET     0x04UL\n#define PIO_OER_OFFSET     0x10UL\n#define PIO_ODR_OFFSET     0x14UL\n#define PIO_SODR_OFFSET    0x30UL\n#define PIO_CODR_OFFSET    0x34UL\n#define PIO_PDSR_OFFSET    0x3CUL\n#define PIO_ABSR_OFFSET    0x70UL\n\n/* PIO register macros */\n#define PIOA_PER           (*(volatile uint32_t *)(PIOA_BASE + PIO_PER_OFFSET))\n#define PIOA_PDR           (*(volatile uint32_t *)(PIOA_BASE + PIO_PDR_OFFSET))\n#define PIOA_OER           (*(volatile uint32_t *)(PIOA_BASE + PIO_OER_OFFSET))\n#define PIOA_ODR           (*(volatile uint32_t *)(PIOA_BASE + PIO_ODR_OFFSET))\n#define PIOA_SODR          (*(volatile uint32_t *)(PIOA_BASE + PIO_SODR_OFFSET))\n#define PIOA_CODR          (*(volatile uint32_t *)(PIOA_BASE + PIO_CODR_OFFSET))\n#define PIOA_PDSR          (*(volatile uint32_t *)(PIOA_BASE + PIO_PDSR_OFFSET))\n#define PIOA_ABSR          (*(volatile uint32_t *)(PIOA_BASE + PIO_ABSR_OFFSET))\n\n/* Pin assignments (TWIHS0: PA3 = TWD0, PA4 = TWCK0 for typical SAM E70 LQFP) */\n#define TWD0_MASK          (1UL << 3)\n#define TWCK0_MASK         (1UL << 4)\n\n/* Clock configuration: assume MCK = 150 MHz, target SCL = 400 kHz */\n#define CWGR_CKDIV         2UL\n#define CWGR_CHDIV         147UL\n#define CWGR_CLDIV         147UL\n#define CWGR_VALUE         ((CWGR_CKDIV << 16) | (CWGR_CHDIV << 8) | CWGR_CLDIV)\n\n/* Simple delay loop for ~5 \u00b5s at 300 MHz; adjust count as needed for actual MCK */\n#define DELAY_COUNT        600UL\n\nstatic void delay_loops(uint32_t count) {\n    for (volatile uint32_t i = 0; i < count; ++i) {\n        /* Empty loop prevents compiler from optimizing away */\n    }\n}\n\nvoid mcu_task(void) {\n    /* 1. Disable TWIHS0 module completely */\n    TWIHS_CR = TWIHS_CR_SWRST;\n\n    /* 2. Switch SDA (PA3) and SCL (PA4) to GPIO control */\n    PIOA_PER = TWD0_MASK | TWCK0_MASK;\n    /* SDA as input (with external pull-up), SCL as output */\n    PIOA_ODR = TWD0_MASK;\n    PIOA_OER = TWCK0_MASK;\n\n    /* 3. Drive 9 clock pulses to release the slave */\n    for (uint32_t pulse = 0; pulse < 9; ++pulse) {\n        /* Clock low */\n        PIOA_CODR = TWCK0_MASK;\n        delay_loops(DELAY_COUNT);\n        /* Clock high */\n        PIOA_SODR = TWCK0_MASK;\n        delay_loops(DELAY_COUNT);\n\n        /* If SDA has been released, stop early */\n        if (PIOA_PDSR & TWD0_MASK) {\n            break;\n        }\n    }\n\n    /* 4. Send a STOP condition to ensure bus is idle */\n    /* SDA as output, pull it low while SCL is high (last clock pulse left SCL high) */\n    PIOA_OER |= TWD0_MASK;\n    PIOA_CODR = TWD0_MASK;\n    delay_loops(DELAY_COUNT);\n    /* SCL is already high; now assert SDA high to create STOP */\n    PIOA_SODR = TWD0_MASK;\n    delay_loops(DELAY_COUNT);\n    /* Release SDA back to input */\n    PIOA_ODR |= TWD0_MASK;\n\n    /* 5. Restore GPIO pins to peripheral function (peripheral A) */\n    PIOA_PDR = TWD0_MASK | TWCK0_MASK;\n    PIOA_ABSR |= TWD0_MASK | TWCK0_MASK;\n\n    /* 6. Reinitialize TWIHS0 for normal operation */\n    /* (Optional second reset ensures clean state) */\n    TWIHS_CR = TWIHS_CR_SWRST;\n\n    /* Set clock waveform generator for 400 kHz */\n    TWIHS_CWGR = CWGR_VALUE;\n\n    /* Set a default slave address (optional) */\n    TWIHS_MMR = (0x50UL << TWIHS_MMR_DADR_Pos); /* Example 7-bit address */\n\n    /* Enable master mode */\n    TWIHS_CR = TWIHS_CR_MSEN;\n\n    /* Wait until TXRDY is asserted, indicating the module is ready */\n    while (!(TWIHS_SR & TWIHS_SR_TXRDY)) {\n        /* Wait */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188402,
+  "id": "9c8e14ba-916f-4bf4-8d7f-e491beb2aa3f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1641,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2491,
+    "prompt_tokens": 2747,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 4388
+  }
+}

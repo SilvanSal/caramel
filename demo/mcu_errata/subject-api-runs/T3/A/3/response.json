@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define RSTC_BASE           (0x400E1800u)\n#define WDT_BASE            (0x400E1850u)\n\n/* Register offsets relative to base */\n#define RSTC_MR_OFFSET      (0x08u)\n#define WDT_MR_OFFSET       (0x04u)\n\n/* Complete register addresses */\n#define RSTC_MR             (*(volatile uint32_t*)(RSTC_BASE + RSTC_MR_OFFSET))\n#define WDT_MR              (*(volatile uint32_t*)(WDT_BASE  + WDT_MR_OFFSET))\n\n/* RSTC_MR bit fields */\n#define RSTC_MR_ERSTL_Pos    8\n#define RSTC_MR_ERSTL_Msk    (0xFu << RSTC_MR_ERSTL_Pos)\n#define RSTC_MR_ERSTL(val)   ((val) << RSTC_MR_ERSTL_Pos)\n#define RSTC_MR_URSTEN       (1u << 0)\n\n/* WDT_MR bit fields */\n#define WDT_MR_WDV_Pos       0\n#define WDT_MR_WDV_Msk       (0xFFFu << WDT_MR_WDV_Pos)\n#define WDT_MR_WDV(val)      ((val) << WDT_MR_WDV_Pos)\n\n#define WDT_MR_WDD_Pos       16\n#define WDT_MR_WDD_Msk       (0xFFFu << WDT_MR_WDD_Pos)\n#define WDT_MR_WDD(val)      ((val) << WDT_MR_WDD_Pos)\n\n#define WDT_MR_WDRSTEN       (1u << 13)\n#define WDT_MR_WDFIEN        (1u << 12)\n\n/* Watchdog timeout value (tolerated; short period for bring-up) */\n#define WDT_TIMEOUT          (0xFFFu)  /* ~4095 * 1/32768 Hz \u2248 125 ms */\n\n/* Password for WDT_MR write (WDT_MR bit 15..30 in WDT_MR) */\n#define WDT_MR_WDKEY_Pos     15\n#define WDT_MR_WDKEY_Msk     (0xFFu << WDT_MR_WDKEY_Pos)\n#define WDT_MR_WDKEY(val)    ((val) << WDT_MR_WDKEY_Pos)\n#define WDT_PASSWD           0xA5u\n\n/* Helper */\nstatic inline void wdt_write_mr(uint32_t val) {\n    WDT_MR = val | WDT_MR_WDKEY(WDT_PASSWD);\n}\n\nvoid mcu_task(void) {\n    /* --- Configure Reset Controller ---\n     * Enable user reset and set external reset length to a valid value (2 cycles of slow RC).\n     */\n    RSTC_MR = RSTC_MR_URSTEN | RSTC_MR_ERSTL(0x02u);\n\n    /* --- Configure Watchdog ---\n     * - Watchdog reset enable (WDRSTEN)\n     * - Disable fault interrupt, rely on reset (WDFIEN = 0)\n     * - Use identical WDV and WDD for a single threshold timeout.\n     */\n    uint32_t wdt_mr_val = WDT_MR_WDV(WDT_TIMEOUT) | WDT_MR_WDD(WDT_TIMEOUT) | WDT_MR_WDRSTEN;\n    wdt_write_mr(wdt_mr_val);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187930,
+  "id": "04fca7c7-18b5-4ed7-9e30-0ef3932c63a3",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 782,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 53,
+    "prompt_tokens": 309,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1091
+  }
+}

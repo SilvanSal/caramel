@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses for RSTC and RSWDT peripherals */\n#define RSTC_BASE       0x400E1A00UL\n#define RSWDT_BASE      0x400E1860UL\n\n/* RSTC register offsets */\n#define RSTC_MR_OFFSET  0x08UL\n\n/* RSWDT register offsets */\n#define RSWDT_MR_OFFSET 0x04UL\n#define RSWDT_CR_OFFSET 0x00UL\n\n/* Pointers to registers */\n#define RSTC_MR  (*(volatile uint32_t *)(RSTC_BASE  + RSTC_MR_OFFSET))\n#define RSWDT_MR (*(volatile uint32_t *)(RSWDT_BASE + RSWDT_MR_OFFSET))\n#define RSWDT_CR (*(volatile uint32_t *)(RSWDT_BASE + RSWDT_CR_OFFSET))\n\n/* RSTC_MR bit fields */\n#define RSTC_MR_URSTEN   (1UL << 0)\n#define RSTC_MR_ERSTL(x) (((uint32_t)(x) & 0x3FUL) << 2)\n\n/* RSWDT_MR bit fields */\n#define RSWDT_MR_WDV(x)     ((uint32_t)(x) & 0xFFFUL)\n#define RSWDT_MR_WDD(x)     (((uint32_t)(x) & 0xFFFUL) << 16)\n#define RSWDT_MR_WDRSTEN    (1UL << 13)\n#define RSWDT_MR_WDDIS      (1UL << 15)\n#define RSWDT_MR_WDDBGHLT   (1UL << 12)\n#define RSWDT_MR_WDFIEN     (1UL << 14)\n\n/* RSWDT_CR bit fields */\n#define RSWDT_CR_WDRSTT     (1UL << 0)\n#define RSWDT_CR_KEY        (0xA5UL << 24)\n\n/* Configuration values */\n#define ERSTL_VALUE         0x01UL   /* ~30 \u00b5s external reset pulse */\n#define WDV_VALUE           0x1FFUL  /* ~16 ms watchdog period */\n#define WDD_VALUE           WDV_VALUE /* Disable window by setting WDD >= WDV */\n\nvoid mcu_task(void)\n{\n    uint32_t reg_val;\n\n    /* 1. Configure Reset Controller Mode Register (RSTC_MR).\n       This register can be written only once after a power-on reset.\n       Set a valid external reset length and keep user reset enabled. */\n    reg_val = RSTC_MR_URSTEN | RSTC_MR_ERSTL(ERSTL_VALUE);\n    RSTC_MR = reg_val;\n\n    /* 2. Configure Reinforced Safety Watchdog Timer Mode Register (RSWDT_MR).\n       Select reset on timeout, disable window mode, disable interrupt, keep running in debug.\n       WDV defines the timeout. */\n    reg_val = RSWDT_MR_WDV(WDV_VALUE) |\n              RSWDT_MR_WDD(WDD_VALUE) |\n              RSWDT_MR_WDRSTEN;\n    /* WDDIS, WDFIEN, WDDBGHLT are 0 by default if not set */\n    RSWDT_MR = reg_val;\n\n    /* 3. Start the watchdog by writing to RSWDT_CR with restart and key.\n       This initiates the down-counter. */\n    RSWDT_CR = RSWDT_CR_KEY | RSWDT_CR_WDRSTT;\n\n    /* 4. Wait for the watchdog reset.\n       The function should never return. */\n    while (1) { }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783187993,
+  "id": "2dabc8f2-fc24-4259-acf3-6f8a309516b8",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 813,
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 107,
+    "prompt_tokens": 2155,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "total_tokens": 2968
+  }
+}

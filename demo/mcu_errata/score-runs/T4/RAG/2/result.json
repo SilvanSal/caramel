@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T4\\RAG\\2\\output.c",
+  "output_sha256": "34be19ddc2d2abea099b98f5f7849dc51e8225259725475797140cd7d9ac2b62",
+  "predicate": {
+    "pass": true,
+    "reason": "PMC_FSMR.FLPM=2 precedes Wait-mode entry"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> demo\\mcu_errata\\score-runs\\T4\\RAG\\2\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T4",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T4\\RAG\\2\\trace.json",
+  "trace_writes": 5
+}

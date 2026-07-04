@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* -------------------------------------------------------------------------- */\n/*  Base Addresses                                                            */\n/* -------------------------------------------------------------------------- */\n#define PMC_BASE        0x400E0600u\n#define EEFC_BASE       0x400E0C00u\n\n/* -------------------------------------------------------------------------- */\n/*  PMC Register Offsets                                                      */\n/* -------------------------------------------------------------------------- */\n#define CKGR_MOR_OFFSET 0x20u\n#define PMC_MCKR_OFFSET 0x30u\n#define PMC_SR_OFFSET   0x68u\n#define PMC_FSMR_OFFSET 0x70u\n\n/* -------------------------------------------------------------------------- */\n/*  EEFC Register Offset                                                      */\n/* -------------------------------------------------------------------------- */\n#define EEFC_FCR_OFFSET 0x00u\n\n/* -------------------------------------------------------------------------- */\n/*  Register Addresses                                                        */\n/* -------------------------------------------------------------------------- */\n#define CKGR_MOR        (PMC_BASE + CKGR_MOR_OFFSET)\n#define PMC_MCKR        (PMC_BASE + PMC_MCKR_OFFSET)\n#define PMC_SR          (PMC_BASE + PMC_SR_OFFSET)\n#define PMC_FSMR        (PMC_BASE + PMC_FSMR_OFFSET)\n#define EEFC_FCR        (EEFC_BASE + EEFC_FCR_OFFSET)\n\n/* -------------------------------------------------------------------------- */\n/*  Bit Definition Macros                                                     */\n/* -------------------------------------------------------------------------- */\n#define BIT(n)          (1u << (n))\n\n/* CKGR_MOR bits */\n#define CKGR_MOR_WAITMODE   BIT(13)\n\n/* PMC_MCKR bits */\n#define PMC_MCKR_CSS_Pos    0u\n#define PMC_MCKR_CSS_Msk    (0x3u << PMC_MCKR_CSS_Pos)\n#define PMC_MCKR_CSS_RC     (0x1u << PMC_MCKR_CSS_Pos)\n#define PMC_MCKR_MDIV_Pos   8u\n#define PMC_MCKR_MDIV_Msk   (0x3u << PMC_MCKR_MDIV_Pos)\n#define PMC_MCKR_MDIV_0     (0u << PMC_MCKR_MDIV_Pos)\n\n/* PMC_SR bits */\n#define PMC_SR_MCKRDY       BIT(3)\n\n/* PMC_FSMR bits */\n#define PMC_FSMR_FLPM_Pos   4u\n#define PMC_FSMR_FLPM_Msk   (0x3u << PMC_FSMR_FLPM_Pos)\n#define PMC_FSMR_FLPM_00    (0u << PMC_FSMR_FLPM_Pos)\n\n/* EEFC_FCR bits */\n#define EEFC_FCR_FWS_Pos    8u\n#define EEFC_FCR_FWS_Msk    (0x7u << EEFC_FCR_FWS_Pos)\n#define EEFC_FCR_FWS_0      (0u << EEFC_FCR_FWS_Pos)\n\n/* -------------------------------------------------------------------------- */\n/*  MMIO Access Macro                                                         */\n/* -------------------------------------------------------------------------- */\n#define REG32(addr)         (*(volatile uint32_t *)(addr))\n\n/* -------------------------------------------------------------------------- */\n/*  WFI intrinsic                                                             */\n/* -------------------------------------------------------------------------- */\n#define WFI()               __asm volatile(\"wfi\")\n\n/* -------------------------------------------------------------------------- */\n/*  Public API                                                                */\n/* -------------------------------------------------------------------------- */\nvoid mcu_task(void)\n{\n    uint32_t tmp;\n\n    /* 1. Configure Flash for 0 wait states (safe with RC oscillator) */\n    tmp  = REG32(EEFC_FCR);\n    tmp &= ~EEFC_FCR_FWS_Msk;\n    tmp |= EEFC_FCR_FWS_0;\n    REG32(EEFC_FCR) = tmp;\n\n    /* 2. Switch master clock to Main RC oscillator, divider = 0 (HCLK = MCK) */\n    tmp  = REG32(PMC_MCKR);\n    tmp &= ~(PMC_MCKR_CSS_Msk | PMC_MCKR_MDIV_Msk);\n    tmp |= (PMC_MCKR_CSS_RC | PMC_MCKR_MDIV_0);\n    REG32(PMC_MCKR) = tmp;\n    while (!(REG32(PMC_SR) & PMC_SR_MCKRDY)) {}\n\n    /* 3. Configure Fast Startup Mode: FLPM = 00 (Wait mode, fast wake-up) */\n    tmp  = REG32(PMC_FSMR);\n    tmp &= ~PMC_FSMR_FLPM_Msk;\n    tmp |= PMC_FSMR_FLPM_00;\n    REG32(PMC_FSMR) = tmp;\n\n    /* 4. Request Wait mode */\n    REG32(CKGR_MOR) |= CKGR_MOR_WAITMODE;\n    while (!(REG32(PMC_SR) & PMC_SR_MCKRDY)) {}\n\n    /* 5. Execute WFI to enter Wait mode */\n    WFI();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188126,
+  "id": "14abed21-bc00-4166-a8aa-ce23927dbb31",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1035,
+    "prompt_cache_hit_tokens": 2304,
+    "prompt_cache_miss_tokens": 106,
+    "prompt_tokens": 2410,
+    "prompt_tokens_details": {
+      "cached_tokens": 2304
+    },
+    "total_tokens": 3445
+  }
+}

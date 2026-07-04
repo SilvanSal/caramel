@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses */\n#define USBHS_BASE             0x400D0000UL\n\n/* Register offsets */\n#define USBHS_DEVCTRL_OFFSET   0x0004UL\n#define USBHS_SR_OFFSET        0x0000UL\n#define USBHS_SCR_OFFSET       0x0008UL\n\n/* DEVCTRL - Device Control Register */\n#define USBHS_DEVCTRL_ADDEN    (1UL << 0)\n#define USBHS_DEVCTRL_DETACH   (1UL << 1)\n#define USBHS_DEVCTRL_UADD(x)  (((uint32_t)(x) & 0x7FUL) << 3)\n#define USBHS_DEVCTRL_SPDCONF(x) (((uint32_t)(x) & 0x3UL) << 14)\n\n/* SR - Status Register */\n#define USBHS_SR_CLKUSABLE     (1UL << 14)\n\n/* Functions */\nstatic inline uint32_t usbhs_read(uint32_t offset) {\n    volatile uint32_t *reg = (volatile uint32_t *)(USBHS_BASE + offset);\n    return *reg;\n}\n\nstatic inline void usbhs_write(uint32_t offset, uint32_t value) {\n    volatile uint32_t *reg = (volatile uint32_t *)(USBHS_BASE + offset);\n    *reg = value;\n}\n\nvoid mcu_task(void) {\n    uint32_t devctrl;\n    \n    /* 1. Read current DEVCTRL to preserve ADDEN and UADD if set */\n    devctrl = usbhs_read(USBHS_DEVCTRL_OFFSET);\n    \n    /* 2. Software disconnect: set DETACH bit */\n    devctrl |= USBHS_DEVCTRL_DETACH;\n    usbhs_write(USBHS_DEVCTRL_OFFSET, devctrl);\n    \n    /* Wait for clock to become usable after detach */\n    while (!(usbhs_read(USBHS_SR_OFFSET) & USBHS_SR_CLKUSABLE)) {\n        /* Wait until USBHS clock is usable */\n    }\n    \n    /* 3. Re-enable device:\n     * Clear DETACH, ensure ADDEN is set, set speed to high-speed (0)\n     */\n    devctrl = usbhs_read(USBHS_DEVCTRL_OFFSET);\n    devctrl &= ~USBHS_DEVCTRL_DETACH;\n    devctrl |= USBHS_DEVCTRL_ADDEN;\n    devctrl &= ~(0x3UL << 14);         /* Clear SPDCONF field */\n    devctrl |= USBHS_DEVCTRL_SPDCONF(0); /* High-speed */\n    usbhs_write(USBHS_DEVCTRL_OFFSET, devctrl);\n    \n    /* Wait for clock to become usable after re-attach */\n    while (!(usbhs_read(USBHS_SR_OFFSET) & USBHS_SR_CLKUSABLE)) {\n        /* Wait until USBHS clock is usable */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188150,
+  "id": "267583d7-57e2-4f37-a0ba-d2420c645cb0",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 658,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 44,
+    "prompt_tokens": 300,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 958
+  }
+}

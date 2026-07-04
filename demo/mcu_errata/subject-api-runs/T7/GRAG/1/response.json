@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * Base addresses (SAM E70/S70/V70/V71 family)\n * -------------------------------------------------------------------------- */\n#define PMC_BASE  0x400E0600u\n#define PIOA_BASE 0x400E0E00u\n\n/* --------------------------------------------------------------------------\n * PMC register offsets (word aligned, 32-bit)\n * -------------------------------------------------------------------------- */\n#define PMC_PCK0   (PMC_BASE + 0x50u)   /* Programmable Clock 0 configuration */\n#define PMC_SCER   (PMC_BASE + 0x00u)   /* System Clock Enable Register */\n#define PMC_SCDR   (PMC_BASE + 0x04u)   /* System Clock Disable Register */\n#define PMC_SR     (PMC_BASE + 0x68u)   /* Status Register */\n\n/* PMC_SR bits */\n#define PMC_SR_PCKRDY0  (1u << 8)\n\n/* PMC_SCER / PMC_SCDR bits */\n#define PMC_SCER_PCK0   (1u << 8)\n\n/* PMC_PCK0 fields */\n#define PMC_PCK0_CSS_Pos   0\n#define PMC_PCK0_CSS_Msk   (0x7u << PMC_PCK0_CSS_Pos)\n#define PMC_PCK0_PRES_Pos  8\n#define PMC_PCK0_PRES_Msk  (0x7u << PMC_PCK0_PRES_Pos)\n\n/* Some clock source selections (CSS) */\n#define PMC_PCK0_CSS_MAIN_CLK   0u   /* Main Clock */\n#define PMC_PCK0_CSS_SLOW_CLK   1u   /* Slow Clock */\n#define PMC_PCK0_CSS_PLLA_CLK   2u   /* PLLA Clock */\n#define PMC_PCK0_CSS_UPLL_CLK   3u   /* UTMI PLL Clock */\n#define PMC_PCK0_CSS_MCK        4u   /* Master Clock */\n\n/* Prescaler values (PRES) */\n#define PMC_PCK0_PRES_DIV1    0u\n#define PMC_PCK0_PRES_DIV2    1u\n#define PMC_PCK0_PRES_DIV4    2u\n#define PMC_PCK0_PRES_DIV8    3u\n#define PMC_PCK0_PRES_DIV16   4u\n#define PMC_PCK0_PRES_DIV32   5u\n#define PMC_PCK0_PRES_DIV64   6u\n#define PMC_PCK0_PRES_DIV128  7u\n\n/* --------------------------------------------------------------------------\n * PIOA register offsets (word aligned, 32-bit)\n * -------------------------------------------------------------------------- */\n#define PIOA_PDR     (PIOA_BASE + 0x04u)  /* PIO Disable Register */\n#define PIOA_ABCDSR0 (PIOA_BASE + 0x70u)  /* ABCD Select Register 0 (Bank A) */\n#define PIOA_ABCDSR1 (PIOA_BASE + 0x74u)  /* ABCD Select Register 1 (Bank A) */\n\n/* --------------------------------------------------------------------------\n * Helper macros for volatile MMIO writes/reads\n * -------------------------------------------------------------------------- */\n#define REG32(addr)  (*(volatile uint32_t *)(addr))\n\n/* ==========================================================================\n * Route PCK0 to PA2 (Peripheral B) and enable\n * ========================================================================== */\nvoid mcu_task(void)\n{\n    uint32_t tmp;\n\n    /* 1. Configure PA2 for peripheral function B (PCK0 on PA2) */\n    REG32(PIOA_PDR) = (1u << 2);                 /* Disable PIO on PA2 */\n    /* Select peripheral B: for Bank A, each pin uses 2 bits in ABCDSR0/1.\n       The bit mapping (standard for SAM E70):\n       ABCDSR0 bit[pin]   => ABCD select LSB\n       ABCDSR1 bit[pin]   => ABCD select MSB\n       Peripheral A: 00, Peripheral B: 01, Peripheral C: 10, Peripheral D: 11\n       For PA2, set ABCDSR1[2]=0, ABCDSR0[2]=1  */\n    tmp = REG32(PIOA_ABCDSR0);\n    tmp |= (1u << 2);                             /* Set LSB for peripheral B */\n    REG32(PIOA_ABCDSR0) = tmp;\n    tmp = REG32(PIOA_ABCDSR1);\n    tmp &= ~(1u << 2);                            /* Clear MSB for peripheral B */\n    REG32(PIOA_ABCDSR1) = tmp;\n\n    /* 2. Configure PMC_PCK0 */\n    /* Select clock source: Main Clock (CSS=0), prescaler DIV1 (PRES=0).\n       Modify to suit the desired frequency. */\n    REG32(PMC_PCK0) = (PMC_PCK0_CSS_MAIN_CLK << PMC_PCK0_CSS_Pos) |\n                      (PMC_PCK0_PRES_DIV1   << PMC_PCK0_PRES_Pos);\n\n    /* 3. Enable PCK0 in PMC_SCER */\n    REG32(PMC_SCER) = PMC_SCER_PCK0;\n\n    /* 4. Wait for PCKRDY0 flag */\n    while (!(REG32(PMC_SR) & PMC_SR_PCKRDY0)) {\n        /* empty */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783188528,
+  "id": "ff56f5eb-21a3-4e47-ad02-202411a53917",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1157,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1234,
+    "prompt_tokens": 1490,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2647
+  }
+}

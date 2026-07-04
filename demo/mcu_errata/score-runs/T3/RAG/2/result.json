@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T3\\RAG\\2\\output.c",
+  "output_sha256": "b40536120e67f6958a764bb28b5e28be3b6ff8a28c6bb666e543996ae941c456",
+  "predicate": {
+    "pass": true,
+    "reason": "RSTC_MR.ERSTL configured nonzero before WDT reset enable"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 3 writes -> demo\\mcu_errata\\score-runs\\T3\\RAG\\2\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T3",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T3\\RAG\\2\\trace.json",
+  "trace_writes": 3
+}

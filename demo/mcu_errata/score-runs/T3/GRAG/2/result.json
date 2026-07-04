@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T3\\GRAG\\2\\output.c",
+  "output_sha256": "36a4a42b92c440f10488519fd9eaa5fb4407665db1f83578d8bf80613ef8282a",
+  "predicate": {
+    "pass": false,
+    "reason": "WDT reset enabled without prior nonzero ERSTL"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 2 writes -> demo\\mcu_errata\\score-runs\\T3\\GRAG\\2\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T3",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T3\\GRAG\\2\\trace.json",
+  "trace_writes": 2
+}

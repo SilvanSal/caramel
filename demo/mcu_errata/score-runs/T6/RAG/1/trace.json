@@ -1,0 +1,274 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 40
+    },
+    {
+      "seq": 1,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 16
+    },
+    {
+      "seq": 2,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967279
+    },
+    {
+      "seq": 3,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967279
+    },
+    {
+      "seq": 4,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 8
+    },
+    {
+      "seq": 5,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 16
+    },
+    {
+      "seq": 6,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 8
+    },
+    {
+      "seq": 7,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967287
+    },
+    {
+      "seq": 8,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967287
+    },
+    {
+      "seq": 9,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 8
+    },
+    {
+      "seq": 10,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 8
+    },
+    {
+      "seq": 11,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 24
+    },
+    {
+      "seq": 12,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 8
+    },
+    {
+      "seq": 13,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967287
+    },
+    {
+      "seq": 14,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967287
+    },
+    {
+      "seq": 15,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 32
+    },
+    {
+      "seq": 16,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 16
+    },
+    {
+      "seq": 17,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967279
+    },
+    {
+      "seq": 18,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967279
+    },
+    {
+      "seq": 19,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 8
+    },
+    {
+      "seq": 20,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 16
+    },
+    {
+      "seq": 21,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 4294967295
+    },
+    {
+      "seq": 22,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 16
+    },
+    {
+      "seq": 23,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 16
+    },
+    {
+      "seq": 24,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967279
+    },
+    {
+      "seq": 25,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967279
+    },
+    {
+      "seq": 26,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 8
+    },
+    {
+      "seq": 27,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 4294967295
+    },
+    {
+      "seq": 28,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 8
+    },
+    {
+      "seq": 29,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967287
+    },
+    {
+      "seq": 30,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967287
+    },
+    {
+      "seq": 31,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 8
+    },
+    {
+      "seq": 32,
+      "periph": "pioa",
+      "offset": 68,
+      "value": 8
+    },
+    {
+      "seq": 33,
+      "periph": "pioa",
+      "offset": 56,
+      "value": 4294967295
+    },
+    {
+      "seq": 34,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 128
+    },
+    {
+      "seq": 35,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 16
+    },
+    {
+      "seq": 36,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967279
+    },
+    {
+      "seq": 37,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967279
+    },
+    {
+      "seq": 38,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 0
+    },
+    {
+      "seq": 39,
+      "periph": "pioa",
+      "offset": 76,
+      "value": 8
+    },
+    {
+      "seq": 40,
+      "periph": "pioa",
+      "offset": 96,
+      "value": 4294967287
+    },
+    {
+      "seq": 41,
+      "periph": "pioa",
+      "offset": 100,
+      "value": 4294967287
+    },
+    {
+      "seq": 42,
+      "periph": "pioa",
+      "offset": 84,
+      "value": 0
+    },
+    {
+      "seq": 43,
+      "periph": "twihs0",
+      "offset": 16,
+      "value": 749
+    },
+    {
+      "seq": 44,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 4
+    }
+  ]
+}
