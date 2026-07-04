@@ -22,6 +22,7 @@ from caramel.propagate import (
     detect_cycles,
     load_sources,
 )
+from caramel.packet import render_gap_spec, render_packet
 from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
 from caramel.validate import DEFAULT_SOURCES_DIR, validate
 
@@ -181,6 +182,39 @@ def route_cmd(
     typer.echo(f"  adjacent:   {result.adjacent}")
     if result.coverage_note:
         typer.echo(f"  coverage_note: {result.coverage_note}")
+
+
+@app.command(name="packet")
+def packet_cmd(
+    slice_manifest: Path = typer.Option(..., "--slice", help="Path to a slice manifest."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
+    title: str = typer.Option(None, "--title", help="Packet heading (default: the slice name)."),
+    ids: str = typer.Option(
+        "finding", "--ids", help="Claim citation style: 'finding' (id, product) or 'locator'."
+    ),
+    out: Path = typer.Option(None, "--out", help="Write the packet markdown here (default: stdout)."),
+    gaps_out: Path = typer.Option(None, "--gaps-out", help="Write the gap-spec JSON here."),
+) -> None:
+    """Render the coder-facing packet (and optionally the gap spec) for a slice (P3-S04)."""
+    slice_meta = load_manifest(slice_manifest)
+    corpus = load_corpus(findings_dir)
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    dirty = compute_dirty(corpus, sources, sources_dir)
+    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    packet = render_packet(corpus, slice_meta, result, title=title, id_style=ids)
+    if out is not None:
+        out.write_text(packet, encoding="utf-8")
+        typer.echo(f"[caramel] packet {slice_manifest.name} | wrote {out} | coverage={result.coverage}")
+    else:
+        typer.echo(packet, nl=False)
+    if gaps_out is not None:
+        gaps_out.write_text(render_gap_spec(slice_meta, result), encoding="utf-8")
+        typer.echo(f"[caramel] gap-spec {slice_manifest.name} | wrote {gaps_out}")
 
 
 @app.command(name="propagate")
