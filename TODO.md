@@ -19,6 +19,10 @@ of duplicating every detail here._
   both fail (pre-registered gate). Loop-completeness, contradiction-authority ladder, and
   temporal validity (`valid_from`/`valid_to`, v0.3 candidate) recorded in
   `specs/knowledge-core/gap-filling.md`.
+- **Candidate hunt done (2026-07-04):** primary = Microchip SAM E70 (42-page errata, ~49
+  workarounds, Renode-supported, vendor-HAL gold path); second = Renesas RA6M5/RA8M1; GD32
+  demoted (no emulator). Shortlist + design constraints + build order:
+  `demo/EXPERIMENT-MCU-ERRATA.md`. Baseline infra (RAG + Graph-RAG arms) is the next build.
 
 ## Operator Override - 2026-07-04
 
