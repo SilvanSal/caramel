@@ -94,6 +94,55 @@ shape. A possible middle layer: curate *domain reasoning conventions* as claims 
 combine last") — knowledge about how to think in the domain, one level above single facts;
 speculative, untested, revisit after the construction corpus.
 
+## Loop termination & completeness (operator notes, 2026-07-04)
+
+- **Current state:** single pass per gap (one targeted re-read per gap question). **Target:**
+  a fixpoint loop — route → emit gaps → resolve → author draft claims → gate → re-route —
+  until no new claims AND no new gaps, under an explicit budget cap (the loop must not run
+  unbounded on an unresolvable gap; unresolved after budget ⇒ ask_expert).
+- **Honesty rule:** fixpoint ≠ completeness. "No new findings emerged" proves termination, not
+  coverage — completeness is unprovable in an open world. The system's guarantee remains
+  *declared* incompleteness (coverage adjudication + assumption obligation), never a
+  completeness claim.
+- **Diversified seeding (operator idea):** a single exploration pass has blind spots. Run
+  parallel passes seeded from DIFFERENT starting findings (same pattern as the review
+  cluster's independent angles), each hunting connections/sequences from its own corner of the
+  graph; union the proposals, dedup, everything through the gate. Raises recall; does not
+  prove completeness — the declared-gap backstop stays load-bearing.
+
+## Contradiction-authority ladder (operator design, 2026-07-04)
+
+When two findings contradict (today: inline `contradicts` edges, human-adjudicated per
+current-decisions §5), resolve authority in this order:
+
+1. **Signal pre-pass (mechanical/LLM):** look for explicit authority markers — dates, version
+   numbers, "supersedes"/amendment language, errata references, document-precedence clauses
+   ("special conditions override general conditions"). Propose a `supersedes` edge or
+   precedence binding; human confirms.
+2. **Ask the user** which finding is authoritative (same `ask_expert` rung as knowledge gaps).
+3. **Deduction loop** (user unavailable): the same loop as research may propose a resolution —
+   usable but flagged **`deduced`**, confidence capped, NEVER routed as verified-deterministic.
+   A deduced resolution must stay visibly deduced all the way into the audit trail.
+
+## Temporal validity (schema roadmap — FINDINGS-SPEC v0.3 candidate, 2026-07-04)
+
+Time must become a schema dimension: `valid_from` / `valid_to` on findings plus as-of-date
+routing ("which rule governed on the invoice/contract date?"). Distinct from `supersedes`
+(replacement event vs validity period). Required for legal/regulatory corpora; errata-style
+override structure in the hardware domain is the same shape and a good rehearsal.
+
+## Benchmark qualification gate (operator decision, 2026-07-04)
+
+The next corpus's candidate tasks qualify ONLY if **both** standard baselines fail,
+pre-registered per task: (a) plain chunk+query RAG over the same documents, (b) standard
+Graph-RAG tooling. Real problem = solvable by Caramel AND unserved by standard tooling; a task
+either baseline solves is demoted to control row. Domain decision: **hardware/MCU
+register-configuration with errata** (public manuals + errata, obscure part, single-shot API
+subjects, mechanical gold via emulator/hardware) as flagship candidate; construction contracts
+(override-rich hard variant only) as the business-facing second. What defeats chunk+query is
+not size but RELATIONS between facts — overrides/supersession, scope precedence, compositional
+order, temporal validity — which are exactly the edges the knowledge graph carries.
+
 ## Payoff test (non-negotiable #5)
 
 Each rung makes the next slice of domain work more correct (gaps get filled), cheaper to verify

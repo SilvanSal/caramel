@@ -14,6 +14,11 @@ of duplicating every detail here._
 - **Gap-filling loop** (detect missing knowledge → targeted re-read → ask expert → opt-in
   external research; meta-deduction idea recorded with its warning): design + status in
   `specs/knowledge-core/gap-filling.md`. Gap specs emit via `caramel packet --gaps-out` (P3-S04).
+- **Next-corpus decisions (2026-07-04, operator):** flagship candidate = hardware/MCU register
+  config with errata (public docs, emulator gold); tasks qualify only if plain RAG AND Graph-RAG
+  both fail (pre-registered gate). Loop-completeness, contradiction-authority ladder, and
+  temporal validity (`valid_from`/`valid_to`, v0.3 candidate) recorded in
+  `specs/knowledge-core/gap-filling.md`.
 
 ## Operator Override - 2026-07-04
 
