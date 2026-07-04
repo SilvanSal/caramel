@@ -2,6 +2,39 @@
 
 Decision-relevant findings from the MVP discriminator experiments. Updated as evidence lands.
 
+## 2026-07-04 (latest) — right-way quarantine matrix (gaalas_21_v3): R2 success side + R3 at ceiling
+
+Closes the two questions the v2 matrix left open. New candidate `gaalas_21_v3` (corpus/gold/
+scorer byte-identical to v2) plus ONE new finding: F-ga21-047, the first `claim_role: procedure`
+exemplar — task-tailored, oracle-informed expert authorship, honestly labelled. Bindings for the
+right-way arm human-adjudicated per the production design (selector proposes, human reviews).
+Counted, frozen, pre-registered, canary clean: **D 0/5 correct but 5/5 flagged (err 0.028–0.58)
+· E 5/5 correct · F 5/5 correct.** Every pre-registered prediction hit.
+
+1. **Right-way quarantine strictly dominates the flat packet (R2 success side).** Correct
+   adjudication + coverage obligation gave flat-packet-or-better error magnitude AND 5/5
+   explicit assumption declarations (vs the flat packet's 0/5 silent). Combined with v2:
+   quarantine *direction* controls the magnitude of the misled guess (right: ≤0.58 vs wrong:
+   8.15); the coverage obligation controls its *visibility* — and visibility held in both
+   directions (15/15 flagged across C2+D). R2 is now measured on both sides.
+2. **Procedure claims deliver correctness end-to-end (R3), 10/10.** The task that was 0/50
+   across every v1+v2 arm went 5/5 (twice) once the expert recipe existed as a routed claim —
+   subjects executed the steps verbatim. The "expert writes the recipe once, it routes forever"
+   path is no longer a design story; it is measured. Ceiling honestly stated: this is pipeline
+   *delivery* of expert knowledge, not discovery.
+3. **Quarantine is a safety net, not a booster (E ≈ F, recorded honestly).** With a complete
+   task-tailored procedure in the packet, the flat packet performed identically (5/5). The
+   adjudication machinery earns its keep exactly when knowledge is wrong-scoped or incomplete —
+   which is the normal condition on hard-domain work.
+4. **Full arc on this task:** no knowledge → confident silent 7× error; wrong-scope knowledge →
+   flagged 8× error; right-scope incomplete knowledge → flagged 0.03-class error; complete
+   knowledge → correct. The pillar behavior (ignorance visible and blockable; correctness when
+   the corpus has the fact) is now counted at every rung.
+
+Still open: selector accuracy (P3 — the adjudication here was oracle-informed by design) and
+scale (P4: 1 task / 1 model / N=5) — both deferred to the construction-invoice corpus. Artifacts:
+`demo/prose_showdown_pilot/gaalas_21_v3/` · plan: `specs/knowledge-core/slices/P3-S03/plan.md` §WS5.
+
 ## 2026-07-04 (later) — fix-validation matrix (gaalas_21_v2): silent→flagged at 100%; ambiguity ruled out
 
 Follow-up to the pilot below, testing the same-day fixes (P3-S03 core: bindings quarantine +
