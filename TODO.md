@@ -11,6 +11,9 @@ of duplicating every detail here._
   checking); scientific benchmarking deferred until after that.
 - **Mode:** ship mode — doc freeze except as a side effect of shipped work
   (`specs/current-decisions.md` §0).
+- **Gap-filling loop** (detect missing knowledge → targeted re-read → ask expert → opt-in
+  external research; meta-deduction idea recorded with its warning): design + status in
+  `specs/knowledge-core/gap-filling.md`. Gap specs emit via `caramel packet --gaps-out` (P3-S04).
 
 ## Operator Override - 2026-07-04
 

@@ -127,7 +127,7 @@ reaches the subject (preserves the contamination canary). Results:
 | P2 | R3 never validated at outcome level | WS5 arms E/F; F-ga21-047 is the first procedure exemplar | **WS5** |
 | P3 | Selector unreliability (lexical scope trap; 2/4 bindings wrong at N=1) | Production default stands: selector proposes, human reviews. No prompt iteration on n=1 (ship mode). Measure selector accuracy on the construction-invoice corpus, where scope binding is textual | deferred |
 | P4 | Scale: 1 task / 1 model / N=5 pilot | Construction-invoice benchmark (current-decisions build priority #3); v3/v4 machinery (freeze/attestation/canary/oracle-tested scorer) reusable as-is | next project |
-| P5 | Validated packet-renderer behavior (the coverage-obligation wording that produced 10/10 flag conversion) lives in demo scripts, not core | P3-S04 proposal: promote to `src/caramel/packet.py` + `caramel packet` CLI — deterministic, no LLM, needs step-spec + review cluster | proposed (operator deferred 2026-07-04) |
+| P5 | Validated packet-renderer behavior (the coverage-obligation wording that produced 10/10 flag conversion) lives in demo scripts, not core | P3-S04: promoted to `src/caramel/packet.py` + `caramel packet` CLI (with gap-spec emission); reviewed, byte-identity vs frozen packets verified | **DONE** (P3-S04, 2026-07-04) |
 | P6 | No procedure-claim authoring pattern existed | F-ga21-047 serves as the template (synthesis + derived_from parents + derivation_entailment + steps citing parents) | done in WS5 |
 
 ## Risks / honesty notes
