@@ -1,0 +1,16 @@
+{
+  "SAM-E70-S70-V70-V71-DataSheet-DS60001527.pdf": {
+    "sha256": "860df612db3b658f45b99c17be88f9d975bd8b6a8f7f34fc151bc55fff129584",
+    "pages": 2007,
+    "extracted": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+    "extracted_sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46",
+    "extracted_chars": 3256849
+  },
+  "SAM-E70-S70-V70-V71-Errata-DS80000767J.pdf": {
+    "sha256": "492ab707312fcd1f197831c52294424f40db3f12897c92d0bf503381996d7c13",
+    "pages": 42,
+    "extracted": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+    "extracted_sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b",
+    "extracted_chars": 59115
+  }
+}

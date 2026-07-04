@@ -52,6 +52,46 @@ MCU documentation has all four, is public, and is graded mechanically.
 Construction contracts (override-rich hard variant only) remain the business-facing second
 target — unchanged, blocked on documents.
 
+## Corpus status (frozen 2026-07-04)
+
+`demo/mcu_errata/raw/`: DS60001527J datasheet (2007 pages, 18.5 MB) + DS80000767J errata
+(42 pages), sha256-pinned in `raw-manifest.json`; page-tagged text extractions in
+`extracted/` (datasheet ≈3.26M chars ≈ 800k tokens — un-pasteable, the scale property the
+domain was chosen for; errata ≈59k chars).
+
+## Renode coverage verification (done 2026-07-04) — and the revised gold mechanism
+
+**Finding:** `platforms/cpus/sam_e70.repl` in Renode master is thin — modeled: USART (SAM_USART
+×3), Ethernet (CadenceGEM), TRNG, and a Python STUB for the PMC status register. **NOT modeled:
+MCAN, TWIHS (I2C), USBHS, XDMAC, WDT, SUPC, RSTC, TC** — i.e. the errata-relevant peripherals.
+
+**Consequence (design revision):** Renode is the ISA-accurate execution substrate, not a
+functional peripheral simulator. Gold = **register-write-trace predicates**:
+
+1. Cover the target peripheral address ranges with generic write-logging stubs (+ minimal
+   ready-bit fakes where init code polls — the existing `PMC_SR` Python stub in the official
+   repl is precisely this pattern, so feasibility is already demonstrated upstream).
+2. Run subject init code; capture the write trace.
+3. Judge with deterministic predicates derived per erratum ("bit Y set before enabling Z",
+   "broken feature Q unused, sequence W instead") — NOT byte-equality with any reference.
+4. Reference/provenance: vendor HAL (ASF/Harmony) run in the same stub environment supplies
+   the reference trace each predicate must PASS on; a deliberately workaround-free variant
+   must FAIL it (non-vacuity, same discipline as the gaalas scorer oracle test). If the HAL
+   itself lacks a workaround (vendors lag their own errata), that task is dropped or its
+   predicate labeled oracle-informed.
+
+This scores configuration correctness (what the errata are about), not analog/functional
+behavior — stated as a scope limit in every report.
+
+## Infra dependencies (to install/build before the qualification screen)
+
+- Renode (Windows build) + `arm-none-eabi-gcc` toolchain — compile subject code, run, trace.
+- Write-logging stub platform (`.repl` overlay + Python peripheral) for MCAN/TWIHS/PMC ranges.
+- Plain-RAG arm: chunker over `extracted/` + hybrid retrieval (BM25 + embeddings; local-first
+  per constitution) feeding the existing single-shot attested subject runner.
+- Graph-RAG arm: standard open tooling (e.g. Microsoft GraphRAG) indexed with the build model
+  (BYOK); pinned versions per tech-stack rules.
+
 ## Design constraints discovered in the hunt
 
 1. **Emulator-observability constraint:** Renode does not model analog effects. Gold tasks
