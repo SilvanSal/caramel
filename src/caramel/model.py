@@ -53,6 +53,7 @@ class ClaimRole(str, Enum):
     generative = "generative"
     invariant = "invariant"
     constraint = "constraint"
+    procedure = "procedure"
 
 
 class StatusEnum(str, Enum):
@@ -152,6 +153,29 @@ class ContradictionStatus(str, Enum):
     rejected = "rejected"
 
 
+class BindingKind(str, Enum):
+    """Adjudicated applicability of a finding to a specific slice (P3-S03).
+
+    `adjacent` = verified and true in its own scope, but adjudicated NOT applicable to this
+    slice; the router quarantines it so a true-but-wrong-scope claim cannot be silently used.
+    """
+
+    applies = "applies"
+    adjacent = "adjacent"
+
+
+class CoverageEnum(str, Enum):
+    """Declared coverage of a slice by its routed claims (P3-S03).
+
+    `incomplete` = the eligible claims do not uniquely determine the implementation; the gate
+    then requires an explicit assumption flag on every domain-critical symbol.
+    """
+
+    complete = "complete"
+    incomplete = "incomplete"
+    unassessed = "unassessed"
+
+
 # ---------------------------------------------------------------------------
 # Nested sub-models
 # ---------------------------------------------------------------------------
@@ -219,6 +243,39 @@ class NonVacuityCheck(BaseModel):
     checked_at: str | None = None
 
 
+class ProcedureStep(BaseModel):
+    """One ordered step of a `claim_role: procedure` finding (P3-S03).
+
+    `cites` names the declarative findings the step relies on; they join the routing closure.
+    """
+
+    order: int = Field(ge=1)
+    text: str
+    cites: list[str] = Field(default_factory=list)
+
+
+class SliceBinding(BaseModel):
+    """A recorded claim-to-slice applicability adjudication (P3-S03)."""
+
+    id: str
+    binding: BindingKind
+    reason: str
+    proposed_by: str | None = None
+
+
+class SliceManifest(BaseModel):
+    """A slice manifest: seeds plus optional binding/coverage adjudications (P3-S03)."""
+
+    slice: str = ""
+    seeds: list[str] = Field(default_factory=list)
+    bindings: list[SliceBinding] = Field(default_factory=list)
+    coverage: CoverageEnum = CoverageEnum.unassessed
+    coverage_note: str | None = None
+
+    def adjacent_ids(self) -> set[str]:
+        return {b.id for b in self.bindings if b.binding == BindingKind.adjacent}
+
+
 # ---------------------------------------------------------------------------
 # Source entity
 # ---------------------------------------------------------------------------
@@ -279,6 +336,7 @@ class Finding(BaseModel):
     constrains: list[str] = Field(default_factory=list)
     implemented_by: list[ImplementedBy] = Field(default_factory=list)
     supersedes: str | None = None
+    steps: list[ProcedureStep] = Field(default_factory=list)
     non_vacuity_check: NonVacuityCheck | None = None
     non_vacuity_rationale: str | None = None
     decision_ref: str | None = None
@@ -305,6 +363,15 @@ class Finding(BaseModel):
                 "verifiable:false cannot be kind 'evidence'; "
                 "legal alternatives: kind 'decision', 'convention', or type 'assumption'"
             )
+        if self.claim_role == ClaimRole.procedure:
+            if not self.steps:
+                errors.append("claim_role 'procedure' requires non-empty steps[]")
+            else:
+                orders = [s.order for s in self.steps]
+                if orders != sorted(orders) or len(set(orders)) != len(orders):
+                    errors.append("procedure steps[] must have strictly ascending unique order")
+        elif self.steps:
+            errors.append("steps[] is only legal on claim_role 'procedure'")
         if errors:
             raise ValueError("; ".join(errors))
         return self

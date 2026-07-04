@@ -15,7 +15,7 @@ from pathlib import Path
 import frontmatter
 import networkx as nx
 
-from caramel.model import ClaimRole, Finding, StatusEnum
+from caramel.model import ClaimRole, CoverageEnum, Finding, SliceManifest, StatusEnum
 
 
 @dataclass
@@ -23,6 +23,12 @@ class RouteResult:
     generative: list[str] = field(default_factory=list)
     invariant: list[str] = field(default_factory=list)
     flagged: list[str] = field(default_factory=list)
+    # P3-S03: verified findings adjudicated NOT applicable to this slice — quarantined,
+    # never routed. Citing one is gate-blocking (citegate `out_of_scope`).
+    adjacent: list[str] = field(default_factory=list)
+    binding_status: str = "unadjudicated"  # "bound" when the manifest carries bindings
+    coverage: str = CoverageEnum.unassessed.value
+    coverage_note: str | None = None
 
 
 def load_corpus(findings_dir: Path | str) -> dict[str, Finding]:
@@ -37,10 +43,16 @@ def load_corpus(findings_dir: Path | str) -> dict[str, Finding]:
     return findings
 
 
-def load_manifest(path: Path | str) -> list[str]:
-    """Return the seed finding ids declared in a slice manifest (frontmatter `seeds: [...]`)."""
+def load_manifest(path: Path | str) -> SliceManifest:
+    """Load a slice manifest (seeds + optional bindings/coverage, P3-S03) from frontmatter."""
     meta = dict(frontmatter.load(str(path)).metadata)
-    return list(meta.get("seeds", []))
+    return SliceManifest(
+        slice=str(meta.get("slice", "")),
+        seeds=list(meta.get("seeds", [])),
+        bindings=meta.get("bindings", []),
+        coverage=meta.get("coverage", CoverageEnum.unassessed),
+        coverage_note=meta.get("coverage_note"),
+    )
 
 
 def build_corpus_graph(findings: dict[str, Finding]) -> nx.MultiDiGraph:
@@ -70,6 +82,9 @@ def build_corpus_graph(findings: dict[str, Finding]) -> nx.MultiDiGraph:
             _link(fid, edge.id, "contradicts", "missing")
         if finding.supersedes:
             _link(fid, finding.supersedes, "supersedes", "missing")
+        for step in finding.steps:
+            for cited in step.cites:
+                _link(fid, cited, "step_cites", "missing")
     return g
 
 
@@ -93,26 +108,36 @@ def is_routable(finding: Finding) -> bool:
 
 def route(
     graph: nx.MultiDiGraph,
-    seeds: list[str],
+    manifest: SliceManifest,
     dirty: set[str] | None = None,
 ) -> RouteResult:
-    """Return the routed packet for *seeds*: generative / invariant sets + flagged (all sorted).
+    """Return the routed packet for the manifest: generative / invariant + flagged + adjacent.
 
     A finding in *dirty* (the JTMS dirty set from `propagate.compute_dirty`) is excluded from the
     routed sets and surfaced in `flagged`, so no `verified` finding survives a retracted
-    justification (E-05.6).
+    justification (E-05.6). A finding the manifest binds `adjacent` (P3-S03) is quarantined in
+    `adjacent` — verified but adjudicated not applicable to this slice; dirty/unverified wins over
+    adjacent for reporting.
     """
     dirty = dirty or set()
-    result = RouteResult()
-    for fid in _closure_findings(graph, seeds):
+    quarantined = manifest.adjacent_ids()
+    result = RouteResult(
+        binding_status="bound" if manifest.bindings else "unadjudicated",
+        coverage=manifest.coverage.value,
+        coverage_note=manifest.coverage_note,
+    )
+    for fid in _closure_findings(graph, manifest.seeds):
         finding: Finding = graph.nodes[fid]["finding"]
         if fid in dirty or not is_routable(finding):
             result.flagged.append(fid)
-        elif finding.claim_role == ClaimRole.generative:
+        elif fid in quarantined:
+            result.adjacent.append(fid)
+        elif finding.claim_role in (ClaimRole.generative, ClaimRole.procedure):
             result.generative.append(fid)
         else:  # invariant or constraint
             result.invariant.append(fid)
     result.generative.sort()
     result.invariant.sort()
     result.flagged.sort()
+    result.adjacent.sort()
     return result
