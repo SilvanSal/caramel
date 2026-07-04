@@ -1,0 +1,102 @@
+# Gap-filling loop — design + roadmap
+
+_2026-07-04 · operator-requested ("note down the external research and user question options as
+well as the meta thinking level somewhere where we will for sure find it"). Canonical home for
+this design; linked from `TODO.md`. Origin evidence: gaalas_21 v1–v3 (the coverage machinery
+emits a precise statement of what knowledge is missing — this loop is what consumes it)._
+
+## The insight this builds on (measured, gaalas_21_v3)
+
+When a slice's claims do not uniquely determine the implementation, Caramel now knows **exactly
+what is missing and why**: the coverage note ("no claim states how the two ingredient rules
+compose…") is a well-formed research question, generated for free at routing time. And once the
+missing fact exists as a claim — even one task-tailored procedure claim — the same task goes
+from 0/50 to 10/10 correct. So the highest-leverage loop in the product is: *detect gap →
+resolve gap → author claim → re-route*. The user never needs to care how the gap was resolved,
+only that the result is correct, traceable, and cheap.
+
+## Loop shape
+
+```
+route → coverage: incomplete
+      → gap spec (deterministic, core: `caramel packet --gaps-out`, P3-S04)
+      → resolution ladder (cheapest first):
+          1. targeted_reread      — LLM re-reads the ALREADY-INGESTED sources, hunting the
+                                    specific missing fact (task-aware second pass; the first
+                                    extraction pass is task-blind and can miss/mis-scope)
+          2. ask_expert           — surface the gap-spec question to the user/domain expert;
+                                    answer is captured once as a claim (procedure kind when the
+                                    gap is an assembly/ordering rule) and routes forever
+          3. external_research    — OPT-IN ONLY (constitution: paid/external services off by
+                                    default, BYOK): web/literature search for a source that
+                                    states the fact; the source is ingested and the claim cites it
+          (parallel, speculative) meta-deduction — see below
+      → candidate claim enters as DRAFT and must pass the SAME mechanical gate as any claim
+        (source entailment, or derivation review, or human signoff) before it is routable.
+        Resolution proposes; the gate verifies. Never weaken this.
+```
+
+### Status (2026-07-04)
+
+- **Gap-spec emission: BUILT** (P3-S04, `src/caramel/packet.py::gap_spec`, `caramel packet
+  --gaps-out`). Deterministic, core.
+- **targeted_reread: prompt + runner in demo layer** (`demo/_protocol/GAPFILL-PROMPT.md`,
+  smoke-tested on the gaalas_21_v3 gap — correctly returned NOT_FOUND and escalated, see below).
+- **ask_expert: works by construction** — the gap spec's `question` field is the message to
+  show the user; F-ga21-047 (`demo/prose_showdown_pilot/gaalas_21_v3/findings/`) is the template
+  for capturing the answer as a procedure claim.
+- **external_research: NOT BUILT** (deliberately). Constraints when building it: opt-in +
+  user-supplied key (constitution non-negotiable #8 / project override "paid external services
+  strictly opt-in"); every found fact must land as a Source file + evidence claim with excerpt
+  hash — no research result ever enters as bare model text.
+- **meta-deduction: NOT BUILT, unproven** — see below before building.
+
+## The three resolution options, argued
+
+**1. Ask the user (works today).** Cheapest to build, most reliable, bothers the user once per
+missing fact, amortized forever. The product framing: the user doesn't care how the solution was
+found — they care that it's 100% correct with traceability at below-frontier cost. Asking one
+precise question ("what rule combines X and Y for this task?") satisfies that; guessing does not.
+
+**2. Targeted re-read (built, demo layer).** The first extraction pass is task-blind, so facts
+can be missed or mis-scoped (the v2 selector's lexical trap was this failure class). Given a gap
+spec, an LLM re-reads the already-ingested sources hunting for that one fact. Two honest
+outcomes: FOUND (propose a draft claim citing source+locator; gate verifies the entailment) or
+NOT_FOUND (escalate to ask_expert — this is the graceful-fallback path, and it is *correct
+behavior*, not failure). On the construction corpus this should resolve most gaps, because
+contracts usually do state the governing clause.
+
+**3. External research (roadmap).** For facts in no ingested document but on the public record
+(standards, regulations, published formulas). Requires an agentic fetch step — keep it a bounded,
+fresh-context stage (constitution: no long-lived orchestrator), off by default, BYOK. The
+verification rule is what makes it safe: research output becomes a Source + draft claim and
+passes the same entailment gate; a fact that can't be sourced doesn't become knowledge.
+
+## Meta-deduction level (operator idea, 2026-07-04 — recorded for the future)
+
+Idea: when the fact exists nowhere, *deduce* it from existing claims — "one level deeper on how
+to think", domain reasoning patterns that let the sequence/assembly be derived rather than
+looked up. Half of this already has rails: F-ga21-047 **is** a deduced claim (synthesis with
+`derived_from` parents + `derivation_entailment` reviewed by a human). So the buildable version
+is: an LLM proposes candidate synthesis/procedure claims from the bound ingredients ("these two
+rules can compose these three ways; way 2 is dimensionally consistent because…"), entering as
+DRAFT with the derivation argument attached.
+
+**Warning from the data before anyone builds this:** deduction is exactly where the cheap model
+failed 0/50 (it could not bridge the two ingredient rules in code, and the E1 prose pass
+confabulated the bridge confidently). Auto-deduction may therefore propose but must NEVER
+self-certify — verification must come from a source, a passing test (non-vacuity style: the
+deduced rule must be falsifiable against known cases), or human signoff. Otherwise the loop
+launders model guesses into the corpus as "knowledge" and recreates the original disease with
+better paperwork. A stronger proposer model + mechanical/human verification is the acceptable
+shape. A possible middle layer: curate *domain reasoning conventions* as claims themselves
+(e.g. "when combining per-band quantities into a DOS-weighted scalar, reduce per band first,
+combine last") — knowledge about how to think in the domain, one level above single facts;
+speculative, untested, revisit after the construction corpus.
+
+## Payoff test (non-negotiable #5)
+
+Each rung makes the next slice of domain work more correct (gaps get filled), cheaper to verify
+(the gap spec pinpoints what a reviewer must check), or more reviewable (every resolution leaves
+a claim + provenance trail). The ladder ordering is a cost ladder: re-read ≪ one user question ≪
+research call.

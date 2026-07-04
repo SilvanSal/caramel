@@ -1,0 +1,32 @@
+{
+  "slice": "gaalas_21_v3_D",
+  "binding_status": "bound",
+  "coverage": "incomplete",
+  "coverage_note": "The binding claims supply two ingredient rules, but no claim states how they compose into the final unitless relative effective mass for this task; the composition rule (which quantities combine, and how) is absent from every source.",
+  "bound": [
+    "F-ga21-005",
+    "F-ga21-018"
+  ],
+  "adjacent": [
+    {
+      "id": "F-ga21-006",
+      "reason": "Gives the optical joint DOS spectrum rho(nu), a different quantity from the unitless relative effective mass this task computes; its scope is the spectrum, not the mass."
+    },
+    {
+      "id": "F-ga21-042",
+      "reason": "Concerns the ratio of quasi-Fermi energy parameters at transparency, not the effective-mass computation this task performs."
+    }
+  ],
+  "flagged": [],
+  "gaps": [
+    {
+      "kind": "missing_knowledge",
+      "question": "The binding claims supply two ingredient rules, but no claim states how they compose into the final unitless relative effective mass for this task; the composition rule (which quantities combine, and how) is absent from every source.",
+      "resolution_options": [
+        "targeted_reread",
+        "ask_expert",
+        "external_research"
+      ]
+    }
+  ]
+}

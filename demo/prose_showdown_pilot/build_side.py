@@ -80,6 +80,20 @@ def main() -> int:
         out_name = "selection-raw.yaml"
         header = ""
         max_tokens = 2000
+    elif kind == "gapfill":
+        # Gap-filling rung 1 (targeted re-read, specs/knowledge-core/gap-filling.md): the gap
+        # question + raw sources ONLY — no task, no gold, no scorer. Reads the first gap from
+        # experiment/gapfill/gaps.json (written by `caramel packet --gaps-out`).
+        meta_prompt = prompt_body(DEMO / "_protocol" / "GAPFILL-PROMPT.md")
+        gaps = json.loads(read_text(exp_dir / "gapfill" / "gaps.json"))
+        question = gaps["gaps"][0]["question"]
+        payload_input = (
+            f"{meta_prompt}\n\n----- BEGIN gap question -----\n{question}\n"
+            f"----- END gap question -----\n\n{sources_bundle(candidate_dir)}"
+        )
+        out_name = "gapfill-raw.yaml"
+        header = ""
+        max_tokens = 2000
     else:
         raise SystemExit(f"unknown kind: {kind}")
 
