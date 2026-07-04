@@ -39,3 +39,123 @@ elif request.isRead:
 elif request.isWrite:
     self.InfoLog("WTRACE sysc off=0x%X val=0x%X" % (request.offset, request.value))
 '''
+
+pmc: Python.PythonPeripheral @ sysbus 0x400E0600
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE pmc off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+eefc: Python.PythonPeripheral @ sysbus 0x400E0C00
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE eefc off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+twihs0: Python.PythonPeripheral @ sysbus 0x40018000
+    size: 0x400
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE twihs0 off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+usbhs: Python.PythonPeripheral @ sysbus 0x40038000
+    size: 0x1000
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE usbhs off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+xdmac: Python.PythonPeripheral @ sysbus 0x40078000
+    size: 0x1000
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE xdmac off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+pioa: Python.PythonPeripheral @ sysbus 0x400E0E00
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE pioa off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+piob: Python.PythonPeripheral @ sysbus 0x400E1000
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE piob off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+pioc: Python.PythonPeripheral @ sysbus 0x400E1200
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE pioc off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+piod: Python.PythonPeripheral @ sysbus 0x400E1400
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE piod off=0x%X val=0x%X" % (request.offset, request.value))
+'''
+
+pioe: Python.PythonPeripheral @ sysbus 0x400E1600
+    size: 0x200
+    initable: true
+    script: '''
+if request.isInit:
+    pass
+elif request.isRead:
+    request.value = 0xFFFFFFFF
+elif request.isWrite:
+    self.InfoLog("WTRACE pioe off=0x%X val=0x%X" % (request.offset, request.value))
+'''
