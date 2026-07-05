@@ -84,8 +84,11 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
   - [x] B1 — S06 worked-packing fix + regression test (slice P5-S09). `render_layout_lines` renders
     the worked example only from task-target values, omits it when none, never packs reset — T1 0/5
     root cause. Ported to demo renderer. Tests 195→198 green; reviews PASS. — Opus, 07-05
-  - [ ] B2 — corpus→core migration (`caramel validate` over demo/mcu_errata findings; 21/34 failing:
-    override×9, procedure-no-steps×11, free-text contradiction_scan×8). Census → results-followup §Census.
+  - [x] B2 — corpus→core migration. Schema-load 15/36 → **36/36** (override×9 re-roled, procedure×11
+    given steps[] or re-roled, contradiction_scan×10 → none_found enum). Semantic-preserving (claims/
+    cites/hashes byte-identical); census + review in results-followup §Census + experiment/B2-migration-
+    review.md. HONEST GAP: `caramel validate`/CLI route still flag `dirty` — `knowledge/sources/` never
+    committed, so excerpt hashes can't resolve (evidence provisioning, not schema; unfixable w/o sources). — Opus, 07-05
   - [ ] B3 — FINDINGS-SPEC v0.3 draft: `override` claim_role vs pure edge semantics → current-decisions PROPOSED.
   - [ ] B4 — live `caramel report` T1 exhibit → demo/mcu_errata/knowledge/reports/T1-report.md.
   - [ ] B5 — OPERATOR-GATED T1 v4 counted retest (skipped; needs operator authorization).
