@@ -180,9 +180,20 @@ future screens will use a PageIndex-class structure-aware baseline instead.
 - **Rev-A MCAN_FBTP field positions** are not in the datasheet+errata corpus (only the vendor HAL /
   gold has them). T1 cannot be fully corpus-grounded without an additional rev-A register source; the
   packet honestly flags this rather than inventing it.
-- **Structured-scope retrofit.** The `scope:` valid-time block and `supersedes_source` override edges
-  were piloted on the six new findings (F-029..034) but the original 28 were deliberately not
-  retrofitted; doing so would make applicability mechanically inspectable corpus-wide.
+- **Structured-scope retrofit.** ~~The original 28 were deliberately not retrofitted~~ — **done
+  2026-07-05 (D-phase W1a):** all 28 now carry additive, source-grounded `scope:` blocks
+  (`silicon_revisions` taken verbatim from each erratum's "Affected Silicon Revisions" table),
+  making applicability mechanically inspectable corpus-wide. Additive frontmatter only — no
+  claim-text/role changes, so the counted arc is unaffected.
+- **Live-corpus `caramel report` audit exhibit — DEFERRED (D-phase W1d → post-W4 "B-post").** The
+  live mcu_errata corpus predates the P5 core `Finding` schema and does not load under the core
+  `caramel` CLI (`claim_role: override`, procedure-without-`steps`, free-text `contradiction_scan`;
+  see `specs/EXECUTION-TRACKER.md` §B). Per operator decision the corpus is NOT reshaped before the
+  counted D-phase retest (a mid-experiment migration would confound the readings); the S08 knowledge
+  report is exercised by its self-contained fixture golden for now, and the live-slice report exhibit
+  lands with the post-W4 corpus→core migration. The D-phase CARAMEL-v3 packets are produced by a
+  committed demo renderer (`infra/render_packet.py`) that reproduces the packet format and ports the
+  S06 register field-table code path — labelled "demo renderer, S06 table format".
 - **Selector accuracy at scale.** Binding was task-text-informed and predicate-blind; its precision was
   not measured beyond these five tasks.
 - ~~GraphRAG re-screen~~ — **done 2026-07-05** (§2.4). GraphRAG is now under an operator moratorium
