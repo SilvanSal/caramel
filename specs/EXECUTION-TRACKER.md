@@ -31,10 +31,22 @@ window. Note for W4 predictions: T7 is retired (GRAG-v2 3/3) — the D-phase T7 
 its reading is now about the assumed-pin fix, not discrimination.
 
 - [x] W0 — gaploop `stalled` termination reason (operator-approved; core-only) — Opus D-agent, 07-05 (195 tests green)
-- [ ] W1a — `scope:` retrofit of original 28 SAME70 findings (source-grounded, no claim-text changes)
+- [B] W1a — `scope:` retrofit of original 28 SAME70 findings — BLOCKED (see W1/W2 blocker below)
 - [ ] W1b — independent verification (S07) of F-same70-029..034
-- [ ] W1c — T1 packet re-render under S06 renderer → arm-contexts/T1/CARAMEL-v3.md
-- [ ] W1d — `caramel report` golden over live T1 slice (audit-trail exhibit)
+- [B] W1c — T1 packet re-render under S06 renderer → arm-contexts/T1/CARAMEL-v3.md — BLOCKED
+- [B] W1d — `caramel report` golden over live T1 slice (audit-trail exhibit) — BLOCKED
+
+**W1/W2/W4 BLOCKER (Opus D-agent, 07-05):** the live mcu_errata corpus does NOT load under the
+current core `caramel` CLI. 21/34 findings fail the core `Finding` schema: `claim_role: override`
+(×9, not in core enum {generative,invariant,constraint,procedure}), `claim_role: procedure` with
+no `steps[]` (×11, core requires steps), and free-text `contradiction_scan:` values (×8, core enum
+= {none_found,draft,confirmed}). `caramel route/packet/report` all raise ValidationError. The
+committed CARAMEL/CARAMEL-v2 packets were rendered by a **bespoke/hand** demo renderer (no script
+in repo produces the `# CARAMEL Context` / `## Bound Claims` format; the v2 commit `1cf04db` added
+only the .md). So W1c "re-render under the S06 renderer" and W1d "caramel report (S08)" rest on a
+false premise — the core S06/S08 renderers cannot read this corpus. Needs operator decision on
+reconciliation path before any corpus/schema edits (each path changes routing/rendering ahead of
+the pre-registered counted W4 retest). W0 is done & committed regardless.
 - [ ] W2 — D1: pin-mux/PIO claim extraction + T6/T7 re-bind + CARAMEL-v3 packets
 - [ ] W3 — D2: research rung run for rev-A MCAN_FBTP layout (UNDER gap-filling.md §injection threat model; opt-in granted)
 - [ ] W4 — pre-registered D-phase matrix (T1/T6/T7 × CARAMEL-v3 × N=5 = 15 counted calls) + freeze-dphase.lock + score + REPORT update
