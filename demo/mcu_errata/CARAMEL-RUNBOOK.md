@@ -51,12 +51,25 @@ grader." Therefore, during Steps 1–3 (extraction, findings, bindings) you MUST
 - `tasks/SHORTLIST.md` (contains trap notes and predicate sketches)
 - `experiment/results.*`, `experiment/README.md` prediction rationales
 - `arm-contexts/` (baseline retrieval outputs)
+- `QUALIFICATION-RUNBOOK.md` (everything you need from it is inlined in the Environment
+  section below — do not open it, not even partially)
 
 You MAY read: `extracted/` (the frozen corpus), `tasks/T1.md` etc. (subject-visible task
-texts — the production selector sees the task too), `SUBJECT-PROMPT.md`, this runbook,
-`QUALIFICATION-RUNBOOK.md` Environment section. You only open `predicates/` and the harness
-again in Step 6 (scoring), after the packets are frozen. State in the report that this
-ordering was followed.
+texts — the production selector sees the task too), `SUBJECT-PROMPT.md`, this runbook.
+You only open `predicates/` and the harness again in Step 6 (scoring), after the packets
+are frozen. State in the report that this ordering was followed, and record any accidental
+over-read as a deviation instead of hiding it.
+
+## Environment (verified working 2026-07-04; inlined from the qualification handoff)
+
+- Renode 1.16: `C:\Program Files\Renode\bin\Renode.exe` (also on user PATH as `renode`).
+- ARM GCC 14.2.Rel1: `C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin`
+  (add to PATH in your shell; session shells may predate the PATH change).
+- Python venv with pinned deps: `C:\Users\Admin\Documents\System_PM\.venv`
+  (pinned list: `C:\Users\Admin\Documents\System_PM\requirements-baseline-arms.txt`).
+- `DEEPSEEK_API_KEY` in project `.env` (auto-loaded by the subject runner's load_dotenv).
+- Vendor HAL clones are untracked under `demo/mcu_errata/vendor/` (223MB), pinned in
+  `vendor-manifest.json` — not needed until Step 6, and reference material only.
 
 ## Tasks (in order)
 
