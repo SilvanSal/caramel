@@ -182,3 +182,18 @@ pin-mux fix did not hold T7", not as a discrimination result.
 wrapper `#define`s), so T6/T7 partly test base-macro match rather than Caramel knowledge; and T1's
 rev-A FBTP layout is model-supplied via the flagged-assumption path, not corpus-grounded — a T1 pass
 would not have been evidence the corpus contains that fact.
+
+## B-post B1 — S06 worked-packing fix (core, no counted run)
+
+Fix landed for the T1 0/5 root cause (slice P5-S09). `caramel.layout.render_layout_lines` no longer
+decomposes the register **reset** word into the worked packing example; it composes the example only
+from per-field task-target values (`LayoutField.target`) and omits it when no field carries one.
+Reset values now appear only in the field table's `reset` column, never as a packed value. The demo
+renderer inherits the fix through the core function; frozen `arm-contexts/*/CARAMEL-v3.md` packets
+and freeze-lock artifacts were not re-rendered.
+
+For the current corpus this means the T1 layout claims (F-same70-029..031, which carry `reset` but no
+task target) render as field table + reset column with **no** worked example — the reset-anchor that
+produced `NSJW=3` in 3/5 W4 runs is gone. Tests: 195 → 198 green (added an omit-when-no-target
+regression lock and a reset≠target case asserting reset is never packed). No counted call was made;
+the T1 v4 retest of this intervention is **B5 (operator-gated)**.

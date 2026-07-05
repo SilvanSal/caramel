@@ -79,10 +79,16 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 (reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
 (operator reviews).
 
-- [ ] B-post — UNBLOCKED; canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md** (B1 S06
-  worked-packing fix w/ regression test — T1 0/5 root cause; B2 corpus→core migration; B3 v0.3
-  override-role recommendation; B4 live `caramel report` exhibit; B5 operator-gated T1 v4 retest).
-  Hand the runbook file to any capable agent in any window.
+- [~] B-post — IN PROGRESS (Opus, 07-05, branch `bpost/mcu-errata-s06-fix`); canonical brief:
+  **demo/mcu_errata/BPOST-RUNBOOK.md**. Not pushed (operator reviews).
+  - [x] B1 — S06 worked-packing fix + regression test (slice P5-S09). `render_layout_lines` renders
+    the worked example only from task-target values, omits it when none, never packs reset — T1 0/5
+    root cause. Ported to demo renderer. Tests 195→198 green; reviews PASS. — Opus, 07-05
+  - [ ] B2 — corpus→core migration (`caramel validate` over demo/mcu_errata findings; 21/34 failing:
+    override×9, procedure-no-steps×11, free-text contradiction_scan×8). Census → results-followup §Census.
+  - [ ] B3 — FINDINGS-SPEC v0.3 draft: `override` claim_role vs pure edge semantics → current-decisions PROPOSED.
+  - [ ] B4 — live `caramel report` T1 exhibit → demo/mcu_errata/knowledge/reports/T1-report.md.
+  - [ ] B5 — OPERATOR-GATED T1 v4 counted retest (skipped; needs operator authorization).
 
 ## C. Core hygiene
 

@@ -26,9 +26,13 @@ optional (backward-compatible with v0.1/v0.2 corpora).
   F-same70-029..034). Consumed by scope-aware routing (P5-S02).
 - **`Finding.valid_from` / `valid_to`** — temporal validity period; as-of-date routing axis
   (P5-S02). Distinct from `supersedes` (a replacement event).
-- **`Finding.layout`** (P5-S06) — optional structured register layout `{register, offset, width,
-  reset, fields:[{name, bits, reset?}]}`. Packet rendering turns it into an explicit field table +
-  a worked packing example (widths derived from `bits`) instead of prose. Absent ⇒ prose as before.
+- **`Finding.layout`** (P5-S06; worked-packing fixed P5-S09) — optional structured register layout
+  `{register, offset, width, reset, fields:[{name, bits, reset?, target?}]}`. Packet rendering turns
+  it into an explicit field table (widths derived from `bits`) instead of prose. A worked packing
+  example is rendered **only** from per-field `target` (task-target) values and omitted when no field
+  carries one; `reset` values appear only in the field table, never composed into a packed example
+  (P5-S09/B-post B1: a reset decomposition anchored the subject on reset values and regressed T1 to
+  0/5). Absent `layout` ⇒ prose as before.
 - **`Finding.verification`** (P5-S07) — optional `{checked_by, independent}`. `caramel gate verify`
   surfaces a self-check (`independent: false`) as a non-blocking review note
   (`verification_self_checked_only`); eligibility is unchanged. Absent ⇒ no note.
