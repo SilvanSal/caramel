@@ -8,6 +8,25 @@
 > **Current override:** `specs/current-decisions.md` wins if it conflicts with this
 > draft.
 
+## v0.3 delta (P5-S01, 2026-07-05) — source reliability + temporal scope
+
+Implemented in `src/caramel/model.py` + `reliability.py`; design in
+`specs/knowledge-core/gap-filling.md §Source reliability` / `§Temporal validity`. All fields
+optional (backward-compatible with v0.1/v0.2 corpora).
+
+- **`Source.reliability`** — `{tier, corroborated_by[], rationale}`. `tier` is a closed 7-value
+  enum (most→least reliable): `primary_vendor`, `standard_body`, `peer_reviewed`,
+  `reputable_secondary`, `expert_attestation`, `community`, `uncorroborated`.
+- **Confidence cap (validator, `check_reliability`)** — a finding's stored `confidence` may not
+  exceed the cap of its weakest directly-cited source (primary/standard/peer-reviewed → `high`;
+  weaker → `medium`). Violation → `confidence_exceeds_source_reliability`. A lone
+  `community`/`uncorroborated` source with no `corroborated_by` → `review_required` warning.
+  "Derive, never self-report" extended from entailment to source quality.
+- **`Finding.scope`** — `{device_family, silicon_revisions[], condition}` (piloted on
+  F-same70-029..034). Consumed by scope-aware routing (P5-S02).
+- **`Finding.valid_from` / `valid_to`** — temporal validity period; as-of-date routing axis
+  (P5-S02). Distinct from `supersedes` (a replacement event).
+
 The contract between markdown and the knowledge graph. Frontmatter declares typed nodes and edges; Graphify + Jacquard’s typing pass compile it into `graph/graph.json`. **Get this right and the graph, context routing, UI, and audit all work. Get it wrong and none of them do.**
 
 Hard caps (anti-ontology-maximalism): **6 node types, 6 edge types, 5 provenance kinds.** Evolve only through the stage-10 critique loop with evidence. No OWL/RDF/SHACL.

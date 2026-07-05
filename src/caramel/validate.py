@@ -15,6 +15,7 @@ import networkx as nx
 from caramel.atomicity import check_atomicity
 from caramel.confidence import check_confidence
 from caramel.excerpt import check_excerpt_hashes, check_source_extraction
+from caramel.reliability import check_reliability
 from caramel.structural import check_non_vacuity, check_structural, non_vacuity_review
 
 # Default location of git-versioned source files (current-decisions §9).
@@ -49,6 +50,9 @@ def validate(
         errors.extend(check_non_vacuity(finding))
         errors.extend(check_atomicity(finding))
         errors.extend(check_excerpt_hashes(finding, sources_dir))
+        rel_errors, rel_warnings = check_reliability(finding, sources_dir)
+        errors.extend(rel_errors)
         warnings.extend(check_source_extraction(finding, sources_dir))
+        warnings.extend(rel_warnings)
         warnings.extend(non_vacuity_review(finding))
     return ValidationResult(ok=not errors, errors=errors, warnings=warnings)

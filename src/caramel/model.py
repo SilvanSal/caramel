@@ -187,6 +187,23 @@ class BindingStatus(str, Enum):
     unadjudicated = "unadjudicated"
 
 
+class ReliabilityTier(str, Enum):
+    """Source reliability tier — closed enum, most → least reliable (FINDINGS-SPEC v0.3).
+
+    Every source carries one. Ordering is load-bearing: `reliability.tier_confidence_cap` maps it
+    to the highest confidence a finding resting on this source may reach. See
+    `gap-filling.md §Source reliability`.
+    """
+
+    primary_vendor = "primary_vendor"
+    standard_body = "standard_body"
+    peer_reviewed = "peer_reviewed"
+    reputable_secondary = "reputable_secondary"
+    expert_attestation = "expert_attestation"
+    community = "community"
+    uncorroborated = "uncorroborated"
+
+
 # ---------------------------------------------------------------------------
 # Nested sub-models
 # ---------------------------------------------------------------------------
@@ -312,6 +329,32 @@ class SliceManifest(BaseModel):
         return {b.id: b.reason for b in self.bindings}
 
 
+class Reliability(BaseModel):
+    """Reliability of a source (FINDINGS-SPEC v0.3, `gap-filling.md §Source reliability`).
+
+    Derived-never-self-reported at the finding level: a finding's confidence is capped by the
+    tier of its weakest load-bearing source. `corroborated_by` names independent sources stating
+    the same fact — its presence lifts the single-weak-source warning, not the tier cap.
+    """
+
+    tier: ReliabilityTier
+    corroborated_by: list[str] = Field(default_factory=list)
+    rationale: str | None = None
+
+
+class Scope(BaseModel):
+    """Applicability envelope of a finding (FINDINGS-SPEC v0.3). Shape piloted on F-same70-029.
+
+    All fields optional so a scope block may declare only the axes that matter. A finding with no
+    `scope` routes unconditionally (no silent behavior change); S02 consumes these axes to
+    quarantine a finding whose scope excludes the task.
+    """
+
+    device_family: str | None = None
+    silicon_revisions: list[str] = Field(default_factory=list)
+    condition: str | None = None
+
+
 # ---------------------------------------------------------------------------
 # Source entity
 # ---------------------------------------------------------------------------
@@ -333,6 +376,9 @@ class Source(BaseModel):
     locator_ambiguity: LocatorAmbiguity | None = None
     human_checked: bool = False
     human_check_reason: str | None = None
+    # Reliability tier (v0.3). Optional for backward compatibility: a source with no block
+    # contributes no confidence cap and no weak-source warning.
+    reliability: Reliability | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -378,6 +424,10 @@ class Finding(BaseModel):
     decision_ref: str | None = None
     assumption_risk: str | None = None
     last_reviewed: str | None = None
+    # Applicability + temporal validity (v0.3). Absent scope/validity ⇒ routes unconditionally.
+    scope: Scope | None = None
+    valid_from: str | None = None
+    valid_to: str | None = None
 
     @model_validator(mode="after")
     def _check_level1_rules(self) -> Self:
