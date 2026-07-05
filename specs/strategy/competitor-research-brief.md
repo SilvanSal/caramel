@@ -52,6 +52,25 @@ claim is the verification layer (verified claims → gated codegen → audit). T
    frontier-model-adjacent pipelines; prefer the pre-registered equal-source discipline we
    already use.
 
+## Strategy addendum — buyers + named competitor (operator input, 2026-07-05)
+
+Extend the deliverable with a **"who would pay"** section:
+
+1. **Industrial-buyer hypothesis.** Could this sell to Bosch-, Siemens-class organizations
+   (embedded/industrial software groups)? Research who actually buys correctness tooling in that
+   world: silicon vendors' tools/enablement teams, tier-1 automotive suppliers, industrial
+   automation (PLC/motion/drives), and safety-certification consultancies. Note the natural
+   product hook: Caramel's audit-trail pillar maps onto **certification evidence** (IEC 61508 /
+   ISO 26262 style traceability — every register write traces to a datasheet clause or flagged
+   assumption). Assess whether that framing has existing competitors (requirements-traceability
+   vendors like Jama/Polarion count as adjacent — do they touch codegen?).
+2. **Arctory (TUM startup — "Lovable for industrial machines").** Research: what they actually
+   build (machine/PLC code generation from specs/docs?), team, funding, stage, and overlap with
+   hard-domain codegen from vendor documentation. Verdict needed: competitor, potential channel
+   partner, or unrelated hype-adjacent. If they generate industrial code WITHOUT a verified-claim
+   layer, they are also a candidate *customer/partner* for exactly the silent-residual problem —
+   say so explicitly if the evidence supports it.
+
 ## Rules
 
 Read-only research; no purchases, no signups requiring payment; log every source URL; honest

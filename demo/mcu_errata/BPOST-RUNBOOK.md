@@ -58,11 +58,15 @@ that's a finding — record it as an S08 gap, don't fake it.
 
 ## B5 — OPERATOR-GATED (skip unless explicitly authorized): T1 v4 counted retest
 
-Only if the operator authorizes new counted calls AND either (a) the S06 fix alone is the tested
-intervention, or (b) the pending ask_expert question (rev-A MCAN_FBTP internal bit positions —
-queue entry under `experiment/followup/research-fbtp/`) has been answered. Caveat to carry if the
-expert answer derives from vendor HAL headers: that source is gold-adjacent (the gold traces come
-from vendor HAL), which is fine for the product but must be flagged in the experiment writeup.
+The ask_expert rung is CLOSED for this gap: the operator has no MCU-domain knowledge
+(recorded 2026-07-05). The only remaining grounding path is a **deeper vendor-primary research
+pass by an agent**: Microchip's own published device headers (CMSIS packs / ASF / MPLAB Harmony,
+rev-A-era releases) are `primary_vendor`-domain sources — unlike the third-party mirrors the W3
+run correctly rejected. If found there, the claim enters through the normal gate with the
+mandatory caveat that vendor HAL material is **gold-adjacent** (the reference traces derive from
+vendor HAL), fine for the product but flagged in the experiment writeup.
+Run a T1 v4 retest only if the operator authorizes new counted calls, and state which
+intervention is being tested: (a) the B1 S06 fix alone, and/or (b) a newly grounded FBTP claim.
 Fresh pre-registration + freeze-t1v4.lock before any call, N=5, honest reading either way.
 
 ## Deliverable

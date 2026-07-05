@@ -92,10 +92,20 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
 
 - [ ] D1 — competitor landscape research — self-contained brief committed at
-  **specs/strategy/competitor-research-brief.md**; hand it to a research agent in any window
+  **specs/strategy/competitor-research-brief.md** (now incl. §Strategy addendum: industrial-buyer
+  hypothesis Bosch/Siemens-class + certification-evidence hook, and **Arctory** (TUM,
+  "Lovable for industrial machines") — competitor/partner/customer verdict required); hand it to
+  a research agent in any window
 - [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
+- [ ] D5 — packet delivery & uptake research (is "dump" optimal? evidence says format details
+  matter — S06 anchoring regression, uptake variance): design note + experiment axes at
+  **specs/knowledge-core/packet-delivery.md**; includes the builder-model-heterogeneity confound
+  rule (fix/randomize builder per experiment). Not scheduled; needs operator pick of first axis.
+- FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); remaining
+  path is an agent-run vendor-primary pass (Microchip CMSIS/ASF/Harmony headers), gold-adjacency
+  caveat mandatory — see BPOST-RUNBOOK B5.
 
 **D3 note:** FinanceBench-style QA benchmarks measure the layer PageIndex optimizes (find the
 passage, answer). Caramel's claim is a different layer (verified claims → gated codegen → audit
