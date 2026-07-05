@@ -22,6 +22,7 @@ from caramel.propagate import (
     detect_cycles,
     load_sources,
 )
+from caramel.gaploop import run_gap_loop, write_ask_expert_queue, write_loop_state
 from caramel.packet import render_gap_spec, render_packet
 from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
 from caramel.scope import TaskScope
@@ -36,6 +37,8 @@ app = typer.Typer(
 )
 gate_app = typer.Typer(help="Verified-eligibility gate commands.")
 app.add_typer(gate_app, name="gate")
+gaps_app = typer.Typer(help="Gap-filling loop commands.")
+app.add_typer(gaps_app, name="gaps")
 
 
 def _load_finding(path: Path) -> Finding:
@@ -284,6 +287,56 @@ def propagate_cmd(
     for err in cycles + floor:
         typer.echo(f"  - {err}", err=True)
     if cycles or floor:
+        sys.exit(1)
+
+
+@gaps_app.command(name="run")
+def gaps_run_cmd(
+    slice_manifest: Path = typer.Option(..., "--slice", help="Path to a slice manifest."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
+    out: Path = typer.Option(..., "--out", help="Directory for gap-loop-state.json + ask-expert-queue.json."),
+    budget: int = typer.Option(1, "--budget", help="Hard cap on loop iterations (>=1)."),
+    device: str = _DEVICE_OPTION,
+    revision: str = _REVISION_OPTION,
+    as_of: str = _AS_OF_OPTION,
+) -> None:
+    """Drive the gap loop to a fixpoint or the budget cap; write loop state + ask_expert queue.
+
+    Deterministic and offline: reads files, gates, routes, re-reads. Resolution rungs drop files
+    between invocations; this command performs up to --budget bounded passes. Exit 0 on fixpoint,
+    1 when gaps remain unresolved.
+    """
+    if not slice_manifest.exists():
+        typer.echo(f"ERROR: slice manifest not found: {slice_manifest}", err=True)
+        raise typer.Exit(code=1)
+    if not Path(findings_dir).is_dir():
+        typer.echo(f"ERROR: findings dir not found: {findings_dir}", err=True)
+        raise typer.Exit(code=1)
+    if budget < 1:
+        typer.echo(f"ERROR: --budget must be >= 1: {budget}", err=True)
+        raise typer.Exit(code=1)
+    out.mkdir(parents=True, exist_ok=True)
+    result = run_gap_loop(
+        findings_dir,
+        sources_dir,
+        slice_manifest,
+        budget=budget,
+        task_scope=_task_scope(device, revision, as_of),
+    )
+    write_loop_state(result, out / "gap-loop-state.json")
+    write_ask_expert_queue(result, out / "ask-expert-queue.json")
+    typer.echo(
+        f"[caramel] gaps run {slice_manifest.name} | {result.termination_reason} "
+        f"| iterations={result.iterations_run} | unresolved={len(result.unresolved_gaps)}"
+    )
+    for gap in result.unresolved_gaps:
+        typer.echo(f"  ? {gap['kind']}: {gap['question']}", err=True)
+    if not result.reached_fixpoint:
         sys.exit(1)
 
 

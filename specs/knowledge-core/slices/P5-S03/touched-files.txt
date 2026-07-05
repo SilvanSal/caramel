@@ -1,0 +1,4 @@
+src/caramel/gaploop.py     (new — run_gap_loop, write_loop_state, write_ask_expert_queue, _gate_blocked)
+src/caramel/cli.py         (gaps typer group + `caramel gaps run`)
+tests/test_gaploop.py      (new — E-P5-03.1..7)
+specs/knowledge-core/slices/P5-S03/*  (step-spec, reviews, handoff, records)
