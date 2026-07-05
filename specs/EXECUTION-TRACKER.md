@@ -44,9 +44,29 @@ no `steps[]` (×11, core requires steps), and free-text `contradiction_scan:` va
 committed CARAMEL/CARAMEL-v2 packets were rendered by a **bespoke/hand** demo renderer (no script
 in repo produces the `# CARAMEL Context` / `## Bound Claims` format; the v2 commit `1cf04db` added
 only the .md). So W1c "re-render under the S06 renderer" and W1d "caramel report (S08)" rest on a
-false premise — the core S06/S08 renderers cannot read this corpus. Needs operator decision on
-reconciliation path before any corpus/schema edits (each path changes routing/rendering ahead of
-the pre-registered counted W4 retest). W0 is done & committed regardless.
+false premise — the core S06/S08 renderers cannot read this corpus. W0 is done & committed regardless.
+
+**RESOLUTION (operator via Fable session, 07-05): Option 3 now, migration after W4.**
+1. **No core-schema relaxation** (option 2 rejected — core invariants do not bend to a pre-core
+   demo corpus) and **no corpus reshaping before the counted W4 retest** (option 1 deferred —
+   semantic migration mid-experiment confounds the pre-registered readings).
+2. **W1c (unblocked):** write a small committed demo renderer script (demo layer, e.g.
+   demo/mcu_errata/infra/render_packet.py) that reproduces the CARAMEL-v2 packet format AND ports
+   the S06 field-table format for register-layout claims (S06's snapshot tests are the format
+   spec). Render CARAMEL-v3 with it. Label packets honestly: "demo renderer, S06 table format" —
+   the W4 uptake hypothesis is about the format, not the code path.
+3. **W1a (unblocked):** `scope:` retrofit is ADDITIVE frontmatter only (no claim-text changes, no
+   role/enum changes); the demo tooling doesn't parse it and the core doesn't load this corpus yet,
+   so it cannot confound W4.
+4. **W1d (rescoped):** `caramel report` live-corpus exhibit is DEFERRED to the post-W4 migration;
+   the S08 fixture-corpus golden (already green in P5) stands in. Note the deferral in the REPORT
+   open items.
+5. **NEW ITEM B-post (after W4 banks):** migrate the mcu_errata corpus to the core Finding schema
+   as its own reviewed work item (override→supersedes/scope edges, procedures get steps[] or
+   re-role, contradiction_scan→enum+note), making it the first fully core-readable corpus; then
+   render the live `caramel report` exhibit. Also record for FINDINGS-SPEC v0.3: does the core
+   need an `override` claim_role, or is override purely edge semantics (supersedes + scope)? The
+   errata corpus is the motivating case — decide there, not mid-experiment.
 - [ ] W2 — D1: pin-mux/PIO claim extraction + T6/T7 re-bind + CARAMEL-v3 packets
 - [ ] W3 — D2: research rung run for rev-A MCAN_FBTP layout (UNDER gap-filling.md §injection threat model; opt-in granted)
 - [ ] W4 — pre-registered D-phase matrix (T1/T6/T7 × CARAMEL-v3 × N=5 = 15 counted calls) + freeze-dphase.lock + score + REPORT update
