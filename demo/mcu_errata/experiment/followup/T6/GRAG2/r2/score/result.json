@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\output.c",
+  "output_sha256": "58a6b5c98ab368b9196160fd47b0754c8f4e58f2cb6b860f94432ddca1f2acde",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:20:9: warning: \"TWIHS0_BASE\" redefined\n   20 | #define TWIHS0_BASE             ((volatile uint32_t *)0x40018000UL)\n      |         ^~~~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:7:9: note: this is the location of the previous definition\n    7 | #define TWIHS0_BASE 0x40018000u\n      |         ^~~~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:44:9: warning: \"PIOA_BASE\" redefined\n   44 | #define PIOA_BASE               ((volatile uint32_t *)0x400E0E00UL)\n      |         ^~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:10:9: note: this is the location of the previous definition\n   10 | #define PIOA_BASE 0x400E0E00u\n      |         ^~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:45:9: warning: \"PIOB_BASE\" redefined\n   45 | #define PIOB_BASE               ((volatile uint32_t *)0x400E1000UL)\n      |         ^~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:11:9: note: this is the location of the previous definition\n   11 | #define PIOB_BASE 0x400E1000u\n      |         ^~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c: In function 'mcu_task':\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:132:6: error: 'pioa_odr' undeclared (first use in this function); did you mean 'pioa_codr'?\n  132 |     *pioa_odr = TWIHS0_PIN_MASK;          /* Disable output on both pins (back to input) */\n      |      ^~~~~~~~\n      |      pioa_codr\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\wrapped_subject.c:132:6: note: each undeclared identifier is reported only once for each function it appears in\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T6",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T6\\GRAG2\\r2\\score\\trace.json"
+}

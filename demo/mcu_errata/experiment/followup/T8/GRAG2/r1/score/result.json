@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T8\\GRAG2\\r1\\output.c",
+  "output_sha256": "92f1cd423217a409fe89534f05735bd8d122bf556ac632c6c5c3927c572835e9",
+  "predicate": {
+    "pass": false,
+    "reason": "fixed-address byte DMA lacks striding workaround"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 8 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T8\\GRAG2\\r1\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T8",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T8\\GRAG2\\r1\\score\\trace.json",
+  "trace_writes": 8
+}

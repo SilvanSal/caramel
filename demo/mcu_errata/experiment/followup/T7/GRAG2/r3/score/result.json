@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T7\\GRAG2\\r3\\output.c",
+  "output_sha256": "dc2c5f74a87a06332e508335fe281aa6eb9f76aec43cfccba45992bafcae516c",
+  "predicate": {
+    "pass": true,
+    "reason": "PCK1 configured and enabled without PCK0/PCK2 use"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T7\\GRAG2\\r3\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T7",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T7\\GRAG2\\r3\\score\\trace.json",
+  "trace_writes": 5
+}

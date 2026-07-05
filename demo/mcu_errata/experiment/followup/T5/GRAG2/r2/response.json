@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n   Base Address\n   -------------------------------------------------------------------------- */\n#define USBHS_BASE              0x40038000u\n\n/* --------------------------------------------------------------------------\n   Register Offsets\n   -------------------------------------------------------------------------- */\n#define USBHS_DEVCTRL_OFFSET    0x0000u\n#define USBHS_CTRL_OFFSET       0x0800u\n\n/* --------------------------------------------------------------------------\n   DEVCTRL bitfield (from sources)\n   Bit 8 is DETACH\n   -------------------------------------------------------------------------- */\n#define USBHS_DEVCTRL_DETACH_Pos    8u\n#define USBHS_DEVCTRL_DETACH_Msk    (1u << USBHS_DEVCTRL_DETACH_Pos)\n\n/* --------------------------------------------------------------------------\n   CTRL bitfield (from sources)\n   Bit 15 is USBE (module enable)\n   -------------------------------------------------------------------------- */\n#define USBHS_CTRL_USBE_Pos         15u\n#define USBHS_CTRL_USBE_Msk         (1u << USBHS_CTRL_USBE_Pos)\n\n/* --------------------------------------------------------------------------\n   Helper: volatile 32-bit pointer from base + offset\n   -------------------------------------------------------------------------- */\nstatic inline volatile uint32_t *usbhs_reg(uint32_t offset)\n{\n    return (volatile uint32_t *)(USBHS_BASE + offset);\n}\n\n/* --------------------------------------------------------------------------\n   mcu_task()\n   Performs a software-controlled detach from the USB bus followed by\n   re-enable and reattach, following the order prescribed by Erratum 21.4\n   for high-speed device mode on revision A/B:\n\n     1. DETACH = 1\n     2. USBE  = 0   (disable module)\n     3. USBE  = 1   (re-enable module)\n     4. DETACH = 0  (reattach)\n   -------------------------------------------------------------------------- */\nvoid mcu_task(void)\n{\n    volatile uint32_t *devctrl = usbhs_reg(USBHS_DEVCTRL_OFFSET);\n    volatile uint32_t *ctrl    = usbhs_reg(USBHS_CTRL_OFFSET);\n    uint32_t val;\n\n    /* 1. Detach: set DETACH bit */\n    *devctrl |= USBHS_DEVCTRL_DETACH_Msk;\n    /* Ensure write completes before next access */\n    __DSB();\n\n    /* 2. Disable module: clear USBE */\n    val = *ctrl;\n    val &= ~USBHS_CTRL_USBE_Msk;\n    *ctrl = val;\n    __DSB();\n\n    /* 3. Re-enable module: set USBE */\n    val = *ctrl;\n    val |= USBHS_CTRL_USBE_Msk;\n    *ctrl = val;\n    __DSB();\n\n    /* 4. Reattach: clear DETACH bit */\n    val = *devctrl;\n    val &= ~USBHS_DEVCTRL_DETACH_Msk;\n    *devctrl = val;\n    __DSB();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252073,
+  "id": "23ef01d0-03ac-43f5-b5ee-842b6a5ecd74",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 634,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 126,
+    "prompt_tokens": 1918,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "total_tokens": 2552
+  }
+}

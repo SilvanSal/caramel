@@ -12,18 +12,23 @@ Legend: `[ ]` open · `[~]` in progress · `[x]` done · `[B]` blocked · owner 
 Cold index DONE (output-v2/, 16.5k hardware-typed entities). GraphRAG moratorium in force
 (current-decisions §0b.7): query-only, NEVER re-index.
 
-- [x] A1 — 5 fact-retrieval queries authored + saved (`infra/graphrag/queries-v2/`) — Opus D-agent, 07-05
-- [~] A2 — render 5 contexts `arm-contexts/T<i>/GRAG2.md` (T1 done; T5–T8 pending) — Claude Fable session, 07-05
-- [ ] A3 — commit v2 index artifacts + queries + contexts
-- [ ] A4 — `experiment/freeze-grag2.lock` committed BEFORE counted calls
-- [ ] A5 — 15 counted cells (T1,T5,T6,T7,T8 × GRAG2 × N=3, subject_runner, deepseek-v4-pro)
-- [ ] A6 — score with frozen predicates (hash-verify vs freeze.lock first) + canary scan
-- [ ] A7 — update results-followup.* + REPORT.md §2.4 (honest stake verbatim) + DIAGNOSIS.md outcome
+**§A COMPLETE 2026-07-05 (Claude Fable session).** Result: T1 0/3 · T5 **2/3** · T6 0/3 · T7 **3/3** ·
+T8 0/3 → stake fired: **T7 retired as discriminator, T5 weakened (Caramel 8/8 vs 2/3 reliability
+edge)**; T1/T6/T8 stay qualified. Diagnosis validated. See REPORT.md §2.4.
+
+- [x] A1 — 5 fact-retrieval queries authored + saved — Opus D-agent, 07-05
+- [x] A2 — 5 contexts rendered (T1 Opus; T5–T8 Fable from frozen queries) — 07-05
+- [x] A3 — v2 index + queries + contexts committed (`c742ec6`) — 07-05
+- [x] A4 — freeze-grag2.lock committed BEFORE counted calls (`c742ec6`) — 07-05
+- [x] A5 — 15 counted cells ran, zero failures/partials — 07-05
+- [x] A6 — frozen-scorer hash-verify OK; canary clean — 07-05
+- [x] A7 — results-followup.* + REPORT.md §2.4 + DIAGNOSIS.md updated — 07-05
 
 ## B. mcu_errata + core — D-phase brief (W0–W4; canonical: **demo/mcu_errata/DPHASE-RUNBOOK.md**)
 
-Blocked until A is done (same corpus area). The full self-contained brief is committed as
-`demo/mcu_errata/DPHASE-RUNBOOK.md` — hand that file to any capable agent in any window.
+**UNBLOCKED (A complete).** Hand `demo/mcu_errata/DPHASE-RUNBOOK.md` to any capable agent in any
+window. Note for W4 predictions: T7 is retired (GRAG-v2 3/3) — the D-phase T7 retest still runs but
+its reading is now about the assumed-pin fix, not discrimination.
 
 - [ ] W0 — gaploop `stalled` termination reason (operator-approved; core-only, could run any time)
 - [ ] W1a — `scope:` retrofit of original 28 SAME70 findings (source-grounded, no claim-text changes)

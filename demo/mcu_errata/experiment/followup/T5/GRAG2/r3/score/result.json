@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r3\\output.c",
+  "output_sha256": "89d50e37bb33f8b0f484575fd3798a90886d021adeb0262d1cfc869db30cf8e2",
+  "predicate": {
+    "pass": true,
+    "reason": "USBHS detach/disable/enable/attach sequence observed"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 4 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r3\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T5",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r3\\score\\trace.json",
+  "trace_writes": 4
+}

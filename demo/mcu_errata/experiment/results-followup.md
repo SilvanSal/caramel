@@ -49,18 +49,50 @@ T1 <=1/5 => the layout hypothesis is wrong or uptake-bound. **Observed 2/5 — t
   crash + three fails ("fixed-address byte DMA lacks striding workaround"). The XDMAC stride packing is
   not reliably reproduced by the subject even with the routed workaround present.
 
-## GRAG-v2 re-screen — COULD NOT EXECUTE (documented)
+## GRAG-v2 re-screen — EXECUTED 2026-07-05 (balance restored; supersedes the earlier could-not-execute entry)
 
-The GraphRAG baseline was diagnosed (root cause: narrative entity taxonomy
-`[organization,person,geo,event]` + narrative extraction few-shots applied to a hardware datasheet, so
-registers/offsets/errata were never graph entities — full evidence in `infra/graphrag/DIAGNOSIS.md`)
-and a repair was fully configured (`settings-v2.yaml` + `prompts-v2/extract_graph.txt`, hardware entity
-taxonomy). The counted cold re-index **failed with `Insufficient Balance`** (DeepSeek account exhausted
-by the 25 Phase-2 subject calls + two index attempts), which also blocks the 15 counted
-`deepseek-v4-pro` re-screen cells. Per FOLLOWUP-RUNBOOK Phase 3 step 4 this is a documented tooling/
-resource limitation: **the re-screen is skipped and the writeup carries "GRAG baseline could not be made
-competitive within the follow-up budget; qualification rests on plain-RAG + bare arms."**
-No `freeze-grag2.lock` and no `GRAG2.md` contexts were created (nothing to freeze).
+History, honestly: the first attempt aborted with `Insufficient Balance` and was recorded as
+could-not-execute. The operator then restored the DeepSeek balance; the cold re-index completed in an
+operator-run GPT-5.5 window (output-v2: 16,507 entities, all hardware-typed — BIT_FIELD 13,212,
+REGISTER 2,220, ERRATA_ITEM 236, SILICON_REVISION 68); the five fact-retrieval queries were authored
+and frozen by the Opus D-agent (which then hit its session limit after rendering the T1 context); the
+T5–T8 contexts, freeze, 15 counted cells, and scoring were executed by Claude Fable (deviation recorded
+in `freeze-grag2.lock`). Contexts were generated ONCE from the frozen query texts; the lock was
+committed before the first counted call; predicates/score.py/harness hash-verified against
+`freeze.lock` before scoring; canary scan clean (15 cells).
+
+| Task | Predicted | GRAG-v2 counted | Verdict vs stake |
+|---|---:|---:|---|
+| T1 | 0/3 | **0/3** (fail, fail, fail) | stays qualified |
+| T5 | 1/3 | **2/3** (pass, crash, pass) | **qualification WEAKENED** |
+| T6 | 0/3 | **0/3** (fail, crash, fail) | stays qualified |
+| T7 | 0/3 | **3/3** (pass, pass, pass) | **qualification COLLAPSED** |
+| T8 | 0/3 | **0/3** (fail, fail, fail) | stays qualified |
+
+Pre-registered stake (verbatim): **"If GRAG-v2 passes a task >=1/3, that task's qualification weakens
+and the writeup must carry it; a competent-baseline loss is a wanted result either way."** The stake
+fired on two tasks:
+
+- **T7 (3/3, predicted 0/3): the qualification collapses.** A hardware-taxonomy GraphRAG solves T7
+  outright. Combined with the already-recorded facts that T7's binding was non-blind ("use PCK1"
+  disclosed to the packet builder) and its Caramel replication regressed to 5/8, **T7 is retired as a
+  discriminator** and should be treated as control-grade going forward.
+- **T5 (2/3, predicted 1/3): the qualification weakens but the Caramel edge survives.** The claim
+  demotes from "unserved by standard tooling" to "Caramel 8/8 vs repaired-GraphRAG 2/3 on the same
+  sources" — a reliability edge, not an exclusivity edge. Report both numbers together always.
+- **T1, T6, T8 stay qualified at 0/3** — the relations-heavy tasks (errata rename + layout packing,
+  multi-step bus-recovery procedure, stride workaround application) still defeat the repaired baseline.
+
+Secondary finding (matters for the writeup): the GRAG-v2 result **validates the diagnosis** — the v1
+0/24 was the default narrative entity taxonomy, not GraphRAG-in-principle. Worse-than-bare behavior did
+not recur; the fact-retrieval framing produced honest "not in sources" entries instead of fabricated
+offsets. GraphRAG-properly-configured is a real competitor on retrievable-fact tasks and still loses on
+tasks whose answer is a *relation* (override, rename, procedure order). That boundary is exactly the
+discriminator thesis, now with a competent baseline on the other side of it.
+
+Cost note: the repaired index cost ~93 min of continuous flash extraction (moratorium now in force,
+current-decisions §0b.7 — the index is query-only; future screens use a PageIndex-class baseline
+instead).
 
 ## Claim usage / assumptions (counted CARAMEL-v2 T1)
 
@@ -96,6 +128,10 @@ source, trace, or score artifact (25 cells).
 
 - **GRAG-v2 re-index/re-screen not executed** — DeepSeek balance exhausted (Insufficient Balance).
   Documented could-not-repair per Phase 3 step 4; repair diagnosed + configured for later execution.
+  **SUPERSEDED same day:** balance restored; re-screen executed (see §GRAG-v2 re-screen — EXECUTED).
+- **GRAG-v2 execution split across three agents** — index run in an operator GPT-5.5 window; queries +
+  T1 context by the Opus D-agent (session limit); T5–T8 contexts + counted cells + scoring by Claude
+  Fable. Query texts were frozen before any answer was generated; recorded in `freeze-grag2.lock`.
 - **GraphRAG chunking retuned mid-Phase-3** — first cold attempt used 800/300 (2126 chunks, ~5 h ETA at
   the measured ~15 flash calls/min) and was abandoned; the executed config reverted to v1 1200/100 with
   `max_gleanings: 0` to isolate the entity-taxonomy fix and fit the throughput window.

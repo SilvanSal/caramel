@@ -1,0 +1,40 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "xdmac",
+      "offset": 120,
+      "value": 0
+    },
+    {
+      "seq": 1,
+      "periph": "xdmac",
+      "offset": 96,
+      "value": 541065216
+    },
+    {
+      "seq": 2,
+      "periph": "xdmac",
+      "offset": 100,
+      "value": 1073840180
+    },
+    {
+      "seq": 3,
+      "periph": "xdmac",
+      "offset": 112,
+      "value": 16
+    },
+    {
+      "seq": 4,
+      "periph": "xdmac",
+      "offset": 120,
+      "value": 589905
+    },
+    {
+      "seq": 5,
+      "periph": "xdmac",
+      "offset": 0,
+      "value": 1
+    }
+  ]
+}

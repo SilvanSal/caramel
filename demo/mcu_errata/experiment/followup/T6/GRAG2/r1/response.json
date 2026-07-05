@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * Base addresses for TWIHS0, PIOA, PIOD and PMC (for clock enables)\n * ------------------------------------------------------------------------ */\n#define TWIHS0_BASE      0x40018000UL\n#define PIOA_BASE        0x400E0E00UL\n#define PIOB_BASE        0x400E1000UL\n#define PIOD_BASE        0x400E1C00UL\n#define PMC_BASE         0x400E0600UL\n\n/* PMC registers */\n#define PMC_PCER0        (*(volatile uint32_t *)(PMC_BASE + 0x0100UL))\n#define PMC_PCER1        (*(volatile uint32_t *)(PMC_BASE + 0x0104UL))\n\n/* PIO registers offsets */\n#define PIO_PER          0x0000UL\n#define PIO_PDR          0x0004UL\n#define PIO_OER          0x0010UL\n#define PIO_ODR          0x0014UL\n#define PIO_SODR         0x0030UL\n#define PIO_CODR         0x0034UL\n#define PIO_PDSR         0x003CUL\n#define PIO_ABCDSR1      0x0070UL\n#define PIO_ABCDSR2      0x0074UL\n\n/* TWIHS0 register offsets */\n#define TWIHS_CR        0x0000UL\n#define TWIHS_MMR       0x0004UL\n#define TWIHS_SR        0x0008UL\n#define TWIHS_CR_SWRST  (1UL << 7)\n\n/* PIO pins and mux for TWIHS0:\n   TWD0  = PD20  (Peripheral A)\n   TWCK0 = PD21  (Peripheral A) */\n#define TWD0_PIN        20U\n#define TWCK0_PIN       21U\n\n/* ------------------------------------------------------------------ */\nvoid mcu_task(void)\n{\n    volatile uint32_t *pio_base;\n    uint32_t mask;\n    uint32_t i;\n\n    /* ---- Determine PIO base for the port containing TWIHS0 pins --- */\n    /* PD20/PD21 \u2192 PIOD */\n    pio_base = (volatile uint32_t *)PIOD_BASE;\n    mask     = (1UL << TWD0_PIN) | (1UL << TWCK0_PIN);\n\n    /* ================================================================\n     * Step 1 : Take control of the pins as GPIO outputs\n     * ================================================================ */\n    /* Enable peripheral clock for the PIO block (if not already).\n       SAME70: PIOD is on PID 17 \u2192 bit 17 in PMC_PCER0. */\n    PMC_PCER0 = (1UL << 17);\n\n    /* Disable peripheral control \u2192 pins become GPIO */\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_PER) = mask;\n\n    /* Configure both pins as outputs */\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_OER)  = mask;\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_ODR)  = mask;  /* no open-drain override here */\n\n    /* Drive both lines high initially */\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_SODR) = mask;\n\n    /* ================================================================\n     * Step 2 : Generate 9 clock pulses on SCL while checking SDA\n     * ================================================================ */\n    for (i = 0U; i < 9U; ++i)\n    {\n        /* Drive SCL low */\n        *(volatile uint32_t *)((uintptr_t)pio_base + PIO_CODR) = (1UL << TWCK0_PIN);\n        /* Short delay \u2013 simple dummy loop to meet minimum low time.\n           In a real implementation a timer-based delay or NOPs would\n           be used; this loop provides a basic software delay. */\n        for (volatile uint32_t d = 0U; d < 1000U; ++d) { __asm__(\"nop\"); }\n\n        /* Drive SCL high */\n        *(volatile uint32_t *)((uintptr_t)pio_base + PIO_SODR) = (1UL << TWCK0_PIN);\n\n        /* Wait a bit / allow slave to release SDA */\n        for (volatile uint32_t d = 0U; d < 1000U; ++d) { __asm__(\"nop\"); }\n\n        /* If after the 9th pulse SDA is still low, we could repeat\n           or abort; here we simply continue to restore the bus. */\n    }\n\n    /* ================================================================\n     * Step 3 : Return pins to TWIHS0 peripheral control\n     * ================================================================ */\n    /* Select Peripheral A for both PD20 and PD21\n       On SAME70, ABCD_SR1[bit] and ABCD_SR2[bit] choose the function:\n       Peripheral A \u2192 SR1=0, SR2=0  (default after reset). */\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_ABCDSR1) &= ~mask;\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_ABCDSR2) &= ~mask;\n\n    /* Disable GPIO, enable peripheral control */\n    *(volatile uint32_t *)((uintptr_t)pio_base + PIO_PDR) = mask;\n\n    /* ================================================================\n     * Step 4 : Reset TWIHS0 controller via software reset\n     * ================================================================ */\n    /* Enable peripheral clock for TWIHS0 (PID 19 \u2192 bit 19 in PMC_PCER0) */\n    PMC_PCER0 = (1UL << 19);\n\n    /* Issue software reset */\n    *(volatile uint32_t *)(TWIHS0_BASE + TWIHS_CR) = TWIHS_CR_SWRST;\n\n    /* After the reset, TWIHS0 is restored to its default state.\n       The caller may then reconfigure it for normal I2C operation. */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252086,
+  "id": "e9efbec5-72cf-42d6-84ff-9e175c3cd0c9",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1357,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1265,
+    "prompt_tokens": 1521,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2878
+  }
+}

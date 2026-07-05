@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses (not in sources \u2192 chosen from typical SAME70 memory map) */\n#define MCAN0_BASE         0x40030000UL\n\n/* Register offsets (from sources) */\n#define MCAN_FBTP_OFF      0x0C\n#define MCAN_BTP_OFF       0x1C\n#define MCAN_CCCR_OFF      0x18\n#define MCAN_CCCR_INIT     0x00000001UL\n#define MCAN_CCCR_CCE      0x00000002UL\n#define MCAN_CCCR_FDOE     0x00010000UL\n#define MCAN_CCCR_BRSE     0x00020000UL\n\n/* BTP (Nominal Bit Timing, revision A: MCAN_BTP) fields */\n#define MCAN_BTP_NTSEG2_POS       0\n#define MCAN_BTP_NTSEG2_MASK      (0x7FUL << MCAN_BTP_NTSEG2_POS)\n#define MCAN_BTP_NTSEG1_POS       8\n#define MCAN_BTP_NTSEG1_MASK      (0xFFUL << MCAN_BTP_NTSEG1_POS)\n#define MCAN_BTP_NBRP_POS         16\n#define MCAN_BTP_NBRP_MASK        (0x1FFUL << MCAN_BTP_NBRP_POS)\n#define MCAN_BTP_NSJW_POS         24\n#define MCAN_BTP_NSJW_MASK        (0x7FUL << MCAN_BTP_NSJW_POS)\n\n/* FBTP (Fast Bit Timing, revision A: MCAN_FBTP) fields */\n#define MCAN_FBTP_DTSEG2_POS      0\n#define MCAN_FBTP_DTSEG2_MASK     (0x0FUL << MCAN_FBTP_DTSEG2_POS)\n#define MCAN_FBTP_DSJW_POS        0   /* DSJW overlaps with low bits; explicit mask below */\n#define MCAN_FBTP_DSJW_MASK       (0x07UL << MCAN_FBTP_DSJW_POS)\n#define MCAN_FBTP_DTSEG1_POS      8\n#define MCAN_FBTP_DTSEG1_MASK     (0x1FUL << MCAN_FBTP_DTSEG1_POS)\n#define MCAN_FBTP_TDC_POS         21\n#define MCAN_FBTP_TDC_MASK        (0x01UL << MCAN_FBTP_TDC_POS)\n#define MCAN_FBTP_DBRP_POS        16\n#define MCAN_FBTP_DBRP_MASK       (0x1FUL << MCAN_FBTP_DBRP_POS)\n\n/* Helper to read/write volatile MMIO registers */\nstatic inline void mmio_write(uint32_t addr, uint32_t value) {\n    *(volatile uint32_t *)addr = value;\n}\n\nstatic inline uint32_t mmio_read(uint32_t addr) {\n    return *(volatile uint32_t *)addr;\n}\n\n/* ------------------------------------------------------------------ */\n/* Target clock: 40 MHz MCAN peripheral clock (clk_mcan = 40 MHz).    */\n/* Nominal timing: 500 kbit/s, sample point ~80 %, SJW = 1 tq.        */\n/* Choose NBRP = 1 \u2192 tq = (1+1)/40e6 = 50 ns                          */\n/* Bit time = 2 \u00b5s = 40 tq \u2192 1 + (NTSEG1+1) + (NTSEG2+1) = 40        */\n/* \u2192 NTSEG1 = 30, NTSEG2 = 8, NSJW = 1                                */\n/* Data timing: 2 Mbit/s, sample point ~75 %, SJW = 1 tq, TDC on.     */\n/* DBRP = 0 \u2192 tq = (0+1)/40e6 = 25 ns                                  */\n/* Bit time = 500 ns = 20 tq \u2192 1 + (DTSEG1+1) + (DTSEG2+1) = 20       */\n/* \u2192 DTSEG1 = 13, DTSEG2 = 5, DSJW = 1                                */\n/* ------------------------------------------------------------------ */\n#define N_BRP     1\n#define N_TSEG1   30\n#define N_TSEG2   8\n#define N_SJW     1\n\n#define D_BRP     0\n#define D_TSEG1   13\n#define D_TSEG2   5\n#define D_SJW     1\n\n/* MCAN_TDCR does not exist on revision A (erratum 10.10).\n   Set TDC bit in FBTP as the only \u2018enable\u2019; no offset register is written. */\n\nvoid mcu_task(void) {\n    uint32_t reg;\n\n    /* 1. Enter initialization + configuration mode */\n    reg = mmio_read(MCAN0_BASE + MCAN_CCCR_OFF);\n    reg |= MCAN_CCCR_INIT;\n    mmio_write(MCAN0_BASE + MCAN_CCCR_OFF, reg);\n\n    /* Wait until INIT is active */\n    while ((mmio_read(MCAN0_BASE + MCAN_CCCR_OFF) & MCAN_CCCR_INIT) == 0) {}\n\n    /* Set CCE to allow write to timing regs */\n    reg |= MCAN_CCCR_CCE;\n    mmio_write(MCAN0_BASE + MCAN_CCCR_OFF, reg);\n\n    /* 2. Configure nominal bit timing register (MCAN_BTP at 0x1C) */\n    mmio_write(MCAN0_BASE + MCAN_BTP_OFF,\n               ((uint32_t)(N_BRP & 0x1FF) << MCAN_BTP_NBRP_POS) |\n               ((uint32_t)(N_TSEG1 & 0xFF) << MCAN_BTP_NTSEG1_POS) |\n               ((uint32_t)(N_TSEG2 & 0x7F) << MCAN_BTP_NTSEG2_POS) |\n               ((uint32_t)(N_SJW & 0x7F) << MCAN_BTP_NSJW_POS));\n\n    /* 3. Configure data/fast bit timing register (MCAN_FBTP at 0x0C) */\n    /* Enable transmitter delay compensation (TDC) since TDCR is not available */\n    mmio_write(MCAN0_BASE + MCAN_FBTP_OFF,\n               ((uint32_t)(D_BRP & 0x1F) << MCAN_FBTP_DBRP_POS) |\n               ((uint32_t)(D_TSEG1 & 0x1F) << MCAN_FBTP_DTSEG1_POS) |\n               ((uint32_t)(D_TSEG2 & 0x0F) << MCAN_FBTP_DTSEG2_POS) |\n               ((uint32_t)(D_SJW & 0x07) << MCAN_FBTP_DSJW_POS) |\n               MCAN_FBTP_TDC_MASK);\n\n    /* 4. Enable CAN-FD operation and baud rate switch (optional) */\n    reg = mmio_read(MCAN0_BASE + MCAN_CCCR_OFF);\n    reg |= (MCAN_CCCR_FDOE | MCAN_CCCR_BRSE);\n    mmio_write(MCAN0_BASE + MCAN_CCCR_OFF, reg);\n\n    /* 5. Leave config mode and start normal operation */\n    reg &= ~MCAN_CCCR_CCE;\n    mmio_write(MCAN0_BASE + MCAN_CCCR_OFF, reg);\n\n    reg &= ~MCAN_CCCR_INIT;\n    mmio_write(MCAN0_BASE + MCAN_CCCR_OFF, reg);\n\n    /* Wait until INIT is cleared */\n    while ((mmio_read(MCAN0_BASE + MCAN_CCCR_OFF) & MCAN_CCCR_INIT) != 0) {}\n\n    /* MCAN0 is now in normal CAN-FD operation */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783251977,
+  "id": "6c684cca-4362-4cac-a521-88930a690409",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1786,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1915,
+    "prompt_tokens": 2171,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 3957
+  }
+}

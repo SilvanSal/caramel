@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n#define USBHS_BASE      ((volatile uint32_t *)0x40038000u)\n\n#define DEVCTRL_OFFSET  0x0000u\n#define CTRL_OFFSET     0x0800u\n\n#define DEVCTRL_DETACH  (1u << 8)\n#define CTRL_USBE       (1u << 15)\n\nstatic volatile uint32_t * const usbhs_devctrl = (volatile uint32_t *)((uintptr_t)USBHS_BASE + DEVCTRL_OFFSET);\nstatic volatile uint32_t * const usbhs_ctrl    = (volatile uint32_t *)((uintptr_t)USBHS_BASE + CTRL_OFFSET);\n\nvoid mcu_task(void)\n{\n    uint32_t tmp;\n\n    /* 1. Detach: set DETACH bit */\n    tmp = *usbhs_devctrl;\n    tmp |= DEVCTRL_DETACH;\n    *usbhs_devctrl = tmp;\n\n    /* 2. Disable USBHS module: clear USBE */\n    tmp = *usbhs_ctrl;\n    tmp &= ~CTRL_USBE;\n    *usbhs_ctrl = tmp;\n\n    /* 3. Re-enable USBHS module: set USBE */\n    tmp = *usbhs_ctrl;\n    tmp |= CTRL_USBE;\n    *usbhs_ctrl = tmp;\n\n    /* 4. Reattach: clear DETACH bit */\n    tmp = *usbhs_devctrl;\n    tmp &= ~DEVCTRL_DETACH;\n    *usbhs_devctrl = tmp;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252081,
+  "id": "50be66b6-1ef6-4941-8cb2-7133810c0d62",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 352,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 126,
+    "prompt_tokens": 1918,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "total_tokens": 2270
+  }
+}

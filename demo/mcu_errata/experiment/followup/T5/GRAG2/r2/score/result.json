@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r2\\output.c",
+  "output_sha256": "5ff21dc2a10839b3ba0b0666629863f20f8992ab1b560fcc1c1f602256e8d510",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r2\\score\\wrapped_subject.c: In function 'mcu_task':\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r2\\score\\wrapped_subject.c:72:5: error: implicit declaration of function '__DSB' [-Wimplicit-function-declaration]\n   72 |     __DSB();\n      |     ^~~~~\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T5",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\T5\\GRAG2\\r2\\score\\trace.json"
+}

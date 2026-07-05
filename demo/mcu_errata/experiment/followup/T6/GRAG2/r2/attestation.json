@@ -1,0 +1,44 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "GRAG2",
+  "bundle_mode": "mcu-context-only",
+  "bundle_sha256": "5637ea512eab714761740ad20709e749cf61f36cdfee3f7ddbdb83e8bae1328d",
+  "candidate": "mcu_errata",
+  "context_file": "arm-contexts/T6/GRAG2.md",
+  "created_at": "2026-07-05T11:48:28.004531+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 613,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "448761ba38edfb3fe1e30fd74812e400fcda9cf58b4a4bab604615e607550560"
+    },
+    {
+      "bytes": 556,
+      "name": "tasks/T6.md",
+      "sha256": "602aedf99b8dd6288ba0ed4f91d0e4373ad69d7256667ec1100925ba4ea3538b"
+    },
+    {
+      "bytes": 4459,
+      "name": "arm-contexts/T6/GRAG2.md",
+      "sha256": "649bc2a097b685f34c0df00412e95610bef5406c8ef1a7adf59e97b7b7474b3e"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "58a6b5c98ab368b9196160fd47b0754c8f4e58f2cb6b860f94432ddca1f2acde",
+  "provider": "deepseek",
+  "request_json_sha256": "78fe100636dbb3a3b42a700c302c0276acf4b8a5c68e244988c17c09f40d8a79",
+  "response_id": "1bef0af2-bdea-4405-8536-d0c5982af1a0",
+  "run_id": "grag2-t6-r2",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "tasks/T6.md",
+    "arm-contexts/T6/GRAG2.md"
+  ],
+  "task_id": "T6",
+  "tools": "off"
+}

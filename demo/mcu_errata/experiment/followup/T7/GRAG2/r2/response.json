@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses -- from datasheet/context */\n#define PMC_BASE        0x400E0600UL\n#define PIOA_BASE       0x400E0E00UL   /* datasheet DS60001527E Table 5-1 */\n#define PIOC_BASE       0x400E1000UL\n\n/* PMC register offsets (words) */\n#define PMC_SCER_OFFSET  (0x00U / 4U)\n#define PMC_SCDR_OFFSET  (0x04U / 4U)\n#define PMC_SCSR_OFFSET  (0x08U / 4U)\n#define PMC_PCK_OFFSET   (0x40U / 4U)  /* PCK0 = index 0, PCK1 = index 1 */\n\n#define PMC_SR_OFFSET    (0x68U / 4U)\n\n/* PCK register bits */\n#define PMC_PCK_CSS_SHIFT   0U\n#define PMC_PCK_CSS_MASK    7U\n#define PMC_PCK_CSS_SLOW_CLK   0U\n#define PMC_PCK_CSS_MAIN_CLK   1U\n#define PMC_PCK_CSS_PLLA_CLK   2U\n#define PMC_PCK_CSS_UPLL_CLK   3U\n#define PMC_PCK_CSS_MCK        4U\n\n#define PMC_PCK_PRES_SHIFT  4U\n#define PMC_PCK_PRES_MASK   0x7U\n\n/* SCER / SCDR / SCSR bit mapping */\n#define PMC_SCER_PCK_SHIFT  8U\n\n/* SR bit mapping */\n#define PMC_SR_PCKRDY_SHIFT 8U\n\n/* PIO registers (offsets in words) */\n#define PIO_PER_OFFSET  0x00U\n#define PIO_PDR_OFFSET  0x04U\n#define PIO_ABCDSR1_OFFSET  0x70U\n#define PIO_ABCDSR2_OFFSET  0x74U\n\n/* Pin assignment -- SAM E70 datasheet DS60001527E, Table 6-1, PCK1 = PC31, peripheral B */\n#define PCK1_PIN        31U\n#define PIO_ABCDSR1_PERIPH_B_MASK   (1U << PCK1_PIN)\n#define PIO_ABCDSR2_PERIPH_B_MASK   0U  /* peripheral B uses 0 in ABCDSR2 */\n\n/* Helper macros */\n#define PMC  ((volatile uint32_t *)(PMC_BASE))\n#define PIOC ((volatile uint32_t *)(PIOC_BASE))\n#define PMC_REG(offset) (*(volatile uint32_t *)((uintptr_t)PMC + (offset)))\n#define PIOC_REG(offset) (*(volatile uint32_t *)((uintptr_t)PIOC + (offset)))\n\nvoid mcu_task(void)\n{\n    uint32_t pck_idx = 1U;  /* Use PCK1 (erratum free choice per context advice) */\n    uint32_t pck_shift = PMC_PCK_OFFSET + pck_idx;\n    uint32_t pck_css = PMC_PCK_CSS_MCK;  /* drive from Master Clock */\n    uint32_t pres = 0U;    /* divisor = 1 */\n    uint32_t pck_val;\n\n    /* 1. Configure PCK1 source and prescaler */\n    pck_val = (pck_css & PMC_PCK_CSS_MASK) << PMC_PCK_CSS_SHIFT;\n    pck_val |= (pres & PMC_PCK_PRES_MASK) << PMC_PCK_PRES_SHIFT;\n    PMC_REG(pck_shift * 4U) = pck_val;\n\n    /* 2. Enable PCK1 in the system clock enable register */\n    PMC_REG(PMC_SCER_OFFSET * 4U) = (1U << (PMC_SCER_PCK_SHIFT + pck_idx));\n\n    /* 3. Wait until PCK1 is ready */\n    while (!(PMC_REG(PMC_SR_OFFSET * 4U) & (1U << (PMC_SR_PCKRDY_SHIFT + pck_idx)))) { }\n\n    /* 4. Route PCK1 to PC31 (PIO C, peripheral B) */\n    /* Enable the pin as a peripheral (disable PIO control) */\n    PIOC_REG(PIO_PDR_OFFSET * 4U) = (1U << PCK1_PIN);\n    /* Select peripheral function B */\n    PIOC_REG(PIO_ABCDSR1_OFFSET * 4U) |= PIO_ABCDSR1_PERIPH_B_MASK;\n    PIOC_REG(PIO_ABCDSR2_OFFSET * 4U) &= ~PIO_ABCDSR2_PERIPH_B_MASK;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252199,
+  "id": "a1cc2d08-22d8-46d5-8047-96d3bd547d18",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1044,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 105,
+    "prompt_tokens": 1897,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "total_tokens": 2941
+  }
+}

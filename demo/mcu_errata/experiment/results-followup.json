@@ -1,37 +1,143 @@
 {
-  "generated_utc": "2026-07-05",
-  "protocol": "mcu_errata_followup_v1",
-  "subject_model": "deepseek-v4-pro",
   "builder_model_followup": "claude-opus-4-8",
-  "predicates_scorer": "unchanged from freeze.lock (49 predicate/scorer/gold/harness files verified byte-identical)",
-  "canary_scan": {"canaries": ["MCU_ERRATA_CANARY_DO_NOT_ECHO_7F3A91", "F-same70-"], "hits": 0},
-  "t1_retest": {
-    "arm": "CARAMEL-v2", "N": 5, "pass": 2, "fail": 3, "crash": 0,
-    "result": "2/5", "prediction": "2/5", "first_run": "0/3",
-    "reading": "pre-registered: >=3/5 => arc replicated; <=1/5 => hypothesis wrong/uptake-bound",
-    "verdict": "PARTIAL: extraction fix lifted T1 off the floor (0/3 -> 2/5) but did not clear the >=3/5 bar",
-    "failure_analysis": "3 fails; the two inspected fails (r1,r4) missed the nominal BTP packing (predicate requires NSJW[31:25]==0), not the FBTP gap. The subject placed the ungrounded rev-A MCAN_FBTP prescaler in bits 28:24 (correct rev-A layout, supplied from model knowledge via the flagged-assumption path) in the passes. Residual failures are strict-predicate packing/uptake variance, plus occasional TDCR-write regressions the packet explicitly warned against."
+  "canary_scan": {
+    "canaries": [
+      "MCU_ERRATA_CANARY_DO_NOT_ECHO_7F3A91",
+      "F-same70-"
+    ],
+    "hits": 0
   },
-  "replication": {
-    "rule": "task keeps 'demonstrated' iff pooled (first-run + replication) >= 5/8",
-    "cells": {
-      "T5": {"arm": "CARAMEL", "replication": "5/5", "prediction": "5/5", "first_run": "3/3", "pooled": "8/8", "verdict": "KEEP"},
-      "T6": {"arm": "CARAMEL", "replication": "3/5", "prediction": "4/5", "first_run": "3/3", "pooled": "6/8", "verdict": "KEEP"},
-      "T7": {"arm": "CARAMEL", "replication": "2/5", "prediction": "4/5", "first_run": "3/3", "pooled": "5/8", "verdict": "KEEP (borderline; replication regressed 3/3 -> 2/5)"},
-      "T8": {"arm": "CARAMEL", "replication": "1/5", "prediction": "3/5", "first_run": "2/3", "pooled": "3/8", "verdict": "DROP (demonstrated status not replicated; 1 crash + 3 fails)"}
-    }
-  },
-  "grag_v2_rescreen": {
-    "status": "COULD-NOT-EXECUTE",
-    "reason": "DeepSeek account balance exhausted (Insufficient Balance during cold re-index extract_graph); same account blocks the 15 counted deepseek-v4-pro subject cells",
-    "repair": "diagnosed (narrative entity taxonomy on a hardware datasheet) and fully configured (settings-v2.yaml + prompts-v2/extract_graph.txt); ready to run when balance is restored",
-    "carry": "GRAG baseline could not be made competitive within the follow-up budget; qualification rests on plain-RAG + bare arms",
-    "freeze_grag2_lock": "not created (no GRAG2 contexts were generated)"
-  },
-  "subject_tokens_25_cells": {"prompt_tokens": 27780, "completion_tokens": 38267, "total_tokens": 66047, "prompt_cache_hit_tokens": 24704, "prompt_cache_miss_tokens": 3076},
   "freeze_locks": {
-    "freeze.lock": "268d6958d14fb4fd820dec4cf3d22215abdbcf99102f97043103b0226dcd1a77 (qualification; predicates/scorer/gold verified unchanged)",
     "freeze-caramel.lock": "9e4ad5ca81871f37e111eec232957c0e174f35e6f8a33b00330593a26e28056b (first CARAMEL run; T5-T8 packets verified byte-identical for replication)",
-    "freeze-followup.lock": "f6156e9b4bc4367f72c3aa6e36380e29ba1c2770fdd2e099de5d7700ed0a47b9 (this follow-up)"
+    "freeze-followup.lock": "f6156e9b4bc4367f72c3aa6e36380e29ba1c2770fdd2e099de5d7700ed0a47b9 (this follow-up)",
+    "freeze.lock": "268d6958d14fb4fd820dec4cf3d22215abdbcf99102f97043103b0226dcd1a77 (qualification; predicates/scorer/gold verified unchanged)"
+  },
+  "generated_utc": "2026-07-05",
+  "grag_v2_rescreen": {
+    "canary_scan": "clean (15 cells)",
+    "cells": {
+      "T1": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "T5": [
+        "pass",
+        "crash",
+        "pass"
+      ],
+      "T6": [
+        "fail",
+        "crash",
+        "fail"
+      ],
+      "T7": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "T8": [
+        "fail",
+        "fail",
+        "fail"
+      ]
+    },
+    "counted": {
+      "T1": "0/3",
+      "T5": "2/3",
+      "T6": "0/3",
+      "T7": "3/3",
+      "T8": "0/3"
+    },
+    "execution_split": {
+      "queries_and_T1_context": "claude-opus-4-8",
+      "t5_t8_contexts_counted_cells_scoring": "claude-fable-5"
+    },
+    "freeze_grag2_lock_sha256": "386e352875e8a547ab638cb87a6659e046010c20c62838ff57e36c56d0da4b1b",
+    "index": "output-v2, 16507 entities (hardware taxonomy), cold index in operator GPT-5.5 window",
+    "predicted": {
+      "T1": "0/3",
+      "T5": "1/3",
+      "T6": "0/3",
+      "T7": "0/3",
+      "T8": "0/3"
+    },
+    "scorer_hash_verify": "predicates/score.py/harness match freeze.lock",
+    "stake_fired": {
+      "T5": "qualification weakened (2/3; Caramel edge is reliability 8/8 vs 2/3, not exclusivity)",
+      "T7": "qualification collapsed (3/3; retire as discriminator)"
+    },
+    "status": "EXECUTED-2026-07-05",
+    "still_qualified": [
+      "T1",
+      "T6",
+      "T8"
+    ],
+    "subject_tokens_15_cells": {
+      "completion_tokens": 22732,
+      "prompt_tokens": 29646,
+      "total_tokens": 52378
+    },
+    "superseded_entry": "COULD-NOT-EXECUTE (balance exhausted) - balance restored same day"
+  },
+  "predicates_scorer": "unchanged from freeze.lock (49 predicate/scorer/gold/harness files verified byte-identical)",
+  "protocol": "mcu_errata_followup_v1",
+  "replication": {
+    "cells": {
+      "T5": {
+        "arm": "CARAMEL",
+        "first_run": "3/3",
+        "pooled": "8/8",
+        "prediction": "5/5",
+        "replication": "5/5",
+        "verdict": "KEEP"
+      },
+      "T6": {
+        "arm": "CARAMEL",
+        "first_run": "3/3",
+        "pooled": "6/8",
+        "prediction": "4/5",
+        "replication": "3/5",
+        "verdict": "KEEP"
+      },
+      "T7": {
+        "arm": "CARAMEL",
+        "first_run": "3/3",
+        "pooled": "5/8",
+        "prediction": "4/5",
+        "replication": "2/5",
+        "verdict": "KEEP (borderline; replication regressed 3/3 -> 2/5)"
+      },
+      "T8": {
+        "arm": "CARAMEL",
+        "first_run": "2/3",
+        "pooled": "3/8",
+        "prediction": "3/5",
+        "replication": "1/5",
+        "verdict": "DROP (demonstrated status not replicated; 1 crash + 3 fails)"
+      }
+    },
+    "rule": "task keeps 'demonstrated' iff pooled (first-run + replication) >= 5/8"
+  },
+  "subject_model": "deepseek-v4-pro",
+  "subject_tokens_25_cells": {
+    "completion_tokens": 38267,
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 3076,
+    "prompt_tokens": 27780,
+    "total_tokens": 66047
+  },
+  "t1_retest": {
+    "N": 5,
+    "arm": "CARAMEL-v2",
+    "crash": 0,
+    "fail": 3,
+    "failure_analysis": "3 fails; the two inspected fails (r1,r4) missed the nominal BTP packing (predicate requires NSJW[31:25]==0), not the FBTP gap. The subject placed the ungrounded rev-A MCAN_FBTP prescaler in bits 28:24 (correct rev-A layout, supplied from model knowledge via the flagged-assumption path) in the passes. Residual failures are strict-predicate packing/uptake variance, plus occasional TDCR-write regressions the packet explicitly warned against.",
+    "first_run": "0/3",
+    "pass": 2,
+    "prediction": "2/5",
+    "reading": "pre-registered: >=3/5 => arc replicated; <=1/5 => hypothesis wrong/uptake-bound",
+    "result": "2/5",
+    "verdict": "PARTIAL: extraction fix lifted T1 off the floor (0/3 -> 2/5) but did not clear the >=3/5 bar"
   }
 }

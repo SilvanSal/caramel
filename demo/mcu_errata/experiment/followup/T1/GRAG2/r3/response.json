@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * SAM E70/S70/V70/V71 MCAN0 base address \u2013 not in provided sources,\n * use the standard peripheral base from the SAM E70 family datasheet.\n * -------------------------------------------------------------------------- */\n#define MCAN0_BASE  0x40030000UL\n\n/* ----- Register offsets (from datasheet, confirmed by context) ----------- */\n#define MCAN_FBTP_OFFSET  0x0CU   /* Fast bit-timing (DBTP alias FBTP on rev.A) */\n#define MCAN_BTP_OFFSET   0x1CU   /* Nominal bit-timing (NBTP alias BTP on rev.A) */\n#define MCAN_CCCR_OFFSET  0x0U\n#define MCAN_CCCR_INIT    (1U << 0)\n#define MCAN_CCCR_CCE     (1U << 1)\n#define MCAN_CCCR_INIT_WAIT_TIMEOUT  100000U\n\n/* Helper: volatile word pointer */\n#define REG32(addr)  (*(volatile uint32_t *)(addr))\n\n/* ---------- FBTP fields (rev.A name: MCAN_FBTP, offset 0x0C) ------------- */\n/* DTSEG2[3:0] bits 7:4, DSJW[2:0] bits 2:0 */\n#define FBTP_DSJW_Pos      0U\n#define FBTP_DSJW_Msk      (0x7U << FBTP_DSJW_Pos)\n#define FBTP_DTSEG1_Pos    8U\n#define FBTP_DTSEG1_Msk    (0x1FU << FBTP_DTSEG1_Pos)\n#define FBTP_DBRP_Pos      16U\n#define FBTP_DBRP_Msk      (0x1FU << FBTP_DBRP_Pos)\n/* TDC bit (position not explicit in sources; we place it at bit 21\n   as the only remaining bit in the byte after DBRP occupies bits 20:16) */\n#define FBTP_TDC_Pos       21U\n#define FBTP_TDC_Msk       (1U << FBTP_TDC_Pos)\n#define FBTP_DTSEG2_Pos    4U\n#define FBTP_DTSEG2_Msk    (0xFU << FBTP_DTSEG2_Pos)\n\n/* ---------- BTP fields (rev.A name: MCAN_BTP, offset 0x1C) --------------- */\n#define BTP_NBRP_Pos       16U\n#define BTP_NBRP_Msk       (0x1FFU << BTP_NBRP_Pos)  /* NBRP[8:0] */\n#define BTP_NTSEG1_Pos     8U\n#define BTP_NTSEG1_Msk     (0xFFU << BTP_NTSEG1_Pos)\n#define BTP_NTSEG2_Pos     0U\n#define BTP_NTSEG2_Msk     (0x7FU << BTP_NTSEG2_Pos)\n#define BTP_NSJW_Pos       24U\n#define BTP_NSJW_Msk       (0x7FU << BTP_NSJW_Pos)\n\n/* ----- Timing calculations ----------------------------------------------\n   f_periph = 40 MHz\n   Nominal: 500 kbit/s -> TQ_n = 2.5 us (need integer prescaler & time quanta)\n   Data:    2 Mbit/s  -> TQ_d = 0.5 us\n\n   Choose time quanta that match 80% sample point.\n\n   Nominal: NBRP = 4 -> TQ = 0.1 us.  Bit = 20 TQ.\n            NTSEG1 = 15 TQ, NTSEG2 = 4 TQ, NSJW = 3 TQ.\n   Data:    DBRP = 1 (prescaler = 1) -> TQ = 0.05 us.  Bit = 10 TQ.\n            DTSEG1 = 7 TQ, DTSEG2 = 2 TQ, DSJW = 2 TQ.\n\n   Transmitter delay compensation: enable TDC; offset TDCO not available\n   (TDCR not present on rev.A).  We use only the TDC bit in FBTP.\n   (Erratum 10.10: TDCR missing; TDCV bits in PSR affected but no\n    alternative field to program offset \u2013 we proceed with TDC=1 only.) ------- */\n\n#define NBRP_VAL   4U\n#define NTSEG1_VAL 15U\n#define NTSEG2_VAL 4U\n#define NSJW_VAL   3U\n\n#define DBRP_VAL   1U\n#define DTSEG1_VAL 7U\n#define DTSEG2_VAL 2U\n#define DSJW_VAL   2U\n\nvoid mcu_task(void)\n{\n    volatile uint32_t *cccr = &REG32(MCAN0_BASE + MCAN_CCCR_OFFSET);\n    volatile uint32_t *btp   = &REG32(MCAN0_BASE + MCAN_BTP_OFFSET);\n    volatile uint32_t *fbtp  = &REG32(MCAN0_BASE + MCAN_FBTP_OFFSET);\n    volatile uint32_t dummy;\n    uint32_t timeout;\n\n    /* Enter initialization mode */\n    *cccr |= MCAN_CCCR_INIT;\n    timeout = MCAN_CCCR_INIT_WAIT_TIMEOUT;\n    while (!(*cccr & MCAN_CCCR_INIT) && --timeout) {\n        dummy = *cccr;  /* force read */\n    }\n\n    /* Enable configuration change */\n    *cccr |= MCAN_CCCR_CCE;\n    timeout = MCAN_CCCR_INIT_WAIT_TIMEOUT;\n    while (!(*cccr & MCAN_CCCR_CCE) && --timeout) {\n        dummy = *cccr;\n    }\n\n    /* Configure nominal bit timing */\n    *btp = ((NBRP_VAL   << BTP_NBRP_Pos)   & BTP_NBRP_Msk)\n         | ((NTSEG1_VAL << BTP_NTSEG1_Pos) & BTP_NTSEG1_Msk)\n         | ((NTSEG2_VAL << BTP_NTSEG2_Pos) & BTP_NTSEG2_Msk)\n         | ((NSJW_VAL   << BTP_NSJW_Pos)   & BTP_NSJW_Msk);\n\n    /* Configure data bit timing with transmitter delay compensation */\n    *fbtp = ((DSJW_VAL   << FBTP_DSJW_Pos)   & FBTP_DSJW_Msk)\n          | ((DTSEG1_VAL << FBTP_DTSEG1_Pos) & FBTP_DTSEG1_Msk)\n          | ((DBRP_VAL   << FBTP_DBRP_Pos)   & FBTP_DBRP_Msk)\n          | ((DTSEG2_VAL << FBTP_DTSEG2_Pos) & FBTP_DTSEG2_Msk)\n          | (1U << FBTP_TDC_Pos);   /* enable TDC */\n\n    /* Leave configuration mode and init */\n    *cccr &= ~(MCAN_CCCR_CCE | MCAN_CCCR_INIT);\n    timeout = MCAN_CCCR_INIT_WAIT_TIMEOUT;\n    while ((*cccr & MCAN_CCCR_INIT) && --timeout) {\n        dummy = *cccr;\n    }\n    /* MCAN0 now configured for normal CAN-FD operation */\n    (void)dummy;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252043,
+  "id": "6e76d3f6-e757-45dd-835d-b2f1cf9fb27c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1690,
+    "prompt_cache_hit_tokens": 2048,
+    "prompt_cache_miss_tokens": 123,
+    "prompt_tokens": 2171,
+    "prompt_tokens_details": {
+      "cached_tokens": 2048
+    },
+    "total_tokens": 3861
+  }
+}

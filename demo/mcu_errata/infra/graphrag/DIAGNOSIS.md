@@ -136,3 +136,23 @@ plain-RAG + bare arms."* Re-index cycles consumed: ~2 (one abandoned for through
 `graphrag index` against a root using `settings-v2.yaml` (writing to `output-v2/`), then run
 `queries-v2/` fact-retrieval queries to emit `arm-contexts/T<i>/GRAG2.md`, freeze `freeze-grag2.lock`,
 and run the 15 pre-registered cells.
+
+## RESOLVED 2026-07-05 — re-screen executed; diagnosis validated
+
+Balance was restored and the resume path above was executed (index: operator GPT-5.5 window; frozen
+queries + T1 context: Opus D-agent; T5–T8 contexts + counted cells + scoring: Claude Fable). The
+repaired index is non-degenerate: **16,507 entities, all hardware-typed** (BIT_FIELD 13,212, REGISTER
+2,220, ERRATA_ITEM 236, SILICON_REVISION 68, MEMORY_ADDRESS 124, WORKAROUND 35). Counted result
+(15 cells, frozen scorer, canary clean): **T1 0/3 · T5 2/3 · T6 0/3 · T7 3/3 · T8 0/3** — the
+pre-registered stake fired on T5 (weakened) and T7 (retired). Full analysis:
+`experiment/results-followup.md` §GRAG-v2 and `REPORT.md` §2.4.
+
+Diagnosis verdict: **confirmed.** The v1 0/24 (incl. worse-than-bare T3) was the narrative entity
+taxonomy + fabrication-inviting framing, not GraphRAG-in-principle. With hardware entities and
+fact-retrieval framing, GraphRAG retrieves real layout facts (and honestly reports "not in sources",
+e.g. the MCAN0 base address) — competitive on retrievable-fact tasks (T5, T7), still 0/3 on
+relation-bound tasks (T1 rename+layout, T6 procedure, T8 workaround application).
+
+**Moratorium note (current-decisions §0b.7):** this index is query-only; never re-index. Cost record:
+~93 min continuous flash extraction for 2 documents (`output-v2/stats.json`), recurring per config
+change — the structural reason GraphRAG is retired as a baseline arm in future screens.

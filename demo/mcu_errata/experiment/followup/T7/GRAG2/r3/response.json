@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* PMC base address */\n#define PMC_BASE        0x400E0600UL\n\n/* PIOA base address (commonly 0x400E0E00 on SAM E70) */\n#define PIOA_BASE       0x400E0E00UL\n\n/* PMC register offsets */\n#define PMC_SCER_OFF    0x0000U\n#define PMC_SCDR_OFF    0x0004U\n#define PMC_SCSR_OFF    0x0008U\n#define PMC_PCK_OFFSET  0x0040U\n#define PMC_SR_OFF      0x0068U\n\n/* PCK index to use: 1 */\n#define PCK_INDEX       1\n\n/* PCK register offset: base + PCK_OFFSET + (PCK_INDEX * 4) */\n#define PMC_PCK_OFF     (PMC_PCK_OFFSET + ((PCK_INDEX) * 4))\n\n/* Bit masks for PMC_SCER/SCDR/SCSR: PCK bits are bits 8..15 */\n#define PMC_SCER_PCK_MASK(pck)  (1UL << (8 + (pck)))\n\n/* PMC_SR ready bits: bits 8..15 */\n#define PMC_SR_PCKRDY_MASK(pck) (1UL << (8 + (pck)))\n\n/* PCK configuration bits */\n#define PMC_PCK_CSS_SHIFT       0\n#define PMC_PCK_CSS_MASK        0x7U\n#define PMC_PCK_PRES_SHIFT      4\n#define PMC_PCK_PRES_MASK       0x7U\n\n/* PIO register offsets */\n#define PIO_PER_OFF     0x0000U\n#define PIO_PDR_OFF     0x0004U\n#define PIO_ABCDSR1_OFF 0x0070U\n#define PIO_ABCDSR2_OFF 0x0074U\n\n/* Pin assignment: PCK1 is muxed to PA17 on SAM E70, peripheral function C. */\n#define PCK1_PIO        PIOA_BASE\n#define PCK1_PIN        17\n/* Function C corresponds to ABCDSR2=0, ABCDSR1=1 for this pin */\n#define PCK1_FUNC_MASK  (1U << PCK1_PIN)\n\nstatic volatile uint32_t * const pmc = (volatile uint32_t *)PMC_BASE;\n\nstatic void enable_pck(void) {\n    /* Select clock source and prescaler.\n     * Example: CSS = 0 (slow clock), PRES = 0 (div by 1).\n     * Adjust as needed for the required frequency.\n     */\n    const uint32_t css = 0;\n    const uint32_t pres = 0;\n    uint32_t pck_val = ((css & PMC_PCK_CSS_MASK) << PMC_PCK_CSS_SHIFT) |\n                       ((pres & PMC_PCK_PRES_MASK) << PMC_PCK_PRES_SHIFT);\n    pmc[PMC_PCK_OFF / 4] = pck_val;\n\n    /* Enable PCK1 in the system clock enable register */\n    pmc[PMC_SCER_OFF / 4] = PMC_SCER_PCK_MASK(PCK_INDEX);\n\n    /* Wait for PCK1 to be ready */\n    while ((pmc[PMC_SR_OFF / 4] & PMC_SR_PCKRDY_MASK(PCK_INDEX)) == 0) {\n        /* spin */\n    }\n}\n\nstatic void configure_pin(void) {\n    volatile uint32_t * const pio = (volatile uint32_t *)PCK1_PIO;\n\n    /* Enable control of the pin by the PIO controller (disable peripheral) */\n    pio[PIO_PER_OFF / 4] = PCK1_FUNC_MASK;\n\n    /* Assign peripheral function C:\n     * For function C: ABCDSR2 = 0, ABCDSR1 = 1.\n     * We must write both registers because the other register might have\n     * a different value for this pin. Write zero to ABCDSR2 and one to ABCDSR1.\n     */\n    /* Clear bit in ABCDSR2 */\n    pio[PIO_ABCDSR2_OFF / 4] &= ~PCK1_FUNC_MASK;\n    /* Set bit in ABCDSR1 */\n    pio[PIO_ABCDSR1_OFF / 4] |= PCK1_FUNC_MASK;\n\n    /* Disable pull-up, input filter, etc. if needed (not strictly required for output). */\n}\n\nvoid mcu_task(void) {\n    configure_pin();\n    enable_pck();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783252216,
+  "id": "c5d21e43-1f3a-4670-9912-68970d2f66c5",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1003,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 105,
+    "prompt_tokens": 1897,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "total_tokens": 2900
+  }
+}
