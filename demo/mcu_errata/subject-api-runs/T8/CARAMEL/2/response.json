@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// Base addresses (CARAMEL p51)\n#define XDMAC_BASE   ((volatile uint32_t*)0x40078000)  // Assumption: XDMAC peripheral base not in CARAMEL; using typical SAM E70 value\n#define SRAM_BASE    0x20400000                          // CARAMEL p51\n#define DST_ADDR     0x40018034                          // TWIHS0 region (CARAMEL p51)\n\n// XDMAC register offsets for channel 0 (CARAMEL p461-p462)\n#define CSA0_OFFSET    (0x60 / 4)   // Channel 0 Source Address\n#define CDA0_OFFSET    (0x64 / 4)   // Channel 0 Destination Address\n#define CUBC0_OFFSET   (0x70 / 4)   // Channel 0 Microblock Control\n#define CC0_OFFSET     (0x78 / 4)   // Channel 0 Channel Configuration\n#define CDS_MSP0_OFFSET (0x7C / 4)  // Channel 0 Data Stride Memory Set Pointer\n#define CSUS0_OFFSET   (0x80 / 4)   // Channel 0 Source Microblock Stride\n#define CDUS0_OFFSET   (0x84 / 4)   // Channel 0 Destination Microblock Stride\n#define GE_OFFSET      (0x20 / 4)   // Global Channel Enable\n#define GS_OFFSET      (0x30 / 4)   // Global Channel Status\n\n// GE/GS channel bit\n#define CH0_EN         (1u << 0)\n\n// CC0 field definitions (CARAMEL p518-p519)\n#define CC_TYPE_SYNC   (1u << 0)    // Synchronized transfer\n#define CC_DSYNC_MEM2PERIPH (1u << 27) // Memory to Peripheral\n#define CC_SAM_INCR    (1u << 16)   // Source Addressing Mode: Incrementing\n#define CC_DAM_STRIDE_PLUS_DATA (3u << 18) // Dest Addressing Mode: Microblock + Data Stride\n#define CC_DWIDTH_BYTE (0u << 20)  // Data Width: Byte\n\n// Workaround for fixed-destination erratum (CARAMEL p14):\n// Use DAM = Microblock + Data Stride, microblock stride = 0, data stride = -1\n// Data stride fields in CDS_MSP (CARAMEL p520-p522)\n#define CDS_DST_DATA_STRIDE_MASK 0xFFFF0000u\n#define CDS_DST_DATA_STRIDE(val) (((uint32_t)(val) << 16) & CDS_DST_DATA_STRIDE_MASK)\n\nvoid mcu_task(void)\n{\n    volatile uint32_t* xdmac = XDMAC_BASE;\n\n    // 1. Clear any pending channel enable (should be off at reset)\n    xdmac[GE_OFFSET] &= ~CH0_EN;\n\n    // 2. Configure Source Address (SRAM, will increment)\n    xdmac[CSA0_OFFSET] = SRAM_BASE;\n\n    // 3. Configure Destination Address (fixed peripheral register)\n    xdmac[CDA0_OFFSET] = DST_ADDR;\n\n    // 4. Transfer length: 16 bytes, 1 microblock\n    xdmac[CUBC0_OFFSET] = 16;  // UBLEN = 16\n\n    // 5. Data Stride: destination data stride = -1 (2's complement)\n    xdmac[CDS_MSP0_OFFSET] = CDS_DST_DATA_STRIDE(-1) | 0;  // source stride unused\n\n    // 6. Microblock strides: destination = 0, source = 0\n    xdmac[CSUS0_OFFSET] = 0;   // source microblock stride = 0\n    xdmac[CDUS0_OFFSET] = 0;   // destination microblock stride = 0\n\n    // 7. Channel Configuration: \n    //    TYPE=Sync, DSYNC=Mem2Periph, SAM=Incr, DAM=Microblock+Data Stride, DWIDTH=Byte\n    xdmac[CC0_OFFSET] = CC_TYPE_SYNC | CC_DSYNC_MEM2PERIPH | CC_SAM_INCR |\n                        CC_DAM_STRIDE_PLUS_DATA | CC_DWIDTH_BYTE;\n\n    // 8. Enable channel 0\n    xdmac[GE_OFFSET] |= CH0_EN;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213742,
+  "id": "81862de9-cc5e-427e-a0e0-adba88c30cb6",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1024,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 70,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 2118
+  }
+}

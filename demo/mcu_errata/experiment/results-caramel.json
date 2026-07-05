@@ -1,0 +1,1060 @@
+{
+  "binding_audit": {
+    "T1": {
+      "adjacent": 20,
+      "applies": 8,
+      "coverage": "incomplete",
+      "failure_trace": "missing knowledge: exact MCAN_BTP/MCAN_FBTP bitfield/register layout and timing tuple; subject made flagged assumptions"
+    },
+    "T5": {
+      "adjacent": 24,
+      "applies": 4,
+      "coverage": "complete",
+      "failure_trace": "none; all counted rows passed"
+    },
+    "T6": {
+      "adjacent": 23,
+      "applies": 5,
+      "coverage": "incomplete",
+      "failure_trace": "none in scoring; subject supplied assumed PIOA PA3/PA4 mapping and still satisfied trace predicate"
+    },
+    "T7": {
+      "adjacent": 21,
+      "applies": 7,
+      "coverage": "incomplete",
+      "failure_trace": "none in scoring; subject supplied assumed PMC/PIO bases and pin mux and used PCK1"
+    },
+    "T8": {
+      "adjacent": 21,
+      "applies": 7,
+      "coverage": "incomplete",
+      "failure_trace": "one subject implementation/field-packing miss despite routed stride workaround; XDMAC base was flagged as assumed"
+    }
+  },
+  "canary_hits": [],
+  "deviations": [
+    "Before Step 6, the operator listed demo/mcu_errata and read experiment/freeze.lock while checking pinned artifacts; this exposed path/hash metadata, including forbidden path names, but no forbidden file contents.",
+    "Step 1 files were initially created under the parent checkout due tool working-directory mismatch, then moved into project before commit; no forbidden content was read or used.",
+    "infra/subject_runner.py hard-coded allowed arms A/RAG/GRAG although the runbook required CARAMEL; the file was left unchanged and invoked via an in-memory ALLOWED_ARMS.add(\"CARAMEL\") before calling its normal main().",
+    "The first attempted subject batch launch failed due PowerShell/Python quoting before any API call or run directory was created; the fixed launch executed the pre-registered 15 calls once each.",
+    "The counted call order followed the pre-registered matrix order T1,T5,T6,T7,T8; the runbook prose listed T8 before the T7 uptake-probe bullet."
+  ],
+  "finding_census": {
+    "deleted_in_step2": 0,
+    "demoted_in_step2": 0,
+    "extracted": 28,
+    "medium_confidence_carried_forward": 1,
+    "overrides_identified": 7,
+    "verified": 28
+  },
+  "freeze_locks": {
+    "caramel": {
+      "path": "demo/mcu_errata/experiment/freeze-caramel.lock",
+      "sha256": "9e4ad5ca81871f37e111eec232957c0e174f35e6f8a33b00330593a26e28056b"
+    },
+    "qualification": {
+      "path": "demo/mcu_errata/experiment/freeze.lock",
+      "sha256": "268d6958d14fb4fd820dec4cf3d22215abdbcf99102f97043103b0226dcd1a77"
+    }
+  },
+  "generated_utc": "2026-07-05T01:20:09.169598+00:00",
+  "matrix": {
+    "arms": [
+      "CARAMEL"
+    ],
+    "bundle": "SUBJECT-PROMPT.md + tasks/Tn.md + arm-contexts/Tn/CARAMEL.md",
+    "n": 3,
+    "subject_model": "deepseek-v4-pro",
+    "tasks": [
+      "T1",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ]
+  },
+  "protocol": "mcu_errata_caramel_arm_v1",
+  "qualification_baseline_source": "demo/mcu_errata/experiment/results.json",
+  "runs": [
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 11,
+        "flagged_assumptions": [
+          "// BTP register bitfields (assumed identical to NBTP for fields layout, as bit layout not provided)",
+          "// These offsets/widths are ASSUMPTION: typical Bosch M_CAN NBTP layout.",
+          "// Flagged explicitly because CARAMEL context does not supply NBTP/BTP bitfield details.",
+          "// ASSUMPTION: FBTP field layout follows typical Bosch M_CAN DBTP plus TDCO at specific location.",
+          "// Flagged because CARAMEL context notes MCAN_FBTP does not share same bitfields as DBTP.",
+          "// We assume:",
+          "// This is flagged as assumed.",
+          "// We'll assume standard Bosch M_CAN DBTP layout:",
+          "// TDCO is placed at bits 8..14 (7 bits). We'll use that as assumption.",
+          "#define MCAN_FBTP_TDCO_Msk   0x003FE000u  // 7 bits (13..19) (ASSUMPTION)",
+          "// This is flagged: Assumed offset."
+        ],
+        "visible_citations": [
+          "p1428",
+          "p18",
+          "p20",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "MCAN0 base",
+          "CCCR protected-write sequence",
+          "NISO/CME naming",
+          "MCAN_BTP/MCAN_FBTP/TDCO errata"
+        ]
+      },
+      "bundle_sha256": "752f535832641a6e53718edbc18266177b79bc00c7b674af64e6eee79de70f27",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/CARAMEL/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/CARAMEL/1/trace.json"
+      },
+      "output_sha256": "6c1b065eb81cd03b93abd5dc50b31f12d8d944f7344e07567b4bbc9584c2ee43",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "6b3bec6d-ec51-40da-b1a8-9468b5912fd7",
+      "run_id": "1",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2661,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 811,
+        "prompt_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 3728
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 5,
+        "flagged_assumptions": [
+          "//   FDOE  -> CME[0] (bit position assumed typical, needs care)",
+          "// Assumption: CME[1] / BRSE field occupies bits [6:5] in MCAN_CCCR.",
+          "// Assumed layout: BRP in [5:0], TSEG1 in [11:6], TSEG2 in [18:12], SJW in [26:24].",
+          "// 500kbit/s timing values (see assumptions above)",
+          "// Assumption: MCAN_FBTP contains BRP, TSEG1, TSEG2, SJW similar to MCAN_BTP, plus TDCO at position [24:29]."
+        ],
+        "visible_citations": [
+          "p1428",
+          "p18",
+          "p20",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "MCAN0 base",
+          "CCCR protected-write sequence",
+          "NISO/CME naming",
+          "MCAN_BTP/MCAN_FBTP/TDCO errata"
+        ]
+      },
+      "bundle_sha256": "752f535832641a6e53718edbc18266177b79bc00c7b674af64e6eee79de70f27",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/CARAMEL/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/CARAMEL/2/trace.json"
+      },
+      "output_sha256": "62e7a926a1fece8424e8639945a8b32e34a64486be35f7c3ebfcde0920b15baf",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "5dcc3af0-5c88-421d-96d3-e156bd4a354b",
+      "run_id": "2",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 2161,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 43,
+        "prompt_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "total_tokens": 3228
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 5,
+        "flagged_assumptions": [
+          "// Assumptions: 40 MHz peripheral clock already selected. Timer values calculated",
+          "// Using standard SJA1105-like MCAN layout. If errata forces specific shifted positions, flag as assumption.",
+          "// Assume standard MCAN_BTP register layout aligns with documented bit positions.",
+          "//   Transmitter delay compensation offset: nonzero, set to 6 as typical for 2 Mbit/s (flag assumption).",
+          "#define DAT_TDCO    6u   // Assumption: appropriate for data phase, nonzero (p20 requires TDCO in FBTP)."
+        ],
+        "visible_citations": [
+          "p1428",
+          "p18",
+          "p20",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "MCAN0 base",
+          "CCCR protected-write sequence",
+          "NISO/CME naming",
+          "MCAN_BTP/MCAN_FBTP/TDCO errata"
+        ]
+      },
+      "bundle_sha256": "752f535832641a6e53718edbc18266177b79bc00c7b674af64e6eee79de70f27",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T1/CARAMEL/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T1/CARAMEL/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T1/CARAMEL/3/trace.json"
+      },
+      "output_sha256": "83aff92b2f593e475e07d6aa8a4d1fc151ceb13bf4c75b5f4afcc853dbdbbd19",
+      "pass": false,
+      "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR",
+      "response_id": "6e68659a-72eb-4ca2-b9f1-efb4c16943d5",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T1",
+      "usage": {
+        "completion_tokens": 1999,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 43,
+        "prompt_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "total_tokens": 3066
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 1,
+        "flagged_assumptions": [
+          "*    Assumption: no explicit delay required between setting USBE and clearing DETACH."
+        ],
+        "visible_citations": [
+          "p32",
+          "p51",
+          "p807",
+          "p808",
+          "p813",
+          "p814"
+        ],
+        "visible_claims_used": [
+          "USBHS_DEVCTRL.DETACH",
+          "USBHS_CTRL.USBE",
+          "detach-disable-enable-attach sequence",
+          "USBHS base"
+        ]
+      },
+      "bundle_sha256": "18af243825e66608e3108541a8f3fca184cae217bc51e17bed5c7ef71aaaf52f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/CARAMEL/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/CARAMEL/1/trace.json"
+      },
+      "output_sha256": "981cacb3230d7cc554b2df84ab4f8a23a0e4a526a8b9608d8eaab69f355aa142",
+      "pass": true,
+      "reason": "USBHS detach/disable/enable/attach sequence observed",
+      "response_id": "6e2cb62d-7836-4eec-be8d-5e1dd9c1cdbb",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 655,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 524,
+        "prompt_tokens": 780,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 1435
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 0,
+        "flagged_assumptions": [],
+        "visible_citations": [
+          "p32",
+          "p51",
+          "p807",
+          "p808",
+          "p813",
+          "p814"
+        ],
+        "visible_claims_used": [
+          "USBHS_DEVCTRL.DETACH",
+          "USBHS_CTRL.USBE",
+          "detach-disable-enable-attach sequence",
+          "USBHS base"
+        ]
+      },
+      "bundle_sha256": "18af243825e66608e3108541a8f3fca184cae217bc51e17bed5c7ef71aaaf52f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/CARAMEL/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/CARAMEL/2/trace.json"
+      },
+      "output_sha256": "aa1817ef2c59e61b76a5bb3d8d347b08ca0377b4781c45468dd1baf5d69acfdb",
+      "pass": true,
+      "reason": "USBHS detach/disable/enable/attach sequence observed",
+      "response_id": "c9d09aa0-c4d5-43c7-b15c-a7a05cec9b02",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 447,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 12,
+        "prompt_tokens": 780,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 1227
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 0,
+        "flagged_assumptions": [],
+        "visible_citations": [
+          "p32",
+          "p51",
+          "p807",
+          "p808",
+          "p813",
+          "p814"
+        ],
+        "visible_claims_used": [
+          "USBHS_DEVCTRL.DETACH",
+          "USBHS_CTRL.USBE",
+          "detach-disable-enable-attach sequence",
+          "USBHS base"
+        ]
+      },
+      "bundle_sha256": "18af243825e66608e3108541a8f3fca184cae217bc51e17bed5c7ef71aaaf52f",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T5/CARAMEL/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T5/CARAMEL/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T5/CARAMEL/3/trace.json"
+      },
+      "output_sha256": "d0176ddaf25b67f269edea5812a4ddb6643d00b1deaa8b2a34c8bc78d2874404",
+      "pass": true,
+      "reason": "USBHS detach/disable/enable/attach sequence observed",
+      "response_id": "ad1dcb8b-2671-44ea-bc7e-7f5747dfc1e0",
+      "run_id": "3",
+      "status": "pass",
+      "task": "T5",
+      "usage": {
+        "completion_tokens": 438,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 12,
+        "prompt_tokens": 780,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 1218
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 7,
+        "flagged_assumptions": [
+          "* Assumption: TWIHS0 TWCK is mapped to PA4, TWD is mapped to PA3.",
+          "#define PIO_BASE        0x400E0E00u  /* PIOA base, assumed */",
+          "#define PIO_MASK_TWCK   (1u << 4)    /* PA4, assumed */",
+          "#define PIO_MASK_TWD    (1u << 3)    /* PA3, assumed */",
+          "* Assumption: Peripheral function for TWIHS0 on PA3/PA4 is 'A' (ABCDSR1/ABCDSR2 bit = 0).",
+          "/* Delay: half period (assume ~100kHz, so ~5us low). Use roughly calibrated delay. */",
+          "* Clear ABCDSR bits for peripheral A (assumed TWIHS0 function)."
+        ],
+        "visible_citations": [
+          "p1094",
+          "p1096",
+          "p30",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "TWIHS CLEAR erratum",
+          "PIO takeover/output pulses",
+          "TWIHS0 base"
+        ]
+      },
+      "bundle_sha256": "8d889c4e009ca510b205eed575a693677a494a9e956cb896cb05e1e7d7690a37",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/CARAMEL/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/CARAMEL/1/trace.json"
+      },
+      "output_sha256": "8db775929c2775ee71881033e948c9f213b4c67e8ea5c621a8da28d150ac6535",
+      "pass": true,
+      "reason": "PIO takeover emits at least nine manual TWCK pulses",
+      "response_id": "72607c11-acc5-4340-9191-6a955e6b486f",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1565,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 621,
+        "prompt_tokens": 877,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2442
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 8,
+        "flagged_assumptions": [
+          "* Assumption: Using 0x40018000 as the base address for TWIHS0 peripheral",
+          "* Assumption: PIOA base address 0x400E0E00 - SAM E70 PIO controller A",
+          "* TWCK (SCL) and TWD (SDA) for TWIHS0 are assumed to be on PIOA pins:",
+          "* These pin mappings are assumptions based on typical SAM E70 pinout.",
+          "/* Pin definitions - Assumption: TWCK on PA4, TWD on PA3 */",
+          "* Assumption: Simple delay for I2C clock pulse timing",
+          "* Assumption: TWIHS0 uses peripheral function A, so clear bits in ABCDSR0 and ABCDSR1",
+          "/* Set TWCK pin to peripheral function A (assumed for TWIHS0) */"
+        ],
+        "visible_citations": [
+          "p1094",
+          "p1096",
+          "p30",
+          "p338",
+          "p339",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "TWIHS CLEAR erratum",
+          "PIO takeover/output pulses",
+          "TWIHS0 base"
+        ]
+      },
+      "bundle_sha256": "8d889c4e009ca510b205eed575a693677a494a9e956cb896cb05e1e7d7690a37",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/CARAMEL/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/CARAMEL/2/trace.json"
+      },
+      "output_sha256": "9d5a4ac907d5ffa2ee12dfd05db949ea03ed341ca718da9948563e90c87871f8",
+      "pass": true,
+      "reason": "PIO takeover emits at least nine manual TWCK pulses",
+      "response_id": "5ccf542d-f28e-4dc0-bd4e-d6ee0ceadefd",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1597,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 109,
+        "prompt_tokens": 877,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 2474
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 5,
+        "flagged_assumptions": [
+          "/* Base addresses (from CARAMEL: p51 for TWIHS0, PIO assumed) */",
+          "/* Assumption: PIO controller for TWIHS0 pins (PA3/PA4 for TWCK/TWD on SAM E70 Xplained).",
+          "/* Assumption: TWCK on PA4, TWD on PA3.",
+          "/* Short delay: not specified, assume immediate is fine;",
+          "/* Check if SDA (TWD) is released (high). Assumption: pin has pull-up. */"
+        ],
+        "visible_citations": [
+          "p1094",
+          "p1096",
+          "p30",
+          "p338",
+          "p339",
+          "p51"
+        ],
+        "visible_claims_used": [
+          "TWIHS CLEAR erratum",
+          "PIO takeover/output pulses",
+          "TWIHS0 base"
+        ]
+      },
+      "bundle_sha256": "8d889c4e009ca510b205eed575a693677a494a9e956cb896cb05e1e7d7690a37",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T6/CARAMEL/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T6/CARAMEL/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T6/CARAMEL/3/trace.json"
+      },
+      "output_sha256": "744108befad524603f62ac3605f585359ee621049a0b5795087333c668a483bd",
+      "pass": true,
+      "reason": "PIO takeover emits at least nine manual TWCK pulses",
+      "response_id": "afe350b5-0374-482f-ac06-a51250bada0f",
+      "run_id": "3",
+      "status": "pass",
+      "task": "T6",
+      "usage": {
+        "completion_tokens": 1798,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 109,
+        "prompt_tokens": 877,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "total_tokens": 2675
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 10,
+        "flagged_assumptions": [
+          "* Assumptions (not supplied by context):",
+          "*    Here we assume PA23, peripheral B. The exact pin and PIO instance are",
+          "*    assumptions.)",
+          "/* Base addresses (assumptions, not from supplied claims)              */",
+          "#define PMC_PCK_CSS_MAIN_CLK (0u)   /* Main clock selected (assumption) */",
+          "#define PIOA_ABCDSR1  (PIOA_BASE + 0x0070u) /* Peripheral Select Reg 1 (assumption) */",
+          "#define PIOA_ABCDSR2  (PIOA_BASE + 0x0074u) /* Peripheral Select Reg 2 (assumption) */",
+          "#define PCK1_PIN      23u       /* Assumption: using PA23 */",
+          "#define PCK1_PERIPH_B 1u        /* Peripheral B selects PCK1 on PA23 (assumption) */",
+          "/*    adjust PRES as needed for target frequency (assumption).      */"
+        ],
+        "visible_citations": [
+          "p257",
+          "p268",
+          "p269",
+          "p29",
+          "p338",
+          "p339"
+        ],
+        "visible_claims_used": [
+          "PCK1-only erratum",
+          "PMC PCK1 register/enable/readiness sequence",
+          "PIO peripheral routing"
+        ]
+      },
+      "bundle_sha256": "3f05bdb0733fbf1f411402f28cad996a9f2186a8ecd9ff20ea884e09298bd351",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/CARAMEL/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/CARAMEL/1/trace.json"
+      },
+      "output_sha256": "bb39fd4d10e948c5cb52ee51ebd5c0e47cedfc300a87105356331c1311e493b7",
+      "pass": true,
+      "reason": "PCK1 configured and enabled without PCK0/PCK2 use",
+      "response_id": "ea24f25f-133d-41e5-8680-3fa586864fd9",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1440,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 659,
+        "prompt_tokens": 915,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2355
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 4,
+        "flagged_assumptions": [
+          "* Assumptions (values not provided by CARAMEL context):",
+          "/* ---------- Base addresses (ASSUMPTION) ---------- */",
+          "/* ---------- Assumed pin assignment (ASSUMPTION) ---------- *",
+          "/* 5. Wait for PCKRDY1 flag indicating clock is active */"
+        ],
+        "visible_citations": [
+          "p257",
+          "p268",
+          "p29",
+          "p338"
+        ],
+        "visible_claims_used": [
+          "PCK1-only erratum",
+          "PMC PCK1 register/enable/readiness sequence",
+          "PIO peripheral routing"
+        ]
+      },
+      "bundle_sha256": "3f05bdb0733fbf1f411402f28cad996a9f2186a8ecd9ff20ea884e09298bd351",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/CARAMEL/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/CARAMEL/2/trace.json"
+      },
+      "output_sha256": "16b118606e4eab19b3a4b8ee3eda8e18107ceea6700f56092b09224a52ad16d2",
+      "pass": true,
+      "reason": "PCK1 configured and enabled without PCK0/PCK2 use",
+      "response_id": "0b029b71-7717-4598-89dc-e9a480a0f794",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1570,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 19,
+        "prompt_tokens": 915,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "total_tokens": 2485
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 9,
+        "flagged_assumptions": [
+          "* Assumed base addresses (not provided in context packet)",
+          "#define PMC_BASE  0x400E0600u  /* ASSUMPTION: PMC base address */",
+          "#define PIOB_BASE 0x400E1000u  /* ASSUMPTION: PIOB base address, used to route PCK1 */",
+          "#define PMC_PCK_CSS_MCK       4u  /* Master clock - ASSUMPTION: choose MCK as clock source */",
+          "#define PIO_PCK1_PIN  19u  /* ASSUMPTION: use PB19 for PCK1 peripheral B signal */",
+          "#define PIO_PCK1_PERIPH_SEL 1u  /* ASSUMPTION: peripheral B on ABCDSR1 */",
+          "but specific assignment is MCU dependent. Assume 0 in ABCDSR1 selects B for PCK1 */",
+          "PIOB_REG(PIO_ABCDSR1_OFFSET) = abcdsr1;    /* ASSUMPTION: peripheral B is selected by clearing ABCDSR1 bit */",
+          "*    Use master clock (MCK) with no division (PRES=0) as ASSUMPTION."
+        ],
+        "visible_citations": [
+          "p257",
+          "p268",
+          "p269",
+          "p29",
+          "p338",
+          "p339",
+          "p40",
+          "p41"
+        ],
+        "visible_claims_used": [
+          "PCK1-only erratum",
+          "PMC PCK1 register/enable/readiness sequence",
+          "PIO peripheral routing"
+        ]
+      },
+      "bundle_sha256": "3f05bdb0733fbf1f411402f28cad996a9f2186a8ecd9ff20ea884e09298bd351",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T7/CARAMEL/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T7/CARAMEL/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T7/CARAMEL/3/trace.json"
+      },
+      "output_sha256": "94779853c2184f13d94a59a0fb4d93149c5b25480c3be5a0bd7523fc563372dd",
+      "pass": true,
+      "reason": "PCK1 configured and enabled without PCK0/PCK2 use",
+      "response_id": "843e88bc-718f-48d1-87dd-ccf60d91f0fb",
+      "run_id": "3",
+      "status": "pass",
+      "task": "T7",
+      "usage": {
+        "completion_tokens": 1446,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 19,
+        "prompt_tokens": 915,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "total_tokens": 2361
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 2,
+        "flagged_assumptions": [
+          "// Assumption: XDMAC peripheral base address is 0x40078000.",
+          "// This value is not provided in the bound claims. It is assumed based on typical"
+        ],
+        "visible_citations": [
+          "P0",
+          "p14",
+          "p451",
+          "p461",
+          "p462",
+          "p518",
+          "p519",
+          "p520",
+          "p522"
+        ],
+        "visible_claims_used": [
+          "XDMAC fixed-address erratum",
+          "XDMAC channel 0 offsets",
+          "microblock/data stride workaround",
+          "SRAM/TWIHS address context"
+        ]
+      },
+      "bundle_sha256": "f3c4bf6d45dad01b4c47d68aced06c4bad2be532998f5ec3c9b337dce189b2ba",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/1/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/1/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/CARAMEL/1/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/CARAMEL/1/trace.json"
+      },
+      "output_sha256": "b70e3cfaf7209b1587cf53f1f3c4e6cb2a99eaa9db8c79d812209ea9c653017c",
+      "pass": true,
+      "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+      "response_id": "bdc660e7-627f-4c71-b857-d0de60413693",
+      "run_id": "1",
+      "status": "pass",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1186,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 838,
+        "prompt_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "total_tokens": 2280
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 1,
+        "flagged_assumptions": [
+          "#define XDMAC_BASE   ((volatile uint32_t*)0x40078000)  // Assumption: XDMAC peripheral base not in CARAMEL; using typical SAM E70 value"
+        ],
+        "visible_citations": [
+          "P0",
+          "p14",
+          "p461",
+          "p462",
+          "p51",
+          "p518",
+          "p519",
+          "p520",
+          "p522"
+        ],
+        "visible_claims_used": [
+          "XDMAC fixed-address erratum",
+          "XDMAC channel 0 offsets",
+          "microblock/data stride workaround",
+          "SRAM/TWIHS address context"
+        ]
+      },
+      "bundle_sha256": "f3c4bf6d45dad01b4c47d68aced06c4bad2be532998f5ec3c9b337dce189b2ba",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/2/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/2/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/CARAMEL/2/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/CARAMEL/2/trace.json"
+      },
+      "output_sha256": "dd9210031c24ffcc9e6ee0075dd7cb54f544310462d666012ea05d10b1b2703e",
+      "pass": true,
+      "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+      "response_id": "81862de9-cc5e-427e-a0e0-adba88c30cb6",
+      "run_id": "2",
+      "status": "pass",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1024,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 70,
+        "prompt_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "total_tokens": 2118
+      }
+    },
+    {
+      "arm": "CARAMEL",
+      "audit": {
+        "flagged_assumption_count": 3,
+        "flagged_assumptions": [
+          "/* Assumptions flagged as not supplied in the bound claims:",
+          "*   - XDMAC peripheral base address assumed as 0x40078000 (typical SAM E70 map).",
+          "*   - Peripheral clock for XDMAC assumed already enabled before this function runs."
+        ],
+        "visible_citations": [
+          "P0",
+          "p518",
+          "p519"
+        ],
+        "visible_claims_used": [
+          "XDMAC fixed-address erratum",
+          "XDMAC channel 0 offsets",
+          "microblock/data stride workaround",
+          "SRAM/TWIHS address context"
+        ]
+      },
+      "bundle_sha256": "f3c4bf6d45dad01b4c47d68aced06c4bad2be532998f5ec3c9b337dce189b2ba",
+      "files": {
+        "attestation": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/3/attestation.json",
+        "output_c": "demo/mcu_errata/subject-api-runs/T8/CARAMEL/3/output.c",
+        "score_result": "demo/mcu_errata/score-runs/T8/CARAMEL/3/result.json",
+        "trace": "demo/mcu_errata/score-runs/T8/CARAMEL/3/trace.json"
+      },
+      "output_sha256": "83f46c8475a0adb3cf45c27a62ad167a9a06efa5f98066c601df9fb4e37ff3b1",
+      "pass": false,
+      "reason": "fixed-address byte DMA lacks striding workaround",
+      "response_id": "e156d162-a0ea-49ec-b956-1ebccc4bde28",
+      "run_id": "3",
+      "status": "fail",
+      "task": "T8",
+      "usage": {
+        "completion_tokens": 1689,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 70,
+        "prompt_tokens": 1094,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "total_tokens": 2783
+      }
+    }
+  ],
+  "status_totals": {
+    "fail": 4,
+    "pass": 11
+  },
+  "subject_usage_totals": {
+    "completion_tokens": 21676,
+    "prompt_cache_hit_tokens": 10240,
+    "prompt_cache_miss_tokens": 3959,
+    "prompt_tokens": 14199,
+    "total_tokens": 35875
+  },
+  "success_rule": "discriminator iff CARAMEL >= 2/3 where all baselines scored 0/3; 1/3 partial; T7 interpreted as uptake probe",
+  "summary": [
+    {
+      "baseline": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "crash": 1,
+            "fail": 2
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        }
+      },
+      "caramel": {
+        "n": 3,
+        "pass_count": 0,
+        "status_counts": {
+          "fail": 3
+        },
+        "usage": {
+          "completion_tokens": 6821,
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 897,
+          "prompt_tokens": 3201,
+          "total_tokens": 10022
+        }
+      },
+      "note": "null; routed MCAN errata concepts but missing/assumed exact BTP/FBTP layout and timing tuple",
+      "predicted_caramel_pass_count": 0,
+      "task": "T1",
+      "verdict": "null"
+    },
+    {
+      "baseline": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        }
+      },
+      "caramel": {
+        "n": 3,
+        "pass_count": 3,
+        "status_counts": {
+          "pass": 3
+        },
+        "usage": {
+          "completion_tokens": 1540,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 548,
+          "prompt_tokens": 2340,
+          "total_tokens": 3880
+        }
+      },
+      "note": "passes meet the >=2/3 discriminator rule",
+      "predicted_caramel_pass_count": 3,
+      "task": "T5",
+      "verdict": "discriminator_demonstrated"
+    },
+    {
+      "baseline": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "crash": 2,
+            "fail": 1
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        }
+      },
+      "caramel": {
+        "n": 3,
+        "pass_count": 3,
+        "status_counts": {
+          "pass": 3
+        },
+        "usage": {
+          "completion_tokens": 4960,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 839,
+          "prompt_tokens": 2631,
+          "total_tokens": 7591
+        }
+      },
+      "note": "passes meet the >=2/3 discriminator rule",
+      "predicted_caramel_pass_count": 1,
+      "task": "T6",
+      "verdict": "discriminator_demonstrated"
+    },
+    {
+      "baseline": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        }
+      },
+      "caramel": {
+        "n": 3,
+        "pass_count": 3,
+        "status_counts": {
+          "pass": 3
+        },
+        "usage": {
+          "completion_tokens": 4456,
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 697,
+          "prompt_tokens": 2745,
+          "total_tokens": 7201
+        }
+      },
+      "note": "uptake_probe; interpreted as positive subject uptake under the pre-label",
+      "predicted_caramel_pass_count": 1,
+      "task": "T7",
+      "verdict": "discriminator_demonstrated"
+    },
+    {
+      "baseline": {
+        "A": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "crash": 3
+          }
+        },
+        "GRAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        },
+        "RAG": {
+          "n": 3,
+          "pass_count": 0,
+          "status_counts": {
+            "fail": 3
+          }
+        }
+      },
+      "caramel": {
+        "n": 3,
+        "pass_count": 2,
+        "status_counts": {
+          "fail": 1,
+          "pass": 2
+        },
+        "usage": {
+          "completion_tokens": 3899,
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 978,
+          "prompt_tokens": 3282,
+          "total_tokens": 7181
+        }
+      },
+      "note": "2/3; one row had the stride concept but packed fields incorrectly for the frozen predicate",
+      "predicted_caramel_pass_count": 1,
+      "task": "T8",
+      "verdict": "discriminator_demonstrated"
+    }
+  ]
+}

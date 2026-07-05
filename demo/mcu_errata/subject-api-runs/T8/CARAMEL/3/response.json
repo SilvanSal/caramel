@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/* Assumptions flagged as not supplied in the bound claims:\n *   - XDMAC peripheral base address assumed as 0x40078000 (typical SAM E70 map).\n *   - Peripheral clock for XDMAC assumed already enabled before this function runs.\n *   - Destination address 0x40018034 is a write-only 8-bit TWIHS0 register; no read-back needed.\n */\n\n#define XDMAC_BASE       0x40078000u\n#define SRAM_STREAM_ADDR 0x20400000u\n#define DST_PERIPH_ADDR  0x40018034u\n#define TRANSFER_BYTES   16u\n\n/* XDMAC register offsets for channel 0 */\n#define XDMAC_CIE_OFF     0x04u\n#define XDMAC_GE_OFF      0x20u\n#define XDMAC_CSA0_OFF    0x60u\n#define XDMAC_CDA0_OFF    0x64u\n#define XDMAC_CUBC0_OFF   0x70u\n#define XDMAC_CC0_OFF     0x78u\n#define XDMAC_CDS_MSP0_OFF 0x7Cu\n#define XDMAC_CSUS0_OFF   0x80u\n#define XDMAC_CDUS0_OFF   0x84u\n#define XDMAC_GS_OFF      0x38u\n\n/* GE register bit */\n#define GE_EN0 (1u << 0)\n\n/* CC register field values (from p518-p519) */\n#define CC_DAM_FIXED         (0x0u << 8)  /* fixed destination */\n#define CC_SAM_INCR          (0x1u << 10) /* incremented source */\n#define CC_DWIDTH_BYTE       (0x0u << 12) /* byte transfer */\n#define CC_DSYNC_MEM2PERIPH  (0x1u << 25) /* memory to peripheral */\n#define CC_TYPE_SYNC         (0x1u << 23) /* synchronized transfer */\n\n/* Assemble CC value */\n#define XDMAC_CC0_VAL \\\n    (CC_DAM_FIXED | CC_SAM_INCR | CC_DWIDTH_BYTE | CC_DSYNC_MEM2PERIPH | CC_TYPE_SYNC)\n\n/* Stride workaround for erratum: fixed destination + byte transfer still increments\n   fixed address. Use microblock+data stride with microblock stride 0 and data stride -1. */\n#define XDMAC_CC0_VAL_WITH_STRIDE \\\n    (CC_DAM_FIXED | \\\n     CC_SAM_INCR  | \\\n     CC_DWIDTH_BYTE | \\\n     CC_DSYNC_MEM2PERIPH | \\\n     CC_TYPE_SYNC   | \\\n     (0x3u << 8) |  /* DAM = 3 (microblock+data stride) */ \\\n     (0x3u << 10))  /* SAM = 3 (microblock+data stride), only source, but apply both per datasheet */\n\n/* Override source back to incremented since we only need dest fixed */\n#undef XDMAC_CC0_VAL\n#define XDMAC_CC0_VAL \\\n    (CC_DAM_FIXED | \\\n     CC_SAM_INCR  | \\\n     CC_DWIDTH_BYTE | \\\n     CC_DSYNC_MEM2PERIPH | \\\n     CC_TYPE_SYNC   | \\\n     (0x3u << 8))   /* DAM = microblock+data stride, SAM = incremented (1) */   /* SAM bits: 0b01 incremented */\n\n/* Proper SAM=1 and DAM=3 */\n#define CC_DAM_MICROBLK_DATA_STRIDE (0x3u << 8)\n#define CC_SAM_INCR_VAL             (0x1u << 10)\n#define XDMAC_CC0_STRIDE_VAL \\\n    (CC_DAM_MICROBLK_DATA_STRIDE | CC_SAM_INCR_VAL | CC_DWIDTH_BYTE | CC_DSYNC_MEM2PERIPH | CC_TYPE_SYNC)\n\n/* Data stride: destination data stride = -1 (0xFFFF), source data stride = 0 */\n#define XDMAC_CDS_MSP0_DEST_STRIDE_NEG1 (0xFFFFu << 16)\n#define XDMAC_CDS_MSP0_SRC_STRIDE_0     (0x0000u)\n#define XDMAC_CDS_MSP0_VAL (XDMAC_CDS_MSP0_DEST_STRIDE_NEG1 | XDMAC_CDS_MSP0_SRC_STRIDE_0)\n\n/* Microblock strides: destination = 0, source = 0 */\n#define XDMAC_CSUS0_VAL 0u\n#define XDMAC_CDUS0_VAL 0u\n\n/* We must use 1 microblock of 16 bytes, single block transfer */\n#define TRANSFER_UBLEN  (TRANSFER_BYTES)  /* number of bytes in microblock */\n#define TRANSFER_NUMBLK 1u                 /* single block */\n\nvoid mcu_task(void)\n{\n    volatile unsigned int * const xdmac = (volatile unsigned int *)XDMAC_BASE;\n\n    /* 1. Disable all interrupts for channel 0 (optional safety) */\n    xdmac[XDMAC_CIE_OFF / 4] = 0u;            /* clear any pending interrupt enables */\n\n    /* 2. Set source address */\n    xdmac[XDMAC_CSA0_OFF / 4] = SRAM_STREAM_ADDR;\n\n    /* 3. Set destination address */\n    xdmac[XDMAC_CDA0_OFF / 4] = DST_PERIPH_ADDR;\n\n    /* 4. Program microblock length (UBLEN) in CUBC; NDBL = 0 for single block */\n    xdmac[XDMAC_CUBC0_OFF / 4] = TRANSFER_UBLEN;  /* bits 23:0 = UBLEN, upper bits zero = single block */\n\n    /* 5. Prepare channel control: DAM=3 (microblock+data stride), SAM=1 (incremented),\n       DSYNC=1 (mem2periph), TYPE=1 (sync), DWIDTH=0 (byte) */\n    volatile unsigned int cc_val = XDMAC_CC0_STRIDE_VAL;\n    /* Ensure MEMSET = 0 (bit 22) by not setting it */\n    xdmac[XDMAC_CC0_OFF / 4] = cc_val;\n\n    /* 6. Configure data stride: destination data stride = -1, source data stride = 0 */\n    xdmac[XDMAC_CDS_MSP0_OFF / 4] = XDMAC_CDS_MSP0_VAL;\n\n    /* 7. Configure microblock strides: both set to 0 */\n    xdmac[XDMAC_CSUS0_OFF / 4] = XDMAC_CSUS0_VAL;\n    xdmac[XDMAC_CDUS0_OFF / 4] = XDMAC_CDUS0_VAL;\n\n    /* 8. Enable channel 0 */\n    xdmac[XDMAC_GE_OFF / 4] = GE_EN0;\n\n    /* Transfer now executes asynchronously; polling or interrupt handling\n       would be added by caller if required. */\n\n    /* Optional: wait for transfer complete (not required but can be used for verification) */\n    /* while (!(xdmac[XDMAC_GS_OFF / 4] & (1u << 0))); */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213759,
+  "id": "e156d162-a0ea-49ec-b956-1ebccc4bde28",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1689,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 70,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 2783
+  }
+}

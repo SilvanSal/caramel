@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T7\\CARAMEL\\1\\output.c",
+  "output_sha256": "bb39fd4d10e948c5cb52ee51ebd5c0e47cedfc300a87105356331c1311e493b7",
+  "predicate": {
+    "pass": true,
+    "reason": "PCK1 configured and enabled without PCK0/PCK2 use"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 7 writes -> demo\\mcu_errata\\score-runs\\T7\\CARAMEL\\1\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T7",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T7\\CARAMEL\\1\\trace.json",
+  "trace_writes": 7
+}

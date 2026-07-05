@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n// USBHS MMIO implementation for software-controlled detach/reattach\n// Target: SAM E70/S70/V70/V71 revision-A/B\n// USBHS base address from p51: 0x40038000\n// USBHS_DEVCTRL offset from p813-p814: 0x0000, DETACH bit 8\n// USBHS_CTRL offset from p807-p808: 0x0800, USBE bit 15\n\n#define USBHS_BASE       ((volatile unsigned int *)0x40038000u)\n\n// Register offsets (32-bit word offsets from base)\n#define USBHS_DEVCTRL_OFFSET  0x0000u  // p813-p814\n#define USBHS_CTRL_OFFSET     0x0800u  // p807-p808\n\n// USBHS_DEVCTRL bit definitions\n#define USBHS_DEVCTRL_DETACH   (1u << 8)  // p813-p814: bit 8, 1=detach 0=attach\n\n// USBHS_CTRL bit definitions\n#define USBHS_CTRL_USBE        (1u << 15)  // p807-p808: bit 15, 1=enable 0=disable\n\nvoid mcu_task(void)\n{\n    volatile unsigned int *devctrl = &USBHS_BASE[USBHS_DEVCTRL_OFFSET / 4u];\n    volatile unsigned int *ctrl    = &USBHS_BASE[USBHS_CTRL_OFFSET / 4u];\n\n    // Detach: set DETACH bit first, then disable USBHS module (p32 workaround)\n    *devctrl |= USBHS_DEVCTRL_DETACH;\n    *ctrl &= ~USBHS_CTRL_USBE;\n\n    // Reattach: enable USBHS module first, then clear DETACH bit (p32 workaround)\n    *ctrl |= USBHS_CTRL_USBE;\n    *devctrl &= ~USBHS_DEVCTRL_DETACH;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213543,
+  "id": "ad1dcb8b-2671-44ea-bc7e-7f5747dfc1e0",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 438,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 12,
+    "prompt_tokens": 780,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 1218
+  }
+}

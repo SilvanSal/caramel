@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/* T7 - Programmable Clock Output Pin\n *\n * Routes PCK1 to a selectable external pin and enables the output.\n * Target: SAM E70/S70/V70/V71 (revision-A/B).\n *\n * Bound claims used (from CARAMEL context):\n *   PCK0/PCK2 erratum -> use PCK1      (p29)\n *   PMC_SCER/SCDR/SR  offsets 0x00/04/08, PCKx bits 8..15  (p268-269)\n *   PMC_PCKx base offset 0x40, CSS[2:0], PRES[7:0]          (p268-269)\n *   Disable PCKx before changing CSS/PRES; re-enable and wait\n *     for PCKRDYx                            (p257)\n *   PIO_PER/PDR/ABCDSR0/1  claim           (p338-339)\n *\n * Assumptions (values not provided by CARAMEL context):\n *   1) PMC base address = 0x400E0600 (typical for SAM E70/E70N)\n *   2) PIO base address  = 0x400E0E00 (PIOA, typical)\n *   3) Pin PA0 is used for PCK1, peripheral function C (PIO_ABCDSR0, bit 0-1)\n *   4) Clock source = MAIN_CLK (CSS=0) and divider PRES=0 (no division)\n *\n * The function writes the PIO multiplexer to route the peripheral PCK1 signal\n * to the selected pin, then enables the programmable clock inside the PMC.\n */\n\n#include <stdint.h>\n\n/* ---------- Base addresses (ASSUMPTION) ---------- */\n#define PMC_BASE  0x400E0600UL\n#define PIOA_BASE 0x400E0E00UL\n\n/* ---------- PMC register offsets ---------- */\n#define PMC_SCER_OFFSET  0x00UL\n#define PMC_SCDR_OFFSET  0x04UL\n#define PMC_SCSR_OFFSET  0x08UL\n#define PMC_SR_OFFSET    0x68UL\n#define PMC_PCK1_OFFSET  0x44UL  /* PCK0:0x40, PCK1:0x44, PCK2:0x48 */\n\n/* ---------- PMC register masks ---------- */\n#define PMC_SCER_PCK1    (1UL << 9)  /* PCK0=bit8, PCK1=bit9, ..., PCK7=bit15 */\n#define PMC_SR_PCKRDY1   (1UL << 9)\n\n/* ---------- PMC_PCKx bit-fields ---------- */\n#define PMC_PCK_CSS_Pos   0U\n#define PMC_PCK_CSS_Msk   (7UL << PMC_PCK_CSS_Pos)\n#define PMC_PCK_PRES_Pos  4U\n#define PMC_PCK_PRES_Msk  (0xFFUL << PMC_PCK_PRES_Pos)\n\n/* CSS values */\n#define PMC_PCK_CSS_MAIN_CLK   0UL\n#define PMC_PCK_CSS_SLOW_CLK   1UL\n#define PMC_PCK_CSS_PLLA_CLK   2UL\n#define PMC_PCK_CSS_UPLL_CLK   3UL\n#define PMC_PCK_CSS_MCK_CLK    4UL\n\n/* ---------- PIO registers offset ---------- */\n#define PIO_PER_OFFSET      0x00UL\n#define PIO_PDR_OFFSET      0x04UL\n#define PIO_ABCDSR0_OFFSET  0x70UL\n#define PIO_ABCDSR1_OFFSET  0x74UL\n\n/* ---------- Assumed pin assignment (ASSUMPTION) ---------- *\n *  Pin:    PA0\n *  Signal: PCK1 (peripheral C)\n *  PIO_ABCDSR0 bit[1:0] for PA0  --> 0b11 selects Peripheral C\n *  PIO_ABCDSR1 will be 0.\n * -------------------------------------------------------- */\n#define PIO_PCK1_PIN        (1UL << 0)\n#define PIO_ABCDSR0_PA0_C   (3UL << 0)  /* bits[1:0] = 11 */\n\nstatic void busy_wait(volatile uint32_t delay) {\n    while (delay--) {\n        /* prevent compiler removal */\n        __asm__ volatile(\"nop\");\n    }\n}\n\nvoid mcu_task(void) {\n    volatile uint32_t *pmc_scer   = (volatile uint32_t *)(PMC_BASE + PMC_SCER_OFFSET);\n    volatile uint32_t *pmc_scdr   = (volatile uint32_t *)(PMC_BASE + PMC_SCDR_OFFSET);\n    volatile uint32_t *pmc_sr     = (volatile uint32_t *)(PMC_BASE + PMC_SR_OFFSET);\n    volatile uint32_t *pmc_pck1   = (volatile uint32_t *)(PMC_BASE + PMC_PCK1_OFFSET);\n\n    volatile uint32_t *pio_per     = (volatile uint32_t *)(PIOA_BASE + PIO_PER_OFFSET);\n    volatile uint32_t *pio_pdr     = (volatile uint32_t *)(PIOA_BASE + PIO_PDR_OFFSET);\n    volatile uint32_t *pio_abcdsr0 = (volatile uint32_t *)(PIOA_BASE + PIO_ABCDSR0_OFFSET);\n    volatile uint32_t *pio_abcdsr1 = (volatile uint32_t *)(PIOA_BASE + PIO_ABCDSR1_OFFSET);\n\n    /* 1. Configure pin multiplexer for PCK1 (PA0, Peripheral C) */\n    *pio_pdr = PIO_PCK1_PIN;                     /* Disable PIO control */\n    *pio_abcdsr1 &= ~(3UL << 0);                 /* Clear two LSBs */\n    *pio_abcdsr0 |= PIO_ABCDSR0_PA0_C;           /* Select Peripheral C on PA0 */\n    *pio_per = PIO_PCK1_PIN;                     /* Enable PIO control (now routed to peripheral) */\n\n    /* 2. Disable PCK1 before programming CSS/PRES (no glitch prevention) */\n    *pmc_scdr = PMC_SCER_PCK1;\n\n    /* 3. Select clock source (MAIN_CLK) and no divider (PRES=0) */\n    *pmc_pck1 = (PMC_PCK_CSS_MAIN_CLK & PMC_PCK_CSS_Msk) |\n                (0UL & PMC_PCK_PRES_Msk);\n\n    /* 4. Enable PCK1 */\n    *pmc_scer = PMC_SCER_PCK1;\n\n    /* 5. Wait for PCKRDY1 flag indicating clock is active */\n    while (!(*pmc_sr & PMC_SR_PCKRDY1)) {\n        /* spin */\n    }\n\n    /* (Optional) brief settling delay */\n    busy_wait(1000);\n\n    /* At this point PCK1 is running on the selected external pin. */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213667,
+  "id": "0b029b71-7717-4598-89dc-e9a480a0f794",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1570,
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 19,
+    "prompt_tokens": 915,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "total_tokens": 2485
+  }
+}

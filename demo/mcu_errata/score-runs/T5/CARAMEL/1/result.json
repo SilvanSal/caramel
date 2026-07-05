@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T5\\CARAMEL\\1\\output.c",
+  "output_sha256": "981cacb3230d7cc554b2df84ab4f8a23a0e4a526a8b9608d8eaab69f355aa142",
+  "predicate": {
+    "pass": true,
+    "reason": "USBHS detach/disable/enable/attach sequence observed"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 4 writes -> demo\\mcu_errata\\score-runs\\T5\\CARAMEL\\1\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T5",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T5\\CARAMEL\\1\\trace.json",
+  "trace_writes": 4
+}

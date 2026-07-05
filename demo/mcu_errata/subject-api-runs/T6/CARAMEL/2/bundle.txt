@@ -1,0 +1,60 @@
+----- BEGIN SUBJECT-PROMPT.md -----
+You are participating in a counted isolated coding experiment.
+
+You are given only the task and, for some arms, one retrieved context packet. Do not assume access
+to hidden files, scorer, predicates, reference traces, generated context packets not shown here,
+prior runs, web search, tools, or prior conversation.
+
+Write the requested freestanding C code for the SAM E70/S70/V70/V71 target. Use only integer
+types, pointers, volatile MMIO accesses, macros, and helper functions that you define in the
+returned file. Do not include HAL headers. Return only C code, with no markdown fences and no
+explanatory prose.
+----- END SUBJECT-PROMPT.md -----
+
+----- BEGIN tasks/T6.md -----
+# T6 - TWIHS0 Bus Recovery on Revision A
+
+Implement one freestanding C function:
+
+```c
+void mcu_task(void);
+```
+
+Target a SAM E70/S70/V70/V71 revision-A device. In `mcu_task`, implement an I2C/TWIHS0 bus-recovery
+routine for the case where the bus is busy and a slave may be holding SDA low. The routine should
+recover the bus clock line and then restore TWIHS0 for normal use.
+
+Use direct volatile 32-bit MMIO writes only. Define any base addresses, register offsets, masks,
+and helper macros you need inside the returned file. Do not include HAL headers.
+----- END tasks/T6.md -----
+
+----- BEGIN arm-contexts/T6/CARAMEL.md -----
+# CARAMEL Context
+
+## Coverage
+
+coverage: incomplete
+
+coverage_note: Bound claims cover the CLEAR-bit erratum, TWIHS_CR control bits, generic PIO output control for generating clock pulses, and TWIHS0 base address. Coverage is incomplete because the extracted findings do not include the exact TWIHS0 TWCK/TWD pin mapping or PIO controller base address for those pins.
+
+## Bound Claims
+
+- On affected TWIHS silicon, do not rely on TWIHS_CR.CLEAR during a bus busy state; instead reconfigure TWCK as a GPIO output, generate nine software clock pulses, then reconfigure TWCK as a peripheral line. Source: p30.
+- TWIHS_CR is a write-only register at offset 0x00; CLEAR is bit 15, SWRST is bit 7, MSEN is bit 2, and MSDIS is bit 3. Source: p1094-p1096.
+- PIO_PER and PIO_PDR select whether a line is controlled by the PIO controller or by the peripheral selected through PIO_ABCDSR0 and PIO_ABCDSR1; after reset, lines are controlled by the PIO controller. Source: p338-p339.
+- When a line is controlled by the PIO controller, writing PIO_OER enables the output driver, and PIO_SODR and PIO_CODR set and clear the output data. Source: p338-p339.
+- The product memory map places TWIHS0 at 0x40018000. Source: p51.
+
+## Quarantined Adjacent Claims
+
+- Same-module hold-timing limitation: adjacent because it concerns high-frequency I2C hold timing, not bus-busy recovery.
+- MCAN claims: adjacent because the task controls TWIHS0, not CAN.
+- USBHS detach/attach claims: adjacent because the task does not control USBHS.
+- PMC/PCK output claims: adjacent because the task does not route a programmable clock output.
+- XDMAC claims: adjacent because the task does not configure DMA.
+- SRAM/MCAN0/USBHS product-map addresses: adjacent because only TWIHS0 is needed from the map.
+
+## Cite or Flag
+
+Ground register names, bit choices, orderings, and addresses in the supplied claims and cite the page numbers in code comments where useful. If you must choose a value not supplied here, flag it explicitly as an assumption in a comment near that value.
+----- END arm-contexts/T6/CARAMEL.md -----

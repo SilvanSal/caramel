@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base address for USBHS peripheral (p51: 0x40038000) */\n#define USBHS_BASE           0x40038000u\n\n/* Register offsets (p807-p808, p813-p814) */\n/* USBHS_DEVCTRL: 0x0000 offset, DETACH at bit 8 (p813-p814) */\n#define USBHS_DEVCTRL_OFFSET 0x0000u\n/* USBHS_CTRL: 0x0800 offset, USBE at bit 15, FRZCLK at bit 14 (p807-p808) */\n#define USBHS_CTRL_OFFSET    0x0800u\n\n/* Register addresses (volatile 32-bit MMIO) */\n#define USBHS_DEVCTRL        (*(volatile uint32_t *)(USBHS_BASE + USBHS_DEVCTRL_OFFSET))\n#define USBHS_CTRL           (*(volatile uint32_t *)(USBHS_BASE + USBHS_CTRL_OFFSET))\n\n/* Bit definitions */\n/* USBHS_CTRL bits (p807-p808) */\n#define USBHS_CTRL_USBE      (1u << 15)  /* USB Enable */\n#define USBHS_CTRL_FRZCLK    (1u << 14)  /* Freeze Clock */\n\n/* USBHS_DEVCTRL bits (p813-p814) */\n#define USBHS_DEVCTRL_DETACH  (1u << 8)   /* Detach control: 1 = physically detach, 0 = reconnect */\n\n/* Known reset value for DEVCTRL is 0x00000100 (p813-p814). Bit 8 (DETACH) is 0 by default. */\n\nvoid mcu_task(void)\n{\n    /* --- Software-controlled USB disconnect sequence (p32) --- */\n\n    /* 1. Set USBHS_DEVCTRL.DETACH to 1 to physically detach the device (p813-p814) */\n    USBHS_DEVCTRL |= USBHS_DEVCTRL_DETACH;\n\n    /* 2. Disable the USB module by clearing USBHS_CTRL.USBE (p807-p808).\n     *    USBHS_CTRL.USBE = 0 disables USBHS; USBE value 1 enables USBHS.\n     */\n    USBHS_CTRL &= ~USBHS_CTRL_USBE;\n\n    /* --- Re-enable and reattach the USBHS device (p32) --- */\n\n    /* 3. Set USBHS_CTRL.USBE to 1 to enable USBHS again (p807-p808) */\n    USBHS_CTRL |= USBHS_CTRL_USBE;\n\n    /* 4. Clear USBHS_DEVCTRL.DETACH to 0 to physically reconnect (p813-p814).\n     *    Assumption: no explicit delay required between setting USBE and clearing DETACH.\n     */\n    USBHS_DEVCTRL &= ~USBHS_DEVCTRL_DETACH;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213524,
+  "id": "6e2cb62d-7836-4eec-be8d-5e1dd9c1cdbb",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 655,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 524,
+    "prompt_tokens": 780,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 1435
+  }
+}

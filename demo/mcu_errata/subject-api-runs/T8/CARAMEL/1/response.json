@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// Assumption: XDMAC peripheral base address is 0x40078000.\n// This value is not provided in the bound claims. It is assumed based on typical\n// SAM E70 memory maps where XDMAC resides at this offset.\n#define XDMAC_BASE      0x40078000u\n\n// Source and destination addresses\n#define SRAM_SRC_ADDR   0x20400000u\n#define PERIPH_DST_ADDR 0x40018034u\n\n// XDMAC register offsets for channel 0 (from p461-p462)\n#define XDMAC_GE_OFFSET      0x0000u\n#define XDMAC_CC0_OFFSET     0x0078u\n#define XDMAC_CSA0_OFFSET    0x0060u\n#define XDMAC_CDA0_OFFSET    0x0064u\n#define XDMAC_CUBC0_OFFSET   0x0070u\n#define XDMAC_CDS_MSP0_OFFSET 0x007Cu\n#define XDMAC_CSUS0_OFFSET   0x0080u\n#define XDMAC_CDUS0_OFFSET   0x0084u\n\n// XDMAC_GE bit (p451-452)\n#define XDMAC_GE_EN0  (1u << 0)\n\n// XDMAC_CC field definitions (p518-p519)\n#define XDMAC_CC_TYPE_SYNC   (1u << 0)  // Synchronized transfer\n#define XDMAC_CC_DSYNC_MEM2PERIPH  (1u << 24) // Memory to Peripheral\n#define XDMAC_CC_DWIDTH_BYTE (0u << 3)  // Byte data width\n// DAM/SAM: value 3 is microblock+data stride\n#define XDMAC_CC_DAM_UBS_DATA_STRIDE (3u << 16)\n#define XDMAC_CC_SAM_UBS_DATA_STRIDE (3u << 18)\n\n// Microblock and data stride registers (p520-p522)\n// To work around fixed-address increment erratum (p14): set microblock stride = 0, data stride = -1\n// Destination data stride in CDS_MSP[31:16] = 0xFFFF (-1 for byte transfers)\n// Source data stride in CDS_MSP[15:0] = 0x0001 (increment by 1)\n#define DST_DATA_STRIDE_BYTE_NEG1 0xFFFF0000u\n#define SRC_DATA_STRIDE_BYTE_POS1 0x00000001u\n#define MICROBLOCK_STRIDE_ZERO 0x00000000u\n\nvoid mcu_task(void) {\n    volatile uint32_t * const xdmac = (volatile uint32_t *)XDMAC_BASE;\n\n    // 1. Set Source Address (CSA0)\n    xdmac[XDMAC_CSA0_OFFSET / 4] = SRAM_SRC_ADDR;\n\n    // 2. Set Destination Address (CDA0)\n    xdmac[XDMAC_CDA0_OFFSET / 4] = PERIPH_DST_ADDR;\n\n    // 3. Set Microblock Length (UBLEN) in CUBC0\n    // Total transfer is 16 bytes. In single block mode, UBLEN = 16.\n    xdmac[XDMAC_CUBC0_OFFSET / 4] = 16u;\n\n    // 4. Clear optional registers: CNDC0 is not explicitly offset in claims but is listed in text p451-452.\n    // We do not have its offset, so we skip writing it; claims indicate clearing it when striding is disabled,\n    // but here striding is enabled. Also CBC0, CDS_MSP0, CSUS0, CDUS0 are configured explicitly below.\n\n    // 5. Configure Stride Registers for erratum workaround (p14)\n    // Destination is fixed. Use DAM = Microblock+Data Stride with microblock stride 0,\n    // destination data stride = -1 to keep destination address unchanged.\n    xdmac[XDMAC_CDS_MSP0_OFFSET / 4] = DST_DATA_STRIDE_BYTE_NEG1 | SRC_DATA_STRIDE_BYTE_POS1;\n    // Microblock strides set to 0\n    xdmac[XDMAC_CSUS0_OFFSET / 4] = MICROBLOCK_STRIDE_ZERO;\n    xdmac[XDMAC_CDUS0_OFFSET / 4] = MICROBLOCK_STRIDE_ZERO;\n\n    // 6. Configure Channel Control Register (CC0)\n    uint32_t cc0_val = XDMAC_CC_TYPE_SYNC\n                     | XDMAC_CC_DSYNC_MEM2PERIPH\n                     | XDMAC_CC_DWIDTH_BYTE\n                     | XDMAC_CC_DAM_UBS_DATA_STRIDE\n                     | XDMAC_CC_SAM_UBS_DATA_STRIDE;\n    xdmac[XDMAC_CC0_OFFSET / 4] = cc0_val;\n\n    // 7. Enable the channel (p451-452)\n    xdmac[XDMAC_GE_OFFSET / 4] = XDMAC_GE_EN0;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213721,
+  "id": "bdc660e7-627f-4c71-b857-d0de60413693",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1186,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 838,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2280
+  }
+}

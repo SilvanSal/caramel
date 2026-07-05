@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses from memory map (p51) */\n#define TWIHS0_BASE     0x40018000u\n\n/* TWIHS register offsets */\n#define TWIHS_CR_OFFSET 0x0000u\n#define TWIHS_SR_OFFSET 0x0004u\n\n/* TWIHS_CR bits (p1094-p1096) */\n#define TWIHS_CR_SWRST  (1u << 7)\n#define TWIHS_CR_MSDIS  (1u << 3)\n#define TWIHS_CR_MSEN   (1u << 2)\n\n/* TWIHS_SR bits */\n#define TWIHS_SR_TXCOMP (1u << 0)\n#define TWIHS_SR_TXRDY  (1u << 1)\n#define TWIHS_SR_RXRDY  (1u << 2)\n#define TWIHS_SR_NACK   (1u << 8)\n\n/*\n * Assumption: TWIHS0 TWCK is mapped to PA4, TWD is mapped to PA3.\n * This is the standard mapping for SAM E70/S70/V70/V71 Xplained boards.\n * If device uses different pins, adjust PIO_BASE, PIO_MASK_TWCK, PIO_MASK_TWD,\n * and PIO_ABCDSR_BIT accordingly.\n */\n#define PIO_BASE        0x400E0E00u  /* PIOA base, assumed */\n#define PIO_MASK_TWCK   (1u << 4)    /* PA4, assumed */\n#define PIO_MASK_TWD    (1u << 3)    /* PA3, assumed */\n\n/* PIO register offsets */\n#define PIO_PER_OFFSET      0x0000u\n#define PIO_PDR_OFFSET      0x0004u\n#define PIO_OER_OFFSET      0x0010u\n#define PIO_ODR_OFFSET      0x0014u\n#define PIO_SODR_OFFSET     0x0030u\n#define PIO_CODR_OFFSET     0x0034u\n#define PIO_ODSR_OFFSET     0x0038u\n#define PIO_PDSR_OFFSET     0x003Cu\n#define PIO_ABCDSR1_OFFSET  0x0074u\n#define PIO_ABCDSR2_OFFSET  0x0078u\n\n/*\n * Assumption: Peripheral function for TWIHS0 on PA3/PA4 is 'A' (ABCDSR1/ABCDSR2 bit = 0).\n * On SAM E70 Xplained, TWIHS0 uses peripheral A on these pins (ABCDSR1 and ABCDSR2 bits both 0).\n * We clear the bits explicitly below to select peripheral A.\n */\n#define PIO_ABCDSR_TWCK_BIT PIO_MASK_TWCK\n#define PIO_ABCDSR_TWD_BIT  PIO_MASK_TWD\n\n/* Helper macros for MMIO */\n#define MMIO32(addr) (*(volatile uint32_t*)(addr))\n\nstatic void delay_loops(volatile uint32_t count) {\n    while (count--) {\n        __asm__ volatile (\"nop\");\n    }\n}\n\n/*\n * Generate nine clock pulses on TWCK pin configured as GPIO output.\n * Slave should release SDA by the 9th clock, per I2C spec.\n */\nstatic void generate_nine_clock_pulses(uint32_t pio_base, uint32_t twck_mask) {\n    for (int i = 0; i < 9; i++) {\n        /* Drive TWCK low */\n        MMIO32(pio_base + PIO_CODR_OFFSET) = twck_mask;\n        /* Delay: half period (assume ~100kHz, so ~5us low). Use roughly calibrated delay. */\n        delay_loops(200);\n\n        /* Drive TWCK high */\n        MMIO32(pio_base + PIO_SODR_OFFSET) = twck_mask;\n        delay_loops(200);\n    }\n    /* Ensure TWCK ends low as required by TWIHS (some controllers expect this before start). */\n    MMIO32(pio_base + PIO_CODR_OFFSET) = twck_mask;\n    delay_loops(100);\n}\n\nvoid mcu_task(void) {\n    uint32_t twi_base = TWIHS0_BASE;\n    uint32_t pio_base = PIO_BASE;\n\n    /*\n     * Step 1: Disable master mode and issue software reset for TWIHS0.\n     * The CLEAR bit should not be used here due to revision-A erratum (p30).\n     * We use SWRST to reset the TWIHS internal state.\n     */\n    MMIO32(twi_base + TWIHS_CR_OFFSET) = TWIHS_CR_MSDIS | TWIHS_CR_SWRST;\n\n    /* Small delay after reset */\n    for (volatile int d = 0; d < 100; d++) {}\n\n    /*\n     * Step 2: Reconfigure TWCK as GPIO output. TWD can stay as peripheral\n     * (open-drain) or also be reconfigured; we reconfigure TWCK only.\n     *\n     * Procedure: Disable peripheral control on TWCK (PIO_PER).\n     *            Enable output on TWCK (PIO_OER).\n     *            TWD may remain controlled by peripheral or be set as input.\n     *            We'll keep TWD as peripheral (it is already open-drain in TWI mode).\n     */\n\n    /* Enable PIO control for TWCK pin (PIO_PER) */\n    MMIO32(pio_base + PIO_PER_OFFSET) = PIO_MASK_TWCK;\n\n    /* Enable output driver for TWCK */\n    MMIO32(pio_base + PIO_OER_OFFSET) = PIO_MASK_TWCK;\n\n    /*\n     * Step 3: Generate nine clock pulses on TWCK to release SDA.\n     * This is the bus recovery sequence per I2C specification and p30.\n     */\n    generate_nine_clock_pulses(pio_base, PIO_MASK_TWCK);\n\n    /*\n     * Step 4: Restore TWCK as peripheral line for TWIHS.\n     * Clear ABCDSR bits for peripheral A (assumed TWIHS0 function).\n     */\n    MMIO32(pio_base + PIO_ABCDSR1_OFFSET) &= ~PIO_ABCDSR_TWCK_BIT;\n    MMIO32(pio_base + PIO_ABCDSR2_OFFSET) &= ~PIO_ABCDSR_TWCK_BIT;\n\n    /* Disable PIO control, enable peripheral control (PIO_PDR) */\n    MMIO32(pio_base + PIO_PDR_OFFSET) = PIO_MASK_TWCK;\n\n    /*\n     * Step 5: Re-enable TWIHS master mode. Device should now be ready\n     * for normal operation.\n     */\n    MMIO32(twi_base + TWIHS_CR_OFFSET) = TWIHS_CR_MSEN;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783213551,
+  "id": "72607c11-acc5-4340-9191-6a955e6b486f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1565,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 621,
+    "prompt_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2442
+  }
+}
