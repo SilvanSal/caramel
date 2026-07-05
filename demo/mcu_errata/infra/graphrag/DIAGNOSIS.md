@@ -99,6 +99,40 @@ entity taxonomy and extraction prompt, and (b) set `max_gleanings: 0`. This make
 single-lever test of the primary root cause. If even this cold index cannot complete, that is itself a
 documented tooling limitation and the report carries the could-not-repair verdict per the runbook.
 
-## Repair outcome
+## Repair outcome — could NOT be executed (documented resource limitation)
 
-_(appended after the re-index + re-query below.)_
+The repair was **diagnosed and fully configured** (this document + `settings-v2.yaml` +
+`prompts-v2/extract_graph.txt`), but the counted GRAG-v2 re-index **could not be completed**, and the
+15-cell re-screen therefore could not run. Evidence and sequence:
+
+1. **First cold index attempt (800/300 chunking, 2126 chunks).** Ran cleanly but the DeepSeek flash
+   tier throttled cold extraction to ~15 calls/min (measured), giving a ~5-hour ETA. Confirmed that
+   the v1 "804 s" figure was a **cache replay** (v1 notes: "Cache hit rate 0.999558 on the successful
+   replay"), not a true cold index. Aborted and retuned.
+2. **Second cold index attempt (1200/100 chunking = v1, `max_gleanings: 0`, ~967 chunks).** Ran at a
+   healthy ~14 chunks/min through `create_base_text_units` and into `extract_graph`, then aborted with:
+
+   ```text
+   Pipeline error: litellm.BadRequestError: OpenAIException - Insufficient Balance
+   ```
+
+   The DeepSeek account balance was exhausted mid-extraction (consumed by the 25 counted Phase-2
+   subject calls plus the two index attempts). `output-v2/` contained only `documents.parquet` +
+   `text_units.parquet` — no `entities.parquet`, `relationships.parquet`, or `community_reports` — so
+   the index is non-functional and was removed. The same exhausted balance blocks the 15 counted
+   GRAG-v2 subject calls (they use the same DeepSeek account for `deepseek-v4-pro`).
+
+**Verdict (per FOLLOWUP-RUNBOOK Phase 3 step 4): could-not-execute within the hands-off budget.**
+This is a documented tooling/resource limitation (DeepSeek balance exhausted; no way to top up while
+the operator is away), not a claim that GraphRAG is un-repairable in principle — the diagnosis
+(narrative entity taxonomy) is well-evidenced and the fix is configured and ready to run once balance
+is restored. Per the runbook, the re-screen is **skipped** and the report carries: *"GRAG baseline
+could not be made competitive within the follow-up budget (repair diagnosed and configured but the
+counted re-index/re-screen was blocked by an exhausted DeepSeek balance); qualification rests on the
+plain-RAG + bare arms."* Re-index cycles consumed: ~2 (one abandoned for throughput, one balance-killed)
+— at the runbook's ceiling.
+
+**To resume when balance is restored:** start `local_embedding_server.py`, export `DEEPSEEK_API_KEY`,
+`graphrag index` against a root using `settings-v2.yaml` (writing to `output-v2/`), then run
+`queries-v2/` fact-retrieval queries to emit `arm-contexts/T<i>/GRAG2.md`, freeze `freeze-grag2.lock`,
+and run the 15 pre-registered cells.
