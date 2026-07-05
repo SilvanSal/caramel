@@ -34,7 +34,8 @@ its reading is now about the assumed-pin fix, not discrimination.
 - [x] W1a — `scope:` retrofit of original 28 SAME70 findings (additive, source-grounded) — Opus D-agent, 07-05
 - [x] W1b — independent verification (S07) of F-same70-029..034 (support ×6, log committed) — Opus D-agent, 07-05
 - [x] W1c — T1 CARAMEL-v3 via committed demo renderer (infra/render_packet.py, S06 table format ported) — Opus D-agent, 07-05
-- [~] W1d — `caramel report` live-slice exhibit DEFERRED to B-post (post-W4 migration); S08 fixture golden stands in; noted in REPORT §4 — Opus D-agent, 07-05
+- [x] W1d — `caramel report` live-slice exhibit DELIVERED via B-post B4 (reports/T1-report.md over the
+  B2-migrated corpus); honest gaps recorded. Was deferred post-W4; closed 07-05 — Opus
 
 **W1/W2/W4 BLOCKER (Opus D-agent, 07-05):** the live mcu_errata corpus does NOT load under the
 current core `caramel` CLI. 21/34 findings fail the core `Finding` schema: `claim_role: override`
@@ -79,8 +80,9 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 (reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
 (operator reviews).
 
-- [~] B-post — IN PROGRESS (Opus, 07-05, branch `bpost/mcu-errata-s06-fix`); canonical brief:
-  **demo/mcu_errata/BPOST-RUNBOOK.md**. Not pushed (operator reviews).
+- [~] B-post — B1–B4 DONE, B5 operator-gated (skipped) (Opus, 07-05, branch `bpost/mcu-errata-s06-fix`);
+  canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md**. NOT pushed — operator reviews the branch.
+  Suite 195→198 green throughout; corpus schema-load 15/36→36/36.
   - [x] B1 — S06 worked-packing fix + regression test (slice P5-S09). `render_layout_lines` renders
     the worked example only from task-target values, omits it when none, never packs reset — T1 0/5
     root cause. Ported to demo renderer. Tests 195→198 green; reviews PASS. — Opus, 07-05
@@ -93,7 +95,11 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     NOT add `override` claim_role (all 9 migrated to role+scope, 0 supersedes edges needed); the one
     real gap is a first-class finding→source `supersedes_source` edge (033/034's block is inert today).
     Core enum unchanged. Operator ratifies. — Opus, 07-05
-  - [ ] B4 — live `caramel report` T1 exhibit → demo/mcu_errata/knowledge/reports/T1-report.md.
+  - [x] B4 — live `caramel report` T1 exhibit committed → demo/mcu_errata/knowledge/reports/T1-report.md
+    (+ T1-core.md core manifest, T1-report-notes.md). Also closes W1d. Report RUNS (core-readable) and
+    withholds all 34 findings honestly (missing sources). Recorded 3 S08 renderer gaps (supersedes_source
+    not rendered [B3 case]; verification records not rendered; coverage_note/FBTP-history not rendered) +
+    1 sources data gap. Not faked. — Opus, 07-05
   - [ ] B5 — OPERATOR-GATED T1 v4 counted retest (skipped; needs operator authorization).
 
 ## C. Core hygiene

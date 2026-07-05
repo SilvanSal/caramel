@@ -229,3 +229,19 @@ is marked `dirty`/flagged, and `validate` reports `missing_local_evidence` (+ `i
 missing` on invariants). The source passage text was not carried into the demo corpus and cannot be
 reconstructed to match the frozen hashes (fabricating text to a sha256 is impossible). Recorded for
 B4/operator; not faked.
+
+## B-post B4 — live `caramel report` T1 exhibit (also closes W1d)
+
+First live `caramel report` over the migrated corpus: `demo/mcu_errata/knowledge/reports/T1-report.md`
+(reproducible; core manifest `manifests/T1-core.md` translated verbatim from the bespoke T1 manifest).
+Full assessment in `reports/T1-report-notes.md`. Headline: the report **runs** (core-readability
+proven) and **withholds every claim honestly** — all 34 findings are dirty because `knowledge/sources/`
+is absent, so no excerpt hash resolves and nothing is silently certified (cite-or-flag working).
+
+Of B4's four required exhibit elements: **scope blocks** are renderer-supported but empty (no routable
+claims — the evidence-floor data gap); **supersedes edges** are NOT expressible (the report keys on
+`supersedes` finding→finding, while F-033/034's `supersedes_source` finding→source is ignored — the
+B3 case); **independent-verification records** are NOT rendered (no `verification` section in the
+renderer); the **FBTP gap + resolution history** is NOT rendered (report drops `coverage_note`, and
+the manual W1→W3→B5 arc never produced a gap-loop-state). Three concrete `caramel report` (S08)
+renderer gaps + one sources data gap, recorded not faked.
