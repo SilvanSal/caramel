@@ -89,7 +89,10 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     cites/hashes byte-identical); census + review in results-followup §Census + experiment/B2-migration-
     review.md. HONEST GAP: `caramel validate`/CLI route still flag `dirty` — `knowledge/sources/` never
     committed, so excerpt hashes can't resolve (evidence provisioning, not schema; unfixable w/o sources). — Opus, 07-05
-  - [ ] B3 — FINDINGS-SPEC v0.3 draft: `override` claim_role vs pure edge semantics → current-decisions PROPOSED.
+  - [x] B3 — FINDINGS-SPEC v0.3 draft written: current-decisions §10 (PROPOSED). Recommendation: do
+    NOT add `override` claim_role (all 9 migrated to role+scope, 0 supersedes edges needed); the one
+    real gap is a first-class finding→source `supersedes_source` edge (033/034's block is inert today).
+    Core enum unchanged. Operator ratifies. — Opus, 07-05
   - [ ] B4 — live `caramel report` T1 exhibit → demo/mcu_errata/knowledge/reports/T1-report.md.
   - [ ] B5 — OPERATOR-GATED T1 v4 counted retest (skipped; needs operator authorization).
 
