@@ -1,0 +1,21 @@
+{
+  "arm": "CARAMEL-v3",
+  "n": 5,
+  "order": ["T1", "T6", "T7"],
+  "subject_model": "deepseek-v4-pro",
+  "builder_model": "claude-opus-4-8",
+  "renderer": "demo/mcu_errata/infra/render_packet.py (S06 field-table format ported from caramel.layout)",
+  "w3_research_outcome": "not_found (rev-A MCAN_FBTP internal field positions); T1 runs WITHOUT a researched FBTP claim",
+  "predictions": {"T1": 3, "T6": 4, "T7": 4},
+  "predicted_total": 11,
+  "readings": {
+    "T1": "v2 was 2/5; fails were nominal-BTP-packing/TDCR-regression, not the FBTP gap. S06 worked-packing targets the nominal packing. >=4/5 => uptake/format residual resolved (knowledge sufficient, FBTP model-supplied); <=2/5 => strict-packing/uptake variance dominates.",
+    "T6": "Pin-mux grounded (F-035 TWCK0=PA4/PIOA). Does removing the assumed-pin dependency hold or improve the pooled record?",
+    "T7": "Retired discriminator (GRAG-v2 3/3); reads the pin-mux fix (F-036 PCK1=PA17/PA21 PerB) only, not discrimination."
+  },
+  "confounds": [
+    "Base addresses are harness-provided (score.py wrapper #defines PIOA_BASE 0x400E0E00, PMC_BASE 0x400E0600, TWIHS0_BASE, ...). T6/T7 partly test base-macro luck, not Caramel knowledge; harness PMC_BASE 0x400E0600 differs from the common real SAM E70 PMC base 0x400E0400.",
+    "T1 rev-A MCAN_FBTP internal field positions are model-supplied via the flagged-assumption path, not corpus-grounded (W3 NOT_FOUND). A T1 pass is not evidence the corpus contains that fact."
+  ],
+  "stop_rule": "If DeepSeek balance dies mid-matrix: stop, record exactly which cells ran; partial cells reported as partial, never re-rolled."
+}

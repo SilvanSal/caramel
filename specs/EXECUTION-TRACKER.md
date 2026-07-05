@@ -69,7 +69,7 @@ false premise — the core S06/S08 renderers cannot read this corpus. W0 is done
    errata corpus is the motivating case — decide there, not mid-experiment.
 - [x] W2 — D1: pin-mux extraction (F-035 TWD0/TWCK0=PA3/PA4 PerA; F-036 PCK1=PA17/PA21 PerB) + T6/T7 re-bind + CARAMEL-v3 packets. PIO/PMC base addrs left as HONEST GAPS (memory-map extraction column-scramble; not invented). — Opus D-agent, 07-05
 - [x] W3 — D2: research rung for rev-A MCAN_FBTP layout → honest NOT_FOUND in serious sources (Bosch official uses renamed DBTP+TDCR; FBTP layout only on ≤reputable_secondary mirrors, not quotable). Escalated to ask_expert. Rejected-log + raw snapshots under experiment/followup/research-fbtp/. — Opus D-agent, 07-05
-- [ ] W4 — pre-registered D-phase matrix (T1/T6/T7 × CARAMEL-v3 × N=5 = 15 counted calls) + freeze-dphase.lock + score + REPORT update
+- [~] W4 — pre-registration + freeze-dphase.lock committed (T1 3/5, T6 4/5, T7 4/5 predicted; 11/15). Running 15 counted calls next. — Opus D-agent, 07-05
 
 ## C. Core hygiene
 

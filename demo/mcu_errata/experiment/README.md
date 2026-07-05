@@ -140,3 +140,49 @@ writeup must carry it; a competent-baseline loss is a wanted result either way."
 
 Builder model (GRAG-v2 repair + query framing): Claude Opus 4.8 (`claude-opus-4-8`). Indexing model
 `deepseek-v4-flash` (+ `deepseek-chat` community reports), local MiniLM embeddings, query method `local`.
+
+## D-phase matrix (2026-07-05)
+
+Pre-registered D-phase counted retest of the three tasks whose CARAMEL-v3 packets changed under the
+D-phase writes (W1–W3): **T1, T6, T7 × CARAMEL-v3 × N=5 = 15 counted calls**, subject
+`deepseek-v4-pro`, tools off, network off, fresh sessions, fixed order T1, T6, T7. Raw outputs and
+attestations under `experiment/followup/dphase/`. Frozen predicates/scorer/gold/tasks/SUBJECT-PROMPT
+hash-verified against `experiment/freeze.lock` before scoring; the new CARAMEL-v3 packets + the
+D-phase corpus writes are hashed into `experiment/freeze-dphase.lock`.
+
+**What changed in CARAMEL-v3 vs CARAMEL-v2 (T1) / CARAMEL-v1 (T6/T7):**
+- T1: same claims, now rendered by the demo renderer with the **S06 register field-table + worked
+  packing** for MCAN_DBTP/NBTP/TDCR (F-029/030/031 `layout:` blocks). The v2 fails were nominal-BTP
+  packing (NSJW[31:25]=0 missed) — the S06 worked-packing spells that packing out explicitly.
+- T6: pin-mux **grounded** — F-035 (TWD0=PA3, TWCK0=PA4, PIO controller A, Peripheral A) replaces the
+  previously subject-assumed pin/controller.
+- T7: PCK1 output pin-mux **grounded** — F-036 (PCK1 = PIO Peripheral B on PA17/PA21).
+- W3 research rung returned **NOT_FOUND** for the rev-A MCAN_FBTP internal field positions → the T1
+  retest runs **without** a researched FBTP claim; that residual stays a flagged assumption.
+
+| Cell | Arm | N | Predicted pass | Pre-registered reading |
+|---|---|---:|---:|---|
+| T1 | CARAMEL-v3 | 5 | 3/5 | v2 was 2/5; v2 fails were nominal-BTP-packing/TDCR-regression, not the FBTP gap (subject supplies rev-A FBTP from model knowledge via the flagged-assumption path). The S06 worked-packing targets exactly that nominal packing. **T1 ≥4/5 ⇒ the residual was uptake/format, now resolved by the S06 table (knowledge was sufficient); T1 ≤2/5 ⇒ strict-packing/uptake variance dominates and the format did not move it.** Counted either way. |
+| T6 | CARAMEL-v3 | 5 | 4/5 | Pin-mux was the assumed value; F-035 now grounds TWCK0=PA4 on PIO controller A, with PIO_PER/OER/SODR/CODR mechanics (F-015/016) and the no-CLEAR erratum (F-012). **Does removing the assumed-pin dependency hold or improve the pooled record vs the prior subject-assumed-pin passes?** |
+| T7 | CARAMEL-v3 | 5 | 4/5 | T7 is **retired as a discriminator** (GRAG-v2 3/3); this retest reads only the pin-mux fix, not discrimination. F-036 grounds PCK1=PA17/PA21 Peripheral B; prior CARAMEL/GRAG2 passed T7 readily. **Does the pin-mux grounding hold the pooled record?** |
+
+Predicted total: **11/15**.
+
+**Honest confounds recorded before freeze (do not paper over in the writeup):**
+- **Base addresses are harness-provided.** `score.py`'s wrapper `#define`s `PIOA_BASE 0x400E0E00`,
+  `PMC_BASE 0x400E0600`, `TWIHS0_BASE`, etc. So T6/T7 partly test whether the subject's own base
+  matches the harness (macro luck), not Caramel knowledge — which is exactly why W2 left the PIO/PMC
+  base addresses as honest gaps and grounded only the pin/peripheral-function. In particular the
+  harness `PMC_BASE 0x400E0600` differs from the common real SAM E70 PMC base (0x400E0400); a subject
+  using the real value writes untraced addresses and fails T7 regardless of Caramel.
+- **T1's FBTP layout is model-supplied, not corpus-grounded.** The rev-A FBTP internal field
+  positions are a real gap (W3 NOT_FOUND); passing subjects supply them from training via the
+  flagged-assumption path. A T1 pass is therefore not evidence the corpus contains that fact.
+
+**Success/pooling rule:** T6/T7 pool with prior CARAMEL runs; report any regression plainly. T1 is a
+fresh v3 reading (its own arc), not pooled with v1/v2.
+
+**Builder model (D-phase):** Claude Opus 4.8 (`claude-opus-4-8`). CARAMEL-v3 packets rendered by the
+committed demo renderer `infra/render_packet.py` (S06 field-table format ported from
+`caramel.layout`). **N per cell:** 5. If the DeepSeek balance dies mid-matrix: stop, record exactly
+which cells ran; partial cells are reported as partial, never re-rolled.
