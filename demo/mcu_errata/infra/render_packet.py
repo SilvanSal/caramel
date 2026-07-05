@@ -23,11 +23,22 @@ when no field carries one (these corpus findings carry none), so a reset decompo
 longer anchor the subject on reset values (the T1 0/5 regression). The Cite-or-Flag prose below is
 updated to match; frozen rendered packets under arm-contexts/ are NOT re-rendered.
 
+Uptake experiment (tracker §D5, UPTAKE-RUNBOOK). Two delivery-only modes over the SAME bound
+claims (no re-binding, no new knowledge):
+  --mode v4   the B1-fixed rendering (default) → CARAMEL-v4.md. Identical claim content to v3;
+              the only change is the worked-packing fix + the updated Cite-or-Flag prose.
+  --mode chk  v4 rendering PLUS a final "## Constraints to satisfy (verify each before
+              finalizing)" section → CARAMEL-v4chk.md. Every checklist line is ONE bound (applies)
+              claim, id-stripped, restated verbatim as a checkbox obligation — derived 1:1 from
+              the claim field, zero new facts, zero rephrasing beyond the `- [ ] ` template slot
+              (else the arm would test content, not delivery). This is the axis-1 "obligation
+              checklist" from specs/knowledge-core/packet-delivery.md.
+
 Usage:
-    python demo/mcu_errata/infra/render_packet.py \
+    python demo/mcu_errata/infra/render_packet.py --mode v4 \
         --manifest demo/mcu_errata/knowledge/manifests/T1.md \
         --findings demo/mcu_errata/knowledge/findings \
-        --out demo/mcu_errata/arm-contexts/T1/CARAMEL-v3.md
+        --out demo/mcu_errata/arm-contexts/T1/CARAMEL-v4.md
 """
 from __future__ import annotations
 
@@ -88,8 +99,31 @@ def _locators(finding: dict) -> str:
     return ", ".join(str(s.get("locator", "")) for s in finding.get("supported_by", []))
 
 
-def render(manifest: dict, findings: dict[str, dict]) -> str:
-    """Render the coder-facing packet. Bound claims carry S06 layout tables where present."""
+def render_checklist(manifest: dict, findings: dict[str, dict]) -> list[str]:
+    """Derive the obligation checklist: one checkbox per bound (applies) claim, 1:1.
+
+    Every line is a single bound claim's `claim` field, id-stripped exactly as the Bound Claims
+    section strips it, dropped verbatim into the `- [ ] ` template slot. No source locator, no
+    layout table, no field decomposition — zero new facts and zero rephrasing beyond the checkbox
+    prefix, so the CHK arm varies delivery (the claims restated as an explicit verify-list) and not
+    content (UPTAKE-RUNBOOK arm CHK STRICT rule). Manifest order is preserved.
+    """
+    lines = ["## Constraints to satisfy (verify each before finalizing)", ""]
+    for b in (x for x in manifest["bindings"] if x["kind"] == "applies"):
+        f = findings.get(b["id"])
+        if f is None:
+            continue
+        lines.append(f"- [ ] {strip_ids(str(f['claim']).strip())}")
+    return lines
+
+
+def render(manifest: dict, findings: dict[str, dict], mode: str = "v4") -> str:
+    """Render the coder-facing packet. Bound claims carry S06 layout tables where present.
+
+    mode ``v4``  → the B1-fixed packet (the frozen v3 format minus the reset worked-packing).
+    mode ``chk`` → the identical v4 body PLUS a final obligation-checklist section (see
+    ``render_checklist``); the two arms differ only by that appended block.
+    """
     lines = ["# CARAMEL Context", "", "_Rendered by the mcu_errata demo renderer (S06 table "
              "format ported from caramel.layout). No finding ids in the packet._", ""]
     lines += ["## Coverage", "", f"coverage: {manifest['coverage']}", ""]
@@ -128,11 +162,15 @@ def render(manifest: dict, findings: dict[str, dict]) -> str:
                   "claim — in particular the precisely-characterized residual named in that note — "
                   "must be flagged as an explicit assumption in a comment next to where it is used, "
                   "not silently chosen."]
+    if mode == "chk":
+        lines += ["", *render_checklist(manifest, findings)]
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Render an mcu_errata demo CARAMEL packet.")
+    ap.add_argument("--mode", choices=("v4", "chk"), default="v4",
+                    help="v4 = B1-fixed packet (default); chk = v4 plus the obligation checklist")
     ap.add_argument("--manifest", required=True, type=Path)
     ap.add_argument("--findings", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=None)
@@ -140,10 +178,10 @@ def main() -> None:
 
     manifest = parse_manifest(args.manifest.read_text(encoding="utf-8"))
     findings = load_findings(args.findings)
-    packet = render(manifest, findings)
+    packet = render(manifest, findings, mode=args.mode)
     if args.out is not None:
         args.out.write_text(packet, encoding="utf-8", newline="\n")
-        print(f"[render_packet] wrote {args.out} | coverage={manifest['coverage']} "
+        print(f"[render_packet] wrote {args.out} | mode={args.mode} | coverage={manifest['coverage']} "
               f"| bound={sum(1 for b in manifest['bindings'] if b['kind']=='applies')}")
     else:
         print(packet, end="")
