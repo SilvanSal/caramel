@@ -7,7 +7,9 @@ _Phase P5 · Rigor: max · 2026-07-05_
 
     reload manifest + corpus → gate → route → emit gap spec
       → if no gaps: FIXPOINT
-      → else if iteration == budget (or corpus unchanged & gaps remain): BUDGET_EXHAUSTED
+      → else if iteration == budget & gaps remain: BUDGET_EXHAUSTED
+      → else if corpus unchanged & gaps remain: STALLED (budget left, but no in-process progress
+        possible → escalate to ask_expert)
       → else wait-for-resolution-artifacts (external rung drops claim/source/manifest files)
       → re-route
 
@@ -36,10 +38,10 @@ emerged") or *exhausted its budget* — never "complete". Fixpoint ≠ coverage 
 ## Eval
 - E-P5-03.1 `test_resolvable_gap_reaches_fixpoint` — resolver drops a gate-passing claim +
   re-adjudicated manifest ⇒ FIXPOINT; queue empty.
-- E-P5-03.2 `test_unresolvable_gap_exhausts_budget_and_queues` — no-op resolver ⇒ BUDGET_EXHAUSTED;
-  the gap's verbatim question lands in the ask_expert queue.
+- E-P5-03.2 `test_unresolvable_gap_stalls_and_queues` — no-op resolver ⇒ STALLED (corpus never
+  changes, budget to spare); the gap's verbatim question lands in the ask_expert queue.
 - E-P5-03.3 `test_gate_failing_draft_is_not_progress` — resolver drops a `verified`-status draft
-  that fails the gate ⇒ still BUDGET_EXHAUSTED, routable set never grew, gap still queued.
+  that fails the gate ⇒ the routable set never grew, gap still queued.
 - E-P5-03.4 `test_budget_cap_is_hard` — resolver drops a fresh useless claim each iteration
   (corpus always changing) ⇒ terminates at exactly `budget` iterations, BUDGET_EXHAUSTED.
 - E-P5-03.5 `test_no_gaps_is_immediate_fixpoint` — a complete slice ⇒ FIXPOINT at iteration 1.
@@ -47,11 +49,14 @@ emerged") or *exhausted its budget* — never "complete". Fixpoint ≠ coverage 
   no socket during the loop.
 - E-P5-03.7 `test_cli_gaps_run_round_trip` — `caramel gaps run` writes both artifacts, exit code
   reflects fixpoint (0) vs unresolved (non-zero).
+- E-P5-03.8 `test_stalled_is_distinct_from_budget_exhausted` — a large budget with no possible
+  progress reports STALLED early (budget unspent), never BUDGET_EXHAUSTED.
 
 ## Design — files
 - `src/caramel/gaploop.py` (new): `run_gap_loop(findings_dir, sources_dir, manifest_path, *,
   budget, task_scope=None, resolver=None) -> GapLoopResult`; `write_loop_state`,
-  `write_ask_expert_queue`; constants `TERMINATION_FIXPOINT`, `TERMINATION_BUDGET_EXHAUSTED`.
+  `write_ask_expert_queue`; constants `TERMINATION_FIXPOINT`, `TERMINATION_BUDGET_EXHAUSTED`,
+  `TERMINATION_STALLED`.
   Reuses `load_corpus`/`load_manifest`/`build_corpus_graph`/`route`/`compute_dirty`/
   `verify_eligibility`/`gap_spec`. No new deps.
 - `src/caramel/cli.py`: `caramel gaps run --slice --findings-dir [--sources-dir] --out [--budget]

@@ -12,6 +12,7 @@ from pathlib import Path
 from caramel.gaploop import (
     TERMINATION_BUDGET_EXHAUSTED,
     TERMINATION_FIXPOINT,
+    TERMINATION_STALLED,
     run_gap_loop,
     write_ask_expert_queue,
     write_loop_state,
@@ -80,13 +81,16 @@ def test_resolvable_gap_reaches_fixpoint(tmp_path: Path) -> None:
     assert "F-fix" in result.history[-1]["routable"]
 
 
-# --- E-P5-03.2 unresolvable gap → budget + queue ------------------------------
+# --- E-P5-03.2 unresolvable gap → stalled + queue -----------------------------
 
 
-def test_unresolvable_gap_exhausts_budget_and_queues(tmp_path: Path) -> None:
+def test_unresolvable_gap_stalls_and_queues(tmp_path: Path) -> None:
     findings, sources, manifest = _incomplete_slice(tmp_path)
     result = run_gap_loop(findings, sources, manifest, budget=3)  # no resolver
-    assert result.termination_reason == TERMINATION_BUDGET_EXHAUSTED
+    # No resolver ⇒ corpus never changes ⇒ no in-process progress possible: `stalled`, not
+    # `budget_exhausted` (the loop stops on the stalemate at iteration 2, with budget to spare).
+    assert result.termination_reason == TERMINATION_STALLED
+    assert result.iterations_run == 2
     assert len(result.unresolved_gaps) == 1
     gap = result.unresolved_gaps[0]
     assert gap["kind"] == "missing_knowledge"
@@ -131,7 +135,9 @@ def test_gate_failing_draft_without_readjudication_stays_unresolved(tmp_path: Pa
         _write_finding(findings, "F-bad", claim_role="invariant")  # bad draft, manifest untouched
 
     result = run_gap_loop(findings, sources, manifest, budget=4, resolver=resolver)
-    assert result.termination_reason == TERMINATION_BUDGET_EXHAUSTED
+    # The bad draft changes the corpus once, then re-dropping it is a no-op ⇒ stalemate ⇒ `stalled`
+    # (budget=4 never reached).
+    assert result.termination_reason == TERMINATION_STALLED
     assert len(result.unresolved_gaps) == 1
     for record in result.history:
         assert "F-bad" not in record["routable"]
@@ -153,6 +159,19 @@ def test_budget_cap_is_hard(tmp_path: Path) -> None:
     result = run_gap_loop(findings, sources, manifest, budget=3, resolver=resolver)
     assert result.termination_reason == TERMINATION_BUDGET_EXHAUSTED
     assert result.iterations_run == 3
+
+
+# --- E-P5-03.8 stalled is distinct from budget_exhausted ----------------------
+
+
+def test_stalled_is_distinct_from_budget_exhausted(tmp_path: Path) -> None:
+    # A large budget with no possible progress must report `stalled` early (budget left over),
+    # never `budget_exhausted` — the latter is reserved for actually hitting the hard cap.
+    findings, sources, manifest = _incomplete_slice(tmp_path)
+    result = run_gap_loop(findings, sources, manifest, budget=50)  # no resolver
+    assert result.termination_reason == TERMINATION_STALLED
+    assert result.reached_fixpoint is False
+    assert result.iterations_run == 2  # stopped on the stalemate, 48 iterations of budget unspent
 
 
 # --- E-P5-03.5 immediate fixpoint ---------------------------------------------

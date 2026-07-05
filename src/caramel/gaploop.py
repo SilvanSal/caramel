@@ -11,8 +11,10 @@ Two invariants make the loop safe (constitution #3 / `gap-filling.md` "Never wea
   - **Gate verifies, resolution proposes.** A finding declared `verified` that fails
     `verify_eligibility` is treated as dirty → flagged, never routed → it cannot count as progress,
     so a bad draft cannot spin the loop.
-  - **Fixpoint ≠ completeness.** Termination records `fixpoint` ("no new findings emerged") or
-    `budget_exhausted`, never "complete" — coverage is unprovable in an open world.
+  - **Fixpoint ≠ completeness.** Termination records `fixpoint` ("no new findings emerged"),
+    `stalled` (gaps remain but no in-process progress is possible — escalate to ask_expert), or
+    `budget_exhausted` (gaps remain when the hard budget cap is hit), never "complete" — coverage
+    is unprovable in an open world.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ from caramel.validate import validate
 
 TERMINATION_FIXPOINT = "fixpoint"
 TERMINATION_BUDGET_EXHAUSTED = "budget_exhausted"
+TERMINATION_STALLED = "stalled"
 
 # The per-iteration external-resolution boundary. Called with the just-finished iteration number;
 # an external rung may drop claim/source/manifest files as a side effect. Default is no-op.
@@ -126,9 +129,11 @@ def run_gap_loop(
 
         signature = (tuple(routable), _corpus_signature(corpus))
         if signature == prev_signature:
-            # No change since the previous iteration and gaps remain: no in-process progress is
-            # possible, so stop rather than spin the budget. Unresolved ⇒ budget_exhausted.
-            reason = TERMINATION_BUDGET_EXHAUSTED
+            # No change since the previous iteration and gaps remain: budget is left, but no
+            # in-process progress is possible, so stop rather than spin it away. Distinct from
+            # budget_exhausted (which means the hard cap was actually hit) — a `stalled` run
+            # signals the unresolved gaps must escalate to ask_expert.
+            reason = TERMINATION_STALLED
             break
         prev_signature = signature
 

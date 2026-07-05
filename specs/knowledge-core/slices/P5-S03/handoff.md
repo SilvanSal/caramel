@@ -36,6 +36,9 @@ the resolver from the protocol layer.
 
 ## Carried advisories
 - (S03) stalemate labels `budget_exhausted`; a `stalled` reason could be added later.
+  **RESOLVED (D-phase W0, 07-05):** added `TERMINATION_STALLED` — the between-iteration stalemate
+  now reports `stalled` ("no in-process progress possible; gaps remain — escalate to ask_expert")
+  and only a real budget-cap hit reports `budget_exhausted`. See `E-P5-03.8`.
 - (S01) reliability cap scoped to direct sources.
 
 ## Next: P5-S04 — ask_expert capture path (standard).

@@ -30,7 +30,7 @@ edge)**; T1/T6/T8 stay qualified. Diagnosis validated. See REPORT.md §2.4.
 window. Note for W4 predictions: T7 is retired (GRAG-v2 3/3) — the D-phase T7 retest still runs but
 its reading is now about the assumed-pin fix, not discrimination.
 
-- [ ] W0 — gaploop `stalled` termination reason (operator-approved; core-only, could run any time)
+- [x] W0 — gaploop `stalled` termination reason (operator-approved; core-only) — Opus D-agent, 07-05 (195 tests green)
 - [ ] W1a — `scope:` retrofit of original 28 SAME70 findings (source-grounded, no claim-text changes)
 - [ ] W1b — independent verification (S07) of F-same70-029..034
 - [ ] W1c — T1 packet re-render under S06 renderer → arm-contexts/T1/CARAMEL-v3.md
