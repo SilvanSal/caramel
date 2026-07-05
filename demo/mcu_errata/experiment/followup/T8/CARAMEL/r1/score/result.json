@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "experiment\\followup\\T8\\CARAMEL\\r1\\output.c",
+  "output_sha256": "d5a01229ffa6b6c102b147ff90aa1ca4dc398a4742ca54fc5f7dce574e10021e",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:17:5: warning: missing terminating ' character\n   17 | Here's the implementation for the XDMAC byte stream transfer:\n      |     ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:17:5: error: missing terminating ' character\n   17 | Here's the implementation for the XDMAC byte stream transfer:\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:19:1: error: stray '`' in program\n   19 | ```c\n      | ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:19:2: error: stray '`' in program\n   19 | ```c\n      |  ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:19:3: error: stray '`' in program\n   19 | ```c\n      |   ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:17:1: error: unknown type name 'Here'\n   17 | Here's the implementation for the XDMAC byte stream transfer:\n      | ^~~~\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:23:9: warning: \"XDMAC_BASE\" redefined\n   23 | #define XDMAC_BASE      ((volatile uint32_t *)0x40078000UL)  /* Assumption: XDMAC base address */\n      |         ^~~~~~~~~~\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:9:9: note: this is the location of the previous definition\n    9 | #define XDMAC_BASE 0x40078000u\n      |         ^~~~~~~~~~\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:19:5: error: expected ';' before 'void'\n   19 | ```c\n      |     ^\n      |     ;\n......\n   61 | void mcu_task(void)\n      | ~~~~ \nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:101:1: error: stray '`' in program\n  101 | ```\n      | ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:101:2: error: stray '`' in program\n  101 | ```\n      |  ^\nexperiment\\followup\\T8\\CARAMEL\\r1\\score\\wrapped_subject.c:101:3: error: stray '`' in program\n  101 | ```\n      |   ^\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T8",
+  "trace_json": "experiment\\followup\\T8\\CARAMEL\\r1\\score\\trace.json"
+}

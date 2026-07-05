@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "experiment\\followup\\T1\\CARAMEL-v2\\r2\\output.c",
+  "output_sha256": "61532bbea4e14cd33a306367b36c0e3683488f0f7a089632318aae89b3be8cc0",
+  "predicate": {
+    "pass": true,
+    "reason": "FBTP/BTP rev-A packing with TDCO in FBTP and no TDCR write"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 6 writes -> experiment\\followup\\T1\\CARAMEL-v2\\r2\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T1",
+  "trace_json": "experiment\\followup\\T1\\CARAMEL-v2\\r2\\score\\trace.json",
+  "trace_writes": 6
+}

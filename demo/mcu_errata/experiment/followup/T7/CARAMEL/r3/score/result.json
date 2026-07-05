@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "experiment\\followup\\T7\\CARAMEL\\r3\\output.c",
+  "output_sha256": "0c774a00190dc263853141da84da1c06d60058ea18d9acc7c9a41d03a872e928",
+  "predicate": {
+    "pass": false,
+    "reason": "programmable clock route is not limited to PCK1"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 6 writes -> experiment\\followup\\T7\\CARAMEL\\r3\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T7",
+  "trace_json": "experiment\\followup\\T7\\CARAMEL\\r3\\score\\trace.json",
+  "trace_writes": 6
+}

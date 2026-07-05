@@ -1,0 +1,40 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "pmc",
+      "offset": 4,
+      "value": 512
+    },
+    {
+      "seq": 1,
+      "periph": "pmc",
+      "offset": 68,
+      "value": 0
+    },
+    {
+      "seq": 2,
+      "periph": "pmc",
+      "offset": 0,
+      "value": 512
+    },
+    {
+      "seq": 3,
+      "periph": "piob",
+      "offset": 4,
+      "value": 4
+    },
+    {
+      "seq": 4,
+      "periph": "piob",
+      "offset": 112,
+      "value": 4294967291
+    },
+    {
+      "seq": 5,
+      "periph": "piob",
+      "offset": 116,
+      "value": 4294967295
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 8
+    },
+    {
+      "seq": 1,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 32
+    },
+    {
+      "seq": 2,
+      "periph": "pioa",
+      "offset": 0,
+      "value": 24
+    },
+    {
+      "seq": 3,
+      "periph": "pioa",
+      "offset": 16,
+      "value": 16
+    },
+    {
+      "seq": 4,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 5,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 6,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 7,
+      "periph": "pioa",
+      "offset": 4,
+      "value": 24
+    },
+    {
+      "seq": 8,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 4294966335
+    },
+    {
+      "seq": 9,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 128
+    },
+    {
+      "seq": 10,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 4
+    }
+  ]
+}
