@@ -5,6 +5,8 @@ of duplicating every detail here._
 
 ## Current State
 
+- **LIVE CROSS-WINDOW TRACKER: `specs/EXECUTION-TRACKER.md`** — status of every open work
+  item; any agent starting/finishing an item updates it. Read it first in any new window.
 - **Built core:** knowledge-core P1-P3 deterministic warrant core is complete.
 - **Latest generated build status:** see `specs/knowledge-core/STATUS.md`.
 - **Current strategic goal:** make one real-world project work end-to-end (construction invoice
