@@ -29,6 +29,23 @@ design detail lives in `specs/knowledge-core/gap-filling.md` and `specs/knowledg
    verification of findings, `scope:` retrofit of the original 28 SAME70 findings.
 6. **Meta-deduction stays parked** (unchanged from 2026-07-04; propose-never-self-certify warning
    stands). Revisit after the construction corpus.
+7. **GraphRAG moratorium (2026-07-05, cost).** No further GraphRAG runs unless ABSOLUTELY
+   necessary. The v2 cold index consumed ~93 min of continuous flash-tier extraction (~1,400+
+   LLM calls over 2 documents) and this cost recurs on every re-index/config change — structurally
+   incompatible with pillar #2 (cost-democratization). The completed `output-v2/` index may be
+   *queried* (cheap) to finish the pre-registered GRAG-v2 re-screen; it is never rebuilt without
+   an explicit operator go. Future qualification screens replace the GraphRAG baseline arm with a
+   **PageIndex-class structure-aware retrieval baseline** (see #8) — stronger, ~zero index cost,
+   and now arguably the "standard tooling" the gate requires.
+8. **PageIndex (VectifyAI) is a baseline and a positioning fact, not a core competitor.**
+   MIT-licensed, 33.8k stars: vectorless, TOC-tree + LLM-reasoning retrieval for professional
+   long documents (claims 98.7% FinanceBench via Mafin 2.5). It overlaps our structure-aware
+   *retrieval* story but has NO verified atomic claims, no cite-or-flag gate, no
+   contradiction/override/scope semantics, no audit trail — i.e. it retrieves, it does not
+   verify. Action: add as a benchmark arm in the next qualification screen. **Open question
+   (operator, undecided):** whether Caramel goes open source given that similar-adjacent
+   projects publish openly — revisit after the PageIndex benchmark result exists; the
+   closed-source decision (§0.1) stands until explicitly revised.
 
 ## 0. 2026-07-04 Operator Overrides
 
