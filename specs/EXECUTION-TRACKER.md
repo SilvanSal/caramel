@@ -80,9 +80,9 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 (reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
 (operator reviews).
 
-- [~] B-post — B1–B4 DONE, B5 operator-gated (skipped) (Opus, 07-05, branch `bpost/mcu-errata-s06-fix`);
-  canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md**. NOT pushed — operator reviews the branch.
-  Suite 195→198 green throughout; corpus schema-load 15/36→36/36.
+- [x] B-post — B1–B4 DONE, B5 operator-gated (skipped) (Opus, 07-05); **reviewed, merged to master
+  (`8620b37`), and pushed by Fable session 07-05** (198/198 green pre- and post-merge).
+  Canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md**. Corpus schema-load 15/36→36/36.
   - [x] B1 — S06 worked-packing fix + regression test (slice P5-S09). `render_layout_lines` renders
     the worked example only from task-target values, omits it when none, never packs reset — T1 0/5
     root cause. Ported to demo renderer. Tests 195→198 green; reviews PASS. — Opus, 07-05
@@ -100,7 +100,27 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     withholds all 34 findings honestly (missing sources). Recorded 3 S08 renderer gaps (supersedes_source
     not rendered [B3 case]; verification records not rendered; coverage_note/FBTP-history not rendered) +
     1 sources data gap. Not faked. — Opus, 07-05
-  - [ ] B5 — OPERATOR-GATED T1 v4 counted retest (skipped; needs operator authorization).
+  - [ ] B5 — OPERATOR-GATED: T1 v4 retest is PARTIALLY SUPERSEDED by the Uptake experiment
+    (§D5 runbook, arm V4 = the B5(a) "S06 fix alone" test). What remains gated here: the
+    vendor-primary FBTP research pass (Microchip CMSIS/ASF/Harmony headers; gold-adjacency
+    caveat) and any retest WITH a newly grounded FBTP claim.
+- [ ] B-src — source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
+  never committed, so excerpt hashes can't resolve → `caramel validate`/route flag dirty and the
+  T1 report withholds all findings. Fix = author Source files (S05-convention passage blocks) for
+  the datasheet/errata excerpts the findings cite, from `extracted/` — mechanical but sizeable;
+  makes the corpus fully validate-clean and the T1 report exhibit complete. Also unblocks the 3
+  recorded S08 renderer gaps as testable (supersedes_source, verification records, coverage_note
+  rendering — candidate core slice P5-S10).
+
+## OPERATOR DECISION QUEUE (needs Silvan; everything else is dispatchable)
+
+1. **Ratify or amend current-decisions §10 (PROPOSED, from B3):** no `override` claim_role;
+   promote `supersedes_source` to a first-class rendered edge. Evidence: all 9 overrides migrated
+   cleanly to role+scope; the frontmatter block is currently inert.
+2. **BPOST B5 authorization** (vendor-primary FBTP research + grounded retest) — optional,
+   token-cheap, only worthwhile after the Uptake experiment reads out.
+3. **D1 research agent dispatch** — deferred by operator 07-05 (session-token budget); brief is
+   ready when tokens are.
 
 ## C. Core hygiene
 
@@ -117,10 +137,11 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 - [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
-- [ ] D5 — packet delivery & uptake research (is "dump" optimal? evidence says format details
-  matter — S06 anchoring regression, uptake variance): design note + experiment axes at
-  **specs/knowledge-core/packet-delivery.md**; includes the builder-model-heterogeneity confound
-  rule (fix/randomize builder per experiment). Not scheduled; needs operator pick of first axis.
+- [~] D5 — packet delivery & uptake — **OPERATOR-PRIORITIZED NEXT (07-05, over D1)**. Design note:
+  specs/knowledge-core/packet-delivery.md. First counted experiment is fully specified in
+  **demo/mcu_errata/UPTAKE-RUNBOOK.md** (2 arms × 2 tasks × N=5 = 20 calls ≈ cents): arm V4 tests
+  the B1 S06 fix alone (absorbs BPOST B5(a)), arm CHK tests a mechanically derived obligation
+  checklist. Hand the runbook to any capable agent in any window.
 - FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); remaining
   path is an agent-run vendor-primary pass (Microchip CMSIS/ASF/Harmony headers), gold-adjacency
   caveat mandatory — see BPOST-RUNBOOK B5.
