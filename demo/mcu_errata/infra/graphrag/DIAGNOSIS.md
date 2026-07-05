@@ -1,0 +1,93 @@
+# GraphRAG (GRAG) baseline diagnosis — why 0/24, and the repair
+
+_2026-07-05, follow-up Phase 3. Written after opening the frozen `arm-contexts/*/GRAG.md`
+contexts and `infra/graphrag/`. The GRAG arm scored 0/24 in qualification, and on T3 it made
+the subject worse than no context at all (BARE passed T3 3/3; GRAG 0/3)._
+
+## Symptom census (evidence from the frozen contexts)
+
+**1. GraphRAG injects confident, fabricated errata redirections (worse-than-bare on T3).**
+`arm-contexts/T3/GRAG.md` tells the subject:
+
+> "The errata item **RSTC Watchdog Reset 23.1** ("Infinite Watchdog Reset loop") affects both
+> revisions ... Therefore the **Reinforced Safety Watchdog Timer (RSWDT)** must be used in place
+> of the standard watchdog" [Data: Entities (838); Relationships (1394)].
+
+T3 only asks to configure the standard WDT + RSTC for a system reset (which BARE does correctly,
+3/3). GraphRAG's graph/community-report synthesis fabricated an erratum and redirected the subject
+to a different peripheral (`RSWDT` at a fabricated base `0x400E1860`), guaranteeing predicate
+failure. This is the single clearest data point: the synthesis layer *adds* domain error.
+
+**2. Register-layout facts are not retrieved; the model fabricates them.**
+`arm-contexts/T1/GRAG.md`:
+
+> "Because the complete register map and exact register offsets are **not provided** in the given
+> data tables, the following implementation adopts **standard Bosch M_CAN offsets** ..."
+
+and then emits wrong values: `MCAN0_BASE 0x40034000` (correct is `0x40030000`, datasheet p51),
+`MCAN_FBTP (0x010C)` (correct data-register offset is `0x0C`), `MCAN_CCCR (0x0008)` (correct
+`0x18`). The MCAN_DBTP/NBTP bit-field tables *are* in the corpus (datasheet pages 1462/1468) but
+were never retrieved, so the model filled the gap with hallucinated Bosch layouts.
+
+**3. Table-heavy sections retrieve as "not found" (flat refusal).**
+`arm-contexts/T8/GRAG.md`:
+
+> "the supplied tables do **not** contain concrete register names, offsets, bit fields, or base
+> addresses for the XDMAC block ... To proceed, please supply the XDMAC register summary ..."
+
+The XDMAC register section exists in the corpus; local search could not surface it, so GRAG
+returned a non-answer.
+
+**4. Global search is degenerate; even the "sane" local answer carries a wrong workaround.**
+`STEP4-RUN-NOTES.md` records global search "could not answer" at all levels, and the local sanity
+query concluded TDCR "does not exist on revision A, so TDC must not be configured" — but the errata
+says TDCO simply *moves into MCAN_FBTP*; TDC is still configured. The retrieved summary inverted the
+workaround.
+
+## Root cause
+
+**Primary: the knowledge graph was built with a narrative entity taxonomy on a hardware datasheet.**
+`settings.yaml` line 83:
+
+```yaml
+extract_graph:
+  entity_types: [organization, person, geo, event]
+```
+
+and `prompts/extract_graph.txt` ships GraphRAG's default few-shot examples — hostage swaps, an IPO,
+a central bank. Entity extraction was therefore steered to find organizations/persons/geo/events and
+never made **registers, bit fields, offsets, base addresses, errata items, silicon revisions, or
+workarounds** first-class entities. The graph and its community reports are built over the wrong
+nodes, so local search retrieves peripheral/errata *prose* but not the *register-layout facts*, and
+the completion step hallucinates to fill the gap (symptoms 2, 3). The community-report layer then
+generalizes those thin/foreign entities into confident but wrong claims (symptom 1).
+
+**Secondary: table-hostile chunking.** `chunking: {size: 1200, overlap: 100}` splits a register's
+bit table from its per-field "Bits x:y" descriptions, so even a correctly-typed extractor would
+often see half a register. Register-summary tables and their descriptions need to co-occur in a chunk.
+
+**Tertiary: query/response framing.** The saved contexts were produced by asking GraphRAG for an
+"implementation context with register names and ordering" — i.e., to *write the code*. When retrieval
+is thin this framing invites fabrication rather than an honest "not in sources". A fact-retrieval
+framing that forbids fabrication is safer and is the competent-practitioner choice.
+
+## Repair (GRAG-v2) — settings pinned here
+
+Applied in a **new** workspace so the frozen `output/`, `settings.yaml`, and `prompts/` stay
+byte-identical (freeze.lock preserved). New files: `settings-v2.yaml`, `prompts-v2/extract_graph.txt`,
+index written to `output-v2/`, cache to `cache-v2/`.
+
+| Setting | Frozen (v1) | GRAG-v2 | Rationale |
+|---|---|---|---|
+| `extract_graph.entity_types` | `[organization, person, geo, event]` | `[peripheral, register, bit_field, memory_address, errata_item, silicon_revision, workaround, clock_signal]` | Make register-layout facts first-class graph nodes. |
+| `extract_graph.prompt` | narrative few-shots | `prompts-v2/extract_graph.txt` with register/errata few-shots | Stop biasing extraction toward narrative entities. |
+| `chunking.size` / `overlap` | 1200 / 100 | 800 / 300 | Keep register bit-tables and their field descriptions in-chunk. |
+| query framing | "write the implementation context" | fact-retrieval query, "report only what the sources state; say 'not in sources' rather than guess" | Remove the fabrication incentive; competent-practitioner local search. |
+| completion / embedding / query method | deepseek-v4-flash + deepseek-chat, local MiniLM, `local` | unchanged | Preserve comparability of the retrieval stack; only fix what the diagnosis supports. |
+
+Counted subject stays `deepseek-v4-pro`; indexing uses the flash tier (allowed). The subject bundle
+shape is unchanged (`SUBJECT-PROMPT.md + tasks/Tn.md + arm-contexts/Tn/GRAG2.md`).
+
+## Repair outcome
+
+_(appended after the re-index + re-query below.)_
