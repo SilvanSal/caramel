@@ -370,12 +370,15 @@ class LayoutField(BaseModel):
     """One field of a register-layout finding (FINDINGS-SPEC v0.3, P5-S06).
 
     `bits` is `"hi:lo"` or a single `"n"`; width is derived, never stored. `reset` is the optional
-    per-field reset value.
+    per-field reset value (display only). `target` is the optional task-target value the bound claim
+    states for this field; it — never `reset` — drives the worked packing example (P5-S09/B-post B1:
+    a reset decomposition anchored the subject on reset values and regressed T1 to 0/5).
     """
 
     name: str
     bits: str
     reset: str | None = None
+    target: str | None = None
 
 
 class Layout(BaseModel):
