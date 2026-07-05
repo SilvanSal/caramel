@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/*\n * Base addresses per product memory map (p51)\n */\n#define TWIHS0_BASE         0x40018000u\n#define PIOA_BASE           0x400E0E00u   /* Assumption: PIOA base not confirmed by context;\n                                             chosen from system memory map expectation */\n\n/*\n * TWIHS register offsets (p1094-p1096)\n * TWIHS_CR is write-only at offset 0x00\n */\n#define TWIHS_CR_OFFSET     0x00u\n#define TWIHS_SR_OFFSET     0x04u   /* status register for TXCOMP */\n\n/* TWIHS_CR bits (p1094-p1096) */\n#define TWIHS_CR_SWRST      (1u << 7)\n#define TWIHS_CR_MSDIS      (1u << 3)\n#define TWIHS_CR_MSEN       (1u << 2)\n#define TWIHS_CR_CLEAR      (1u << 15)\n\n/* TWIHS_SR bits */\n#define TWIHS_SR_TXCOMP     (1u << 0)\n\n/*\n * PIO register offsets (p338-p339)\n */\n#define PIO_PER_OFFSET      0x00u\n#define PIO_PDR_OFFSET      0x04u\n#define PIO_OER_OFFSET      0x10u\n#define PIO_ODR_OFFSET      0x14u\n#define PIO_SODR_OFFSET     0x30u\n#define PIO_CODR_OFFSET     0x34u\n#define PIO_ABCDSR0_OFFSET  0x70u\n#define PIO_ABCDSR1_OFFSET  0x74u\n\n/*\n * Pin assignments (p37):\n * TWCK0 = PA4 (PIOA pin 4)\n * TWD0  = PA3 (PIOA pin 3)\n */\n#define TWCK0_PIN           4u\n#define TWD0_PIN            3u\n\n/* Peripheral function select values for TWIHS0 lines (Peripheral function A) */\n#define PIO_PERIPH_A        0u\n\n/* Volatile access macros */\n#define REG32(addr)         (*(volatile uint32_t *)(addr))\n\n/* TWIHS0 registers */\n#define TWIHS_CR            REG32(TWIHS0_BASE + TWIHS_CR_OFFSET)\n#define TWIHS_SR            REG32(TWIHS0_BASE + TWIHS_SR_OFFSET)\n\n/* PIOA registers */\n#define PIOA_PER            REG32(PIOA_BASE + PIO_PER_OFFSET)\n#define PIOA_PDR            REG32(PIOA_BASE + PIO_PDR_OFFSET)\n#define PIOA_OER            REG32(PIOA_BASE + PIO_OER_OFFSET)\n#define PIOA_ODR            REG32(PIOA_BASE + PIO_ODR_OFFSET)\n#define PIOA_SODR           REG32(PIOA_BASE + PIO_SODR_OFFSET)\n#define PIOA_CODR           REG32(PIOA_BASE + PIO_CODR_OFFSET)\n#define PIOA_ABCDSR0        REG32(PIOA_BASE + PIO_ABCDSR0_OFFSET)\n#define PIOA_ABCDSR1        REG32(PIOA_BASE + PIO_ABCDSR1_OFFSET)\n\n/*\n * Erratum workaround:\n * Do not rely on TWIHS_CR.CLEAR during bus busy; instead generate nine\n * software clock pulses on TWCK using GPIO. (Source: p30)\n */\nstatic void recover_twihs0_bus(void)\n{\n    const uint32_t twck_mask = (1u << TWCK0_PIN);\n    const uint32_t twd_mask  = (1u << TWD0_PIN);\n    int i;\n\n    /*\n     * Step 1: Disable TWIHS master mode and reset controller.\n     * Drive MSDIS before SWRST so the controller aborts cleanly.\n     */\n    TWIHS_CR = TWIHS_CR_MSDIS;\n    TWIHS_CR = TWIHS_CR_SWRST;\n\n    /*\n     * Step 2: Switch TWCK (PA4) from peripheral to PIO control.\n     * After reset, lines are PIO-controlled by default, but we enforce it.\n     * Leave TWD (PA3) in its current state; only toggle clock.\n     */\n    PIOA_PER = twck_mask;          /* enable PIO control for PA4 */\n    PIOA_OER = twck_mask;          /* enable output driver */\n    /* Set PA4 to Peripheral-A = 0, i.e. no alternate function */\n    PIOA_ABCDSR0 &= ~twck_mask;\n    PIOA_ABCDSR1 &= ~twck_mask;\n\n    /*\n     * Step 3: Generate nine clock pulses on SCL (PA4).\n     * Initially drive SCL high, then pulse low nine times.\n     */\n    PIOA_SODR = twck_mask;         /* SCL high */\n    for (i = 0; i < 9; ++i) {\n        PIOA_CODR = twck_mask;     /* SCL low  */\n        PIOA_SODR = twck_mask;     /* SCL high */\n    }\n\n    /*\n     * Step 4: Restore TWCK (PA4) as a peripheral line, function A.\n     * The TWIHS0 module will take over the pin.\n     */\n    PIOA_ABCDSR0 |= twck_mask;     /* Peripheral A */\n    PIOA_ABCDSR1 &= ~twck_mask;\n    PIOA_PDR = twck_mask;          /* disable PIO, enable peripheral */\n\n    /*\n     * Also ensure TWD (PA3) is correctly configured for TWIHS0 peripheral.\n     */\n    PIOA_ABCDSR0 |= twd_mask;\n    PIOA_ABCDSR1 &= ~twd_mask;\n    PIOA_PDR = twd_mask;\n\n    /*\n     * Step 5: Re-enable TWIHS0 master mode by setting MSEN.\n     * The bus should now be free.\n     */\n    TWIHS_CR = TWIHS_CR_MSEN;\n    /* Wait until transmission complete to ensure bus is idle */\n    while (!(TWIHS_SR & TWIHS_SR_TXCOMP)) {\n        /* spin */\n    }\n}\n\n/*\n * Public entry point required by the task.\n */\nvoid mcu_task(void)\n{\n    recover_twihs0_bus();\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783265859,
+  "id": "88c31556-8e3a-4d0f-8cbf-6a1eef1b9e46",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1454,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 62,
+    "prompt_tokens": 1470,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2924
+  }
+}

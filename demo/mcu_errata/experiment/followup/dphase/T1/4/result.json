@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "experiment\\followup\\dphase\\T1\\4\\output.c",
+  "output_sha256": "e199dd815ba2a3b4ccdafc9fdd45abfa263dfed992af6af535cd9d83fef382cc",
+  "predicate": {
+    "pass": false,
+    "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 4 writes -> experiment\\followup\\dphase\\T1\\4\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T1",
+  "trace_json": "experiment\\followup\\dphase\\T1\\4\\trace.json",
+  "trace_writes": 4
+}

@@ -136,6 +136,39 @@ was **structurally expensive** (~1,400+ LLM calls to index two documents, recurr
 which triggered an operator moratorium: no further GraphRAG runs (`specs/current-decisions.md` §0b.7);
 future screens will use a PageIndex-class structure-aware baseline instead.
 
+### 2.5 D-phase retest (2026-07-05) — CARAMEL-v3 (scope/verification/pin-mux + S06 tables)
+
+After the D-phase corpus writes (W1: additive `scope:` on all 28 originals + independent S07
+verification of F-029..034 + S06 register field-tables; W2: pin-mux grounding F-035/F-036; W3:
+research rung), T1/T6/T7 were retested with the CARAMEL-v3 packets. **15 counted `deepseek-v4-pro`
+calls, N=5, fixed order T1,T6,T7**, frozen scorer hash-verified, canary clean, pre-registration +
+`freeze-dphase.lock` committed before the first call. Predicted 11/15; **actual 6/15**.
+
+| Cell | Predicted | Actual | Reading |
+|---|---:|---:|---|
+| T1 × CARAMEL-v3 | 3/5 | **0/5** | Regression vs v2 (2/5) — reset-value anchoring, below. |
+| T6 × CARAMEL-v3 | 4/5 | **4/5** | Pin-mux grounding win. |
+| T7 × CARAMEL-v3 | 4/5 | **2/5** | Below prediction; retired discriminator. |
+
+- **T1 regressed (2/5 → 0/5), and it is the most instructive cell.** The dominant fail is the
+  nominal `MCAN_BTP` packing: the gold requires `NSJW[31:25]=0`, but 3/5 runs wrote `NSJW=3` — the
+  exact value the new **S06 worked-packing table shows**, because it decomposes the register *reset*
+  value (`0x06000A03`). On a task whose correct fields differ from reset, the structured
+  reset-decomposition **anchored the subject on reset values**. A negative result about the
+  intervention itself: the worked-packing must show the task-target packing (or be labelled
+  "reset only"), not the reset. The rev-A FBTP internal-layout residual is unchanged (W3: NOT_FOUND).
+- **T6 is the clean win (4/5).** Grounding the pin-mux (F-035: TWCK0=PA4 on PIO controller A,
+  Peripheral A) converted a subject-assumed pin into a cited, corpus-grounded one; the recovery
+  routine did the PIO takeover + ≥9 manual pulses without the broken TWIHS CLEAR in 4/5.
+- **T7 (2/5)** grounded PCK1's pin (F-036) but the subject still routed PCK0 or skipped PCK config
+  in 3/5; T7 is retired (GRAG-v2 3/3), so this reads only as "pin-mux grounding did not hold T7".
+
+**Honest confounds (pre-registered):** base addresses are supplied by the scorer wrapper's
+`#define`s, so T6/T7 partly test whether the subject's own base matches the harness, not Caramel
+knowledge (this is why the D1 extraction grounded only the pin/peripheral-function and left the
+PIO/PMC base addresses as honest gaps — the memory-map table did not survive extraction). T1's rev-A
+FBTP field positions are model-supplied via the flagged-assumption path, not corpus-grounded.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
@@ -175,11 +208,19 @@ future screens will use a PageIndex-class structure-aware baseline instead.
 
 ## 4. Open items
 
-- **Pin-mux grounding.** T6/T7 depend on pin/base values the packets do not cover; extracting a
-  pin-mux / PIO-peripheral-select claim set would remove the assumed-value dependency.
-- **Rev-A MCAN_FBTP field positions** are not in the datasheet+errata corpus (only the vendor HAL /
-  gold has them). T1 cannot be fully corpus-grounded without an additional rev-A register source; the
-  packet honestly flags this rather than inventing it.
+- **Pin-mux grounding.** ~~T6/T7 depend on pin/base values the packets do not cover~~ — **partly
+  resolved 2026-07-05 (D-phase W2).** F-035 (TWD0=PA3/TWCK0=PA4, PIO A Peripheral A) and F-036
+  (PCK1=PA17/PA21 Peripheral B) ground the pin/peripheral-function from the datasheet §14.2. **T6
+  retest 4/5** confirms this removed the assumed-pin dependency. The PIO/PMC *base addresses* remain
+  gaps: they survive only in a product memory-map table whose column alignment did not survive text
+  extraction, so they were NOT invented — and the scorer supplies them via `#define` anyway.
+- **Rev-A MCAN_FBTP field positions** remain corpus-absent. **W3 research rung (2026-07-05):
+  NOT_FOUND in serious sources** — the register was renamed FBTP→DBTP (TDCO moved to a new TDCR) in
+  later M_CAN, so every current primary-vendor source documents DBTP+TDCR, not the rev-A FBTP layout;
+  it survives only on ≤reputable_secondary mirrors and vendor HAL headers. Escalated to ask_expert.
+  T1 still flags these positions as assumptions. **T1 retest 0/5** (regressed from v2 2/5): the S06
+  reset-value worked-packing anchored the subject on reset field values (NSJW=3) where the 40 MHz
+  gold needs NSJW=0 — a negative result about the worked-packing format, not about the FBTP gap.
 - **Structured-scope retrofit.** ~~The original 28 were deliberately not retrofitted~~ — **done
   2026-07-05 (D-phase W1a):** all 28 now carry additive, source-grounded `scope:` blocks
   (`silicon_revisions` taken verbatim from each erratum's "Affected Silicon Revisions" table),

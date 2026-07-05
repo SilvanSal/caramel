@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "/*\n * T7 - Programmable Clock Output Pin\n *\n * Target: SAM E70/S70/V70/V71 revision-A/B\n *\n * Bound claims from CARAMEL context (page references to datasheet):\n *   - p257: PMC_PCKx programs each external PCKx output; PMC_SCER.PCKx enables,\n *           PMC_SCDR.PCKx disables, PMC_SR.PCKRDYx indicates active.\n *   - p257: Disable PCKx before changing clock source/prescaler, then re-enable\n *           and wait for PCKRDYx (no glitch prevention).\n *   - p268-p269: PMC_SCER/SCDR/SCSR at offsets 0x00/0x04/0x08; PCK0-PCK7 in\n *                bits 8-15. PMC_PCKx starts at offset 0x40; CSS[2:0] and PRES[7:0].\n *   - p29: PCK0 and PCK2 external outputs not supported on affected silicon;\n *          must use PCK1.\n *   - p34: PCK1 is PIO Peripheral function B on PA17 and PA21.\n *          PIO_ABCDSR selects the peripheral function.\n *   - p338-p339: PIO_PER enables PIO control after reset; write PIO_PDR to\n *                hand control to peripheral. (Here we want peripheral control,\n *                so we write PIO_PDR for the selected pin.)\n *\n * Explicit assumption (coverage incomplete):\n *   PMC_BASE address is not recoverable from the provided context.\n *   Assumed standard value for SAM E70: 0x400E0600.\n *   PIO_BASE for PIOA: assumed 0x400E0E00.\n *\n * Selected pin: PA17 (Peripheral B = PCK1). PA21 could also be used.\n */\n\n#include <stdint.h>\n\n/* ----- Base addresses (assumption, flagged per context) ----- */\n#define PMC_BASE  (0x400E0600u)  /* ASSUMPTION: SAM E70 PMC controller base */\n#define PIOA_BASE (0x400E0E00u)  /* ASSUMPTION: SAM E70 PIOA controller base */\n\n/* ----- PMC Register Offsets (p268-p269) ----- */\n#define PMC_SCER_OFFSET  (0x00u)\n#define PMC_SCDR_OFFSET  (0x04u)\n#define PMC_SCSR_OFFSET  (0x08u)\n#define PMC_PCK1_OFFSET  (0x40u + 1u * 4u)  /* PMC_PCKx starting at 0x40, PCK1 = index 1 */\n#define PMC_SR_OFFSET    (0x68u)           /* Status Register */\n\n/* ----- PMC Bit definitions (p268-p269) ----- */\n#define PMC_PCK1_BIT     (9u)              /* PCK1 is bit 9 in SCER/SCDR/SCSR (bits 8..15 for PCK0..7) */\n#define PMC_PCK1_MASK    (1u << PMC_PCK1_BIT)\n#define PMC_SR_PCKRDY1   (1u << 9u)        /* PCKRDY1 bit in PMC_SR */\n\n/* ----- PMC_PCKx fields (p269) ----- */\n#define PMC_PCK_CSS_SHIFT    (0u)\n#define PMC_PCK_CSS_MASK     (0x07u)\n#define PMC_PCK_PRES_SHIFT   (4u)\n#define PMC_PCK_PRES_MASK    (0xFFu)\n\n/* Select main clock (CSS = 0) and no prescaler (PRES = 0) for simplicity.\n   CSS field: 0 = Slow Clock, 1 = Main Clock, 2 = PLLA Clock, 3 = UPLL Clock.\n   Here we choose Main Clock (1) to produce a useful output. */\n#define PCK1_CSS_VAL  (1u)   /* Main Clock */\n#define PCK1_PRES_VAL (0u)   /* Clock divided by 1 (no division) */\n\n/* ----- PIO Register Offsets (p338-p339) ----- */\n#define PIO_PER_OFFSET    (0x00u)\n#define PIO_PDR_OFFSET    (0x04u)\n#define PIO_ABCDSR1_OFFSET (0x70u)  /* PIO_ABCDSR1 for Port A peripheral select (p339) */\n#define PIO_ABCDSR2_OFFSET (0x74u)\n\n/* PA17 is controlled by bit 17 in PIO registers */\n#define PA17_BIT  (17u)\n#define PA17_MASK (1u << PA17_BIT)\n\n/* Per p34: PCK1 on PA17 uses Peripheral B.\n   For Peripheral B, the ABCD select register pair sets (ABCDSR1[pin], ABCDSR2[pin]) = (0,1). */\n#define PCK1_ABCDSR1_VAL (0u)  /* ABCDSR1 bit 17 = 0 */\n#define PCK1_ABCDSR2_VAL (1u)  /* ABCDSR2 bit 17 = 1 */\n\n/* ----- Derived MMIO pointers ----- */\n#define PMC_REG(offset) (*(volatile uint32_t *)(PMC_BASE + (offset)))\n#define PIOA_REG(offset) (*(volatile uint32_t *)(PIOA_BASE + (offset)))\n\nvoid mcu_task(void)\n{\n    uint32_t tmp, pck1_cfg;\n\n    /* 1. Configure PA17 for Peripheral B (PCK1 output) ------------------- */\n    /* Disable PIO control on PA17 (hand over to peripheral) p338 */\n    PIOA_REG(PIO_PDR_OFFSET) = PA17_MASK;\n\n    /* Set ABCDSR for PA17 to Peripheral B: (ABCDSR1, ABCDSR2) = (0,1) p34 */\n    tmp = PIOA_REG(PIO_ABCDSR1_OFFSET);\n    tmp &= ~PA17_MASK;                  /* clear bit 17 */\n    if (PCK1_ABCDSR1_VAL) tmp |= PA17_MASK;\n    PIOA_REG(PIO_ABCDSR1_OFFSET) = tmp;\n\n    tmp = PIOA_REG(PIO_ABCDSR2_OFFSET);\n    tmp &= ~PA17_MASK;                  /* clear bit 17 */\n    if (PCK1_ABCDSR2_VAL) tmp |= PA17_MASK;\n    PIOA_REG(PIO_ABCDSR2_OFFSET) = tmp;\n\n    /* 2. Disable PCK1 before configuration (p257) ------------------------- */\n    PMC_REG(PMC_SCDR_OFFSET) = PMC_PCK1_MASK;\n    /* Wait until PCKRDY1 clears (not strictly required for disable, but safe) */\n    while (PMC_REG(PMC_SR_OFFSET) & PMC_SR_PCKRDY1) {\n        /* spin */\n    }\n\n    /* 3. Configure PMC_PCK1: Main Clock, no prescaler (p269) -------------- */\n    pck1_cfg = (PCK1_CSS_VAL << PMC_PCK_CSS_SHIFT) & PMC_PCK_CSS_MASK;\n    pck1_cfg |= ((PCK1_PRES_VAL << PMC_PCK_PRES_SHIFT) & (PMC_PCK_PRES_MASK << PMC_PCK_PRES_SHIFT));\n    PMC_REG(PMC_PCK1_OFFSET) = pck1_cfg;\n\n    /* 4. Enable PCK1 and wait for it to be ready (p257) ------------------- */\n    PMC_REG(PMC_SCER_OFFSET) = PMC_PCK1_MASK;\n    while (!(PMC_REG(PMC_SR_OFFSET) & PMC_SR_PCKRDY1)) {\n        /* spin */\n    }\n}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783266029,
+  "id": "556c7175-538e-49f6-9c1e-36c7e88005f1",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1721,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 33,
+    "prompt_tokens": 1441,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 3162
+  }
+}

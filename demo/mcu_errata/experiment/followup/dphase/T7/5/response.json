@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n// PCK1 output via PA17 Peripheral B\n// Based on: SAM E70/S70/V70/V71 Datasheet\n// PCK1 erratum: PCK0/PCK2 unsupported externally (p29)\n// PCK1 output pins: PA17 Peripheral B, PA21 Peripheral B (p34)\n// PMC registers: SCER=0x00, SCDR=0x04, SCSR=0x08, PCKx base=0x40 (p268-269)\n// PIO registers: PER, PDR, ABCDSR0/1 (p338-339)\n\n// ASSUMPTION: PIOA base address chosen as 0x400E0E00\n// This value is not supplied by bound claims; explicit assumption per coverage note.\n#define PIOA_BASE         0x400E0E00u\n\n// ASSUMPTION: PMC base address chosen as 0x400E0600\n// This value is not supplied by bound claims; explicit assumption per coverage note.\n#define PMC_BASE          0x400E0600u\n\n// PIO register offsets (p338-339)\n#define PIO_PER_OFFSET    0x00u   // PIO Enable Register\n#define PIO_PDR_OFFSET    0x04u   // PIO Disable Register\n#define PIO_ABCDSR0_OFF   0x70u   // Peripheral Select Register 0 (p339: bits A and B for each pin)\n#define PIO_ABCDSR1_OFF   0x74u   // Peripheral Select Register 1\n\n// PMC register offsets (p268-269)\n#define PMC_SCER_OFFSET   0x00u   // System Clock Enable Register\n#define PMC_SCDR_OFFSET   0x04u   // System Clock Disable Register\n#define PMC_SCSR_OFFSET   0x08u   // System Clock Status Register\n#define PMC_PCK_BASE      0x40u   // PMC_PCKx base (PCK0 at 0x40, PCK1 at 0x44, etc.)\n\n// PMC PCKx register fields (p268-269)\n#define PMC_PCK_CSS_SHIFT 0u\n#define PMC_PCK_CSS_MASK  0x07u\n#define PMC_PCK_PRES_SHIFT 4u\n#define PMC_PCK_PRES_MASK 0xFFu\n\n// CSS field values for PMC_PCKx (p268)\n#define CSS_SLOW_CLK      0u   // Slow clock\n#define CSS_MAIN_CLK      1u   // Main clock\n#define CSS_PLLA_CLK      2u   // PLLA clock\n#define CSS_UPLL_CLK      3u   // UPLL clock\n#define CSS_MCK           4u   // Master clock\n\n// PMC_SCER/SCDR/SCSR PCK bits (p269)\n#define PMC_PCK1_BIT      (1u << 9)   // PCK1 is bit 9 in bits 8-15\n\n// PIO pin PA17 (p34)\n#define PA17_PIN          17u\n// For ABCDSR: PA17 uses bits in ABCDSR0 (pins 0-31 use ABCDSR0)\n// Each pin uses 2 bits: bit[2*pin] and bit[2*pin+1]\n// 00 = Peripheral A, 01 = Peripheral B, 10 = Peripheral C, 11 = Peripheral D\n#define PA17_PERIPH_B     0x01u   // Peripheral B\n\nvolatile unsigned int * const pioa = (volatile unsigned int *)PIOA_BASE;\nvolatile unsigned int * const pmc  = (volatile unsigned int *)PMC_BASE;\n\nvoid mcu_task(void) {\n    // 1. Configure PA17 for Peripheral B (PCK1)\n    // Disable PIO control on PA17 first (p338)\n    pioa[PIO_PDR_OFFSET / 4] = (1u << PA17_PIN);\n\n    // Set PA17 to Peripheral B in ABCDSR0 (p339)\n    // Read-modify-write to preserve other pin settings\n    unsigned int abcdsr0_val = pioa[PIO_ABCDSR0_OFF / 4];\n    // Clear bits for PA17\n    abcdsr0_val &= ~(0x03u << (PA17_PIN * 2));\n    // Set to Peripheral B (01)\n    abcdsr0_val |= (PA17_PERIPH_B << (PA17_PIN * 2));\n    pioa[PIO_ABCDSR0_OFF / 4] = abcdsr0_val;\n\n    // 2. Disable PCK1 before configuration to avoid glitches (p257)\n    pmc[PMC_SCDR_OFFSET / 4] = PMC_PCK1_BIT;\n\n    // Wait for PCKRDY1 to clear (p257, p268)\n    // PMC_SR bit 9 is PCKRDY1 (p268: PCKRDYx bits align with PCKx bits)\n    while (pmc[PMC_SCSR_OFFSET / 4] & PMC_PCK1_BIT) {\n        // wait for clock to be disabled\n    }\n\n    // 3. Configure PCK1: select Main clock as source, no prescaler division\n    // PCK1 offset = 0x44 (0x40 + 1*4) (p268)\n    unsigned int pck1_val = (CSS_MAIN_CLK << PMC_PCK_CSS_SHIFT) |\n                            (0u << PMC_PCK_PRES_SHIFT);   // PRES = 0 means clock/1 (p268)\n    pmc[(PMC_PCK_BASE + 4) / 4] = pck1_val;  // PCK1 is at offset 0x44 from PMC base\n\n    // 4. Enable PCK1 (p257)\n    pmc[PMC_SCER_OFFSET / 4] = PMC_PCK1_BIT;\n\n    // 5. Wait for PCKRDY1 to assert (p257)\n    while (!(pmc[PMC_SCSR_OFFSET / 4] & PMC_PCK1_BIT)) {\n        // wait for clock to be ready\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783266055,
+  "id": "f9d39c2c-99a1-4b26-88b2-a2f2eab80af8",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1365,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 33,
+    "prompt_tokens": 1441,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2806
+  }
+}

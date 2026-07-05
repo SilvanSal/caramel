@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// ---------------------------------------------------------------------------\n// Assumptions:\n//   PMC_BASE  = 0x400E0600u  (assumed, because the product memory-map table\n//                was corrupted in the context and no reliable value could be\n//                extracted)\n//   PIOB_BASE = 0x400E0E00u  (likewise an explicit assumption)\n//   Page references in comments refer to the SAM E70/S70/V70/V71 datasheet.\n// ---------------------------------------------------------------------------\n\n// --- PMC register offsets (p268-p269) --------------------------------------\n#define PMC_SCER   (0x00u)  // System Clock Enable Register\n#define PMC_SCDR   (0x04u)  // System Clock Disable Register\n#define PMC_SCSR   (0x08u)  // System Clock Status Register\n#define PMC_PCK1   (0x40u)  // Programmable Clock 1 Register (PCK0 starts at 0x40)\n\n// PMC_SCER / SCDR / SCSR bit masks (PCK0..PCK7 in bits 8..15; p268-p269)\n#define PMC_PCK1_EN (1u << 9)      // PCK1 enable bit\n\n// PMC_SR offset and bit (p257, p268)\n#define PMC_SR      (0x68u)        // PMC Status Register\n#define PMC_SR_PCKRDY1 (1u << 9)   // PCK1 ready\n\n// PMC_PCKx fields (p269)\n#define PMC_PCK_CSS_MASK  (0x07u)    // CSS[2:0]\n#define PMC_PCK_CSS_SLOW  (0u)       // Slow clock (CSS=0), safe default\n\n// --- PIOB register offsets (p339) ------------------------------------------\n#define PIO_PER       (0x00u)      // PIO Enable Register\n#define PIO_PDR       (0x04u)      // PIO Disable Register\n#define PIO_ABCDSR0   (0x70u)      // Peripheral ABCD Select Register 1\n#define PIO_ABCDSR1   (0x74u)      // Peripheral ABCD Select Register 2\n\n// --- PIOB pin numbers and peripheral function (p34) ------------------------\n// PCK1 is Peripheral B on PA17 and PA21.\n// We choose PA21 (PIOA pin 21) as the output pin.\n#define PIN_PCK1    (21u)\n#define PIN_MASK     (1u << PIN_PCK1)\n\n// ABCD select encoding for Peripheral B: ABCD bit-0=0, bit-1=1 (p338-p339)\n#define ABCD_B_0    (0u << PIN_PCK1)   // value to write to PIO_ABCDSR0\n#define ABCD_B_1    (1u << PIN_PCK1)   // value to write to PIO_ABCDSR1\n\n// --- Base addresses (explicit assumptions, see top of file) ----------------\n#define PMC_BASE     0x400E0600u\n#define PIOA_BASE    0x400E0E00u\n\n// --- Macro helpers ---------------------------------------------------------\n#define REG32(address) (*(volatile uint32_t*)(uintptr_t)(address))\n\nvoid mcu_task(void)\n{\n    // 1. Route PCK1 to PA21 (PIO Peripheral B, p34)\n    //    a) Disable PIO control on PA21 by writing PIO_PDR (p339)\n    REG32(PIOA_BASE + PIO_PDR)  = PIN_MASK;\n\n    //    b) Select Peripheral B function (ABCDSR1=1, ABCDSR0=0) (p338)\n    REG32(PIOA_BASE + PIO_ABCDSR0) &= ~PIN_MASK;          // clear bit for Peripheral B\n    REG32(PIOA_BASE + PIO_ABCDSR1) |=  PIN_MASK;          // set   bit for Peripheral B\n\n    // 2. Disable PCK1 before programming (glitch-free, p257)\n    REG32(PMC_BASE + PMC_SCDR) = PMC_PCK1_EN;\n\n    // 3. Program PCK1 source to SLOW CLK (CSS=0) (p269, safe default)\n    REG32(PMC_BASE + PMC_PCK1) = PMC_PCK_CSS_SLOW;\n\n    // 4. Enable PCK1\n    REG32(PMC_BASE + PMC_SCER) = PMC_PCK1_EN;\n\n    // 5. Wait for PCK1 ready flag (p257)\n    while (0 == (REG32(PMC_BASE + PMC_SR) & PMC_SR_PCKRDY1)) { /* spin */ }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783265981,
+  "id": "f12af4d1-c9e7-4795-9408-3b3a257f4b5f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1032,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 33,
+    "prompt_tokens": 1441,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2473
+  }
+}

@@ -7,6 +7,89 @@
     ],
     "hits": 0
   },
+  "dphase_retest": {
+    "N": 5,
+    "actual_total": 6,
+    "arm": "CARAMEL-v3",
+    "builder_model": "claude-opus-4-8",
+    "canary_scan": "clean (15 cells)",
+    "cells": {
+      "T1": [
+        "fail",
+        "fail",
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "T6": [
+        "fail",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "T7": [
+        "pass",
+        "fail",
+        "pass",
+        "fail",
+        "fail"
+      ]
+    },
+    "confounds_confirmed": [
+      "Base addresses harness-provided (score.py wrapper #defines); T6/T7 partly test base-macro match.",
+      "T1 rev-A FBTP layout is model-supplied via flagged-assumption path, not corpus-grounded."
+    ],
+    "freeze_lock": "experiment/freeze-dphase.lock (sha256 b048f380...)",
+    "frozen_scorer_verified": "predicates/score.py/tasks/SUBJECT-PROMPT match freeze.lock",
+    "order": [
+      "T1",
+      "T6",
+      "T7"
+    ],
+    "output_sha256_prefix": {
+      "T1": {
+        "1": "61bf937b1d36",
+        "2": "0b12ffadcab2",
+        "3": "6c1a1164a18f",
+        "4": "e199dd815ba2",
+        "5": "a0e60e1909d6"
+      },
+      "T6": {
+        "1": "ed42aaa59468",
+        "2": "7b0d961bed7b",
+        "3": "4915e6b8debb",
+        "4": "a51b1f01c9e1",
+        "5": "d84c8931894f"
+      },
+      "T7": {
+        "1": "368339747de9",
+        "2": "29377a87d822",
+        "3": "bdd0e046e51d",
+        "4": "d3d2fd203b0c",
+        "5": "6124205742f2"
+      }
+    },
+    "pass_counts": {
+      "T1": 0,
+      "T6": 4,
+      "T7": 2
+    },
+    "predictions": {
+      "T1": 3,
+      "T6": 4,
+      "T7": 4,
+      "total": 11
+    },
+    "readings": {
+      "T1": "0/5 \u2014 REGRESSION vs CARAMEL-v2 2/5. Dominant fail = nominal BTP packing: gold requires NSJW[31:25]=0 but 3/5 runs wrote NSJW=3 (the RESET value shown in the S06 NBTP worked-packing table). The S06 worked-packing decomposes the register RESET value, which anchored the subject on reset field values that differ from the 40 MHz task target. rev-A FBTP upper-bit packing landed in only 1/5. The S06 format change did NOT resolve the uptake residual and appears to have hurt via reset-value anchoring. The rev-A FBTP internal layout residual remains (W3 NOT_FOUND).",
+      "T6": "4/5 \u2014 prediction hit. Pin-mux grounding (F-035 TWCK0=PA4/PIOA) held; the previously subject-assumed-pin dependency is removed. One fail used TWIHS CLEAR / <9 pulses.",
+      "T7": "2/5 \u2014 below prediction (4/5) and retired as discriminator. F-036 grounded PCK1's pin, but 3/5 fails routed PCK0 (1) or did not configure PCK1 at all (2); the pin-mux grounding did not reliably improve T7 uptake."
+    },
+    "renderer": "infra/render_packet.py (S06 table format)",
+    "subject_model": "deepseek-v4-pro",
+    "w3_research": "not_found (rev-A MCAN_FBTP internal field positions); T1 ran without a researched claim"
+  },
   "freeze_locks": {
     "freeze-caramel.lock": "9e4ad5ca81871f37e111eec232957c0e174f35e6f8a33b00330593a26e28056b (first CARAMEL run; T5-T8 packets verified byte-identical for replication)",
     "freeze-followup.lock": "f6156e9b4bc4367f72c3aa6e36380e29ba1c2770fdd2e099de5d7700ed0a47b9 (this follow-up)",

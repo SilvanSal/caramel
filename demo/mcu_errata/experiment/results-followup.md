@@ -140,3 +140,45 @@ source, trace, or score artifact (25 cells).
 - **`*.lock` pinned to LF** in `.gitattributes` (byte-pinning hygiene; lock files were not covered).
 - **T1 is a fresh v2-packet retest**, scored against its own >=3/5 reading; it is not pooled with the
   first-run 0/3 (different packet).
+
+## D-phase retest (2026-07-05) — T1/T6/T7 × CARAMEL-v3 × N=5
+
+15 counted `deepseek-v4-pro` calls, fixed order T1, T6, T7, tools/network off, fresh sessions.
+Frozen scorer/predicates/gold/tasks/SUBJECT-PROMPT hash-verified against `freeze.lock` (unchanged);
+new artifacts hashed into `freeze-dphase.lock`. Canary scan clean (15/15). Raw outputs under
+`experiment/followup/dphase/`.
+
+| Cell | Predicted | Actual | Verdict |
+|---|---:|---:|---|
+| T1 × CARAMEL-v3 | 3/5 | **0/5** | REGRESSION vs v2 (2/5). See below. |
+| T6 × CARAMEL-v3 | 4/5 | **4/5** | Prediction hit — pin-mux grounding win. |
+| T7 × CARAMEL-v3 | 4/5 | **2/5** | Below prediction; retired discriminator. |
+| **Total** | 11/15 | **6/15** | Honest miss, dominated by T1. |
+
+**T1 = 0/5 — an honest regression, and the most informative cell.** The dominant failure is the
+nominal `MCAN_BTP` packing: the predicate/gold requires `NSJW[31:25] = 0` for the 40 MHz task, but
+**3 of 5 runs wrote `NSJW = 3`** — which is exactly the value the new S06 worked-packing table
+displays, because that table decomposes the register **reset** value (`0x06000A03`, whose `NSJW = 3`).
+The S06 structured layout was meant to make packing concrete; instead, on a task whose correct field
+values differ from reset, showing the reset decomposition **anchored the subject on the reset values**.
+The rev-A `MCAN_FBTP` upper-bit packing landed in only 1/5 runs. Net: the S06 format change did **not**
+resolve T1's uptake residual and appears to have hurt via reset-value anchoring. This is a real,
+falsifiable negative result about the intervention — the worked-packing example must show the
+**task-target** packing (or be labelled "reset only, not the task value"), not the reset decomposition.
+The rev-A FBTP internal-layout residual itself is unchanged (W3 research: NOT_FOUND in serious sources).
+
+**T6 = 4/5 — the clean win.** Grounding the pin-mux (F-035: `TWD0=PA3`, `TWCK0=PA4`, PIO controller A,
+Peripheral A) removed the previously subject-assumed pin/controller. Four runs did the PIO takeover +
+≥9 manual TWCK pulses without the broken TWIHS `CLEAR`; one used `CLEAR`/too few pulses. This is the
+D-phase's positive result: a corpus-grounded pin/peripheral-select fact turned an assumed value into a
+cited one and the pooled T6 record holds/improves.
+
+**T7 = 2/5 — below prediction, retired discriminator.** F-036 grounded `PCK1 = PIO Peripheral B on
+PA17/PA21`, but 3 fails routed `PCK0` (1 run) or did not configure a PCK at all (2 runs). The pin-mux
+grounding did not reliably move T7 uptake; since T7 is retired (GRAG-v2 3/3), this reads only as "the
+pin-mux fix did not hold T7", not as a discrimination result.
+
+**Confounds (as pre-registered, confirmed):** base addresses are harness-provided (`score.py`
+wrapper `#define`s), so T6/T7 partly test base-macro match rather than Caramel knowledge; and T1's
+rev-A FBTP layout is model-supplied via the flagged-assumption path, not corpus-grounded — a T1 pass
+would not have been evidence the corpus contains that fact.

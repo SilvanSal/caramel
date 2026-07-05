@@ -69,7 +69,22 @@ false premise — the core S06/S08 renderers cannot read this corpus. W0 is done
    errata corpus is the motivating case — decide there, not mid-experiment.
 - [x] W2 — D1: pin-mux extraction (F-035 TWD0/TWCK0=PA3/PA4 PerA; F-036 PCK1=PA17/PA21 PerB) + T6/T7 re-bind + CARAMEL-v3 packets. PIO/PMC base addrs left as HONEST GAPS (memory-map extraction column-scramble; not invented). — Opus D-agent, 07-05
 - [x] W3 — D2: research rung for rev-A MCAN_FBTP layout → honest NOT_FOUND in serious sources (Bosch official uses renamed DBTP+TDCR; FBTP layout only on ≤reputable_secondary mirrors, not quotable). Escalated to ask_expert. Rejected-log + raw snapshots under experiment/followup/research-fbtp/. — Opus D-agent, 07-05
-- [~] W4 — pre-registration + freeze-dphase.lock committed (T1 3/5, T6 4/5, T7 4/5 predicted; 11/15). Running 15 counted calls next. — Opus D-agent, 07-05
+- [x] W4 — 15 counted calls ran (0 API failures, canary clean). Predicted 11/15, **actual 6/15**:
+  T1 **0/5** (regressed from v2 2/5 — S06 reset-value worked-packing anchored NSJW=3 vs gold NSJW=0),
+  T6 **4/5** (pin-mux grounding win, prediction hit), T7 **2/5** (retired discriminator). Results in
+  results-followup.* + REPORT §2.5/§4. freeze-dphase.lock sha256 b048f380. — Opus D-agent, 07-05
+
+**§B D-PHASE COMPLETE (Opus D-agent, 07-05).** W0–W4 done (W1d deferred to B-post). Honest headline:
+the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing format REGRESSED T1
+(reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
+(operator reviews).
+
+- [ ] B-post (after W4, DONE-gate met) — migrate mcu_errata corpus to core Finding schema
+  (override→supersedes/scope edges; procedures get steps[] or re-role; contradiction_scan→enum+note),
+  then render the live `caramel report` exhibit (W1d) via core S06/S08. Also fix the S06 worked-packing
+  to show the TASK-TARGET packing, not the register reset (T1 regression root cause). Decide the
+  FINDINGS-SPEC v0.3 question: does core need an `override` claim_role, or is override pure edge
+  semantics? mcu_errata is the motivating corpus.
 
 ## C. Core hygiene
 

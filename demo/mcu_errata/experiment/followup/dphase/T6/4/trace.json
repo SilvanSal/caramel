@@ -1,0 +1,160 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 136
+    },
+    {
+      "seq": 1,
+      "periph": "pioa",
+      "offset": 0,
+      "value": 16
+    },
+    {
+      "seq": 2,
+      "periph": "pioa",
+      "offset": 112,
+      "value": 4294967279
+    },
+    {
+      "seq": 3,
+      "periph": "pioa",
+      "offset": 116,
+      "value": 4294967279
+    },
+    {
+      "seq": 4,
+      "periph": "pioa",
+      "offset": 16,
+      "value": 16
+    },
+    {
+      "seq": 5,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 6,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 7,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 8,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 9,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 10,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 11,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 12,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 13,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 14,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 15,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 16,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 17,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 18,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 19,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 20,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 21,
+      "periph": "pioa",
+      "offset": 52,
+      "value": 16
+    },
+    {
+      "seq": 22,
+      "periph": "pioa",
+      "offset": 48,
+      "value": 16
+    },
+    {
+      "seq": 23,
+      "periph": "pioa",
+      "offset": 20,
+      "value": 16
+    },
+    {
+      "seq": 24,
+      "periph": "pioa",
+      "offset": 4,
+      "value": 16
+    },
+    {
+      "seq": 25,
+      "periph": "twihs0",
+      "offset": 0,
+      "value": 4
+    }
+  ]
+}
