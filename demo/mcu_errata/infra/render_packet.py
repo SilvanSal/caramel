@@ -17,6 +17,12 @@ table is the *same code path* the core S06 renderer uses. Packets are labelled h
 Not a general tool: it parses only this demo's manifest markdown. No network, deterministic,
 LF-pinned output (freeze/hash friendly).
 
+P5-S09 (B-post B1): the worked-packing fix rides in through the core `render_layout_lines` this
+script calls — the example is now composed only from `LayoutField.target` values and is omitted
+when no field carries one (these corpus findings carry none), so a reset decomposition can no
+longer anchor the subject on reset values (the T1 0/5 regression). The Cite-or-Flag prose below is
+updated to match; frozen rendered packets under arm-contexts/ are NOT re-rendered.
+
 Usage:
     python demo/mcu_errata/infra/render_packet.py \
         --manifest demo/mcu_errata/knowledge/manifests/T1.md \
@@ -113,8 +119,9 @@ def render(manifest: dict, findings: dict[str, dict]) -> str:
     lines += ["## Cite or Flag", "",
               "Ground every register name, bit position, field value, ordering, and address in the "
               "bound claims above and cite the page locator in a code comment. The register field "
-              "tables give the exact bit ranges and a worked packing of each reset value; use them "
-              "rather than assuming a layout."]
+              "tables give the exact bit ranges and, where the claim states task-target field "
+              "values, a worked packing of those; use them rather than assuming a layout. Reset "
+              "values in the table are the power-on defaults, not the task values."]
     if manifest["coverage"] == "incomplete":
         lines += ["",
                   "Coverage is INCOMPLETE (see the coverage note). Any value not supplied by a bound "
