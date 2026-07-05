@@ -85,3 +85,33 @@ Pre-registered success rule: a task demonstrates the discriminator iff `CARAMEL 
 ### Honesty Labels
 
 `claim_class: corpus-grounded routing; selector task-text-informed, predicate-blind` · `gold_class: independent-artifact (vendor-HAL reference traces)` · `subject: deepseek-v4-pro single-shot, tools off`
+
+
+## Follow-up matrix (2026-07-05)
+
+Counted follow-up screen: T1 null-informed retest with the re-extracted layout packet, plus an
+independent replication of the four frozen CARAMEL packets (T5-T8). **25 counted calls**,
+subject `deepseek-v4-pro`, tools off, network off, fresh sessions, fixed order T1, T5, T6, T7, T8,
+N=5 each. Raw outputs and attestations under `experiment/followup/`.
+
+| Cell | Arm | N | Predicted pass | Pre-registered reading |
+|---|---|---:|---:|---|
+| T1 | CARAMEL-v2 | 5 | 2/5 | (a) T1 >=3/5 with the v2 packet => the null -> missing-claim-identified -> routed -> correct arc replicated on hardware; T1 <=1/5 => the layout hypothesis is wrong or uptake-bound. Counted either way. |
+| T5 | CARAMEL | 5 | 5/5 | (b) replication: pooled with the first run, task keeps "demonstrated" iff total >=5/8 (i.e. >=2/3 AND >=3/5). Report any regression plainly. |
+| T6 | CARAMEL | 5 | 4/5 | (b) as above. First run 3/3; passes leaned on subject-assumed pins, so some variance expected. |
+| T7 | CARAMEL | 5 | 4/5 | (b) as above; uptake probe. First run 3/3 with the "Use PCK1" fact; some variance expected. |
+| T8 | CARAMEL | 5 | 3/5 | (b) as above. First run 2/3; row-3 field-packing variance is the known failure mode. |
+
+Pre-registered pooled verdicts (prediction): T5 3+5=8/8 keep; T6 3+4=7/8 keep; T7 3+4=7/8 keep;
+T8 2+3=5/8 keep. All predicted to hold "demonstrated"; regressions reported plainly if observed.
+
+Labels:
+- **phase-1 selector null-informed** — the T1 first-run failure mode (missing MCAN_BTP/MCAN_FBTP
+  layout) was disclosed to the packet builder; selector remains task-text-informed and predicate-blind.
+- **T5-T8 packets byte-identical to freeze-caramel.lock** — verified by sha256 before the run
+  (arm-contexts/T{5,6,7,8}/CARAMEL.md, SUBJECT-PROMPT.md, tasks/T{5,6,7,8}.md, predicates, score.py,
+  harness all match).
+- **Builder model (this follow-up):** Claude Opus 4.8 (`claude-opus-4-8`). The first-run findings and
+  packets were built by GPT-5.5/Codex; the F-same70-029..034 findings, the T1 re-bind, and the
+  CARAMEL-v2 packet in this follow-up were built by Claude Opus 4.8.
+- **N per cell:** 5.
