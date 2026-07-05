@@ -81,12 +81,23 @@ index written to `output-v2/`, cache to `cache-v2/`.
 |---|---|---|---|
 | `extract_graph.entity_types` | `[organization, person, geo, event]` | `[peripheral, register, bit_field, memory_address, errata_item, silicon_revision, workaround, clock_signal]` | Make register-layout facts first-class graph nodes. |
 | `extract_graph.prompt` | narrative few-shots | `prompts-v2/extract_graph.txt` with register/errata few-shots | Stop biasing extraction toward narrative entities. |
-| `chunking.size` / `overlap` | 1200 / 100 | 800 / 300 | Keep register bit-tables and their field descriptions in-chunk. |
+| `extract_graph.max_gleanings` | 1 | 0 | Throughput (see note below); one hardware-typed pass is adequate. |
+| `chunking.size` / `overlap` | 1200 / 100 | **1200 / 100 (kept)** | See throughput note — larger chunk counts are infeasible cold; isolating the entity-taxonomy fix as the single repair variable is also cleaner. |
 | query framing | "write the implementation context" | fact-retrieval query, "report only what the sources state; say 'not in sources' rather than guess" | Remove the fabrication incentive; competent-practitioner local search. |
 | completion / embedding / query method | deepseek-v4-flash + deepseek-chat, local MiniLM, `local` | unchanged | Preserve comparability of the retrieval stack; only fix what the diagnosis supports. |
 
 Counted subject stays `deepseek-v4-pro`; indexing uses the flash tier (allowed). The subject bundle
 shape is unchanged (`SUBJECT-PROMPT.md + tasks/Tn.md + arm-contexts/Tn/GRAG2.md`).
+
+**Throughput constraint (documented, honest).** The v1 run notes report a 804 s index, but the same
+notes record "Cache hit rate 0.999558 on the successful replay" — i.e. that fast run was a *cached
+replay*, not a cold index. A cold GRAG-v2 index over the full corpus was measured at **~15
+DeepSeek-flash calls/min** (the flash tier throttles), so an 800/300-chunked index (2126 chunks) had a
+measured ETA of ~5 hours and was abandoned. To keep the repair inside the hands-off window I therefore
+(a) kept v1 chunking (1200/100, ~760 chunks) so the *only* substantive changes from v1 are the
+entity taxonomy and extraction prompt, and (b) set `max_gleanings: 0`. This makes GRAG-v2 a clean
+single-lever test of the primary root cause. If even this cold index cannot complete, that is itself a
+documented tooling limitation and the report carries the could-not-repair verdict per the runbook.
 
 ## Repair outcome
 
