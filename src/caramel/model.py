@@ -355,6 +355,17 @@ class Scope(BaseModel):
     condition: str | None = None
 
 
+class Verification(BaseModel):
+    """Who checked a finding's entailment and whether the check was independent (v0.3, P5-S07).
+
+    `independent == false` means the author checked their own work; `gate verify` surfaces that as
+    a non-blocking review note so a self-check is never mistaken for an independent one.
+    """
+
+    checked_by: str | None = None
+    independent: bool = False
+
+
 class LayoutField(BaseModel):
     """One field of a register-layout finding (FINDINGS-SPEC v0.3, P5-S06).
 
@@ -459,6 +470,8 @@ class Finding(BaseModel):
     valid_to: str | None = None
     # Structured register layout (v0.3, P5-S06). Absent ⇒ rendered as prose exactly as before.
     layout: Layout | None = None
+    # Independent-verification record (v0.3, P5-S07). Absent ⇒ no check claimed.
+    verification: Verification | None = None
 
     @model_validator(mode="after")
     def _check_level1_rules(self) -> Self:

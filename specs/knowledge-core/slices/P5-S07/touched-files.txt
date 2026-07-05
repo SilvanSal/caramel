@@ -1,0 +1,6 @@
+src/caramel/model.py         (+ Verification; Finding.verification)
+src/caramel/gate.py          (GateResult.review_notes; self-check note in verify_eligibility)
+src/caramel/cli.py           (gate verify prints review notes)
+demo/_protocol/VERIFY-PROMPT.md   (new — second-agent entailment review protocol)
+tests/test_verification.py   (new — E-P5-07.1..5)
+specs/knowledge-core/slices/P5-S07/*  (step-spec, reviews, handoff, records)

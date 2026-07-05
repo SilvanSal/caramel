@@ -11,7 +11,7 @@ the specific schema error codes into the gate output.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from caramel.atomicity import check_atomicity
@@ -29,10 +29,15 @@ from caramel.structural import check_non_vacuity, check_structural
 DEFAULT_SOURCES_DIR = Path("knowledge/sources")
 
 
+SELF_CHECKED_ONLY = "verification_self_checked_only"
+
+
 @dataclass
 class GateResult:
     eligible: bool
     failing_items: list[str]
+    # Non-blocking honesty signals (kept distinct from failing_items, which gates eligibility).
+    review_notes: list[str] = field(default_factory=list)
 
 
 def verify_eligibility(
@@ -96,4 +101,14 @@ def verify_eligibility(
     if structurally_invalid:
         items.append("structurally_invalid")
 
-    return GateResult(eligible=not items, failing_items=items)
+    # Non-blocking honesty note: a recorded self-check is not an independent one (P5-S07). Eligibility
+    # is unchanged — the note is a review signal, never a gate. An absent verification claims nothing.
+    review_notes: list[str] = []
+    if finding.verification is not None and not finding.verification.independent:
+        checker = finding.verification.checked_by or "author"
+        review_notes.append(
+            f"{SELF_CHECKED_ONLY}: {finding.id} entailment was checked by '{checker}' but not "
+            f"independently of the author - needs a second-agent review"
+        )
+
+    return GateResult(eligible=not items, failing_items=items, review_notes=review_notes)

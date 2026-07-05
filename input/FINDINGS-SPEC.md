@@ -29,6 +29,9 @@ optional (backward-compatible with v0.1/v0.2 corpora).
 - **`Finding.layout`** (P5-S06) — optional structured register layout `{register, offset, width,
   reset, fields:[{name, bits, reset?}]}`. Packet rendering turns it into an explicit field table +
   a worked packing example (widths derived from `bits`) instead of prose. Absent ⇒ prose as before.
+- **`Finding.verification`** (P5-S07) — optional `{checked_by, independent}`. `caramel gate verify`
+  surfaces a self-check (`independent: false`) as a non-blocking review note
+  (`verification_self_checked_only`); eligibility is unchanged. Absent ⇒ no note.
 
 The contract between markdown and the knowledge graph. Frontmatter declares typed nodes and edges; Graphify + Jacquard’s typing pass compile it into `graph/graph.json`. **Get this right and the graph, context routing, UI, and audit all work. Get it wrong and none of them do.**
 

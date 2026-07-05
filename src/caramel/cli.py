@@ -145,6 +145,8 @@ def gate_verify_cmd(
     gate_result = verify_eligibility(finding, sources_dir)
     verdict = "eligible" if gate_result.eligible else "ineligible"
     typer.echo(f"[caramel] gate verify {path.name} | id={finding.id} | {verdict}")
+    for note in gate_result.review_notes:
+        typer.echo(f"  ! {note}", err=True)
     if not gate_result.eligible:
         for item in gate_result.failing_items:
             typer.echo(f"  - {item}", err=True)
