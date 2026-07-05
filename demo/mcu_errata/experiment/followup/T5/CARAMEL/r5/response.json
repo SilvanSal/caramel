@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// Base address for USBHS (from memory map p51)\n#define USBHS_BASE  (0x40038000u)\n\n// USBHS register offsets\n#define USBHS_DEVCTRL_OFFSET  (0x0000u)  // p813-p814\n#define USBHS_CTRL_OFFSET     (0x0800u)  // p807-p808\n\n// USBHS_CTRL bit definitions (p807-p808)\n#define USBHS_CTRL_USBE    (15u)  // USB Enable\n#define USBHS_CTRL_FRZCLK  (14u)  // Freeze Clock\n#define USBHS_CTRL_UIMOD   (25u)  // USB Interface Mode\n#define USBHS_CTRL_UID     (24u)  // USB ID\n\n// USBHS_DEVCTRL bit definitions (p813-p814)\n#define USBHS_DEVCTRL_DETACH (8u)  // Detach control\n\n// Macros for register access\n#define USBHS_REG(offset)  (*(volatile uint32_t *)(USBHS_BASE + (offset)))\n\n#define USBHS_DEVCTRL  USBHS_REG(USBHS_DEVCTRL_OFFSET)\n#define USBHS_CTRL     USBHS_REG(USBHS_CTRL_OFFSET)\n\n// Assumption: UIMOD (bit 25) is already configured to 1 (device mode) \n// and FRZCLK (bit 14) is cleared to 0 before calling this function.\n// No additional clock or pin configuration is performed here.\n\n// Per p32 workaround for high-speed device detach/attach:\n// 1) Detach: set DETACH=1, then clear USBE\n// 2) Attach: set USBE=1, then clear DETACH\n\nvoid mcu_task(void)\n{\n    // --- Detach from USB bus ---\n    // Set DETACH to 1 to physically detach the device (p814)\n    USBHS_DEVCTRL |= (1u << USBHS_DEVCTRL_DETACH);\n\n    // Disable the USBHS module by clearing USBE (p808)\n    USBHS_CTRL &= ~(1u << USBHS_CTRL_USBE);\n\n    // --- Re-enable and reattach ---\n    // Enable the USBHS module by setting USBE (p808)\n    USBHS_CTRL |= (1u << USBHS_CTRL_USBE);\n\n    // Clear DETACH to 0 to reconnect the device (p814)\n    USBHS_DEVCTRL &= ~(1u << USBHS_DEVCTRL_DETACH);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783216865,
+  "id": "62dad0ba-005f-4cd1-afee-0eee0830bd6a",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 581,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 12,
+    "prompt_tokens": 780,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 1361
+  }
+}

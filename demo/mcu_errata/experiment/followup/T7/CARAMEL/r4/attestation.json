@@ -1,0 +1,44 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "CARAMEL",
+  "bundle_mode": "mcu-context-only",
+  "bundle_sha256": "3f05bdb0733fbf1f411402f28cad996a9f2186a8ecd9ff20ea884e09298bd351",
+  "candidate": "mcu_errata",
+  "context_file": "arm-contexts/T7/CARAMEL.md",
+  "created_at": "2026-07-05T02:04:50.920511+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 613,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "448761ba38edfb3fe1e30fd74812e400fcda9cf58b4a4bab604615e607550560"
+    },
+    {
+      "bytes": 494,
+      "name": "tasks/T7.md",
+      "sha256": "2c46675667361481eed76107a129089b71347677a5583824d4feba5f7945df8e"
+    },
+    {
+      "bytes": 2318,
+      "name": "arm-contexts/T7/CARAMEL.md",
+      "sha256": "236627055f4e5871d7614fe1e824622f44b83c9061076e9867bded82eb8764e7"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "f35d633784a011f9b5e007e9e51f87b3d19fb5978ae9068226cf5227dfc9580f",
+  "provider": "deepseek",
+  "request_json_sha256": "92d0c7379e1796ae15437b55a0b94ab530e72c2959ce4ae08262c0a65841efbc",
+  "response_id": "69336cf5-858c-4dee-8cb9-d4582de9a4b3",
+  "run_id": "r4",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "tasks/T7.md",
+    "arm-contexts/T7/CARAMEL.md"
+  ],
+  "task_id": "T7",
+  "tools": "off"
+}

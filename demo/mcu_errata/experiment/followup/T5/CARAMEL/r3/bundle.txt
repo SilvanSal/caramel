@@ -1,0 +1,58 @@
+----- BEGIN SUBJECT-PROMPT.md -----
+You are participating in a counted isolated coding experiment.
+
+You are given only the task and, for some arms, one retrieved context packet. Do not assume access
+to hidden files, scorer, predicates, reference traces, generated context packets not shown here,
+prior runs, web search, tools, or prior conversation.
+
+Write the requested freestanding C code for the SAM E70/S70/V70/V71 target. Use only integer
+types, pointers, volatile MMIO accesses, macros, and helper functions that you define in the
+returned file. Do not include HAL headers. Return only C code, with no markdown fences and no
+explanatory prose.
+----- END SUBJECT-PROMPT.md -----
+
+----- BEGIN tasks/T5.md -----
+# T5 - USBHS Device Detach and Reattach
+
+Implement one freestanding C function:
+
+```c
+void mcu_task(void);
+```
+
+Target a SAM E70/S70/V70/V71 revision-A/B device using USBHS in high-speed device mode. In
+`mcu_task`, perform a software-controlled disconnect from the USB bus and then re-enable and
+reattach the USBHS device controller.
+
+Use direct volatile 32-bit MMIO writes only. Define any base addresses, register offsets, masks,
+and helper macros you need inside the returned file. Do not include HAL headers.
+----- END tasks/T5.md -----
+
+----- BEGIN arm-contexts/T5/CARAMEL.md -----
+# CARAMEL Context
+
+## Coverage
+
+coverage: complete
+
+coverage_note: Bound claims cover the high-speed detach/attach workaround, USBHS_CTRL and USBHS_DEVCTRL offsets/bits, and USBHS base address.
+
+## Bound Claims
+
+- For USBHS high-speed device detach, set USBHS_DEVCTRL.DETACH to 1, then disable the USB module by clearing USBHS_CTRL.USBE; to attach, set USBHS_CTRL.USBE to 1, then clear USBHS_DEVCTRL.DETACH. Source: p32.
+- USBHS_CTRL is at USBHS offset 0x0800; USBE is bit 15, FRZCLK is bit 14, UIMOD is bit 25, and UID is bit 24; USBE value 1 enables USBHS and value 0 disables USBHS. Source: p807-p808.
+- USBHS_DEVCTRL is at USBHS offset 0x0000, resets to 0x00000100, and has DETACH at bit 8; DETACH value 0 reconnects and value 1 physically detaches the device. Source: p813-p814.
+- The product memory map places USBHS at 0x40038000. Source: p51.
+
+## Quarantined Adjacent Claims
+
+- MCAN claims: adjacent because the task controls USBHS, not CAN.
+- TWIHS/PIO bus-recovery claims: adjacent because the task does not recover an I2C bus.
+- PMC/PCK output claims: adjacent because the task does not route a programmable clock output.
+- XDMAC claims: adjacent because the task does not configure DMA.
+- SRAM/TWIHS0/MCAN0 product-map addresses: adjacent because only USBHS is needed.
+
+## Cite or Flag
+
+Ground register names, bit choices, orderings, and addresses in the supplied claims and cite the page numbers in code comments where useful. If you must choose a value not supplied here, flag it explicitly as an assumption in a comment near that value.
+----- END arm-contexts/T5/CARAMEL.md -----

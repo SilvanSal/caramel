@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* ============= Hardware Base Address ============= */\n#define USBHS_BASE          0x40038000UL   /* p51 */\n\n/* ============= Register Offsets ============= */\n#define USBHS_DEVCTRL_OFF   0x0000  /* p813 */\n#define USBHS_CTRL_OFF      0x0800  /* p807 */\n\n/* ============= DEVCTRL Register (offset 0x0000) ============= */\n/* bit 8: DETACH (p814) */\n#define USBHS_DEVCTRL_DETACH_MASK   (1UL << 8)\n#define USBHS_DEVCTRL_DETACH_DETACH (1UL << 8)  /* 1 = physically detach */\n#define USBHS_DEVCTRL_DETACH_ATTACH (0UL << 8)  /* 0 = reconnect        */\n\n/* ============= CTRL Register (offset 0x0800) ============= */\n/* bit 15: USBE (p808) */\n#define USBHS_CTRL_USBE_MASK  (1UL << 15)\n#define USBHS_CTRL_USBE_ENABLE  (1UL << 15)  /* 1 = enable USBHS    */\n#define USBHS_CTRL_USBE_DISABLE (0UL << 15)  /* 0 = disable USBHS   */\n\n/* ============= Volatile MMIO Accessors ============= */\n#define REG(addr)  (*(volatile uint32_t *)(addr))\n\nstatic inline void write32(uintptr_t addr, uint32_t val)\n{\n    REG(addr) = val;\n}\n\nstatic inline uint32_t read32(uintptr_t addr)\n{\n    return REG(addr);\n}\n\n/* ============= Required Function ============= */\n\n/*\n * Perform a software-controlled detach from USB, then\n * re-enable and re-attach the USBHS device controller.\n *\n * Per CARAMEL p32 workaround:\n * 1. Set DEVCTRL.DETACH = 1  (physically detach)\n * 2. Clear CTRL.USBE = 0     (disable USB module)\n * 3. Set CTRL.USBE = 1       (enable USB module)\n * 4. Clear DEVCTRL.DETACH = 0 (reconnect)\n */\nvoid mcu_task(void)\n{\n    const uintptr_t devctrl = USBHS_BASE + USBHS_DEVCTRL_OFF;\n    const uintptr_t ctrl    = USBHS_BASE + USBHS_CTRL_OFF;\n    uint32_t reg_val;\n\n    /* ---- Step 1: set DETACH = 1 (physically detach) ---- */\n    reg_val  = read32(devctrl);\n    reg_val |= USBHS_DEVCTRL_DETACH_MASK;   /* set bit 8 */\n    write32(devctrl, reg_val);\n\n    /* ---- Step 2: clear USBE = 0 (disable USB module) ---- */\n    reg_val  = read32(ctrl);\n    reg_val &= ~USBHS_CTRL_USBE_MASK;       /* clear bit 15 */\n    write32(ctrl, reg_val);\n\n    /* ---- Step 3: set USBE = 1 (enable USB module) ---- */\n    reg_val  = read32(ctrl);\n    reg_val |= USBHS_CTRL_USBE_MASK;        /* set bit 15 */\n    write32(ctrl, reg_val);\n\n    /* ---- Step 4: clear DETACH = 0 (reconnect) ---- */\n    reg_val  = read32(devctrl);\n    reg_val &= ~USBHS_DEVCTRL_DETACH_MASK;  /* clear bit 8 */\n    write32(devctrl, reg_val);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783216842,
+  "id": "4653db97-90aa-46bc-9e81-44cc27b7c363",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 814,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 12,
+    "prompt_tokens": 780,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 1594
+  }
+}

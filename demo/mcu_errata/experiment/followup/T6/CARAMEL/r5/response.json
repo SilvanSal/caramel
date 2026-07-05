@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Base addresses (from memory map, p51) */\n#define TWIHS0_BASE     0x40018000u\n#define PIO_BASE        0x400E0E00u  /* Assumption: PIOA base; TWCK/TWD on PA4/PA3 assumed */\n#define PMC_BASE        0x400E0600u\n\n/* PMC registers (assumed offsets, based on common SAM E70 layouts) */\n#define PMC_PCER0       (*(volatile uint32_t *)(PMC_BASE + 0x0100)) /* Peripheral Clock Enable Register 0 */\n/* Assumed TWIHS0 peripheral ID = 19 (bit 19 in PCER0) */\n#define PMC_PID_TWIHS0  19\n\n/* TWIHS registers */\n#define TWIHS_CR        (*(volatile uint32_t *)(TWIHS0_BASE + 0x00)) /* p1094-p1096 */\n#define TWIHS_CR_CLEAR   (1u << 15)\n#define TWIHS_CR_SWRST   (1u << 7)\n#define TWIHS_CR_MSEN    (1u << 2)\n#define TWIHS_CR_MSDIS   (1u << 3)\n\n/* PIO registers (offsets from p338-p339) */\n#define PIO_PER         (*(volatile uint32_t *)(PIO_BASE + 0x00))\n#define PIO_PDR         (*(volatile uint32_t *)(PIO_BASE + 0x04))\n#define PIO_OER         (*(volatile uint32_t *)(PIO_BASE + 0x10))\n#define PIO_ODR         (*(volatile uint32_t *)(PIO_BASE + 0x14))\n#define PIO_SODR        (*(volatile uint32_t *)(PIO_BASE + 0x30))\n#define PIO_CODR        (*(volatile uint32_t *)(PIO_BASE + 0x34))\n#define PIO_ABCDSR0     (*(volatile uint32_t *)(PIO_BASE + 0x6C)) /* Peripheral Select 0 */\n#define PIO_ABCDSR1     (*(volatile uint32_t *)(PIO_BASE + 0x70)) /* Peripheral Select 1 */\n\n/* \n * Assumption: TWIHS0 TWCK is PA4, TWD is PA3.\n * Per the SAM E70 datasheet, peripheral A function for TWIHS0 on these pins\n * is selected by ABCD = 0 (both ABCD0 and ABCD1 bits cleared).\n * TWCK bit = 4, TWD bit = 3.\n */\n#define TWCK_BIT        4\n#define TWD_BIT         3\n#define TWIHS_PINS      ((1u << TWCK_BIT) | (1u << TWD_BIT))\n\n/*\n * Flag: Exact PIO base and pin mapping are assumed based on typical SAM E70/E70 revision-A\n * package (144-pin) port A assignments. Not confirmed from extracted pages.\n * If actual design uses different pins or PIO port, these defines must be adjusted.\n */\n\nstatic void delay_cycles(volatile uint32_t count) {\n    while (count--) {\n        __asm__ volatile (\"nop\");\n    }\n}\n\nvoid mcu_task(void) {\n    uint32_t i;\n\n    /* 1. Ensure TWIHS0 peripheral clock is enabled (assumed PID 19) */\n    PMC_PCER0 = (1u << PMC_PID_TWIHS0);\n\n    /* 2. Issue SWRST to TWIHS0 to put it in known state (p1094-p1096) */\n    TWIHS_CR = TWIHS_CR_SWRST;\n\n    /* 3. Disable TWIHS master mode if it was enabled */\n    TWIHS_CR = TWIHS_CR_MSDIS;\n\n    /* 4. Reconfigure TWCK as GPIO output: disconnect peripheral (p338-p339) */\n    /* Clear peripheral select bits for TWCK pin */\n    PIO_ABCDSR0 &= ~TWIHS_PINS;\n    PIO_ABCDSR1 &= ~TWIHS_PINS;\n\n    /* Give PIO control of TWCK and TWD (disable peripheral control) */\n    PIO_PDR = TWIHS_PINS;          /* Remove from peripheral control */\n    PIO_PER = TWIHS_PINS;          /* Enable PIO control */\n\n    /* Set TWCK as output (leave TWD as input to sense SDA state) */\n    PIO_OER = (1u << TWCK_BIT);    /* Enable output on clock line */\n    PIO_ODR = (1u << TWD_BIT);     /* Disable output on data line (keep as input) */\n\n    /* 5. Generate up to 9 clock pulses to release hung slave (p30) */\n    for (i = 0; i < 9; i++) {\n        /* Set SCL low */\n        PIO_CODR = (1u << TWCK_BIT);\n        delay_cycles(1000);        /* Flag: typical I2C timing; adjust based on bus speed */\n\n        /* Set SCL high (release) */\n        PIO_SODR = (1u << TWCK_BIT);\n        delay_cycles(1000);\n    }\n\n    /* 6. Restore TWCK and TWD as peripheral lines for TWIHS0 */\n    /* Disable PIO control, enable peripheral control */\n    PIO_PDR = TWIHS_PINS;\n    /* Select peripheral A function (ABCD=0 for these pins) */\n    PIO_ABCDSR0 &= ~TWIHS_PINS;\n    PIO_ABCDSR1 &= ~TWIHS_PINS;\n    PIO_PER = TWIHS_PINS;\n\n    /* 7. Re-enable TWIHS0 master mode */\n    TWIHS_CR = TWIHS_CR_MSEN;\n\n    /* 8. Clear any pending internal state if needed (p30: do not rely on CLEAR during busy) */\n    /* Assumption: After recovery, bus is free; a normal SWRST may be used if init follows. */\n    /* No CLEAR issued to avoid erratum. */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783216998,
+  "id": "47138554-897f-4b1e-9262-5d8328a0e0ed",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1373,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 109,
+    "prompt_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 2250
+  }
+}

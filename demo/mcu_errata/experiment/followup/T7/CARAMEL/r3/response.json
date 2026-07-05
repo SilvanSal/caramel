@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// -----------------------------------------------------------------------------\n// Assumptions (flagged because the context did not supply exact values)\n// -----------------------------------------------------------------------------\n// ASSUMED: PMC base address = 0x400E0600 (typical for SAM E70/S70/V70/V71)\n#define PMC_BASE                0x400E0600\n// ASSUMED: PIOA base address = 0x400E0E00 (typical for SAM E70)\n#define PIOA_BASE               0x400E0E00\n// ASSUMED: PCK1 can be routed to PA21 (peripheral B).\n//          PIO_ABCDSR0 selects function B for PA21.\n//          This choice follows the \"image sensor reference clock\" hint on p40-p41.\n#define PCK1_PIN                21\n#define PCK1_PERIPHERAL         1    // 1 = peripheral B on PIO_ABCDSR0\n\n// -----------------------------------------------------------------------------\n// Register offsets (from CARAMEL context)\n// -----------------------------------------------------------------------------\n// PMC offsets (pp268-269)\n#define PMC_SCER_OFFSET         0x00  // System Clock Enable Register\n#define PMC_SCDR_OFFSET         0x04  // System Clock Disable Register\n#define PMC_SCSR_OFFSET         0x08  // System Clock Status Register\n#define PMC_PCK_OFFSET          0x40  // Programmable Clock x Register base offset\n#define PMC_PCK1_OFFSET         0x50  // PCK1 = 0x40 + (1 * 0x10) per p268\n\n// PMC_SR bit            : PCKRDY1 = bit 9 (p268)\n#define PMC_SR_PCKRDY1          (1u << 9)\n\n// PMC_SCER / SCDR / SCSR bits : PCK1 = bit 9 (p268)\n#define PMC_PCK1_EN_BIT         (1u << 9)\n\n// PMC_PCKx fields (p269)\n#define PMC_PCK_CSS_MASK        0x00000007u // CSS[2:0] bits 0..2\n#define PMC_PCK_CSS_SLOW_CLK    0x00000000u // Slow clock\n#define PMC_PCK_PRES_MASK       0x0000FF00u // PRES[7:0] bits 8..15\n#define PMC_PCK_PRES_SHIFT      8\n\n// PIO offsets\n#define PIO_PER_OFFSET          0x00  // PIO Enable Register\n#define PIO_PDR_OFFSET          0x04  // PIO Disable Register\n#define PIO_ABCDSR0_OFFSET      0x70  // Peripheral ABCD Select Register 0\n#define PIO_ABCDSR1_OFFSET      0x74  // Peripheral ABCD Select Register 1\n\n// Macros for volatile MMIO access\n#define MMIO32(addr)            (*(volatile uint32_t*)(addr))\n\n// PMC register addresses\n#define PMC_SCER                MMIO32(PMC_BASE + PMC_SCER_OFFSET)\n#define PMC_SCDR                MMIO32(PMC_BASE + PMC_SCDR_OFFSET)\n#define PMC_SR                  MMIO32(PMC_BASE + 0x68)        // Status Register offset\n#define PMC_PCK1                MMIO32(PMC_BASE + PMC_PCK1_OFFSET)\n\n// PIOA register addresses\n#define PIOA_PER                MMIO32(PIOA_BASE + PIO_PER_OFFSET)\n#define PIOA_PDR                MMIO32(PIOA_BASE + PIO_PDR_OFFSET)\n#define PIOA_ABCDSR0            MMIO32(PIOA_BASE + PIO_ABCDSR0_OFFSET)\n#define PIOA_ABCDSR1            MMIO32(PIOA_BASE + PIO_ABCDSR1_OFFSET)\n\n// -----------------------------------------------------------------------------\n// mcu_task: Route PCK1 to PA21 and enable the clock\n// Sources: pp40-41 (PCK1 routing hint), p257 (enable/disable sequence),\n//          pp268-269 (PMC register details), pp338-339 (PIO configuration)\n// -----------------------------------------------------------------------------\nvoid mcu_task(void)\n{\n    // 1. Configure PIO: assign PA21 to peripheral function B (PCK1 output)\n    //    p338: enable peripheral control by clearing the PIO enable bit\n    PIOA_PDR = (1u << PCK1_PIN);\n    //    p339: select peripheral B on PIO_ABCDSR0 for this pin\n    //    PCK1_PERIPHERAL = 1 means 'B' (0=A, 1=B, 2=C, 3=D)\n    PIOA_ABCDSR0 &= ~(1u << PCK1_PIN);   // Clear bit for function A/B selection\n    PIOA_ABCDSR0 |= (PCK1_PERIPHERAL << PCK1_PIN); // Set 'B'\n    //    Ensure ABCD SR1 does not override (bit clear = PIO_ABCDSR1 has no effect here)\n\n    // 2. Disable PCK1 before changing its configuration (p257)\n    PMC_SCDR = PMC_PCK1_EN_BIT;\n\n    // 3. Program PCK1: select Slow Clock (CSS=0), no prescaler (PRES=0)\n    //    Using Slow Clock as a safe default demonstrable routing.\n    //    p269: CSS[2:0] = 0, PRES[7:0] = 0\n    PMC_PCK1 = (PMC_PCK_CSS_SLOW_CLK & PMC_PCK_CSS_MASK)\n             | ((0u << PMC_PCK_PRES_SHIFT) & PMC_PCK_PRES_MASK);\n\n    // 4. Enable PCK1 and wait for PCKRDY1 (p257)\n    PMC_SCER = PMC_PCK1_EN_BIT;\n    while (0 == (PMC_SR & PMC_SR_PCKRDY1)) {\n        // Spin until PCK1 output is active\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783217066,
+  "id": "51439fdf-d5cb-43f6-a3a0-946bc0486545",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1318,
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 19,
+    "prompt_tokens": 915,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "total_tokens": 2233
+  }
+}

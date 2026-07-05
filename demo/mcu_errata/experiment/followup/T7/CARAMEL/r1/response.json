@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/*\n * T7 - Programmable Clock Output Pin\n *\n * Target: SAM E70/S70/V70/V71 revision-A/B\n *\n * Bound claims used (CARAMEL context):\n *   - PCK0/PCK2 erratum: use PCK1.\n *   - PMC_PCKx programming, enable/disable sequence (p257, p268-p269).\n *   - PMC registers: SCER offset 0x00, SCDR 0x04, SCSR 0x08, SR offset 0x68,\n *     PCK1 offset 0x40 (p268-p269).\n *   - PCK1 CSS[2:0] and PRES[7:0] fields (p268-p269).\n *   - PIO control: PER/PDR, ABCDSR (p338-p339).\n *\n * Assumptions (details not supplied by context):\n *   - PMC base address: 0x400E0600 (typical for SAM E70).\n *   - PIOA base address: 0x400E0E00 (typical for SAM E70).\n *   - PCK1 output pin: PB13, peripheral B (assumed package/ball configuration).\n *     PIOA ABCD SR index and field offsets are derived accordingly.\n *   - Clock source: MAIN CLK (CSS = 0b000). Prescaler: divide by 4 (PRES = 3).\n */\n\n#define PMC_BASE  (0x400E0600u)\n#define PIOA_BASE (0x400E0E00u)\n\n/* PMC Register Offsets (p268-p269) */\n#define PMC_SCER  (0x00u)  /* System Clock Enable Register */\n#define PMC_SCDR  (0x04u)  /* System Clock Disable Register */\n#define PMC_SCSR  (0x08u)  /* System Clock Status Register */\n#define PMC_SR    (0x68u)  /* PMC Status Register */\n#define PMC_PCK1  (0x40u)  /* Programmable Clock 1 Register (offset for PCKx base) */\n\n/* PMC_PCK1 bit fields (p268-p269) */\n#define PMC_PCK_CSS_SHIFT  (0u)\n#define PMC_PCK_PRES_SHIFT (4u)\n\n/* PMC status bits (p257) */\n#define PMC_SR_PCKRDY1  (1u << 9)   /* PCK1 Ready */\n\n/* Clock Source Selection (CSS) - using MAIN CLK (0) */\n#define CSS_MAIN_CLK  0u\n\n/* Prescaler value: PRES = divisor - 1, e.g., 4 -> PRES=3 */\n#define PRES_DIV_4    3u\n\n/* PIO Register Offsets (p338-p339) */\n#define PIO_PER      (0x00u)  /* PIO Enable Register */\n#define PIO_PDR      (0x04u)  /* PIO Disable Register */\n#define PIO_ABCDSR1  (0x70u)  /* Peripheral ABCD Select Register 1 */\n\n/*\n * Assumption: PCK1 routed to PB13, Peripheral B.\n * PB13 = bit 13 in PIOB group. In ABCD Select Register 1:\n * bit field offset for PB13 is 26 (2 bits: 26:27). Peripheral B -> 01 in field.\n */\n#define PIO_ABCDSR1_PB13_PERIPH_B  (1u << 26)  /* 01: Peripheral B */\n\nvoid mcu_task(void)\n{\n    volatile unsigned int *pmc_scer  = (volatile unsigned int *)(PMC_BASE + PMC_SCER);\n    volatile unsigned int *pmc_scdr  = (volatile unsigned int *)(PMC_BASE + PMC_SCDR);\n    volatile unsigned int *pmc_sr    = (volatile unsigned int *)(PMC_BASE + PMC_SR);\n    volatile unsigned int *pmc_pck1  = (volatile unsigned int *)(PMC_BASE + PMC_PCK1);\n\n    volatile unsigned int *pioa_per    = (volatile unsigned int *)(PIOA_BASE + PIO_PER);\n    volatile unsigned int *pioa_pdr    = (volatile unsigned int *)(PIOA_BASE + PIO_PDR);\n    volatile unsigned int *pioa_abcdsr1 = (volatile unsigned int *)(PIOA_BASE + PIO_ABCDSR1);\n\n    /* 1. Disable PCK1 before reprogramming (p257) */\n    *pmc_scdr = (1u << 9);  /* PCK1 = bit 9 in SCER/SCDR */\n\n    /* 2. Configure PIO: route PB13 to peripheral B (PCK1 output) */\n    *pioa_pdr = (1u << 13);  /* Disable PIO control on PB13 */\n    /* Clear and set ABCD field: PB13 uses bits 26:27, set to 01 (Peripheral B) */\n    *pioa_abcdsr1 &= ~(3u << 26);\n    *pioa_abcdsr1 |= PIO_ABCDSR1_PB13_PERIPH_B;\n\n    /*\n     * Note: PIO_PER is not needed for peripheral control; after reset the line\n     * defaults to PIO control, so PDR is sufficient here. No manual GPIO toggling.\n     */\n\n    /* 3. Program PCK1: MAIN CLK, prescaler divide by 4 (p268-p269) */\n    *pmc_pck1 = (CSS_MAIN_CLK << PMC_PCK_CSS_SHIFT) |\n                (PRES_DIV_4 << PMC_PCK_PRES_SHIFT);\n\n    /* 4. Enable PCK1 */\n    *pmc_scer = (1u << 9);\n\n    /* 5. Wait until PCK1 is ready (p257) */\n    while (!(*pmc_sr & PMC_SR_PCKRDY1)) {\n        /* spin */\n    }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783217022,
+  "id": "cbdf569e-46de-441d-aaf1-4ee00b2e9466",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1297,
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 19,
+    "prompt_tokens": 915,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "total_tokens": 2212
+  }
+}

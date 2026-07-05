@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "/*\n * T6 - TWIHS0 Bus Recovery on Revision A\n *\n * Grounding:\n *   TWIHS0  base address:  0x40018000 (product memory map, p51)\n *   TWIHS_CR offset:       0x00       (p1094\u2013p1096)\n *   TWIHS_CR.CLEAR  = bit 15          (p1094\u2013p1096)\n *   TWIHS_CR.SWRST  = bit 7\n *   TWIHS_CR.MSEN   = bit 2\n *   TWIHS_CR.MSDIS  = bit 3\n *\n *   PIO controller selection (p338\u2013p339):\n *     PIO_PER / PIO_PDR  : enable/disable PIO control\n *     PIO_OER / PIO_ODR  : enable/disable output driver\n *     PIO_SODR / PIO_CODR: set / clear output data\n *     PIO_ABCDSR0/1      : peripheral select after PIO_PDR\n *\n * Pin mapping and PIO base address are *not* supplied by the bound claims.\n * The following assumptions are therefore made:\n *   - TWCK (I2C clock for TWIHS0) is on PA3\n *   - TWIHS0 peripheral function is selected by ABCD=1 for PA3\n *   - PIOA base address is 0x400E0E00 (common SAM E70 value)\n */\n\n#define TWIHS0_BASE      0x40018000u\n#define TWIHS_CR_OFFSET  0x00u\n#define TWIHS_CR         (*(volatile unsigned int *)(TWIHS0_BASE + TWIHS_CR_OFFSET))\n\n#define CR_CLEAR  (1u << 15)\n#define CR_SWRST  (1u << 7)\n#define CR_MSEN   (1u << 2)\n#define CR_MSDIS  (1u << 3)\n\n/* PIOA registers \u2013 addresses typical for SAM E70 (assumption) */\n#define PIOA_BASE        0x400E0E00u\n#define PIO_PER_OFFSET   0x00u\n#define PIO_PDR_OFFSET   0x04u\n#define PIO_OER_OFFSET   0x10u\n#define PIO_ODR_OFFSET   0x14u\n#define PIO_SODR_OFFSET  0x30u\n#define PIO_CODR_OFFSET  0x34u\n#define PIO_ABCDSR0_OFF  0x70u\n#define PIO_ABCDSR1_OFF  0x74u\n\n#define PIO_PER    (*(volatile unsigned int *)(PIOA_BASE + PIO_PER_OFFSET))\n#define PIO_PDR    (*(volatile unsigned int *)(PIOA_BASE + PIO_PDR_OFFSET))\n#define PIO_OER    (*(volatile unsigned int *)(PIOA_BASE + PIO_OER_OFFSET))\n#define PIO_ODR    (*(volatile unsigned int *)(PIOA_BASE + PIO_ODR_OFFSET))\n#define PIO_SODR   (*(volatile unsigned int *)(PIOA_BASE + PIO_SODR_OFFSET))\n#define PIO_CODR   (*(volatile unsigned int *)(PIOA_BASE + PIO_CODR_OFFSET))\n#define PIO_ABCDSR0 (*(volatile unsigned int *)(PIOA_BASE + PIO_ABCDSR0_OFF))\n#define PIO_ABCDSR1 (*(volatile unsigned int *)(PIOA_BASE + PIO_ABCDSR1_OFF))\n\n/* Assumption: TWCK is PA3 */\n#define TWCK_PIN  3u\n/* Assumption: TWIHS0 peripheral function ABCD = 1 for PA3 */\n#define TWCK_ABCD 1u\n\nstatic void delay_loops(unsigned int count) {\n    volatile unsigned int i;\n    for (i = 0; i < count; ++i) {\n        __asm__ volatile (\"\" : : : \"memory\");\n    }\n}\n\nvoid mcu_task(void)\n{\n    unsigned int mask = (1u << TWCK_PIN);\n\n    /* 1. Disable TWIHS0 master mode and issue software reset */\n    TWIHS_CR = CR_MSDIS | CR_SWRST;\n    delay_loops(100);\n\n    /* 2. Reconfigure TWCK as a PIO output (p30, p338\u2013p339) */\n    PIO_PER = mask;                     /* enable PIO control for PA3 */\n    PIO_OER = mask;                     /* enable output driver */\n    PIO_ODR = mask;                     /* make sure no open-drain issues \u2013 output enabled */\n\n    /* Clear ABCD bits for PA3, then set to TWCK_ABCD (peripheral not selected yet,\n       we are in GPIO mode because PIO_PER was written) */\n    PIO_ABCDSR0 &= ~mask;\n    PIO_ABCDSR1 &= ~mask;\n    if (TWCK_ABCD == 1) {\n        PIO_ABCDSR0 |= mask;\n    } else if (TWCK_ABCD == 2) {\n        PIO_ABCDSR1 |= mask;\n    } else if (TWCK_ABCD == 3) {\n        PIO_ABCDSR0 |= mask;\n        PIO_ABCDSR1 |= mask;\n    }\n    /* Note: ABCD is set but not yet active because PIO_PER keeps PA3 under PIO control. */\n\n    /* 3. Generate 9 clock pulses on TWCK (p30) */\n    for (int i = 0; i < 9; ++i) {\n        PIO_CODR = mask;                /* drive TWCK low */\n        delay_loops(100);\n        PIO_SODR = mask;                /* release TWCK high */\n        delay_loops(100);\n    }\n\n    /* 4. Restore TWCK to TWIHS0 peripheral mode */\n    PIO_PDR = mask;                     /* hand PA3 back to peripheral (ABCD already set) */\n\n    /* 5. Clear TWIHS0 internal state and re-enable master (p30, p1094\u2013p1096) */\n    TWIHS_CR = CR_CLEAR;\n    delay_loops(100);\n    TWIHS_CR = CR_MSEN;\n}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783216938,
+  "id": "7ae3cf2f-8ae4-4694-85ea-4c0bd59e823a",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1418,
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 109,
+    "prompt_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "total_tokens": 2295
+  }
+}

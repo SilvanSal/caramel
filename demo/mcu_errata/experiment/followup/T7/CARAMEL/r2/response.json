@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * Assumptions (not supplied by context):\n *   - PMC base address: 0x400E0600\n *   - PIOB base address: 0x400E1000\n *   - Use PCK1 (index 1) per p29 erratum, route to PB1 (peripheral B)\n *   - PIOB_ABCDSR0 selects peripheral B for PB1 -> bit 2 set, bit 1 clear\n *   - CSS = 2 (MAINCK), PRES = 0 (no division)\n * -------------------------------------------------------------------------- */\n\n#define PMC_BASE        0x400E0600u\n#define PIOB_BASE       0x400E1000u\n\n/* PMC offsets (p268-p269) */\n#define PMC_SCER        (PMC_BASE + 0x00u)\n#define PMC_SCDR        (PMC_BASE + 0x04u)\n#define PMC_PCK1        (PMC_BASE + 0x40u + 1u * 0x04u)\n#define PMC_SR          (PMC_BASE + 0x68u)\n\n/* PCK index in SCER/SCDR/SR registers (bits 8..15) */\n#define PCK_SHIFT(n)    (8u + (n))\n#define PCK_MASK(n)     (1u << PCK_SHIFT(n))\n#define PCKRDY_MASK(n)  (1u << PCK_SHIFT(n))\n\n/* PCK register fields (p268-p269) */\n#define PCK_CSS_Pos     0u\n#define PCK_CSS_Msk     0x07u\n#define PCK_PRES_Pos    4u\n#define PCK_PRES_Msk    (0xFFu << PCK_PRES_Pos)\n\n/* PIOB offsets (p338-p339) */\n#define PIOB_PER        (PIOB_BASE + 0x00u)\n#define PIOB_PDR        (PIOB_BASE + 0x04u)\n#define PIOB_ABCDSR0    (PIOB_BASE + 0x70u)\n#define PIOB_ABCDSR1    (PIOB_BASE + 0x74u)\n\n/* PB1 control bits */\n#define PB1_BIT         1u\n#define PB1_MASK        (1u << PB1_BIT)\n/* ABCD selection: two bits per pin; PB1 in ABCDSR0 bits 2..3; peripheral B = 01 -> bit2=0, bit3=1? \n   Datasheet: ABCD for pin n: bit (2*n) and bit (2*n+1).\n   Peripheral B for PB1: bit2=1, bit3=0 (value 01b for pin 1). \n   We choose bit2=1 -> set mask 0x04, clear mask 0x08 */\n#define PB1_PERIPH_B_SET   (1u << 2u)   /* bit2 = 1 */\n#define PB1_PERIPH_B_CLR   (1u << 3u)   /* bit3 = 0 */\n\nvoid mcu_task(void)\n{\n    volatile uint32_t *scer   = (volatile uint32_t *)PMC_SCER;\n    volatile uint32_t *scdr   = (volatile uint32_t *)PMC_SCDR;\n    volatile uint32_t *pck1   = (volatile uint32_t *)PMC_PCK1;\n    volatile uint32_t *sr     = (volatile uint32_t *)PMC_SR;\n    volatile uint32_t *per    = (volatile uint32_t *)PIOB_PER;\n    volatile uint32_t *ab0    = (volatile uint32_t *)PIOB_ABCDSR0;\n    volatile uint32_t *ab1    = (volatile uint32_t *)PIOB_ABCDSR1;\n\n    uint32_t ab0_val;\n\n    /* 1. Configure PIOB1 for peripheral B (p338-p339) */\n    *per = PB1_MASK;            /* enable peripheral control on PB1 */\n    \n    ab0_val = *ab0;\n    ab0_val |= PB1_PERIPH_B_SET;\n    ab0_val &= ~PB1_PERIPH_B_CLR;\n    *ab0 = ab0_val;\n    /* ABCDSR1 remains unchanged (no PB1 bits there) */\n    (void)ab1;\n\n    /* 2. Disable PCK1 before reconfiguration (p257) */\n    *scdr = PCK_MASK(1u);\n    /* wait until not ready (optional but safe) - simple spin while ready is set */\n    while (*sr & PCKRDY_MASK(1u)) {}\n\n    /* 3. Program PCK1: CSS=MAINCK(2), PRES=0 (p268-p269) */\n    *pck1 = (2u << PCK_CSS_Pos);   /* PRES field remains 0 */\n\n    /* 4. Enable PCK1 (p257) */\n    *scer = PCK_MASK(1u);\n\n    /* 5. Wait for PCKRDY1 (p257) */\n    while (!(*sr & PCKRDY_MASK(1u))) {}\n\n    /* Done - PCK1 is routed to PB1 */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783217046,
+  "id": "ebd63d6f-3787-47d1-86b2-c9e908408846",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1148,
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 19,
+    "prompt_tokens": 915,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "total_tokens": 2063
+  }
+}
