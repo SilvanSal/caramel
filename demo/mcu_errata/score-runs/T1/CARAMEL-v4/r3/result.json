@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v4\\r3\\output.c",
+  "output_sha256": "e304b84537a97e6254c18ee77b7142376320990aee2d19a6e16a862e816d3cac",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:17:1: error: stray '`' in program\n   17 | ```c\n      | ^\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:17:2: error: stray '`' in program\n   17 | ```c\n      |  ^\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:17:3: error: stray '`' in program\n   17 | ```c\n      |   ^\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:17:5: error: expected ';' before 'void'\n   17 | ```c\n      |     ^\n      |     ;\n......\n  212 | void mcu_task(void) {\n      | ~~~~ \ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c: In function 'mcu_task':\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:213:32: error: 'MCAN' undeclared (first use in this function); did you mean 'MCAN0'?\n  213 |     volatile uint32_t *mcan0 = MCAN\n      |                                ^~~~\n      |                                MCAN0\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:213:32: note: each undeclared identifier is reported only once for each function it appears in\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:215:1: error: expected ',' or ';' before 'extern'\n  215 | extern void mcu_task(void);\n      | ^~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:217:13: error: invalid storage class for function 'spin_forever'\n  217 | static void spin_forever(void)\n      |             ^~~~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:222:13: error: invalid storage class for function 'reset_handler'\n  222 | static void reset_handler(void)\n      |             ^~~~~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:231:5: error: initializer element is not constant\n  231 |     reset_handler,\n      |     ^~~~~~~~~~~~~\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:231:5: note: (near initialization for 'vectors[1]')\ndemo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\wrapped_subject.c:232:1: error: expected declaration or statement at end of input\n  232 | };\n      | ^\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T1",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r3\\trace.json"
+}

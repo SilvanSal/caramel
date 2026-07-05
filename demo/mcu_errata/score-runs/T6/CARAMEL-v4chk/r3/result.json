@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T6\\CARAMEL-v4chk\\r3\\output.c",
+  "output_sha256": "7a3c868e3c1b4bf7302afcf0c1421aa63bbb78f011b6e66c1a5e09fdda995e9b",
+  "predicate": {
+    "pass": true,
+    "reason": "PIO takeover emits at least nine manual TWCK pulses"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 28 writes -> demo\\mcu_errata\\score-runs\\T6\\CARAMEL-v4chk\\r3\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T6",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T6\\CARAMEL-v4chk\\r3\\trace.json",
+  "trace_writes": 28
+}

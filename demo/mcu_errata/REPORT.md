@@ -169,6 +169,43 @@ knowledge (this is why the D1 extraction grounded only the pin/peripheral-functi
 PIO/PMC base addresses as honest gaps — the memory-map table did not survive extraction). T1's rev-A
 FBTP field positions are model-supplied via the flagged-assumption path, not corpus-grounded.
 
+### 2.6 Uptake / packet-delivery test (2026-07-06) — CARAMEL-v4 (B1 fix) and CARAMEL-v4chk (checklist)
+
+The first counted **delivery-only** experiment (tracker §D5; `UPTAKE-RUNBOOK.md`). Question: does
+packet *rendering* move counted correctness when claim *content* is held fixed? Two arms over the
+frozen CARAMEL-v3 claims: **V4** = the B1-fixed rendering (the reset worked-packing removed — the
+§2.5 T1 anchoring defect), **CHK** = V4 plus a checklist restating each bound claim 1:1. **20 counted
+`deepseek-v4-pro` calls, N=5, fixed order T1×V4, T1×CHK, T6×V4, T6×CHK**; predictions +
+`freeze-uptake.lock` committed before the first call; frozen scorer hash-verified vs `freeze.lock`;
+canary clean. Predicted 12/20; **actual 10/20**. Content is byte-identical to v3 by construction —
+the only diff files are `arm-contexts/T{1,6}/CARAMEL-v4*.md` (T1: worked-packing blocks + prose;
+T6: prose only; CHK: appended checklist).
+
+| Cell | Predicted | Actual | Reading |
+|---|---:|---:|---|
+| T1 × CARAMEL-v4 | 2/5 | **0/5** | B1 fix alone did **not** recover T1 — format was not the binding factor. |
+| T1 × CARAMEL-v4chk | 2/5 | **0/5** | Checklist axis null **and uninformative** (V4 at floor). |
+| T6 × CARAMEL-v4 | 4/5 | **5/5** | Renderer/prose change **safe**; maintenance holds. |
+| T6 × CARAMEL-v4chk | 4/5 | **5/5** | Checklist axis null **and uninformative** (V4 at ceiling). |
+
+- **T1 (0/5) is the counted answer to the gated B5(a) question — "does fixing the anchoring defect
+  recover T1?" — and it is NO.** Removing the reset worked-packing *unpinned* the nominal
+  `NSJW[31:25]` from the reset value 3 (the §2.5 anchor) but scattered it to 1/3/4/7 across runs,
+  never the `NSJW==0` the strict predicate requires; the rev-A FBTP upper-bit packing landed only
+  1/5; no run wrote the nonexistent TDCR (that regression is gone); one run crashed on a stray
+  ```` ```c ```` fence. **B1 is real hygiene but not sufficient: T1's binding constraint is knowledge
+  (rev-A FBTP internal positions, W3 NOT_FOUND) plus a strict-exact gate, not delivery.** T1 stays
+  knowledge-bound pending the BPOST B5 vendor-primary FBTP pass.
+- **The obligation-checklist axis is untested, not refuted.** It moved zero passes — but T1 was
+  floored and T6 ceilinged, so neither cell left headroom for a delivery effect to appear. The honest
+  reading is a null on the *measurement*; the axis needs a **mid-range** task (≈2–3/5) to discriminate.
+  Per the pre-registered ≤1 rule, do not iterate it without operator direction.
+- **T6 (5/5) confirms the renderer change is non-regressive** (a ≥2 drop would have been a red flag).
+
+**Net:** no delivery effect detected. This is a negative/null result reported as such: the D-phase
+narrative that reset-anchoring *was* the T1 root cause is only half right — it was a genuine defect,
+but its removal does not recover T1, which points squarely back at the ungrounded FBTP fact.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
@@ -193,7 +230,12 @@ FBTP field positions are model-supplied via the flagged-assumption path, not cor
   from qualification refers to the v1 narrative-taxonomy GraphRAG and may not be quoted without this
   paragraph.
 - **N per cell.** Qualification N=3/arm; first Caramel run N=3; this follow-up N=5 (T1 retest and each
-  T5-T8 replication cell).
+  T5-T8 replication cell); the uptake delivery test N=5/cell.
+- **The uptake checklist axis was not actually measured.** Both `chk` cells returned a zero
+  difference vs their `v4` cell, but T1 sat at the floor (0/5) and T6 at the ceiling (5/5), so neither
+  had headroom for a checklist effect to register. Reported as a null on the *measurement*, not
+  evidence the checklist does nothing — that axis needs a mid-range task to test. Builder for the
+  uptake arms/packets/scoring was **Claude Opus 4.8**; subject `deepseek-v4-pro`.
 - **Verification passes were self-checks by the building agent, not independent.** The Phase-1
   entailment re-check of F-029..034 was performed by the same agent that authored them (one claim
   narrowed, one set to medium confidence; no independent reviewer).

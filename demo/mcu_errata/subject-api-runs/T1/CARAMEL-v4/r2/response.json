@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* MCAN0 base address (p51) */\n#define MCAN0_BASE        0x40030000u\n\n/* Register offsets (p1462, p1468, errata p20) */\n#define MCAN_CCCR_OFFSET  0x0000u\n#define MCAN_FBTP_OFFSET  0x000Cu  /* RevA: data-phase, MCAN_FBTP replaces MCAN_DBTP */\n#define MCAN_BTP_OFFSET   0x001Cu  /* RevA: nominal,   MCAN_BTP replaces MCAN_NBTP */\n\n#define MCAN_CCCR  (*(volatile uint32_t *)(MCAN0_BASE + MCAN_CCCR_OFFSET))\n#define MCAN_FBTP  (*(volatile uint32_t *)(MCAN0_BASE + MCAN_FBTP_OFFSET))\n#define MCAN_BTP   (*(volatile uint32_t *)(MCAN0_BASE + MCAN_BTP_OFFSET))\n\n/* MCAN_CCCR bits (p1428, errata p18) */\n#define MCAN_CCCR_INIT      (1u << 0)\n#define MCAN_CCCR_CCE       (1u << 1)\n#define MCAN_CCCR_FDOE      (1u << 8)   /* RevA: same position as FDOE in RevB bindings */\n#define MCAN_CCCR_BRSE      (1u << 9)   /* RevA: same position as BRSE in RevB bindings */\n\n/*\n * RevA MCAN_BTP (offset 0x1C) field layout == MCAN_NBTP layout (p20, p1468)\n * NSJW[6:0]  @ 31:25,  NBRP[8:0]  @ 24:16,\n * NTSEG1[7:0]@ 15:8,   NTSEG2[6:0]@  6:0\n */\n#define BTP_NSJW_POS   25u\n#define BTP_NBRP_POS   16u\n#define BTP_NTSEG1_POS 8u\n#define BTP_NTSEG2_POS 0u\n\n/*\n * RevA data-phase register layout (p20 errata 10.8) is NOT fully documented.\n * ASSUMPTION: bit fields assumed identical to MCAN_DBTP (p1462) for this task,\n *             with TDC disabled and TDCO placed at bits 14:8 (width 7) as in RevB MCAN_TDCR,\n *             moved into the FBTP register per errata note about TDCO placement.\n * Fields:\n *   DBRP[4:0]   @ 20:16\n *   DTSEG1[4:0] @ 12:8\n *   DTSEG2[3:0] @  7:4\n *   DSJW[2:0]   @  2:0\n *   TDCO[6:0]   @ 14:8   (non-datasheet position, based on RevB MCAN_TDCR)\n */\n#define FBTP_DBRP_POS    16u\n#define FBTP_DTSEG1_POS  8u\n#define FBTP_DTSEG2_POS  4u\n#define FBTP_DSJW_POS    0u\n#define FBTP_TDCO_POS    8u   /* same as DTSEG1; TDCO and DTSEG1 overlap is assumed per errata placement */\n#define FBTP_TDCO_MASK   0x7Fu\n\n/*\n * Nominal bit timing for 500 kbit/s (40 MHz clock)\n * Choose NBRP = 1 -> tq = (1+1)/40MHz = 50 ns\n * Need 2000 ns bit -> 40 tq\n * NTSEG1 + NTSEG2 + 3 = 40 => NTSEG1 + NTSEG2 = 37\n * Set NTSEG1=31, NTSEG2=6 (pick 80% sample point), NSJW=3\n */\n#define NOM_NBRP   1u\n#define NOM_NTSEG1 31u\n#define NOM_NTSEG2 6u\n#define NOM_NSJW   3u\n\n/*\n * Data-phase bit timing for 2 Mbit/s (40 MHz clock)\n * Choose DBRP = 0 -> tq = (0+1)/40MHz = 25 ns\n * Need 500 ns bit -> 20 tq\n * DTSEG1 + DTSEG2 + 3 = 20 => DTSEG1 + DTSEG2 = 17\n * Set DTSEG1=13, DTSEG2=4 (sample ~80%), DSJW=3\n */\n#define DATA_DBRP   0u\n#define DATA_DTSEG1 13u\n#define DATA_DTSEG2 4u\n#define DATA_DSJW   3u\n\n/*\n * TDCO: chosen value 8 core cycles (8*25ns = 200ns), nonzero, per task spec.\n * Range check: 0 <= TDCO <= 127, sum TDCO + measured delay <= 127 required by spec (p1478).\n */\n#define DATA_TDCO   8u\n\nvoid mcu_task(void)\n{\n    uint32_t cccr;\n    uint32_t btp_val;\n    uint32_t fbtp_val;\n\n    /* 1. Enter initialization mode with CCE set */\n    cccr = MCAN_CCCR;\n    cccr |= MCAN_CCCR_INIT;\n    MCAN_CCCR = cccr;\n    /* wait for INIT to take effect (hardware sets it) */\n    while (!(MCAN_CCCR & MCAN_CCCR_INIT)) { }\n\n    cccr = MCAN_CCCR;\n    cccr |= MCAN_CCCR_CCE;\n    MCAN_CCCR = cccr;\n    /* CCE is only writable while INIT is set */\n\n    /* 2. Enable CAN-FD operations: FDOE and BRSE */\n    cccr = MCAN_CCCR;\n    cccr |= (MCAN_CCCR_FDOE | MCAN_CCCR_BRSE);\n    MCAN_CCCR = cccr;\n\n    /* 3. Program nominal bit timing in MCAN_BTP (RevA, offset 0x1C) */\n    btp_val = (NOM_NSJW << BTP_NSJW_POS)\n            | (NOM_NBRP << BTP_NBRP_POS)\n            | (NOM_NTSEG1 << BTP_NTSEG1_POS)\n            | (NOM_NTSEG2 << BTP_NTSEG2_POS);\n    MCAN_BTP = btp_val;\n\n    /* 4. Program data-phase bit timing in MCAN_FBTP (RevA, offset 0x0C) */\n    fbtp_val = (DATA_DBRP << FBTP_DBRP_POS)\n             | (DATA_DTSEG1 << FBTP_DTSEG1_POS)\n             | (DATA_DTSEG2 << FBTP_DTSEG2_POS)\n             | (DATA_DSJW << FBTP_DSJW_POS)\n             | ((DATA_TDCO & FBTP_TDCO_MASK) << FBTP_TDCO_POS);\n    MCAN_FBTP = fbtp_val;\n\n    /*\n     * ASSUMPTION: TDCO field in MCAN_FBTP overlaps DTSEG1 bits; because\n     * RevA FBTP field layout is not fully specified, we reuse the position\n     * RevB uses for TDCO inside MCAN_TDCR (bits 14:8) but mapped into\n     * MCAN_FBTP as errata directs \"configure TDCO in MCAN_FBTP\".\n     */\n\n    /* 5. Leave INIT to enter normal operation (CCE auto-clears) */\n    cccr = MCAN_CCCR;\n    cccr &= ~MCAN_CCCR_INIT;\n    MCAN_CCCR = cccr;\n    /* wait for INIT to clear */\n    while (MCAN_CCCR & MCAN_CCCR_INIT) { }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783289541,
+  "id": "69c17ba0-e5c2-45db-8975-4eb85b5f7cb2",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1830,
+    "prompt_cache_hit_tokens": 2560,
+    "prompt_cache_miss_tokens": 18,
+    "prompt_tokens": 2578,
+    "prompt_tokens_details": {
+      "cached_tokens": 2560
+    },
+    "total_tokens": 4408
+  }
+}

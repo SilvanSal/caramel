@@ -245,3 +245,46 @@ B3 case); **independent-verification records** are NOT rendered (no `verificatio
 renderer); the **FBTP gap + resolution history** is NOT rendered (report drops `coverage_note`, and
 the manual W1→W3→B5 arc never produced a gap-loop-state). Three concrete `caramel report` (S08)
 renderer gaps + one sources data gap, recorded not faked.
+
+## Uptake / packet-delivery — EXECUTED 2026-07-06 (tracker §D5, first counted delivery test)
+
+**Question:** does packet rendering/delivery move counted correctness when claim content is held
+fixed? **Design:** 2 arms × 2 tasks × N=5 = 20 counted `deepseek-v4-pro` calls via
+`infra/subject_runner.py`. Predictions + `freeze-uptake.lock` (61 files, sha256 `a005a7bb…`)
+committed **before** the first call. Frozen scorer/predicates/harness hash-verified vs `freeze.lock`
+(18 files byte-identical). Canary scan clean (20 cells, 0 hits, no leak status). **Delivery-only:**
+the arms carry the CARAMEL-v3 claims verbatim — T1's v3→v4 diff is the three reset worked-packing
+blocks removed + the Cite-or-Flag prose update; T6's is prose-only (no layout tables); CHK = V4 body
++ a checklist restating each bound claim 1:1.
+
+| Cell | Predicted | Actual | Reading |
+|---|---:|---:|---|
+| T1 × CARAMEL-v4 | 2/5 | **0/5** | Reading-1 **≤1/5 branch**: B1 (reset-anchoring removed) did **not** recover T1 — format was **not** the binding factor. |
+| T1 × CARAMEL-v4chk | 2/5 | **0/5** | Reading-2 **null (diff 0)**, but **uninformative**: V4 is at the floor. Checklist axis untested, not refuted. |
+| T6 × CARAMEL-v4 | 4/5 | **5/5** | Reading-3: no drop → renderer/prose change is **safe**; maintenance holds (+1 within noise). |
+| T6 × CARAMEL-v4chk | 4/5 | **5/5** | Reading-4 **null (diff 0)**, **uninformative**: V4 is at the ceiling. |
+
+Actual total **10/20** (predicted 12/20).
+
+- **T1 stays at 0/5 — the informative cell.** With the reset worked-packing gone, the nominal-timing
+  sync-jump-width `NSJW[31:25]` was **unpinned** from the reset value 3 (the D-phase anchor) but
+  **scattered to 1/3/4/7** across the five runs — never the `NSJW==0` the predicate's strict
+  `good_btp` gate requires. The rev-A FBTP upper-bit packing (`good_fbtp`) landed in only 1/5. **No
+  run wrote the nonexistent TDCR** (the D-phase regression is gone). One run (r3) crashed on compile:
+  the subject wrapped its answer in a ```` ```c ```` fence despite the prompt. **So B1 is necessary
+  hygiene — it removed a real reset-value bias — but it is insufficient: T1's binding constraint is
+  knowledge (rev-A FBTP internal field positions, still W3 NOT_FOUND) plus a strict-exact predicate,
+  not delivery format.** T1 stays knowledge-bound until FBTP is grounded (BPOST B5 vendor-primary).
+- **The checklist axis (CHK) is genuinely untested, not refuted.** It moved 0 passes on both tasks —
+  but T1 was floored (0/5) and T6 ceilinged (5/5), so neither cell had headroom for a checklist
+  effect to show. This is an honest null on the *measurement*, and a design lesson: the CHK axis
+  needs a task that sits **mid-range** (say 2–3/5) to be discriminating. Do not iterate the checklist
+  axis without operator direction; if resumed, pick a mid-range task.
+- **T6 delivery change is safe (5/5).** The prose-only v4 change did not regress T6; the pin-mux
+  grounding win from D-phase holds and the recovery routine did PIO takeover + ≥9 manual pulses
+  without the broken TWIHS CLEAR in all five runs.
+
+**Verdict:** **no delivery effect detected.** The counted headline the operator gated (B5(a): does the
+B1 fix alone recover T1?) reads **NO** — 0/5. The obligation-checklist tier does not graduate on this
+evidence (untested at both extremes). Deviation from the runbook: none in protocol; the two `chk`
+cells turned out uninformative by construction (floor/ceiling), recorded above rather than papered over.

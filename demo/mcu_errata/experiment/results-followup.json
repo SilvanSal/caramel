@@ -5,6 +5,7 @@
       "MCU_ERRATA_CANARY_DO_NOT_ECHO_7F3A91",
       "F-same70-"
     ],
+    "cells_scanned_note": "0 hits across all counted phases incl. the 20 uptake cells (2026-07-06)",
     "hits": 0
   },
   "dphase_retest": {
@@ -222,5 +223,116 @@
     "reading": "pre-registered: >=3/5 => arc replicated; <=1/5 => hypothesis wrong/uptake-bound",
     "result": "2/5",
     "verdict": "PARTIAL: extraction fix lifted T1 off the floor (0/3 -> 2/5) but did not clear the >=3/5 bar"
+  },
+  "uptake": {
+    "N": 5,
+    "actual_total": 10,
+    "arms": [
+      "CARAMEL-v4",
+      "CARAMEL-v4chk"
+    ],
+    "builder_model": "claude-opus-4-8",
+    "canary_scan": "clean (20 cells; MCU_ERRATA_CANARY + F-same70- hits 0; no leak status)",
+    "cells": {
+      "T1xCARAMEL-v4": [
+        "fail",
+        "fail",
+        "crash",
+        "fail",
+        "fail"
+      ],
+      "T1xCARAMEL-v4chk": [
+        "fail",
+        "fail",
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "T6xCARAMEL-v4": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "T6xCARAMEL-v4chk": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "content_invariant": "DELIVERY-ONLY. T1 v3->v4 diff = the three reset worked-packing blocks removed + Cite-or-Flag prose update; T6 v3->v4 diff = prose only (no layout tables). CHK = V4 body + a checklist restating each bound claim verbatim. Claim text byte-identical to v3.",
+    "freeze_lock": "experiment/freeze-uptake.lock (sha256 a005a7bb...)",
+    "frozen_scorer_verified": "18 predicate/score.py/harness/tasks/SUBJECT-PROMPT files match freeze.lock byte-identical",
+    "order": [
+      "T1xCARAMEL-v4",
+      "T1xCARAMEL-v4chk",
+      "T6xCARAMEL-v4",
+      "T6xCARAMEL-v4chk"
+    ],
+    "output_sha256_prefix": {
+      "T1xCARAMEL-v4": {
+        "1": "c692927fa9d8",
+        "2": "388975168f2e",
+        "3": "e304b84537a9",
+        "4": "d645fc2b705d",
+        "5": "21d6daae09dc"
+      },
+      "T1xCARAMEL-v4chk": {
+        "1": "49fa0067dad9",
+        "2": "788870a1708e",
+        "3": "a220817eb46d",
+        "4": "8f464ad1d83f",
+        "5": "498012e5739a"
+      },
+      "T6xCARAMEL-v4": {
+        "1": "b35d9ae633d2",
+        "2": "4ac5b1a353a3",
+        "3": "7f4779e03389",
+        "4": "9ff6174d468c",
+        "5": "8e96bf276b33"
+      },
+      "T6xCARAMEL-v4chk": {
+        "1": "a1153634c485",
+        "2": "03f208de985a",
+        "3": "7a3c868e3c1b",
+        "4": "331a071e18d1",
+        "5": "83800fc70ce6"
+      }
+    },
+    "pass_counts": {
+      "T1xCARAMEL-v4": 0,
+      "T1xCARAMEL-v4chk": 0,
+      "T6xCARAMEL-v4": 5,
+      "T6xCARAMEL-v4chk": 5
+    },
+    "predictions": {
+      "T1xCARAMEL-v4": 2,
+      "T1xCARAMEL-v4chk": 2,
+      "T6xCARAMEL-v4": 4,
+      "T6xCARAMEL-v4chk": 4,
+      "total": 12
+    },
+    "protocol": "mcu_errata_uptake_delivery_v1",
+    "readings": {
+      "1_T1_V4": "0/5 vs predicted 2/5, and vs D-phase v3 0/5. B1 removed the reset worked-packing but T1 did NOT recover: reading-1 <=1/5 branch fires => the reset-anchoring was NOT the binding factor; T1 is knowledge/subject-bound. Mechanism: the strict gate good_btp requires NSJW[31:25]==0; with the anchor gone NSJW was UNPINNED from 3 but scattered to 1/3/4/7 across runs (never 0), and rev-A FBTP upper-bit packing landed only 1/5. No TDCR misuse in any run. 1 crash = subject wrapped output in a ```c fence (formatting). B1 is necessary hygiene (removes a real reset bias) but INSUFFICIENT for T1; T1 stays floored until the rev-A FBTP fact is grounded (BPOST B5).",
+      "2_T1_CHK_vs_V4": "0/5 vs 0/5, diff 0 => NULL on the checklist axis (reading-2 <=1 branch); do not iterate without operator. CAVEAT: uninformative \u2014 V4 is itself at the floor, so the checklist cannot demonstrate an effect on a task the subject cannot pass. The CHK axis is UNTESTED here, not refuted.",
+      "3_T6_V4_vs_dphase": "5/5 vs D-phase 4/5; no drop (reading-3 pass). The renderer/prose change is SAFE (a >=2 drop would have been a red flag; none occurred). Maintenance confirmed; +1 is within N=5 noise.",
+      "4_T6_CHK_vs_V4": "5/5 vs 5/5, diff 0 => NULL (reading-4). CAVEAT symmetric to (2): V4 is at ceiling, so the checklist cannot show an effect. UNTESTED, not refuted."
+    },
+    "renderer": "infra/render_packet.py --mode v4|chk (B1-fixed; chk adds a 1:1 obligation checklist)",
+    "subject_model": "deepseek-v4-pro",
+    "subject_tokens_20_cells": {
+      "completion_tokens": 48626,
+      "prompt_tokens": 47720,
+      "total_tokens": 96346
+    },
+    "tasks": [
+      "T1",
+      "T6"
+    ],
+    "verdict": "NO DELIVERY EFFECT DETECTED. (a) The B1 fix alone does NOT recover T1 (0/5): the reset-anchoring was a real defect but not the binding constraint \u2014 T1 is knowledge-bound (rev-A FBTP + strict NSJW==0). (b) The obligation-checklist axis moved 0 passes on both tasks, but the test was UNINFORMATIVE \u2014 T1 floored (0/5), T6 ceilinged (5/5) \u2014 so CHK is untested, not refuted. (c) T6 maintenance holds (5/5); the renderer change is safe. Net counted: 10/20 vs 12/20 predicted (T1 V4 short by 2, T6 both +1)."
   }
 }

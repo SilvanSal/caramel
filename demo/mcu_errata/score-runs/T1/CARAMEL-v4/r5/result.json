@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v4\\r5\\output.c",
+  "output_sha256": "21d6daae09dc94c993265a603f922d5c22aed81adafe1cbcf9d0f127e3c673d0",
+  "predicate": {
+    "pass": false,
+    "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> demo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r5\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T1",
+  "trace_json": "demo\\mcu_errata\\score-runs\\T1\\CARAMEL-v4\\r5\\trace.json",
+  "trace_writes": 5
+}
