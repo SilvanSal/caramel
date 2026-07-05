@@ -115,3 +115,28 @@ Labels:
   packets were built by GPT-5.5/Codex; the F-same70-029..034 findings, the T1 re-bind, and the
   CARAMEL-v2 packet in this follow-up were built by Claude Opus 4.8.
 - **N per cell:** 5.
+
+
+## GRAG-v2 re-screen (2026-07-05)
+
+After diagnosing the GRAG 0/24 result (narrative entity taxonomy on a hardware datasheet;
+see `infra/graphrag/DIAGNOSIS.md`), the GraphRAG index was repaired (hardware entity taxonomy +
+register/errata extraction prompt; v1 chunking retained; `output-v2/`). Re-screen: the **5 qualified
+tasks x GRAG-v2 x N=3 = 15 counted calls**, subject `deepseek-v4-pro`, tools off, fresh sessions,
+fixed order T1, T5, T6, T7, T8. New contexts `arm-contexts/T<i>/GRAG2.md` generated ONCE with a
+fact-retrieval local-search query (saved + hashed under `queries-v2/`), hashed into
+`experiment/freeze-grag2.lock`. Raw outputs under `experiment/followup/`.
+
+| Cell | Arm | N | Predicted pass |
+|---|---|---:|---:|
+| T1 | GRAG2 | 3 | 0/3 |
+| T5 | GRAG2 | 3 | 1/3 |
+| T6 | GRAG2 | 3 | 0/3 |
+| T7 | GRAG2 | 3 | 0/3 |
+| T8 | GRAG2 | 3 | 0/3 |
+
+Honest stake (verbatim): **"If GRAG-v2 passes a task >=1/3, that task's qualification weakens and the
+writeup must carry it; a competent-baseline loss is a wanted result either way."**
+
+Builder model (GRAG-v2 repair + query framing): Claude Opus 4.8 (`claude-opus-4-8`). Indexing model
+`deepseek-v4-flash` (+ `deepseek-chat` community reports), local MiniLM embeddings, query method `local`.
