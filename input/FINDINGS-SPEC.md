@@ -26,6 +26,9 @@ optional (backward-compatible with v0.1/v0.2 corpora).
   F-same70-029..034). Consumed by scope-aware routing (P5-S02).
 - **`Finding.valid_from` / `valid_to`** — temporal validity period; as-of-date routing axis
   (P5-S02). Distinct from `supersedes` (a replacement event).
+- **`Finding.layout`** (P5-S06) — optional structured register layout `{register, offset, width,
+  reset, fields:[{name, bits, reset?}]}`. Packet rendering turns it into an explicit field table +
+  a worked packing example (widths derived from `bits`) instead of prose. Absent ⇒ prose as before.
 
 The contract between markdown and the knowledge graph. Frontmatter declares typed nodes and edges; Graphify + Jacquard’s typing pass compile it into `graph/graph.json`. **Get this right and the graph, context routing, UI, and audit all work. Get it wrong and none of them do.**
 

@@ -1,0 +1,7 @@
+src/caramel/model.py             (+ LayoutField, Layout; Finding.layout; register aliased)
+src/caramel/layout.py            (new — parse_bits, field_width, render_layout_lines)
+src/caramel/packet.py            (render layout under the claim, both formats, gated)
+input/FINDINGS-SPEC.md           (v0.3 delta: Finding.layout)
+tests/test_layout_render.py      (new — E-P5-06.1..6)
+tests/fixtures/F-mcan-dbtp-layout.md  (new — register-layout fixture)
+specs/knowledge-core/slices/P5-S06/*  (step-spec, reviews, handoff, records)

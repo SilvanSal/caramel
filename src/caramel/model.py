@@ -355,6 +355,35 @@ class Scope(BaseModel):
     condition: str | None = None
 
 
+class LayoutField(BaseModel):
+    """One field of a register-layout finding (FINDINGS-SPEC v0.3, P5-S06).
+
+    `bits` is `"hi:lo"` or a single `"n"`; width is derived, never stored. `reset` is the optional
+    per-field reset value.
+    """
+
+    name: str
+    bits: str
+    reset: str | None = None
+
+
+class Layout(BaseModel):
+    """Structured register layout a packet renders as a field table + worked packing example.
+
+    Optional on a finding (like `scope`): a finding with no `layout` renders as prose exactly as
+    before. Consumed by `layout.render_layout_lines` (P5-S06). The YAML key is `register`; the
+    attribute is `register_name` to avoid shadowing a pydantic `BaseModel` attribute.
+    """
+
+    model_config = ConfigDict(populate_by_name=True)
+
+    register_name: str = Field(alias="register")
+    offset: str | None = None
+    width: int = 32
+    reset: str | None = None
+    fields: list[LayoutField] = Field(default_factory=list)
+
+
 # ---------------------------------------------------------------------------
 # Source entity
 # ---------------------------------------------------------------------------
@@ -428,6 +457,8 @@ class Finding(BaseModel):
     scope: Scope | None = None
     valid_from: str | None = None
     valid_to: str | None = None
+    # Structured register layout (v0.3, P5-S06). Absent ⇒ rendered as prose exactly as before.
+    layout: Layout | None = None
 
     @model_validator(mode="after")
     def _check_level1_rules(self) -> Self:

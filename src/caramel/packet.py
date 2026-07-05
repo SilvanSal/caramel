@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 
+from caramel.layout import render_layout_lines
 from caramel.model import BindingStatus, ClaimRole, CoverageEnum, Finding, Scope, SliceManifest
 from caramel.route import RouteResult
 
@@ -127,12 +128,18 @@ def _scoped_claim_lines(
     memo: dict[str, list[str]],
     result: RouteResult,
 ) -> list[str]:
-    """`_claim_lines` plus an `applies:` line when a task scope was applied and the claim scopes."""
+    """`_claim_lines` enriched with an `applies:` scope line (P5-S02) and, for a register-layout
+    finding, an explicit field table + worked packing example (P5-S06).
+
+    Both enrichments are gated on the finding declaring the field, so a claim with neither a
+    `scope` (under a task scope) nor a `layout` renders byte-identically to pre-S02/pre-S06.
+    """
     lines = _claim_lines(fid, corpus, id_style, memo)
-    if result.task_scope is not None:
-        finding = corpus[fid]
-        if finding.scope is not None:
-            lines.append(f"  applies: {_scope_summary(finding.scope)}")
+    finding = corpus[fid]
+    if result.task_scope is not None and finding.scope is not None:
+        lines.append(f"  applies: {_scope_summary(finding.scope)}")
+    if finding.layout is not None:
+        lines += render_layout_lines(finding.layout)
     return lines
 
 
