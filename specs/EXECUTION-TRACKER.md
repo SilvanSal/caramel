@@ -67,7 +67,7 @@ false premise — the core S06/S08 renderers cannot read this corpus. W0 is done
    render the live `caramel report` exhibit. Also record for FINDINGS-SPEC v0.3: does the core
    need an `override` claim_role, or is override purely edge semantics (supersedes + scope)? The
    errata corpus is the motivating case — decide there, not mid-experiment.
-- [ ] W2 — D1: pin-mux/PIO claim extraction + T6/T7 re-bind + CARAMEL-v3 packets
+- [x] W2 — D1: pin-mux extraction (F-035 TWD0/TWCK0=PA3/PA4 PerA; F-036 PCK1=PA17/PA21 PerB) + T6/T7 re-bind + CARAMEL-v3 packets. PIO/PMC base addrs left as HONEST GAPS (memory-map extraction column-scramble; not invented). — Opus D-agent, 07-05
 - [ ] W3 — D2: research rung run for rev-A MCAN_FBTP layout (UNDER gap-filling.md §injection threat model; opt-in granted)
 - [ ] W4 — pre-registered D-phase matrix (T1/T6/T7 × CARAMEL-v3 × N=5 = 15 counted calls) + freeze-dphase.lock + score + REPORT update
 
