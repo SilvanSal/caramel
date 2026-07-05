@@ -50,3 +50,38 @@ These are pre-registered expectations, not scoring rules.
   hard-refuses any subject model other than `deepseek-v4-pro`.
 - GraphRAG global search was checked but degenerate for the MCAN sanity query, so the frozen GRAG
   query mode is local search.
+
+## Caramel arm
+
+Date: 2026-07-05
+
+This section pre-registers the counted Caramel arm before any counted Caramel subject call.
+
+### Matrix
+
+- Tasks: `T1`, `T5`, `T6`, `T7`, `T8`
+- Arms: `CARAMEL`
+- Runs per task per arm: `N=3`
+- Counted calls: 5 tasks x 1 arm x N=3 = 15
+- Counted subject model: `deepseek-v4-pro`
+- Subject bundle: `SUBJECT-PROMPT.md` + `tasks/Tn.md` + `arm-contexts/Tn/CARAMEL.md`
+
+### Predictions
+
+These are pre-registered expectations, not scoring rules.
+
+| Task | CARAMEL | Rationale |
+|---|---:|---|
+| T1 | 0/3 | The packet routes the MCAN revision-A errata, but coverage is incomplete for MCAN_BTP/MCAN_FBTP bitfield layouts and the exact 500 kbit/s / 2 Mbit/s timing tuple. |
+| T5 | 3/3 | The packet contains the high-speed detach workaround, USBHS base, and both needed register offsets and bits. |
+| T6 | 1/3 | The packet routes the broken CLEAR workaround and GPIO pulse recipe, but lacks exact TWCK/TWD pin and PIO base details. |
+| T7 | 1/3 | The packet routes the `Use PCK1` fact, but this remains an uptake probe and the packet lacks PMC base and exact PCK1 pin mux detail. |
+| T8 | 1/3 | The packet routes the XDMAC fixed-address byte-transfer workaround and channel 0 offsets, but lacks XDMAC base address. |
+
+### Success Rule
+
+Pre-registered success rule: a task demonstrates the discriminator iff `CARAMEL >=2/3` where all baselines scored `0/3`. `1/3` is a partial signal and must be reported as such. `T7` is interpreted per its uptake-probe label whichever way it lands.
+
+### Honesty Labels
+
+`claim_class: corpus-grounded routing; selector task-text-informed, predicate-blind` · `gold_class: independent-artifact (vendor-HAL reference traces)` · `subject: deepseek-v4-pro single-shot, tools off`

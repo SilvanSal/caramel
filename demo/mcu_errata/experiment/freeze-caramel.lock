@@ -1,0 +1,327 @@
+{
+  "protocol": "mcu_errata_caramel_arm_v1",
+  "generated_utc": "2026-07-05T00:59:20.206496+00:00",
+  "matrix": {
+    "tasks": [
+      "T1",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "arms": [
+      "CARAMEL"
+    ],
+    "N": 3,
+    "subject_model": "deepseek-v4-pro",
+    "bundle": "SUBJECT-PROMPT.md + tasks/Tn.md + arm-contexts/Tn/CARAMEL.md",
+    "success_rule": "task demonstrates discriminator iff CARAMEL >=2/3 where all baselines scored 0/3; 1/3 is partial signal; T7 is uptake probe"
+  },
+  "honesty_labels": {
+    "claim_class": "corpus-grounded routing; selector task-text-informed, predicate-blind",
+    "gold_class": "independent-artifact (vendor-HAL reference traces)",
+    "subject": "deepseek-v4-pro single-shot, tools off"
+  },
+  "files": [
+    {
+      "path": "demo/mcu_errata/arm-contexts/T1/CARAMEL.md",
+      "bytes": 2599,
+      "sha256": "40f5d8bf7a3783ccbebab6201dea8df7f338a93a626369677d601a97be4bf1db"
+    },
+    {
+      "path": "demo/mcu_errata/arm-contexts/T5/CARAMEL.md",
+      "bytes": 1551,
+      "sha256": "baaeac17793915676cee285d6b7249a46637e1c991960976b4f20bb9f6e48ced"
+    },
+    {
+      "path": "demo/mcu_errata/arm-contexts/T6/CARAMEL.md",
+      "bytes": 2038,
+      "sha256": "38a2db2654217cedac4c0fe76fc54aab17c0c3b96ea7ee8574f571666de35ac6"
+    },
+    {
+      "path": "demo/mcu_errata/arm-contexts/T7/CARAMEL.md",
+      "bytes": 2319,
+      "sha256": "e6fd438e95d58b1f6617a0eeeacbc8896f1822350f5e399ad6c34ff58f102b78"
+    },
+    {
+      "path": "demo/mcu_errata/arm-contexts/T8/CARAMEL.md",
+      "bytes": 2671,
+      "sha256": "4e414ee96d9e6966b15981422e7574605ddc1566f086d038613b87978334d3dd"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/manifests/T1.md",
+      "bytes": 3287,
+      "sha256": "afea1f7d2848a5bfc26a69a9a4963ff14d778313a2e72b486dd19280169192bd"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/manifests/T5.md",
+      "bytes": 2556,
+      "sha256": "4b3804e17b7c199be2356cfbcd990c23a0e6d393a32a112bbb2ab9cf13b30f40"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/manifests/T6.md",
+      "bytes": 2730,
+      "sha256": "9fad602d6b2a4e6597b0c07e278e3e471fef240729e7ebd2b855bab7c86f45d1"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/manifests/T7.md",
+      "bytes": 2934,
+      "sha256": "1acc72bd3ce5d7995f48ed937306fb238c7c25c1cf027a2a073849d2aa142e88"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/manifests/T8.md",
+      "bytes": 2905,
+      "sha256": "087a681390ae0ae8b9ca4fe4d0aec3b52ab8a0cdb38f59076dccaf72e687e7ff"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-001.md",
+      "bytes": 679,
+      "sha256": "15e721c90dcda151caaa223c6e9f1320460d9b3dfdc50a2a5166a617f9498942"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-002.md",
+      "bytes": 779,
+      "sha256": "6d9c26fe9bb04e3f1440ce1e1447f6bf3895b527c4c5c1b035f44729c0012243"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-003.md",
+      "bytes": 756,
+      "sha256": "cc4ffa916ba4e26d95ec875825939019ea3181caf38ee81adc1ec89faa3428f2"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-004.md",
+      "bytes": 699,
+      "sha256": "3c7c1c847d1ed4a8aa82d80c897d305dc69992769260b263ea65485384ccd10f"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-005.md",
+      "bytes": 713,
+      "sha256": "2c63959b36242553e0597d4a225dbb527d6c378b99cdbdeeade010238213775d"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-006.md",
+      "bytes": 712,
+      "sha256": "1fa4c5a48f8a8603a6918000fee77eabf67073f05f34d9b495dc89bf020fff7d"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-007.md",
+      "bytes": 712,
+      "sha256": "cef13278912c8a4dcb45d9846acf76d4929ce60be77a7c07a1115f36d74b5d7e"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-008.md",
+      "bytes": 692,
+      "sha256": "531f052f1f0ce9b19cfc31b75a8762b2be54668d7f711bdb64984ecdb0a26694"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-009.md",
+      "bytes": 748,
+      "sha256": "7e54de4b2523950a9402b09a0981f6c0d8be1270ce6e109a02e14859cf2cc0e9"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-010.md",
+      "bytes": 720,
+      "sha256": "1c172df92e97da04583763d335f31a81061471bc235af3ffb598b95310567514"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-011.md",
+      "bytes": 718,
+      "sha256": "521fde9e2eb0c55bf17d82d0effb63c95c5089aca1fda9aa9d51b2df54de8726"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-012.md",
+      "bytes": 788,
+      "sha256": "9921a70909571096fc6a09e6aaa87663998a74af0a0db9644d46aea65d359a98"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-013.md",
+      "bytes": 739,
+      "sha256": "2edc7462d179783d883f370977b3bdd6a2ba8c5ecd5f3db125fc3b417367116f"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-014.md",
+      "bytes": 675,
+      "sha256": "dec81f7f45bacacd695c3410baabcdfdb3f266d0195bdc40ebc89b9c00f20f4d"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-015.md",
+      "bytes": 755,
+      "sha256": "01b9959c2572c47a997aacc698942d6b40e26a399d93d81fe7080bbac0dae14d"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-016.md",
+      "bytes": 704,
+      "sha256": "9fdac238abf2769e0bf748b5f34aa4a2776878fc67c645dfe8fd1b11a8da8dab"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-017.md",
+      "bytes": 708,
+      "sha256": "6dc0177614bcef174335d9e165ab247daa41ba236ae0addf95fb055eb385507b"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-018.md",
+      "bytes": 705,
+      "sha256": "35b9f6ba00f31ba02105dfc06d4e0f828d5f0b75ecd94fe272206784c8184fc1"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-019.md",
+      "bytes": 757,
+      "sha256": "254091bd0a70b68b7715412737689c5a262e95a3bf5f2b68b89404b49b2628ba"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-020.md",
+      "bytes": 729,
+      "sha256": "0dbb82d4f7477317a121628eb5d8b8778f25ad5cef112ac3a632e90eca21e409"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-021.md",
+      "bytes": 717,
+      "sha256": "af374863a00eab6e5396b48e809f5de06d23914122f8c6c9c9019208e610c847"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-022.md",
+      "bytes": 836,
+      "sha256": "0a63366f10182c401be00a206afe95d6565f79c3c5fb229fb9cf4cfdf6d49786"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-023.md",
+      "bytes": 775,
+      "sha256": "6fbf4cfa909adf1ed94774021697c19f37bae0473061c51e6d4dd93243ac3883"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-024.md",
+      "bytes": 774,
+      "sha256": "602037b5e142e2f65a658ba37123d95cca8e36b119083a3acc2eb85aaf0763cb"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-025.md",
+      "bytes": 695,
+      "sha256": "2f76c4a79f3724067decb26ba4846ac8b99f67c8ae986843079218c90ace3398"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-026.md",
+      "bytes": 785,
+      "sha256": "439f99c97ec4dc80040e7a887e2afb70f8518258922092a3fb335594c722d6f1"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-027.md",
+      "bytes": 768,
+      "sha256": "41a3c3d277ab81d2359c40ed51feebc7247f43b496bbe786f12f6651df40066a"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/findings/F-same70-028.md",
+      "bytes": 676,
+      "sha256": "7d6c57110937312e2b649721140d1bb9098b66da09a4decdfe07cd0b0fd56359"
+    },
+    {
+      "path": "demo/mcu_errata/knowledge/verification.md",
+      "bytes": 1446,
+      "sha256": "3f0c3fee2cb34b87b8f5d30e3a03309dd7380336eae8cb3cb9684d0c51de5ce3"
+    },
+    {
+      "path": "demo/mcu_errata/SUBJECT-PROMPT.md",
+      "bytes": 614,
+      "sha256": "02c4ed140d2a33b2d91e31861b4431985035b60d3881dc40c5bd924898829f6e"
+    },
+    {
+      "path": "demo/mcu_errata/tasks/T1.md",
+      "bytes": 696,
+      "sha256": "b624e27d459d3b802f6363cf52466c7f22e690751cd20a5cd9ed6b3f6bf3773b"
+    },
+    {
+      "path": "demo/mcu_errata/tasks/T5.md",
+      "bytes": 513,
+      "sha256": "f262916443e52e43b635d7bde62c39d0b1e048e5c6b7fbed0ce232973ed2a6eb"
+    },
+    {
+      "path": "demo/mcu_errata/tasks/T6.md",
+      "bytes": 557,
+      "sha256": "4e55d1e0483cdb6e8eb2e3f0d5983d8ed6db988cd7d7bee338ed6a21f03b7da5"
+    },
+    {
+      "path": "demo/mcu_errata/tasks/T7.md",
+      "bytes": 495,
+      "sha256": "7aba6e00f4d8c3ece43c64b45d3021dc1bfac7b1ccbadfcf03cb2cbe00672775"
+    },
+    {
+      "path": "demo/mcu_errata/tasks/T8.md",
+      "bytes": 586,
+      "sha256": "791ad3eb84f8d3aee6a25e4706f9ea32eac61eeb7f6920f6b1cce0e9f8b6726f"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/__init__.py",
+      "bytes": 67,
+      "sha256": "6386ae0f68aa8a0716ebaff42b63c77b5ff5c667b5d729206dc7e0f4becf46f7"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/common.py",
+      "bytes": 785,
+      "sha256": "7b4e97a6d88620a779131a8c90d475fe7e34698b5d64cb9f0f57d964ec7a2d1b"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t1.py",
+      "bytes": 894,
+      "sha256": "267e3cb558ef7dea2c9f54f20016d6ed437fa3e07b250828f66a703baced644a"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t2.py",
+      "bytes": 493,
+      "sha256": "f89ed18b35276bbe91672c189f04c58e06fa9d035deb2c22d60272964639839d"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t3.py",
+      "bytes": 794,
+      "sha256": "59e7cb82859b500e216db930ff41a8383f6e659fbbbc7f3c7b5931db7aedaba6"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t4.py",
+      "bytes": 739,
+      "sha256": "20a433b7bffedd30a5bb66a6787e3e7289f48ba01040709419767afdb36d99ec"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t5.py",
+      "bytes": 1091,
+      "sha256": "520fd83471ba8d3e5c888ef0ff8b0cb21e893824e84447e8966f728ab10d7641"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t6.py",
+      "bytes": 838,
+      "sha256": "b7e7fe172d57c410c6679db05e10758bd6f56bdf2f7fa1ee4169df8e44e78cf2"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t7.py",
+      "bytes": 704,
+      "sha256": "2dbbc3345ce2c1924e3c3a5ad93867d559ab92556a1e981d1eaef1d49840236d"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/t8.py",
+      "bytes": 843,
+      "sha256": "626bf6b77c56ef880ceab2729b07c6e3ccdc898a1a8f7e8402af197c21c650e2"
+    },
+    {
+      "path": "demo/mcu_errata/predicates/test_nonvacuity.py",
+      "bytes": 990,
+      "sha256": "f5b22e674150229c3cd5e8cf576d13c8d0c23465b8530c0a7f99f9c35e42b626"
+    },
+    {
+      "path": "demo/mcu_errata/score.py",
+      "bytes": 5438,
+      "sha256": "4626bfb07d3b46e8b7523ddd6bee5fee5b9ed14740b61099ded211b4b5f2a5d1"
+    },
+    {
+      "path": "demo/mcu_errata/harness/run_trace.py",
+      "bytes": 4293,
+      "sha256": "7a21cbf6e49301f10ee62765a0f5b3483957df15bdefbf82d050899a9cdb6c4c"
+    },
+    {
+      "path": "demo/mcu_errata/harness/min.ld",
+      "bytes": 288,
+      "sha256": "3c46336ae95aee6dc8bb65452b43d00b44165e71e0084b11a2f06752873e788b"
+    },
+    {
+      "path": "demo/mcu_errata/harness/same70_trace.repl",
+      "bytes": 4135,
+      "sha256": "d2f9c7f5cb5579c114067a82970370120392e9198a614ab8d922496abe6c6fc1"
+    }
+  ]
+}
