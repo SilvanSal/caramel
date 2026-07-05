@@ -211,3 +211,50 @@ the difficult-source / human-check metadata.
 - S05 does **NOT** implement Excel/PDF/table/OCR/diagram parsing. It is a validator slice reading
   declarative metadata, not a document-ingestion/parser slice. Hard document parsing remains a
   separate ingestion feature / human-review workflow.
+
+## 10. FINDINGS-SPEC v0.3 — `override` claim_role vs edge semantics (PROPOSED, operator ratifies)
+
+_Drafted 2026-07-05 from the B-post B2 migration of the mcu_errata corpus (the motivating case).
+Recommendation only; the core `ClaimRole` enum is **not** changed by this draft._
+
+**Question.** The pre-core errata corpus used a `claim_role: override` (9 findings) that is not in
+the core enum `{generative, invariant, constraint, procedure}`. Does the core need an `override`
+role, or is "override" fully expressible as edge + scope semantics?
+
+**Recommendation: do NOT add `override` as a claim_role.** B2 migrated all 9 overrides with no loss
+of the *role* signal:
+- **Every override carried an underlying declarative role.** 6 were register-state/limitation facts
+  (→ `constraint`); 3 were imperative "use X not Y" directives (→ `generative`). "Override" was an
+  orthogonal annotation *on top of* a normal claim role, not a role itself.
+- **Applicability was already `scope`.** Each override's "on affected/rev-A silicon" is
+  `scope.silicon_revisions`; scope-aware routing (P5-S02) already quarantines a finding whose scope
+  excludes the task. No role was needed to express "this applies only under the erratum."
+- **No `supersedes` finding→finding edge was needed (0/9).** The datasheet fact an override
+  displaces either is not a separate finding, or is a sibling finding scoped to a different silicon
+  revision and **coexists** (e.g. F-033/034 rev-A vs F-029/030 rev-B). Override was not a
+  replacement event between two findings; `supersedes` (a replacement event, §4) does not fit.
+
+**What pure-edge treatment could NOT express in core v0.3 — the one real gap.** Two of the nine
+(F-033/034) carry a `supersedes_source:` block (finding → **source**, with locator + note) recording
+"this errata supersedes the datasheet passage at p1462/p1468." The core `Finding` model has no such
+field, so it **silently ignores** it — the relationship loads but is invisible to `route`, the gate,
+and `caramel report`. The existing `supersedes` edge is finding→finding only (§4). So the audit
+trail cannot today show "this claim overrides the vendor datasheet," which is exactly the kind of
+provenance the audit-trail pillar (§0.2) promises.
+
+**Proposed v0.3 delta (for the Architect, on ratification):**
+1. Keep `override` **out** of `ClaimRole`. Migrate override findings to `constraint`/`generative` +
+   `scope` (as B2 did) — this is the standing convention.
+2. **Add a first-class `supersedes_source` edge** to the Finding schema: `list[{id, locator, note}]`
+   (finding → source), mirroring `supported_by`'s shape. This captures the errata-overrides-datasheet
+   provenance that the role was really carrying, makes it consumable by `caramel report` (surface an
+   "overrides source" block), and removes the silent-ignore footgun (once modelled, a typo'd edge
+   errors instead of vanishing). This is a dedicated slice (schema + report rendering + tests), not
+   part of B2.
+3. Do **not** overload `contradiction_scan` for override rationale. B2 found the free-text
+   `contradiction_scan` tags were misused as override labels; the enum is for finding-vs-finding scan
+   state and must stay `{none_found, draft, confirmed}`.
+
+**Net:** override = (underlying role) + (`scope` applicability) + (a `supersedes_source` edge, once
+added). No new claim_role. The only schema addition warranted is the finding→source supersession
+edge; everything else the override role encoded is already expressible.

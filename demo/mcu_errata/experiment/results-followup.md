@@ -182,3 +182,66 @@ pin-mux fix did not hold T7", not as a discrimination result.
 wrapper `#define`s), so T6/T7 partly test base-macro match rather than Caramel knowledge; and T1's
 rev-A FBTP layout is model-supplied via the flagged-assumption path, not corpus-grounded — a T1 pass
 would not have been evidence the corpus contains that fact.
+
+## B-post B1 — S06 worked-packing fix (core, no counted run)
+
+Fix landed for the T1 0/5 root cause (slice P5-S09). `caramel.layout.render_layout_lines` no longer
+decomposes the register **reset** word into the worked packing example; it composes the example only
+from per-field task-target values (`LayoutField.target`) and omits it when no field carries one.
+Reset values now appear only in the field table's `reset` column, never as a packed value. The demo
+renderer inherits the fix through the core function; frozen `arm-contexts/*/CARAMEL-v3.md` packets
+and freeze-lock artifacts were not re-rendered.
+
+For the current corpus this means the T1 layout claims (F-same70-029..031, which carry `reset` but no
+task target) render as field table + reset column with **no** worked example — the reset-anchor that
+produced `NSJW=3` in 3/5 W4 runs is gone. Tests: 195 → 198 green (added an omit-when-no-target
+regression lock and a reset≠target case asserting reset is never packed). No counted call was made;
+the T1 v4 retest of this intervention is **B5 (operator-gated)**.
+
+## B-post B2 — corpus → core Finding schema migration (§Census)
+
+Goal: make the live mcu_errata corpus construct under the core `Finding` model (the W1/W4 blocker:
+`route`/`packet`/`report` raised `ValidationError`). **Result: schema-load 15/36 → 36/36.** Semantic-
+preserving throughout — claim text, cites, and every `excerpt_sha256` byte-identical (verified in the
+per-class diffs); no freeze needed (nothing here feeds a counted run).
+
+Census delta (21 findings, three failure classes, one commit each):
+
+| Class | Count | Migration |
+|---|---:|---|
+| `claim_role: override` | 9 | → `constraint` ×6 (002,005,017,022,033,034: register-state/limitation facts) · → `generative` ×3 (003,004,012: imperative "use/do" directives) |
+| `procedure` without `steps[]` | 11 | `steps[]` authored from the claim's own clauses ×3 (009→4, 019→2, 024→3 steps) · re-role → `generative` ×8 (001,006,007,008,015,016,018,032: single self-contained rules, routing-identical) |
+| free-text `contradiction_scan` | 10 | → enum `none_found` ×10 (9 override tags + F-021 extraction tag); original tag preserved verbatim in a body note |
+
+Edges: **0 `supersedes` finding→finding edges added** — none semantically warranted. The datasheet
+facts an override "supersedes" are either not separate findings, or are scoped to a different silicon
+revision and **coexist** under `scope.silicon_revisions` (e.g. F-033/034 rev-A vs F-029/030 rev-B).
+`scope` already carries applicability. F-033/034 retain a pre-existing `supersedes_source:`
+(finding→source) block, which the core `Finding` model **silently ignores** (no `extra='forbid'`, no
+such field) — it loads but is inert. This is the central **B3** evidence: `override` here decomposed
+cleanly into re-role + `scope`, and the only thing pure-edge treatment could not express in the core
+schema was the finding→**source** supersession (there is no `supersedes_source` edge in v0.3).
+
+Honest gap (NOT a schema issue, out of B2 scope): `caramel validate` and the CLI `route`/`report`
+still do not pass/route cleanly over this corpus because `knowledge/sources/` was never committed —
+`compute_dirty` cannot resolve the claimed `excerpt_sha256` values, so every evidence-backed finding
+is marked `dirty`/flagged, and `validate` reports `missing_local_evidence` (+ `invariant_non_vacuity_
+missing` on invariants). The source passage text was not carried into the demo corpus and cannot be
+reconstructed to match the frozen hashes (fabricating text to a sha256 is impossible). Recorded for
+B4/operator; not faked.
+
+## B-post B4 — live `caramel report` T1 exhibit (also closes W1d)
+
+First live `caramel report` over the migrated corpus: `demo/mcu_errata/knowledge/reports/T1-report.md`
+(reproducible; core manifest `manifests/T1-core.md` translated verbatim from the bespoke T1 manifest).
+Full assessment in `reports/T1-report-notes.md`. Headline: the report **runs** (core-readability
+proven) and **withholds every claim honestly** — all 34 findings are dirty because `knowledge/sources/`
+is absent, so no excerpt hash resolves and nothing is silently certified (cite-or-flag working).
+
+Of B4's four required exhibit elements: **scope blocks** are renderer-supported but empty (no routable
+claims — the evidence-floor data gap); **supersedes edges** are NOT expressible (the report keys on
+`supersedes` finding→finding, while F-033/034's `supersedes_source` finding→source is ignored — the
+B3 case); **independent-verification records** are NOT rendered (no `verification` section in the
+renderer); the **FBTP gap + resolution history** is NOT rendered (report drops `coverage_note`, and
+the manual W1→W3→B5 arc never produced a gap-loop-state). Three concrete `caramel report` (S08)
+renderer gaps + one sources data gap, recorded not faked.

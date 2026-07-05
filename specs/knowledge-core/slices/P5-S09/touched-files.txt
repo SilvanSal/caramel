@@ -1,0 +1,9 @@
+src/caramel/model.py                  (+ LayoutField.target)
+src/caramel/layout.py                 (worked packing: task-target values only, never reset; _worked_packing_lines)
+tests/test_layout_render.py           (E-P5-09.1..4; replaced reset-based worked-packing test)
+demo/mcu_errata/infra/render_packet.py (inherits fix via core render_layout_lines; header + Cite-or-Flag prose)
+input/FINDINGS-SPEC.md                (Finding.layout delta: LayoutField.target; worked-packing rule)
+specs/knowledge-core/slices/P5-S09/*  (step-spec, review-code, review-security, handoff, touched-files)
+demo/mcu_errata/experiment/results-followup.md (§B-post B1 record)
+specs/EXECUTION-TRACKER.md             (B-post B1 status)
+NOT TOUCHED (frozen): demo/mcu_errata/arm-contexts/*/CARAMEL-v3.md, freeze*.lock, score.py, predicates, gold
