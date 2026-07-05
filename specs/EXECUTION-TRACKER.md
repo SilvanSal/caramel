@@ -100,10 +100,12 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     withholds all 34 findings honestly (missing sources). Recorded 3 S08 renderer gaps (supersedes_source
     not rendered [B3 case]; verification records not rendered; coverage_note/FBTP-history not rendered) +
     1 sources data gap. Not faked. — Opus, 07-05
-  - [ ] B5 — OPERATOR-GATED: T1 v4 retest is PARTIALLY SUPERSEDED by the Uptake experiment
-    (§D5 runbook, arm V4 = the B5(a) "S06 fix alone" test). What remains gated here: the
-    vendor-primary FBTP research pass (Microchip CMSIS/ASF/Harmony headers; gold-adjacency
-    caveat) and any retest WITH a newly grounded FBTP claim.
+  - [ ] B5 — OPERATOR-GATED. **B5(a) "S06 fix alone" is now ANSWERED by the Uptake experiment
+    (§D5, arm V4 = CARAMEL-v4): T1 0/5 — the B1 fix alone does NOT recover T1 (2026-07-06).** So the
+    reset-anchoring was a real defect but not T1's binding constraint; T1 is knowledge-bound. What
+    remains gated here is now the LOAD-BEARING path: the vendor-primary FBTP research pass (Microchip
+    CMSIS/ASF/Harmony headers; gold-adjacency caveat) and a retest WITH a newly grounded FBTP claim —
+    that, not delivery format, is what the 0/5 points to.
 - [ ] B-src — source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
   never committed, so excerpt hashes can't resolve → `caramel validate`/route flag dirty and the
   T1 report withholds all findings. Fix = author Source files (S05-convention passage blocks) for
@@ -137,11 +139,25 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 - [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
-- [~] D5 — packet delivery & uptake — **OPERATOR-PRIORITIZED NEXT (07-05, over D1)**. Design note:
-  specs/knowledge-core/packet-delivery.md. First counted experiment is fully specified in
-  **demo/mcu_errata/UPTAKE-RUNBOOK.md** (2 arms × 2 tasks × N=5 = 20 calls ≈ cents): arm V4 tests
-  the B1 S06 fix alone (absorbs BPOST B5(a)), arm CHK tests a mechanically derived obligation
-  checklist. Hand the runbook to any capable agent in any window.
+- [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);
+  line stays open for follow-up tiers.** Design note: specs/knowledge-core/packet-delivery.md.
+  Runbook **demo/mcu_errata/UPTAKE-RUNBOOK.md** executed top-to-bottom: 2 arms × 2 tasks × N=5 = 20
+  counted deepseek-v4-pro calls, 0 API failures, canary clean, frozen scorer hash-verified vs
+  freeze.lock, freeze-uptake.lock (sha256 `a005a7bb…`, 61 files) committed BEFORE the first call.
+  **Predicted 12/20; actual 10/20:** T1·V4 **0/5**, T1·CHK **0/5**, T6·V4 **5/5**, T6·CHK **5/5**.
+  Verdicts vs the 4 pre-registered readings:
+    1. **T1·V4 0/5 (≤1/5 branch): NO delivery recovery.** Removing the reset worked-packing (B1)
+       unpinned NSJW from 3 but scattered it (1/3/4/7, never gold 0); rev-A FBTP packing 1/5; no
+       TDCR misuse; 1 compile crash (```c fence). B1 = necessary hygiene, **not** the binding
+       factor → T1 stays knowledge-bound (FBTP still W3 NOT_FOUND).
+    2. **T1·CHK vs V4 = diff 0: NULL, but UNINFORMATIVE** (V4 at floor). Checklist axis untested,
+       not refuted; needs a mid-range task. Do NOT iterate without operator (per ≤1 rule).
+    3. **T6·V4 5/5 vs 4/5: no drop → renderer/prose change SAFE** (maintenance holds).
+    4. **T6·CHK vs V4 = diff 0: NULL, UNINFORMATIVE** (V4 at ceiling).
+  Net: **no delivery effect detected.** Detail: REPORT §2.6 + §3, results-followup §Uptake (+ .json).
+  Commits b596ca6 (renderer+tests) · 7e7f919 (packets) · f986c5e (ALLOWED_ARMS) · fb225f1 (freeze) ·
+  c6348d1 (results). NOT pushed (operator reviews). Next tier (if operator resumes): pick a mid-range
+  task to actually measure the checklist axis.
 - FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); remaining
   path is an agent-run vendor-primary pass (Microchip CMSIS/ASF/Harmony headers), gold-adjacency
   caveat mandatory — see BPOST-RUNBOOK B5.
