@@ -1,0 +1,7 @@
+src/caramel/report.py        (new — render_report)
+src/caramel/cli.py           (`caramel report`)
+input/FINDINGS-SPEC.md       (v0.3 delta note: report consumes the new fields)
+tests/test_report.py         (new — E-P5-08.1..7)
+tests/fixtures/report_corpus/sources/S-rvendor.md   (new — primary_vendor)
+tests/fixtures/report_corpus/sources/S-rforum.md    (new — community)
+specs/knowledge-core/slices/P5-S08/*  (step-spec, reviews, handoff, records)

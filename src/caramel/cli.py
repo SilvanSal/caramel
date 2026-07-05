@@ -22,6 +22,7 @@ from caramel.propagate import (
     detect_cycles,
     load_sources,
 )
+from caramel.report import render_report
 from caramel.askexpert import capture_answer
 from caramel.gaploop import run_gap_loop, write_ask_expert_queue, write_loop_state
 from caramel.packet import render_gap_spec, render_packet
@@ -269,6 +270,42 @@ def packet_cmd(
     if gaps_out is not None:
         gaps_out.write_text(render_gap_spec(slice_meta, result), encoding="utf-8", newline="\n")
         typer.echo(f"[caramel] gap-spec {slice_manifest.name} | wrote {gaps_out}")
+
+
+@app.command(name="report")
+def report_cmd(
+    slice_manifest: Path = typer.Option(..., "--slice", help="Path to a slice manifest."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Directory of finding .md files."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
+    ),
+    out: Path | None = typer.Option(None, "--out", help="Write the report markdown here (default: stdout)."),
+    gap_state: Path | None = typer.Option(None, "--gap-state", help="A gap-loop-state.json to include."),
+    device: str = _DEVICE_OPTION,
+    revision: str = _REVISION_OPTION,
+    as_of: str = _AS_OF_OPTION,
+) -> None:
+    """Render the per-slice knowledge report from verified artifacts (P5-S08). No LLM."""
+    slice_meta, corpus, result = _route_slice(
+        slice_manifest, findings_dir, sources_dir, _task_scope(device, revision, as_of)
+    )
+    sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
+    state = None
+    if gap_state is not None:
+        if not gap_state.exists():
+            typer.echo(f"ERROR: gap-state file not found: {gap_state}", err=True)
+            raise typer.Exit(code=1)
+        import json
+
+        state = json.loads(gap_state.read_text(encoding="utf-8"))
+    report = render_report(corpus, sources, slice_meta, result, sources_dir, gap_state=state)
+    if out is not None:
+        out.write_text(report, encoding="utf-8", newline="\n")
+        typer.echo(f"[caramel] report {slice_manifest.name} | wrote {out}")
+    else:
+        typer.echo(report, nl=False)
 
 
 @app.command(name="propagate")

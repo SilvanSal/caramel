@@ -33,6 +33,10 @@ optional (backward-compatible with v0.1/v0.2 corpora).
   surfaces a self-check (`independent: false`) as a non-blocking review note
   (`verification_self_checked_only`); eligibility is unchanged. Absent ⇒ no note.
 
+The v0.3 fields (reliability, scope, valid_from/to, layout, verification) are all optional and
+consumed by `caramel report` (P5-S08), which renders a deterministic per-slice audit report —
+cites, tiers, scope, overrides, and every outstanding warning — from these artifacts, no LLM.
+
 The contract between markdown and the knowledge graph. Frontmatter declares typed nodes and edges; Graphify + Jacquard’s typing pass compile it into `graph/graph.json`. **Get this right and the graph, context routing, UI, and audit all work. Get it wrong and none of them do.**
 
 Hard caps (anti-ontology-maximalism): **6 node types, 6 edge types, 5 provenance kinds.** Evolve only through the stage-10 critique loop with evidence. No OWL/RDF/SHACL.
