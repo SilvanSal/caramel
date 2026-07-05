@@ -45,11 +45,17 @@ route → coverage: incomplete
 - **ask_expert: works by construction** — the gap spec's `question` field is the message to
   show the user; F-ga21-047 (`demo/prose_showdown_pilot/gaalas_21_v3/findings/`) is the template
   for capturing the answer as a procedure claim.
-- **external_research: NOT BUILT** (deliberately). Constraints when building it: opt-in +
-  user-supplied key (constitution non-negotiable #8 / project override "paid external services
-  strictly opt-in"); every found fact must land as a Source file + evidence claim with excerpt
-  hash — no research result ever enters as bare model text.
-- **meta-deduction: NOT BUILT, unproven** — see below before building.
+- **external_research: APPROVED TO BUILD (2026-07-05, operator)** — see "Source reliability"
+  below and `slice-plan-P5.md` (P5-S05). Constraints unchanged: opt-in + user-supplied key
+  (constitution non-negotiable #8 / project override "paid external services strictly opt-in");
+  every found fact must land as a Source file + evidence claim with excerpt hash — no research
+  result ever enters as bare model text.
+- **meta-deduction: NOT BUILT, unproven** — see below before building. (Re-confirmed parked
+  2026-07-05: nothing in the errata follow-up produced a case demanding deduction — T1's residual
+  is a corpus-absent *fact*, i.e. the research rung's job.)
+- **Loop driver (fixpoint): APPROVED TO BUILD (2026-07-05, operator)** — `slice-plan-P5.md`
+  (P5-S03). The T1 arc (null → gap named → targeted re-read → new claims → re-route → off the
+  floor) was one manual iteration of this loop, measured end-to-end in `demo/mcu_errata/`.
 
 ## The three resolution options, argued
 
@@ -66,11 +72,46 @@ NOT_FOUND (escalate to ask_expert — this is the graceful-fallback path, and it
 behavior*, not failure). On the construction corpus this should resolve most gaps, because
 contracts usually do state the governing clause.
 
-**3. External research (roadmap).** For facts in no ingested document but on the public record
-(standards, regulations, published formulas). Requires an agentic fetch step — keep it a bounded,
-fresh-context stage (constitution: no long-lived orchestrator), off by default, BYOK. The
-verification rule is what makes it safe: research output becomes a Source + draft claim and
-passes the same entailment gate; a fact that can't be sourced doesn't become knowledge.
+**3. External research (approved to build 2026-07-05).** For facts in no ingested document but on
+the public record (standards, regulations, published formulas). Requires an agentic fetch step —
+keep it a bounded, fresh-context stage (constitution: no long-lived orchestrator), off by default,
+BYOK. The verification rule is what makes it safe: research output becomes a Source + draft claim
+and passes the same entailment gate; a fact that can't be sourced doesn't become knowledge.
+
+### Source reliability (operator design, 2026-07-05)
+
+The research rung is only acceptable if the *quality of the found source* stays visible forever.
+Two rules:
+
+1. **Serious-source restriction.** The research agent works down a source-preference ladder —
+   vendor/primary documentation, standards bodies, peer-reviewed literature, established secondary
+   references — and must record *what it looked for and rejected*, not only what it kept. Forums,
+   blogs, and Q&A sites are last-resort, never silently.
+2. **Reliability is schema, not prose.** Every Source (researched or ingested) carries a
+   `reliability:` block:
+
+   ```yaml
+   reliability:
+     tier: primary_vendor | standard_body | peer_reviewed | reputable_secondary |
+           expert_attestation | community | uncorroborated
+     corroborated_by: [S-xxx, ...]   # independent sources stating the same fact, if any
+     rationale: "<one line: why this tier>"
+   ```
+
+   Derived, never self-reported by the finding (same principle as confidence derivation):
+   a finding's confidence is **capped** by the reliability tier of its weakest load-bearing
+   source, and a claim resting on a single `community`/`uncorroborated` source surfaces a
+   `review_required`-class warning (mirrors the S05 difficult-source pattern). The flag
+   propagates: packet renders it next to the claim, cite-or-flag verdict carries it, and the
+   knowledge report (P5-S08) shows it to the user in plain language ("this decision rests on a
+   single uncorroborated source: <link>"). The user who *can* confirm the fact answers once
+   (ask_expert) and the claim upgrades to `expert_attestation`; the user who can't at least
+   inherits an honest flag instead of false confidence.
+
+**Choosing between rung 2 and rung 3 is the operator's, not the model's.** Both options are
+surfaced when a gap escalates past re-read: "answer this question" or "let the research agent
+look (BYOK, serious sources, reliability-flagged)". Default is ask; research is opt-in per the
+constitution.
 
 ## Meta-deduction level (operator idea, 2026-07-04 — recorded for the future)
 

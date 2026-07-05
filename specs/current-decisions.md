@@ -1,6 +1,34 @@
 # Current Decisions
 
-_Canonical operator decisions as of 2026-07-04. If older artifacts conflict with this file, this file wins._
+_Canonical operator decisions as of 2026-07-05. If older artifacts conflict with this file, this file wins._
+
+## 0b. 2026-07-05 Operator Decisions (gap loop, research rung, knowledge report)
+
+Made after the SAME70 errata follow-up (`demo/mcu_errata/REPORT.md`). These authorize building;
+design detail lives in `specs/knowledge-core/gap-filling.md` and `specs/knowledge-core/slice-plan-P5.md`.
+
+1. **Gap-resolution loop: build it.** The fixpoint loop (route → emit gaps → resolve → gate →
+   re-route, budget-capped) graduates from design note to implementation. The T1 arc in the errata
+   experiment was one manual iteration of exactly this loop and validated its first rung.
+2. **Gap resolution has two operator-visible options.** (a) **Ask the user** — the gap-spec question
+   is surfaced verbatim; the answer is captured as a claim and routes forever. (b) **Autonomous
+   research** — a bounded research agent finds the fact itself, restricted to serious sources.
+   Both feed the same mechanical gate; resolution proposes, never certifies.
+3. **Source reliability is a schema dimension.** Every source carries a reliability tier
+   (vendor/standard/peer-reviewed … down to single-uncorroborated). If a fact the user cannot
+   confirm is backed only by one so-so source, every solution built on it stays **visibly flagged**
+   — through the packet, the gate verdict, and the knowledge report. No silent laundering of
+   weakly-sourced facts into "verified".
+4. **Knowledge report is a shipped deliverable.** A user-readable per-slice report — which claims
+   the code rests on, quoted evidence, source + reliability, scope/validity, flagged assumptions,
+   gaps and how each was resolved (which rung, who answered), overrides applied. This is the
+   audit-trail pillar (§0.2) made concrete; today only machine artifacts (packets, verdict files)
+   exist.
+5. **Approved supporting work:** pin-mux/PIO claim extraction (removes the T6/T7 assumed-value
+   asterisk), structured-layout packet rendering (T1 uptake fix), independent second-agent
+   verification of findings, `scope:` retrofit of the original 28 SAME70 findings.
+6. **Meta-deduction stays parked** (unchanged from 2026-07-04; propose-never-self-certify warning
+   stands). Revisit after the construction corpus.
 
 ## 0. 2026-07-04 Operator Overrides
 
