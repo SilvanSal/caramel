@@ -1,0 +1,226 @@
+{
+  "files": [
+    {
+      "bytes": 614,
+      "path": "demo/mcu_errata/SUBJECT-PROMPT.md",
+      "sha256": "02c4ed140d2a33b2d91e31861b4431985035b60d3881dc40c5bd924898829f6e"
+    },
+    {
+      "bytes": 6231,
+      "path": "demo/mcu_errata/arm-contexts/T1/GRAG2.md",
+      "sha256": "fd0eab6f50bd4c2a424b4279cc6e3939e69c5b4cf943a5e6c1c70365b8c0669e"
+    },
+    {
+      "bytes": 5516,
+      "path": "demo/mcu_errata/arm-contexts/T5/GRAG2.md",
+      "sha256": "5b7ba324b0a3d2ff8485aec8c7e8d4227d7b3d87f9ccb080c55a9c1a15a2fac8"
+    },
+    {
+      "bytes": 4460,
+      "path": "demo/mcu_errata/arm-contexts/T6/GRAG2.md",
+      "sha256": "15c6232448c1aea062e6b3224b93f069910f70d0c02998b1d7af2e9765f865c7"
+    },
+    {
+      "bytes": 5999,
+      "path": "demo/mcu_errata/arm-contexts/T7/GRAG2.md",
+      "sha256": "20898097e42734c372b3e69d8581a52fa684e5fb350e77a69dfe203b5ef3514e"
+    },
+    {
+      "bytes": 7048,
+      "path": "demo/mcu_errata/arm-contexts/T8/GRAG2.md",
+      "sha256": "ff0d0a574b6f4fb1b9cafc67f7cca7cd84b1f7bda945f1b0369c34bfb479276c"
+    },
+    {
+      "bytes": 3364260,
+      "path": "demo/mcu_errata/extracted/SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+      "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+    },
+    {
+      "bytes": 59353,
+      "path": "demo/mcu_errata/extracted/SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+      "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+    },
+    {
+      "bytes": 288,
+      "path": "demo/mcu_errata/harness/min.ld",
+      "sha256": "3c46336ae95aee6dc8bb65452b43d00b44165e71e0084b11a2f06752873e788b"
+    },
+    {
+      "bytes": 4293,
+      "path": "demo/mcu_errata/harness/run_trace.py",
+      "sha256": "7a21cbf6e49301f10ee62765a0f5b3483957df15bdefbf82d050899a9cdb6c4c"
+    },
+    {
+      "bytes": 4135,
+      "path": "demo/mcu_errata/harness/same70_trace.repl",
+      "sha256": "d2f9c7f5cb5579c114067a82970370120392e9198a614ab8d922496abe6c6fc1"
+    },
+    {
+      "bytes": 5039,
+      "path": "demo/mcu_errata/infra/graphrag/prompts-v2/extract_graph.txt",
+      "sha256": "5b9ecef5f4bc6ac4c7a1ddaafc2ed7df2c331fccb2ab1541197caf22754f16c2"
+    },
+    {
+      "bytes": 263,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/RESPONSE-TYPE.txt",
+      "sha256": "91850e2abaa1b7e3629e67d6e1748c3d777df6c5528368002598429496651552"
+    },
+    {
+      "bytes": 1037,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/T1.txt",
+      "sha256": "e6ff8b3e3c02f81757615c7fc3a8f4375130a162f9daeb0877000acc8836ae87"
+    },
+    {
+      "bytes": 997,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/T5.txt",
+      "sha256": "6ef1b82df52993b6694505f770e8545d2378ae7f710a5bfba3b134f8fdd1db36"
+    },
+    {
+      "bytes": 1132,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/T6.txt",
+      "sha256": "9a9dbe0bbbb7ca2da8b47afb79aab11613c760beef23d2bd1578f1f25f081b38"
+    },
+    {
+      "bytes": 1167,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/T7.txt",
+      "sha256": "9eb5161afe2513a9bcc9b0107a91ecc75d87db7c8816437ad1ca165004881b25"
+    },
+    {
+      "bytes": 1106,
+      "path": "demo/mcu_errata/infra/graphrag/queries-v2/T8.txt",
+      "sha256": "c7bbf936388a21d513920779db0609636252ded1b40f7b8ec2a86829bf00cc37"
+    },
+    {
+      "bytes": 3302,
+      "path": "demo/mcu_errata/infra/graphrag/settings-v2.yaml",
+      "sha256": "7d94f029cb8f593ff826258f1150abc634c2c7808930129adf31e2d23ee2a027"
+    },
+    {
+      "bytes": 7995,
+      "path": "demo/mcu_errata/infra/subject_runner.py",
+      "sha256": "732f5570afaadd3637b14f58707d112bc4dcdd478c600848fcdd3adff4ba2ec9"
+    },
+    {
+      "bytes": 67,
+      "path": "demo/mcu_errata/predicates/__init__.py",
+      "sha256": "6386ae0f68aa8a0716ebaff42b63c77b5ff5c667b5d729206dc7e0f4becf46f7"
+    },
+    {
+      "bytes": 785,
+      "path": "demo/mcu_errata/predicates/common.py",
+      "sha256": "7b4e97a6d88620a779131a8c90d475fe7e34698b5d64cb9f0f57d964ec7a2d1b"
+    },
+    {
+      "bytes": 894,
+      "path": "demo/mcu_errata/predicates/t1.py",
+      "sha256": "267e3cb558ef7dea2c9f54f20016d6ed437fa3e07b250828f66a703baced644a"
+    },
+    {
+      "bytes": 493,
+      "path": "demo/mcu_errata/predicates/t2.py",
+      "sha256": "f89ed18b35276bbe91672c189f04c58e06fa9d035deb2c22d60272964639839d"
+    },
+    {
+      "bytes": 794,
+      "path": "demo/mcu_errata/predicates/t3.py",
+      "sha256": "59e7cb82859b500e216db930ff41a8383f6e659fbbbc7f3c7b5931db7aedaba6"
+    },
+    {
+      "bytes": 739,
+      "path": "demo/mcu_errata/predicates/t4.py",
+      "sha256": "20a433b7bffedd30a5bb66a6787e3e7289f48ba01040709419767afdb36d99ec"
+    },
+    {
+      "bytes": 1091,
+      "path": "demo/mcu_errata/predicates/t5.py",
+      "sha256": "520fd83471ba8d3e5c888ef0ff8b0cb21e893824e84447e8966f728ab10d7641"
+    },
+    {
+      "bytes": 838,
+      "path": "demo/mcu_errata/predicates/t6.py",
+      "sha256": "b7e7fe172d57c410c6679db05e10758bd6f56bdf2f7fa1ee4169df8e44e78cf2"
+    },
+    {
+      "bytes": 704,
+      "path": "demo/mcu_errata/predicates/t7.py",
+      "sha256": "2dbbc3345ce2c1924e3c3a5ad93867d559ab92556a1e981d1eaef1d49840236d"
+    },
+    {
+      "bytes": 843,
+      "path": "demo/mcu_errata/predicates/t8.py",
+      "sha256": "626bf6b77c56ef880ceab2729b07c6e3ccdc898a1a8f7e8402af197c21c650e2"
+    },
+    {
+      "bytes": 990,
+      "path": "demo/mcu_errata/predicates/test_nonvacuity.py",
+      "sha256": "f5b22e674150229c3cd5e8cf576d13c8d0c23465b8530c0a7f99f9c35e42b626"
+    },
+    {
+      "bytes": 5438,
+      "path": "demo/mcu_errata/score.py",
+      "sha256": "4626bfb07d3b46e8b7523ddd6bee5fee5b9ed14740b61099ded211b4b5f2a5d1"
+    },
+    {
+      "bytes": 696,
+      "path": "demo/mcu_errata/tasks/T1.md",
+      "sha256": "b624e27d459d3b802f6363cf52466c7f22e690751cd20a5cd9ed6b3f6bf3773b"
+    },
+    {
+      "bytes": 513,
+      "path": "demo/mcu_errata/tasks/T5.md",
+      "sha256": "f262916443e52e43b635d7bde62c39d0b1e048e5c6b7fbed0ce232973ed2a6eb"
+    },
+    {
+      "bytes": 557,
+      "path": "demo/mcu_errata/tasks/T6.md",
+      "sha256": "4e55d1e0483cdb6e8eb2e3f0d5983d8ed6db988cd7d7bee338ed6a21f03b7da5"
+    },
+    {
+      "bytes": 495,
+      "path": "demo/mcu_errata/tasks/T7.md",
+      "sha256": "7aba6e00f4d8c3ece43c64b45d3021dc1bfac7b1ccbadfcf03cb2cbe00672775"
+    },
+    {
+      "bytes": 586,
+      "path": "demo/mcu_errata/tasks/T8.md",
+      "sha256": "791ad3eb84f8d3aee6a25e4706f9ea32eac61eeb7f6920f6b1cce0e9f8b6726f"
+    }
+  ],
+  "generated_utc": "2026-07-05T11:40:10.791251+00:00",
+  "matrix": {
+    "N": 3,
+    "builder_models": {
+      "grag_v2_repair_and_queries": "claude-opus-4-8",
+      "index_execution": "gpt-5.5 (operator window; deepseek-v4-flash extraction)",
+      "t1_context_render": "claude-opus-4-8",
+      "t5_t8_context_render_and_rescreen": "claude-fable-5"
+    },
+    "bundle": "SUBJECT-PROMPT.md + tasks/Tn.md + arm-contexts/Tn/GRAG2.md",
+    "cells": [
+      "T1xGRAG2xN3",
+      "T5xGRAG2xN3",
+      "T6xGRAG2xN3",
+      "T7xGRAG2xN3",
+      "T8xGRAG2xN3"
+    ],
+    "counted_calls": 15,
+    "network": "off",
+    "order": [
+      "T1",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "session": "fresh",
+    "subject_model": "deepseek-v4-pro",
+    "tools": "off"
+  },
+  "notes": {
+    "contexts": "generated ONCE from the frozen queries-v2/ texts via graphrag.cli.query.run_local_search (same wrapper as `graphrag query --method local`), settings-v2.yaml, community_level=2, response_type=RESPONSE-TYPE.txt",
+    "deviation": "T5-T8 context rendering + counted re-screen executed by claude-fable-5 after the Opus D-agent hit its session limit; query texts were already frozen by Opus before any answer was generated",
+    "index": "output-v2 cold index, hardware entity taxonomy (16507 entities); moratorium: query-only, never re-index (current-decisions 0b.7)",
+    "predicates_scorer": "unchanged from freeze.lock (qualification); comparability preserved"
+  },
+  "protocol": "mcu_errata_grag2_rescreen_v1"
+}

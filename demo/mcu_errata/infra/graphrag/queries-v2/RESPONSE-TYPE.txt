@@ -1,0 +1,1 @@
+Structured fact list: register names, byte offsets, bit-field positions/widths, base addresses, and pin/mux assignments, each with a source citation; write 'not in sources' for any item the sources do not contain; do not guess or fill gaps with standard defaults.
