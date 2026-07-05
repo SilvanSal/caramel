@@ -1,0 +1,4 @@
+demo/_protocol/RESEARCH-PROMPT.md    (new — research meta-prompt, serious-source ladder + rejected log)
+demo/_protocol/research_runner.py    (new — materialize_found/escalate_not_found + BYOK caller)
+tests/test_research_rung.py          (new — E-P5-05.1..6, offline)
+specs/knowledge-core/slices/P5-S05/* (step-spec, reviews, handoff, records)
