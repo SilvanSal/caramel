@@ -20,10 +20,10 @@ Cold index DONE (output-v2/, 16.5k hardware-typed entities). GraphRAG moratorium
 - [ ] A6 — score with frozen predicates (hash-verify vs freeze.lock first) + canary scan
 - [ ] A7 — update results-followup.* + REPORT.md §2.4 (honest stake verbatim) + DIAGNOSIS.md outcome
 
-## B. mcu_errata + core — D-phase brief (W0–W4; canonical: the D-phase prompt + slice-plan-P5.md §Demo work items)
+## B. mcu_errata + core — D-phase brief (W0–W4; canonical: **demo/mcu_errata/DPHASE-RUNBOOK.md**)
 
-Blocked until A is done (same corpus area). Full brief was issued to the Opus D-agent
-(session-limited out; re-issue to any capable agent).
+Blocked until A is done (same corpus area). The full self-contained brief is committed as
+`demo/mcu_errata/DPHASE-RUNBOOK.md` — hand that file to any capable agent in any window.
 
 - [ ] W0 — gaploop `stalled` termination reason (operator-approved; core-only, could run any time)
 - [ ] W1a — `scope:` retrofit of original 28 SAME70 findings (source-grounded, no claim-text changes)
@@ -41,7 +41,8 @@ Blocked until A is done (same corpus area). Full brief was issued to the Opus D-
 
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
 
-- [ ] D1 — competitor landscape research (PageIndex-class structure-aware RAG, verified-claim/KB-codegen tools; GitHub + literature; output: specs/strategy/competitor-landscape.md with per-tool "retrieval vs verification" verdict) — research-agent prompt available from the Fable session
+- [ ] D1 — competitor landscape research — self-contained brief committed at
+  **specs/strategy/competitor-research-brief.md**; hand it to a research agent in any window
 - [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
