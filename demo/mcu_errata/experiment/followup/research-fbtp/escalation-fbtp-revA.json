@@ -1,0 +1,8 @@
+{
+  "escalated_from": "external_research",
+  "kind": "missing_knowledge",
+  "question": "For SAM E70/S70/V70/V71 silicon revision A, at what bit positions within the MCAN_FBTP register (offset 0x0C) are the TDCO, TDC, FBRP, FTSEG1, FTSEG2, and FSJW fields located?",
+  "resolution_options": [
+    "ask_expert"
+  ]
+}

@@ -1,0 +1,24 @@
+# S05 research-rung result — D-phase W3. Gap: rev-A MCAN_FBTP internal bit-field positions.
+# Reviewer/agent: opus-d-agent, 2026-07-05. Executed under gap-filling.md §research-rung threat model.
+result: not_found
+rejected:
+  - citation: "Bosch M_CAN Controller Area Network User's Manual, Revision 3.3.1 (2023-03-11), bosch-semiconductors.com/media/ip_modules/pdf_2/m_can/mcan_users_manual_v331.pdf"
+    tier_by_domain: primary_vendor
+    reason: "Current IP revision RENAMED the register to DBTP and split TDCO into a separate TDCR register; it does not document an FBTP register containing TDCO (the rev-A layout). Fetched and snapshotted; register-table bit positions were not machine-extractable either. Does not state the fact."
+  - citation: "Microchip SAM E70/S70/V70/V71 online documentation, Data Bit Timing and Prescaler (onlinedocs.microchip.com, §37.8/§39.7.3)"
+    tier_by_domain: primary_vendor
+    reason: "Documents the current MCAN_DBTP (rev-B) layout, not the rev-A MCAN_FBTP internal field positions."
+  - citation: "Microchip SAM E70/S70/V70/V71 Silicon Errata DS80000767 (ww1.microchip.com)"
+    tier_by_domain: primary_vendor
+    reason: "States MCAN_DBTP is renamed MCAN_FBTP and that the two do not share bit fields, but does NOT enumerate the FBTP internal bit positions — this is precisely the corpus-absent gap; it is already the T1 source (F-033)."
+  - citation: "Bosch M_CAN User's Manual Revision 3.2.1.1 (2016), re-hosted on datasheet.datasheetarchive.com"
+    tier_by_domain: reputable_secondary
+    reason: "Re-hosted vendor doc — domain is NOT bosch-semiconductors.com, so mechanically capped at reputable_secondary (threat-model rule 2/3). PDF register-table content was not machine-extractable (no verbatim bit-position quote obtainable); this revision is also in the DBTP/TDCR era, not the FBTP-with-TDCO era."
+  - citation: "can-wiki.info bit-timing calculator; manualzz M_CAN mirror; TI E2E and Infineon KBA forum threads"
+    tier_by_domain: community
+    reason: "Discuss FBTP field semantics and value ranges (FBRP 0–31, FTSEG1 1–15, FTSEG2 0–7, TDCO 0–127 mtq) but none give the exact bit-position layout; forums are last-resort and not authoritative for a register map."
+# The FBTP-with-TDCO bit layout (rev-A) is a pre-TDCR M_CAN v3.0/3.1 register map that survives only
+# in re-hosted mirrors (<= reputable_secondary) and in vendor HAL headers (not public prose). No serious
+# source states it in a form that can be quoted verbatim. Consistent with F-033's honest GAP and
+# REPORT §4 ("only the vendor HAL / gold has them").
+escalate_question: "For SAM E70/S70/V70/V71 silicon revision A, at what bit positions within the MCAN_FBTP register (offset 0x0C) are the TDCO, TDC, FBRP, FTSEG1, FTSEG2, and FSJW fields located?"
