@@ -1,0 +1,4 @@
+src/caramel/askexpert.py   (new — capture_answer, build_attestation_source, build_answer_claim)
+src/caramel/cli.py         (`caramel gaps answer`; consolidated ClaimRole import)
+tests/test_askexpert.py    (new — E-P5-04.1..6)
+specs/knowledge-core/slices/P5-S04/*  (step-spec, reviews, handoff, records)

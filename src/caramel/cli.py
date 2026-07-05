@@ -14,7 +14,7 @@ import typer
 
 from caramel.gate import verify_eligibility
 from caramel.graph import build_graph
-from caramel.model import Finding
+from caramel.model import ClaimRole, Finding
 from caramel.citegate import check_cite_or_flag, load_symbol_manifest, write_verdict_file
 from caramel.propagate import (
     check_synthesis_floor,
@@ -22,6 +22,7 @@ from caramel.propagate import (
     detect_cycles,
     load_sources,
 )
+from caramel.askexpert import capture_answer
 from caramel.gaploop import run_gap_loop, write_ask_expert_queue, write_loop_state
 from caramel.packet import render_gap_spec, render_packet
 from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
@@ -337,6 +338,51 @@ def gaps_run_cmd(
     for gap in result.unresolved_gaps:
         typer.echo(f"  ? {gap['kind']}: {gap['question']}", err=True)
     if not result.reached_fixpoint:
+        sys.exit(1)
+
+
+@gaps_app.command(name="answer")
+def gaps_answer_cmd(
+    slug: str = typer.Option(..., "--slug", help="Filename-safe id component (e.g. 'fbtp-layout')."),
+    answer: str = typer.Option(..., "--answer", help="The expert's answer (recorded verbatim)."),
+    by: str = typer.Option(..., "--by", help="Who attested."),
+    at: str = typer.Option(..., "--at", help="When attested (YYYY-MM-DD)."),
+    claim: str = typer.Option(None, "--claim", help="Declarative claim text (default: the answer)."),
+    question: str = typer.Option(None, "--question", help="The gap question being answered."),
+    role: str = typer.Option("generative", "--role", help="generative | invariant | constraint."),
+    rationale: str = typer.Option(None, "--rationale", help="Non-vacuity rationale (invariant/constraint)."),
+    findings_dir: Path = typer.Option(
+        DEFAULT_FINDINGS_DIR, "--findings-dir", help="Where to write the claim .md."
+    ),
+    sources_dir: Path = typer.Option(
+        DEFAULT_SOURCES_DIR, "--sources-dir", help="Where to write the attestation S-*.md."
+    ),
+) -> None:
+    """Capture an expert answer as an attestation source + a gated claim (P5-S04).
+
+    The claim is written `verified` only if it passes the eligibility gate, else `draft`. Offline,
+    deterministic. Exit 0 when the captured claim is verified-eligible, 1 when it stays draft.
+    """
+    try:
+        claim_role = ClaimRole(role)
+    except ValueError:
+        typer.echo(f"ERROR: --role must be generative|invariant|constraint: {role}", err=True)
+        raise typer.Exit(code=1) from None
+    try:
+        result = capture_answer(
+            slug, answer, by=by, at=at, findings_dir=findings_dir, sources_dir=sources_dir,
+            claim_text=claim, question=question, role=claim_role, rationale=rationale,
+        )
+    except ValueError as exc:
+        typer.echo(f"ERROR: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(
+        f"[caramel] gaps answer {slug} | source={result.source_path.name} "
+        f"| claim={result.claim_path.name} | status={result.status}"
+    )
+    for item in result.failing_items:
+        typer.echo(f"  i gate-ineligible (stays draft): {item}", err=True)
+    if result.status != "verified":
         sys.exit(1)
 
 
