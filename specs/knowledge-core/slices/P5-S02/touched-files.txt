@@ -1,0 +1,6 @@
+src/caramel/scope.py          (new — TaskScope, scope_exclusion_reason)
+src/caramel/route.py          (route(task_scope=...); RouteResult.scope_excluded/scope_reasons/task_scope)
+src/caramel/packet.py         (OUT-OF-SCOPE section; per-claim applies: line)
+src/caramel/cli.py            (--device/--revision/--as-of on route + packet)
+tests/test_scope_routing.py   (new — E-P5-02.1..7)
+specs/knowledge-core/slices/P5-S02/*  (step-spec, reviews, handoff, records)

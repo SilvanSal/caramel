@@ -24,6 +24,7 @@ from caramel.propagate import (
 )
 from caramel.packet import render_gap_spec, render_packet
 from caramel.route import build_corpus_graph, load_corpus, load_manifest, route
+from caramel.scope import TaskScope
 from caramel.validate import DEFAULT_SOURCES_DIR, validate
 
 DEFAULT_FINDINGS_DIR = Path("knowledge/findings")
@@ -57,7 +58,12 @@ _SOURCES_DIR_OPTION = typer.Option(
 )
 
 
-def _route_slice(slice_manifest: Path, findings_dir: Path, sources_dir: Path):
+def _route_slice(
+    slice_manifest: Path,
+    findings_dir: Path,
+    sources_dir: Path,
+    task_scope: TaskScope | None = None,
+):
     """Load a slice manifest + corpus, compute dirty, and route — the shared slice pipeline.
 
     Trust boundary for the slice-consuming commands: a missing manifest file or an empty/missing
@@ -73,8 +79,19 @@ def _route_slice(slice_manifest: Path, findings_dir: Path, sources_dir: Path):
     slice_meta = load_manifest(slice_manifest)
     sources = load_sources(sources_dir) if Path(sources_dir).is_dir() else {}
     dirty = compute_dirty(corpus, sources, sources_dir)
-    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty)
+    result = route(build_corpus_graph(corpus), slice_meta, dirty=dirty, task_scope=task_scope)
     return slice_meta, corpus, result
+
+
+def _task_scope(device: str | None, revision: str | None, as_of: str | None) -> TaskScope | None:
+    """Build a TaskScope from CLI options, or None when no scope axis was supplied."""
+    scope = TaskScope(device_family=device, silicon_revision=revision, as_of=as_of)
+    return None if scope.is_empty() else scope
+
+
+_DEVICE_OPTION = typer.Option(None, "--device", help="Task scope: device family (e.g. 'SAM E70').")
+_REVISION_OPTION = typer.Option(None, "--revision", help="Task scope: silicon revision (e.g. 'B').")
+_AS_OF_OPTION = typer.Option(None, "--as-of", help="Task scope: as-of date YYYY-MM-DD for validity.")
 
 
 @app.command(name="validate")
@@ -185,9 +202,14 @@ def route_cmd(
     sources_dir: Path = typer.Option(
         DEFAULT_SOURCES_DIR, "--sources-dir", help="Directory of S-*.md source files."
     ),
+    device: str = _DEVICE_OPTION,
+    revision: str = _REVISION_OPTION,
+    as_of: str = _AS_OF_OPTION,
 ) -> None:
     """Route a slice: generative/invariant closure + flagged + quarantined adjacent (P3-S03)."""
-    slice_meta, _corpus, result = _route_slice(slice_manifest, findings_dir, sources_dir)
+    slice_meta, _corpus, result = _route_slice(
+        slice_manifest, findings_dir, sources_dir, _task_scope(device, revision, as_of)
+    )
     typer.echo(
         f"[caramel] route {slice_manifest.name} | seeds={slice_meta.seeds} "
         f"| bindings={result.binding_status} | coverage={result.coverage}"
@@ -196,6 +218,10 @@ def route_cmd(
     typer.echo(f"  invariant:  {result.invariant}")
     typer.echo(f"  flagged:    {result.flagged}")
     typer.echo(f"  adjacent:   {result.adjacent}")
+    if result.scope_excluded:
+        typer.echo(f"  scope_excluded: {result.scope_excluded}")
+        for fid in result.scope_excluded:
+            typer.echo(f"    - {fid}: {result.scope_reasons[fid]}")
     if result.coverage_note:
         typer.echo(f"  coverage_note: {result.coverage_note}")
 
@@ -215,12 +241,17 @@ def packet_cmd(
     ),
     out: Path | None = typer.Option(None, "--out", help="Write the packet markdown here (default: stdout)."),
     gaps_out: Path | None = typer.Option(None, "--gaps-out", help="Write the gap-spec JSON here."),
+    device: str = _DEVICE_OPTION,
+    revision: str = _REVISION_OPTION,
+    as_of: str = _AS_OF_OPTION,
 ) -> None:
     """Render the coder-facing packet (and optionally the gap spec) for a slice (P3-S04)."""
     if ids not in ("finding", "locator"):
         typer.echo(f"ERROR: --ids must be 'finding' or 'locator': {ids}", err=True)
         raise typer.Exit(code=1)
-    slice_meta, corpus, result = _route_slice(slice_manifest, findings_dir, sources_dir)
+    slice_meta, corpus, result = _route_slice(
+        slice_manifest, findings_dir, sources_dir, _task_scope(device, revision, as_of)
+    )
     packet = render_packet(corpus, slice_meta, result, title=title, id_style=ids)
     # newline="\n" pins byte-identical output across platforms (E-09.6); default translation
     # would write CRLF on Windows and break hash/freeze comparisons.

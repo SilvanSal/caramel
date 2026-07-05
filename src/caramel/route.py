@@ -23,6 +23,7 @@ from caramel.model import (
     SliceManifest,
     StatusEnum,
 )
+from caramel.scope import TaskScope, scope_exclusion_reason
 
 
 @dataclass
@@ -33,6 +34,11 @@ class RouteResult:
     # P3-S03: verified findings adjudicated NOT applicable to this slice — quarantined,
     # never routed. Citing one is gate-blocking (citegate `out_of_scope`).
     adjacent: list[str] = field(default_factory=list)
+    # P5-S02: verified findings whose scope/validity excludes the task scope — quarantined with a
+    # rendered reason. Empty (and task_scope None) when no task scope is supplied ⇒ pre-S02 shape.
+    scope_excluded: list[str] = field(default_factory=list)
+    scope_reasons: dict[str, str] = field(default_factory=dict)
+    task_scope: TaskScope | None = None
     binding_status: str = BindingStatus.unadjudicated.value  # BindingStatus values
     coverage: str = CoverageEnum.unassessed.value
     coverage_note: str | None = None
@@ -117,6 +123,7 @@ def route(
     graph: nx.MultiDiGraph,
     manifest: SliceManifest,
     dirty: set[str] | None = None,
+    task_scope: TaskScope | None = None,
 ) -> RouteResult:
     """Return the routed packet for the manifest: generative / invariant + flagged + adjacent.
 
@@ -125,10 +132,18 @@ def route(
     justification (E-05.6). A finding the manifest binds `adjacent` (P3-S03) is quarantined in
     `adjacent` — verified but adjudicated not applicable to this slice; dirty/unverified wins over
     adjacent for reporting.
+
+    When *task_scope* is supplied (P5-S02), a verified, non-adjacent finding whose declared
+    `scope`/validity excludes the task is quarantined in `scope_excluded` with a rendered reason
+    instead of being routed. Dirty/unverified and manifest-`adjacent` both win over scope for
+    reporting. A `None` or empty task scope excludes nothing, so the result is byte-identical to
+    the pre-S02 shape.
     """
     dirty = dirty or set()
     quarantined = manifest.adjacent_ids()
+    scoped = task_scope is not None and not task_scope.is_empty()
     result = RouteResult(
+        task_scope=task_scope if scoped else None,
         binding_status=(
             BindingStatus.bound if manifest.bindings else BindingStatus.unadjudicated
         ).value,
@@ -141,6 +156,9 @@ def route(
             result.flagged.append(fid)
         elif fid in quarantined:
             result.adjacent.append(fid)
+        elif scoped and (reason := scope_exclusion_reason(finding, task_scope)) is not None:
+            result.scope_excluded.append(fid)
+            result.scope_reasons[fid] = reason
         elif finding.claim_role in (ClaimRole.generative, ClaimRole.procedure):
             result.generative.append(fid)
         else:  # invariant or constraint
@@ -149,4 +167,5 @@ def route(
     result.invariant.sort()
     result.flagged.sort()
     result.adjacent.sort()
+    result.scope_excluded.sort()
     return result

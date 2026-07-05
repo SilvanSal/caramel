@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 
-from caramel.model import BindingStatus, ClaimRole, CoverageEnum, Finding, SliceManifest
+from caramel.model import BindingStatus, ClaimRole, CoverageEnum, Finding, Scope, SliceManifest
 from caramel.route import RouteResult
 
 FLAT_PREAMBLE = (
@@ -28,6 +28,9 @@ BIND_HEADER = "## CLAIMS THAT BIND TO THIS TASK (rely on these; cite the ones yo
 ADJACENT_HEADER = "## ADJACENT - verified but adjudicated OUT OF SCOPE for this task (do NOT use)"
 WITHHELD_HEADER = (
     "## WITHHELD - findings in this slice's closure that are dirty/unverified (not routable)"
+)
+SCOPE_EXCLUDED_HEADER = (
+    "## OUT OF SCOPE - verified but excluded by the task scope (do NOT use for this task)"
 )
 
 INCOMPLETE_OBLIGATION = (
@@ -105,6 +108,48 @@ def _claim_lines(
     return lines
 
 
+def _scope_summary(scope: Scope) -> str:
+    """One-line summary of a finding's declared scope axes (only the ones set)."""
+    parts: list[str] = []
+    if scope.device_family:
+        parts.append(f"device_family='{scope.device_family}'")
+    if scope.silicon_revisions:
+        parts.append(f"silicon_revisions={scope.silicon_revisions}")
+    if scope.condition:
+        parts.append(f"condition='{scope.condition}'")
+    return ", ".join(parts) if parts else "(no axes)"
+
+
+def _scoped_claim_lines(
+    fid: str,
+    corpus: dict[str, Finding],
+    id_style: str,
+    memo: dict[str, list[str]],
+    result: RouteResult,
+) -> list[str]:
+    """`_claim_lines` plus an `applies:` line when a task scope was applied and the claim scopes."""
+    lines = _claim_lines(fid, corpus, id_style, memo)
+    if result.task_scope is not None:
+        finding = corpus[fid]
+        if finding.scope is not None:
+            lines.append(f"  applies: {_scope_summary(finding.scope)}")
+    return lines
+
+
+def _scope_excluded_section(result: RouteResult) -> list[str]:
+    """Render the OUT-OF-SCOPE quarantine section, or `[]` when nothing is scope-excluded.
+
+    Empty when no task scope was applied ⇒ a no-scope corpus's packet is byte-identical to pre-S02.
+    """
+    if not result.scope_excluded:
+        return []
+    lines = ["", SCOPE_EXCLUDED_HEADER, ""]
+    for fid in result.scope_excluded:
+        lines.append(f"- {fid}")
+        lines.append(f"  scope reason: {result.scope_reasons.get(fid, '(none recorded)')}")
+    return lines
+
+
 def render_packet(
     corpus: dict[str, Finding],
     manifest: SliceManifest,
@@ -139,7 +184,8 @@ def render_packet(
             "",
         ]
         for fid in result.invariant + result.generative:
-            lines += _claim_lines(fid, corpus, id_style, memo)
+            lines += _scoped_claim_lines(fid, corpus, id_style, memo, result)
+        lines += _scope_excluded_section(result)
         if result.flagged:
             lines += ["", WITHHELD_HEADER, ""]
             lines += [f"- {fid}" for fid in result.flagged]
@@ -152,13 +198,14 @@ def render_packet(
         "",
     ]
     for fid in result.invariant + result.generative:
-        lines += _claim_lines(fid, corpus, id_style, memo)
+        lines += _scoped_claim_lines(fid, corpus, id_style, memo, result)
         if fid in reasons:
             lines.append(f"  binding reason: {reasons[fid]}")
     lines += ["", ADJACENT_HEADER, ""]
     for fid in result.adjacent:
         lines += _claim_lines(fid, corpus, id_style, memo)
         lines.append(f"  quarantine reason: {reasons.get(fid, '(none recorded)')}")
+    lines += _scope_excluded_section(result)
     if result.flagged:
         lines += ["", WITHHELD_HEADER, ""]
         lines += [f"- {fid}" for fid in result.flagged]
