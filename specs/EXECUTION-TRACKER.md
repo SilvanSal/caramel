@@ -31,7 +31,7 @@ window. Note for W4 predictions: T7 is retired (GRAG-v2 3/3) — the D-phase T7 
 its reading is now about the assumed-pin fix, not discrimination.
 
 - [x] W0 — gaploop `stalled` termination reason (operator-approved; core-only) — Opus D-agent, 07-05 (195 tests green)
-- [B] W1a — `scope:` retrofit of original 28 SAME70 findings — BLOCKED (see W1/W2 blocker below)
+- [x] W1a — `scope:` retrofit of original 28 SAME70 findings (additive, source-grounded) — Opus D-agent, 07-05
 - [ ] W1b — independent verification (S07) of F-same70-029..034
 - [B] W1c — T1 packet re-render under S06 renderer → arm-contexts/T1/CARAMEL-v3.md — BLOCKED
 - [B] W1d — `caramel report` golden over live T1 slice (audit-trail exhibit) — BLOCKED
