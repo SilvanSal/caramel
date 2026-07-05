@@ -79,12 +79,10 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 (reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
 (operator reviews).
 
-- [ ] B-post (after W4, DONE-gate met) — migrate mcu_errata corpus to core Finding schema
-  (override→supersedes/scope edges; procedures get steps[] or re-role; contradiction_scan→enum+note),
-  then render the live `caramel report` exhibit (W1d) via core S06/S08. Also fix the S06 worked-packing
-  to show the TASK-TARGET packing, not the register reset (T1 regression root cause). Decide the
-  FINDINGS-SPEC v0.3 question: does core need an `override` claim_role, or is override pure edge
-  semantics? mcu_errata is the motivating corpus.
+- [ ] B-post — UNBLOCKED; canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md** (B1 S06
+  worked-packing fix w/ regression test — T1 0/5 root cause; B2 corpus→core migration; B3 v0.3
+  override-role recommendation; B4 live `caramel report` exhibit; B5 operator-gated T1 v4 retest).
+  Hand the runbook file to any capable agent in any window.
 
 ## C. Core hygiene
 
