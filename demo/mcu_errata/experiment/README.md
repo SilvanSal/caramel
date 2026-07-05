@@ -186,3 +186,44 @@ fresh v3 reading (its own arc), not pooled with v1/v2.
 committed demo renderer `infra/render_packet.py` (S06 field-table format ported from
 `caramel.layout`). **N per cell:** 5. If the DeepSeek balance dies mid-matrix: stop, record exactly
 which cells ran; partial cells are reported as partial, never re-rolled.
+
+## Uptake matrix (2026-07-05)
+
+First counted **packet-delivery** test (tracker §D5; brief: `UPTAKE-RUNBOOK.md`; design:
+`specs/knowledge-core/packet-delivery.md`). Question: **does rendering/delivery move counted
+correctness when claim content is held fixed?** 2 arms × 2 tasks × N=5 = 20 counted single-shot
+calls via `infra/subject_runner.py` (deepseek-v4-pro enforced). Predictions committed before any
+counted call; machine copy in `predictions-uptake.json`; freeze in `freeze-uptake.lock`.
+
+**Content is held fixed — this is delivery-only.** Both arms carry the CARAMEL-v3 bound claims
+verbatim. Diff files:
+- **CARAMEL-v4** = the B1-fixed rendering. `diff T1/CARAMEL-v3.md T1/CARAMEL-v4.md` = the three
+  reset worked-packing blocks removed + the updated Cite-or-Flag prose (the T1 0/5 anchoring fix).
+  For T6 the diff is prose-only (T6 has no layout tables), so T6·V4 is a clean maintenance check.
+- **CARAMEL-v4chk** = the identical V4 body **plus** a final `## Constraints to satisfy` section:
+  one checkbox per bound (applies) claim, each line the claim restated verbatim (id-stripped, no
+  source locator) — derived 1:1 by the renderer, zero new facts.
+
+| Cell | Arm | N | Predicted pass | Pre-registered reading |
+|---|---|---:|---:|---|
+| T1 | CARAMEL-v4 | 5 | 2/5 | D-phase v3 = **0/5**; root cause was the reset worked-packing anchoring NSJW=3 vs gold NSJW=0. B1 removed that block. **≥2/5 ⇒ the regression WAS reset-anchoring and B1 is counted-validated (T1 returns to its v2 2/5 level); ≤1/5 ⇒ format was not the binding factor — T1 stays knowledge-bound until FBTP is grounded (BPOST B5).** Counted either way. The predicate gate `good_btp` requires `NSJW==0` exactly, so even without the anchor a 500 kbit/s computation must land NSJW=0 to pass — hence 2/5, not higher. |
+| T1 | CARAMEL-v4chk | 5 | 2/5 | vs T1·V4. **diff ≥2 ⇒ the checklist axis is real and graduates to the next tier; ≤1 ⇒ null, do not iterate without operator.** Predict **null (diff 0)**: the checklist restates claims already bound; T1's residual failure is knowledge/computation (strict NSJW==0, model-supplied FBTP positions), not an attention gap a checklist repairs. |
+| T6 | CARAMEL-v4 | 5 | 4/5 | Maintenance check vs D-phase **4/5**. T6 has no layout tables → the V4 delivery delta is prose-only; expect 4/5 to hold. **A drop ≥2 is a red flag on the renderer/prose change itself — investigate before concluding anything.** |
+| T6 | CARAMEL-v4chk | 5 | 4/5 | vs T6·V4, same ≥2 rule as the T1 CHK cell. Predict **null (diff 0)**: T6's claims are already explicit procedural steps (≥9 pulses, PIO takeover); checklist repetition is unlikely to move ≥2. |
+
+Predicted total: **12/20**.
+
+**Honest confounds recorded before freeze (carry into the writeup):**
+- **Base addresses are harness-provided** (`score.py` wrapper `#define`s). Held identical across
+  both arms, so they cannot differ V4 vs CHK — but a T6 pass still partly tests base-macro luck, not
+  delivery.
+- **T1's rev-A FBTP internal field positions remain model-supplied** (W3 NOT_FOUND). Unchanged from
+  v3 by construction; a T1 pass is not evidence the corpus contains that fact.
+- **Single-shot variance at N=5.** A ±1 cell swing is within noise; the ≥2 rule on the CHK axis is
+  set above that band deliberately. This experiment is powered to detect a *large* delivery effect,
+  not a subtle one.
+
+**Builder model:** Claude Opus 4.8 (`claude-opus-4-8`). Packets rendered once by the committed
+`infra/render_packet.py` (`--mode v4|chk`); no hand-tuning after render. **N per cell:** 5.
+Stop rule: if the DeepSeek balance dies mid-matrix, stop and record exactly which cells ran;
+partial cells are reported as partial, never re-rolled.

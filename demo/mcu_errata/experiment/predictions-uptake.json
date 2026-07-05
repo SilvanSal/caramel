@@ -1,0 +1,30 @@
+{
+  "experiment": "uptake / packet-delivery (tracker D5, first counted test)",
+  "arms": ["CARAMEL-v4", "CARAMEL-v4chk"],
+  "tasks": ["T1", "T6"],
+  "n": 5,
+  "order": ["T1xCARAMEL-v4", "T1xCARAMEL-v4chk", "T6xCARAMEL-v4", "T6xCARAMEL-v4chk"],
+  "subject_model": "deepseek-v4-pro",
+  "builder_model": "claude-opus-4-8",
+  "renderer": "demo/mcu_errata/infra/render_packet.py --mode v4|chk (B1-fixed; chk adds 1:1 obligation checklist)",
+  "content_invariant": "Claim content is byte-identical to CARAMEL-v3. V4 deltas vs v3: T1 drops the three reset worked-packing blocks + updated Cite-or-Flag prose; T6 is prose-only (no layout tables). CHK = V4 body + a checklist restating each bound claim verbatim. This is a DELIVERY-only test.",
+  "predictions": {
+    "T1xCARAMEL-v4": 2,
+    "T1xCARAMEL-v4chk": 2,
+    "T6xCARAMEL-v4": 4,
+    "T6xCARAMEL-v4chk": 4
+  },
+  "predicted_total": 12,
+  "readings": {
+    "1_T1_V4_vs_v3_0of5": "D-phase v3 gave T1 0/5; root cause was the S06 reset worked-packing anchoring NSJW=3 vs gold NSJW=0. B1 removed that block. Predict 2/5 = return to the v2 level. >=2/5 => the regression WAS reset-anchoring and B1 is counted-validated; <=1/5 => format was not the binding factor and T1 stays knowledge-bound until FBTP is grounded (BPOST B5). Counted either way. Note the strict predicate gate good_btp requires NSJW==0 exactly, so even without the anchor a 500 kbit/s computation must land NSJW=0 to pass; hence 2/5 not higher.",
+    "2_T1_CHK_vs_T1_V4": "Predict null (CHK 2 vs V4 2, diff 0). The checklist restates claims the packet already binds; T1's residual failure is knowledge/computation (strict NSJW==0, model-supplied FBTP field positions), not an attention gap a checklist repairs. diff>=2 => checklist axis real, graduates; diff<=1 => null, do not iterate without operator.",
+    "3_T6_V4_vs_dphase_4of5": "Maintenance check, predict 4/5. T6 has no layout tables, so the V4 delivery delta vs v3 is prose-only; expect the 4/5 to hold. A drop >=2 is a red flag on the renderer/prose change itself and must be investigated before concluding.",
+    "4_T6_CHK_vs_T6_V4": "Predict null (CHK 4 vs V4 4, diff 0). T6's bound claims are already explicit procedural steps (>=9 pulses, PIO takeover); checklist repetition is unlikely to move >=2. Same >=2 rule as (2)."
+  },
+  "confounds": [
+    "Base addresses are harness-provided (score.py wrapper #defines PIOA_BASE, MCAN0_BASE, TWIHS0_BASE, ...); a T6 pass partly tests base-macro luck, not delivery. Held identical across arms so it cannot differ V4 vs CHK.",
+    "T1 rev-A MCAN_FBTP internal data-phase field positions remain model-supplied (W3 NOT_FOUND); a T1 pass is not evidence the corpus contains that fact. Unchanged from v3 by construction.",
+    "Single-shot subject variance at N=5: a +/-1 cell swing is within noise; the >=2 rule on the CHK axis is set above that band deliberately."
+  ],
+  "stop_rule": "If DeepSeek balance dies mid-matrix: stop, record exactly which cells ran; partial cells reported as partial, never re-rolled."
+}
