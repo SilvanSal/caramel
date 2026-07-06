@@ -1,0 +1,29 @@
+{
+  "experiment": "T1 v5 counted retest (tracker B5, intervention (b): a newly grounded rev-A FBTP claim)",
+  "arms": ["CARAMEL-v5"],
+  "tasks": ["T1"],
+  "n": 5,
+  "order": ["T1xCARAMEL-v5"],
+  "counted_calls": 5,
+  "subject_model": "deepseek-v4-pro",
+  "builder_model": "claude-opus-4-8",
+  "renderer": "demo/mcu_errata/infra/render_packet.py --mode v4 (B1-fixed). CARAMEL-v5 = CARAMEL-v4 body + one new bound claim (F-037, rev-A MCAN_FBTP layout) + updated coverage note.",
+  "delta_vs_v4": "CARAMEL-v5 adds exactly one bound claim vs CARAMEL-v4: F-same70-037, the rev-A MCAN_FBTP internal bit-field layout (FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8, FBRP 20:16, TDC 23, TDCO 28:24 at offset 0x0C, mask 0x1F9F0F73), materialized from the historical Microchip.SAME70_DFP 3.0.10 CMSIS header. Grounds the FIELD LAYOUT only; no concrete data-phase field VALUES, so no worked-packing example renders. Coverage note updated: FBTP field positions now grounded, concrete 40 MHz data-phase values still implementer-supplied.",
+  "predictions": { "T1xCARAMEL-v5": 0 },
+  "predicted_total": 0,
+  "baseline_counted": { "T1xCARAMEL-v4": 0, "T1xCARAMEL-v3": 0, "T1xCARAMEL-v2": 2 },
+  "effect_rule_N5": "At N=5 an effect counts as REAL only if the overall pass-count moves >= 2 versus the CARAMEL-v4 counted baseline (0/5). A +/-1 swing is single-shot noise. Therefore: T1xCARAMEL-v5 >= 2/5 => the grounded rev-A FBTP layout materially recovered the counted pass (intervention (b) = YES); T1xCARAMEL-v5 in {0,1}/5 => null / within-noise (intervention (b) = NO on the overall predicate) — the binding residual is the strict NSJW==0 nominal-timing computation, which F-037 does not touch.",
+  "what_the_grounded_claim_fixes": "F-037 grounds the rev-A MCAN_FBTP internal field POSITIONS (TDC at bit 23, TDCO at bits 28:24). Predicate good_fbtp = a write to MCAN0+0x0C with bit 23 set AND bits 28:24 nonzero — exactly these positions. In the v4 counted run good_fbtp landed only 1/5 (subject supplied positions from model knowledge; W3 was NOT_FOUND). Prediction: good_fbtp rises materially (predict >= 3/5) — the direct, measurable F-037 effect. It also reinforces TDCR-avoidance (TDCO lives in FBTP, not a rev-B MCAN_TDCR at 0x48).",
+  "what_the_grounded_claim_does_NOT_fix": "F-037 does NOT touch good_btp's NSJW==0 requirement (a write to MCAN0+0x1C with bits 31:25 == 0). In v4, NSJW scattered to 1/3/4/7 and was NEVER 0, so good_btp was ~0/5 and the AND-gated overall (ok = good_fbtp AND good_btp AND not-tdcr) stayed 0/5. NSJW==0 is a strict-exact nominal-timing computation the subject must perform; F-037 grounds a DATA-phase register and cannot move it. F-037 also does not supply the concrete 2 Mbit/s data-phase field VALUES (still a flagged implementer assumption). Hence the overall predicate is predicted to stay 0/5 even as good_fbtp improves.",
+  "report_sub_predicates": "The overall predicate is AND-gated, so the writeup MUST report the good_fbtp and good_btp sub-tallies (recomputed from the per-run traces), not just the overall pass count — otherwise a real F-037 effect on good_fbtp is masked by the untouched NSJW==0 gate.",
+  "MANDATORY_gold_adjacency": "F-037's backing source S-SAME70-DFP-3.0.10 is primary_vendor but GOLD-ADJACENT (BPOST-RUNBOOK.md B5; REPORT.md MANDATORY gold-adjacency caveat): it shares vendor lineage (Atmel/Microchip) with the reference traces the scorer derives the gold from. Authoritative for a register layout but NOT independent of the gold. This caveat MUST be disclosed wherever the T1 v5 result is stated (README, results-followup, REPORT 2.7).",
+  "confounds": [
+    "GOLD-ADJACENCY (above) is the strongest confound: the grounding source and the gold trace share a vendor lineage, so a good_fbtp improvement is partly 'the vendor header agrees with the vendor-derived gold', not fully independent corroboration. Disclose everywhere.",
+    "Base addresses are harness-provided (score.py wrapper #defines MCAN0_BASE 0x40030000 etc.); T1 writes MCAN0 offsets so the trace keys on the harness base regardless of the subject's own #define.",
+    "Strict-exact predicate: good_btp requires NSJW==0 exactly (the gold's choice) — a knowledge+computation gate F-037 does not address.",
+    "Single-shot subject variance at N=5: +/-1 is noise; the >=2 rule is set above that band.",
+    "Subject-formatting crashes: one v4 run (r3) crashed by wrapping output in a ```c fence despite the prompt; such crashes count as fails (never re-rolled) and are a formatting artifact, not a knowledge signal."
+  ],
+  "stop_rule": "If the DeepSeek balance/API dies mid-cell: stop, record exactly which of the 5 runs completed; partial cells are reported as partial, NEVER re-rolled.",
+  "freeze": "experiment/freeze-t1v5.lock hashes the CARAMEL-v5 packet + SUBJECT-PROMPT + tasks/T1 + renderer + subject_runner + scorer + predicates + harness + manifests + all findings + all sources. Frozen scorer/predicates/harness independently hash-verified vs experiment/freeze.lock before scoring (score.py MATCHES freeze.lock)."
+}

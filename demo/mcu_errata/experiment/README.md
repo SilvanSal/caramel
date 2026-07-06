@@ -227,3 +227,60 @@ Predicted total: **12/20**.
 `infra/render_packet.py` (`--mode v4|chk`); no hand-tuning after render. **N per cell:** 5.
 Stop rule: if the DeepSeek balance dies mid-matrix, stop and record exactly which cells ran;
 partial cells are reported as partial, never re-rolled.
+
+## T1-v5 matrix (2026-07-06) — B5 intervention (b): newly grounded FBTP claim
+
+Operator-authorized T1 counted retest (BPOST-RUNBOOK.md §B5). Intervention **(a)** — does the B1
+S06 fix *alone* recover T1? — was already answered **NO** by the uptake run (T1×CARAMEL-v4 = 0/5,
+above). This tests intervention **(b)**: a **newly grounded rev-A MCAN_FBTP claim** (F-same70-037),
+materialized from the historical Microchip.SAME70_DFP 3.0.10 CMSIS header by the B5 vendor-primary
+research pass (`followup/research-fbtp/vendor-primary/REPORT.md`). **One cell, N=5 = 5 counted
+calls**, subject `deepseek-v4-pro`, tools off, fresh sessions. Machine copy of the predictions in
+`predictions-t1v5.json`; freeze in `freeze-t1v5.lock`. Pre-registered **before any counted call**.
+
+**What changed CARAMEL-v5 vs CARAMEL-v4:** exactly one added bound claim — F-037, the rev-A
+`MCAN_FBTP` internal bit-field layout (`FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8, FBRP 20:16, TDC 23,
+TDCO 28:24` @ offset 0x0C, mask 0x1F9F0F73) — plus the coverage note update. It grounds the **field
+LAYOUT** (positions), rendered as an S06 field table. It does **not** supply concrete data-phase
+field **values**, so **no worked-packing example renders** (P5-S09/B1 invariant: worked packing only
+from grounded task-target values). Same B1-fixed renderer as v4; rendered once, no hand-tuning.
+
+| Cell | Arm | N | Predicted pass | Pre-registered reading |
+|---|---|---:|---:|---|
+| T1 | CARAMEL-v5 | 5 | **0/5** | v4 counted baseline = 0/5. F-037 grounds `good_fbtp`'s required positions (TDC@23, TDCO@28:24) — which landed only **1/5** in v4 — so `good_fbtp` should rise (predict ≥3/5). BUT the AND-gated overall `ok = good_fbtp AND good_btp AND not-tdcr` is still bounded by `good_btp`'s **NSJW==0** gate, which F-037 does not touch (v4: NSJW scattered 1/3/4/7, never 0). **T1 ≥2/5 ⇒ grounding the rev-A FBTP layout materially recovered the counted pass — intervention (b) = YES. T1 ∈ {0,1}/5 ⇒ null/within-noise — intervention (b) = NO on the overall predicate; the residual is the strict NSJW==0 nominal-timing computation, not the FBTP field positions.** Counted either way. |
+
+**The ≥2 rule (what counts as an effect at N=5):** an effect is REAL only if the overall pass-count
+moves **≥2** versus the CARAMEL-v4 counted baseline (0/5). A ±1 swing is single-shot noise. Same band
+as the uptake experiment's CHK axis, set deliberately above ±1.
+
+**What the grounded claim does and does NOT fix (pre-registered):**
+- **Fixes:** the rev-A MCAN_FBTP internal field **positions** (TDC@23, TDCO@28:24) — exactly what
+  `good_fbtp` keys on; previously model-supplied (W3 NOT_FOUND / D-phase confound). Direct measurable
+  effect: `good_fbtp` predicted to rise from 1/5 to ≥3/5. Also reinforces TDCR-avoidance.
+- **Does NOT fix:** `good_btp`'s **NSJW==0** requirement (a nominal-timing strict-exact computation on
+  a *different* register, MCAN0+0x1C); nor the concrete 2 Mbit/s data-phase field **values** (still a
+  flagged implementer assumption). So the AND-gated overall is predicted to stay 0/5 even as
+  `good_fbtp` improves. **The writeup MUST report the `good_fbtp`/`good_btp` sub-tallies** (from the
+  per-run traces), not just the overall — else a real F-037 effect is masked by the NSJW==0 gate.
+
+**MANDATORY gold-adjacency disclosure (BPOST-RUNBOOK §B5, REPORT.md):** F-037's source
+`S-SAME70-DFP-3.0.10` is `primary_vendor` but **GOLD-ADJACENT** — it shares vendor lineage
+(Atmel/Microchip) with the reference traces the scorer derives the gold from. Authoritative for a
+register layout but **not independent** of the gold. Any statement of this result — here, in
+`results-followup.md`, and in `REPORT.md §2.7` — **must** disclose this adjacency: a `good_fbtp`
+improvement is partly "the vendor header agrees with the vendor-derived gold," not fully independent.
+
+**Honesty labels:** `claim_class: corpus-grounded routing; selector task-text-informed,
+predicate-blind` · `gold_class: independent-artifact (vendor-HAL reference traces) — F-037 source is
+GOLD-ADJACENT to it` · `subject: deepseek-v4-pro single-shot, tools off`.
+
+**Confounds (carry into the writeup):** gold-adjacency (above, strongest); base addresses
+harness-provided (`score.py` wrapper `#define`s, incl. `MCAN0_BASE`); strict-exact `NSJW==0` gate;
+single-shot ±1 variance at N=5; subject code-fence crashes count as fails (one such in v4 r3), never
+re-rolled.
+
+**Builder model:** Claude Opus 4.8 (`claude-opus-4-8`). CARAMEL-v5 packet rendered once by the
+committed `infra/render_packet.py --mode v4`. **N:** 5. Frozen scorer/predicates/harness
+hash-verified vs `experiment/freeze.lock` before scoring (`score.py` MATCHES). **Stop rule:** if the
+DeepSeek balance/API dies mid-cell, stop and record exactly which of the 5 runs completed; partial
+cells reported as partial, never re-rolled.
