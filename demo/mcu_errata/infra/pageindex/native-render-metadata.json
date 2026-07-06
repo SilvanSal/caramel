@@ -1,0 +1,1487 @@
+{
+  "label": "PAGEINDEX headline arm \u2014 native tree + tree-navigation retrieval",
+  "model": "deepseek/deepseek-v4-flash",
+  "pageindex_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+  "provider": "deepseek (routed via LiteLLM)",
+  "render_cost": {
+    "input_tokens": 252890,
+    "llm_calls": 9,
+    "output_tokens": 15749,
+    "total_tokens": 268639
+  },
+  "rendered_at": "2026-07-06T19:05:13.581718+00:00",
+  "tasks": [
+    {
+      "context_sha256": "b88ac270139cf183ffb7fc6230ddc82438855741b02f243245cb3441a4c804c7",
+      "out": "demo\\mcu_errata\\arm-contexts\\T1\\PAGEINDEX.md",
+      "query_sha256": "e6ff8b3e3c02f81757615c7fc3a8f4375130a162f9daeb0877000acc8836ae87",
+      "retrieved_pages": [
+        {
+          "page": 63,
+          "source": "datasheet p63"
+        },
+        {
+          "page": 1428,
+          "source": "datasheet p1428"
+        },
+        {
+          "page": 1429,
+          "source": "datasheet p1429"
+        },
+        {
+          "page": 1430,
+          "source": "datasheet p1430"
+        },
+        {
+          "page": 1431,
+          "source": "datasheet p1431"
+        },
+        {
+          "page": 1432,
+          "source": "datasheet p1432"
+        },
+        {
+          "page": 1433,
+          "source": "datasheet p1433"
+        },
+        {
+          "page": 1434,
+          "source": "datasheet p1434"
+        },
+        {
+          "page": 1435,
+          "source": "datasheet p1435"
+        },
+        {
+          "page": 1436,
+          "source": "datasheet p1436"
+        },
+        {
+          "page": 1437,
+          "source": "datasheet p1437"
+        },
+        {
+          "page": 1438,
+          "source": "datasheet p1438"
+        },
+        {
+          "page": 1439,
+          "source": "datasheet p1439"
+        },
+        {
+          "page": 1440,
+          "source": "datasheet p1440"
+        },
+        {
+          "page": 1441,
+          "source": "datasheet p1441"
+        },
+        {
+          "page": 1442,
+          "source": "datasheet p1442"
+        },
+        {
+          "page": 1443,
+          "source": "datasheet p1443"
+        },
+        {
+          "page": 1444,
+          "source": "datasheet p1444"
+        },
+        {
+          "page": 1445,
+          "source": "datasheet p1445"
+        },
+        {
+          "page": 1446,
+          "source": "datasheet p1446"
+        },
+        {
+          "page": 1447,
+          "source": "datasheet p1447"
+        },
+        {
+          "page": 1448,
+          "source": "datasheet p1448"
+        },
+        {
+          "page": 1449,
+          "source": "datasheet p1449"
+        },
+        {
+          "page": 1450,
+          "source": "datasheet p1450"
+        },
+        {
+          "page": 1451,
+          "source": "datasheet p1451"
+        },
+        {
+          "page": 1452,
+          "source": "datasheet p1452"
+        },
+        {
+          "page": 1453,
+          "source": "datasheet p1453"
+        },
+        {
+          "page": 1454,
+          "source": "datasheet p1454"
+        },
+        {
+          "page": 1455,
+          "source": "datasheet p1455"
+        },
+        {
+          "page": 1456,
+          "source": "datasheet p1456"
+        },
+        {
+          "page": 1457,
+          "source": "datasheet p1457"
+        },
+        {
+          "page": 1458,
+          "source": "datasheet p1458"
+        },
+        {
+          "page": 1459,
+          "source": "datasheet p1459"
+        },
+        {
+          "page": 1460,
+          "source": "datasheet p1460"
+        },
+        {
+          "page": 1461,
+          "source": "datasheet p1461"
+        },
+        {
+          "page": 1462,
+          "source": "datasheet p1462"
+        },
+        {
+          "page": 1463,
+          "source": "datasheet p1463"
+        },
+        {
+          "page": 1464,
+          "source": "datasheet p1464"
+        },
+        {
+          "page": 1465,
+          "source": "datasheet p1465"
+        },
+        {
+          "page": 1466,
+          "source": "datasheet p1466"
+        },
+        {
+          "page": 1467,
+          "source": "datasheet p1467"
+        },
+        {
+          "page": 1468,
+          "source": "datasheet p1468"
+        },
+        {
+          "page": 1469,
+          "source": "datasheet p1469"
+        },
+        {
+          "page": 1470,
+          "source": "datasheet p1470"
+        },
+        {
+          "page": 1471,
+          "source": "datasheet p1471"
+        },
+        {
+          "page": 1472,
+          "source": "datasheet p1472"
+        },
+        {
+          "page": 1473,
+          "source": "datasheet p1473"
+        },
+        {
+          "page": 1474,
+          "source": "datasheet p1474"
+        },
+        {
+          "page": 1475,
+          "source": "datasheet p1475"
+        },
+        {
+          "page": 1476,
+          "source": "datasheet p1476"
+        },
+        {
+          "page": 1477,
+          "source": "datasheet p1477"
+        },
+        {
+          "page": 1478,
+          "source": "datasheet p1478"
+        },
+        {
+          "page": 1479,
+          "source": "datasheet p1479"
+        },
+        {
+          "page": 1480,
+          "source": "datasheet p1480"
+        },
+        {
+          "page": 1481,
+          "source": "datasheet p1481"
+        },
+        {
+          "page": 1482,
+          "source": "datasheet p1482"
+        },
+        {
+          "page": 1483,
+          "source": "datasheet p1483"
+        },
+        {
+          "page": 1484,
+          "source": "datasheet p1484"
+        },
+        {
+          "page": 1485,
+          "source": "datasheet p1485"
+        },
+        {
+          "page": 1486,
+          "source": "datasheet p1486"
+        },
+        {
+          "page": 1487,
+          "source": "datasheet p1487"
+        },
+        {
+          "page": 1488,
+          "source": "datasheet p1488"
+        },
+        {
+          "page": 1489,
+          "source": "datasheet p1489"
+        },
+        {
+          "page": 1490,
+          "source": "datasheet p1490"
+        },
+        {
+          "page": 1491,
+          "source": "datasheet p1491"
+        },
+        {
+          "page": 1492,
+          "source": "datasheet p1492"
+        },
+        {
+          "page": 1493,
+          "source": "datasheet p1493"
+        },
+        {
+          "page": 1494,
+          "source": "datasheet p1494"
+        },
+        {
+          "page": 1495,
+          "source": "datasheet p1495"
+        },
+        {
+          "page": 1496,
+          "source": "datasheet p1496"
+        },
+        {
+          "page": 1497,
+          "source": "datasheet p1497"
+        },
+        {
+          "page": 1498,
+          "source": "datasheet p1498"
+        },
+        {
+          "page": 1499,
+          "source": "datasheet p1499"
+        },
+        {
+          "page": 1500,
+          "source": "datasheet p1500"
+        },
+        {
+          "page": 1501,
+          "source": "datasheet p1501"
+        },
+        {
+          "page": 1502,
+          "source": "datasheet p1502"
+        },
+        {
+          "page": 1503,
+          "source": "datasheet p1503"
+        },
+        {
+          "page": 1504,
+          "source": "datasheet p1504"
+        },
+        {
+          "page": 1505,
+          "source": "datasheet p1505"
+        },
+        {
+          "page": 1506,
+          "source": "datasheet p1506"
+        },
+        {
+          "page": 1507,
+          "source": "datasheet p1507"
+        },
+        {
+          "page": 1508,
+          "source": "datasheet p1508"
+        },
+        {
+          "page": 1509,
+          "source": "datasheet p1509"
+        },
+        {
+          "page": 1510,
+          "source": "datasheet p1510"
+        },
+        {
+          "page": 1511,
+          "source": "datasheet p1511"
+        },
+        {
+          "page": 1512,
+          "source": "datasheet p1512"
+        },
+        {
+          "page": 1513,
+          "source": "datasheet p1513"
+        },
+        {
+          "page": 1514,
+          "source": "datasheet p1514"
+        },
+        {
+          "page": 1515,
+          "source": "datasheet p1515"
+        },
+        {
+          "page": 1516,
+          "source": "datasheet p1516"
+        },
+        {
+          "page": 1517,
+          "source": "datasheet p1517"
+        },
+        {
+          "page": 1518,
+          "source": "datasheet p1518"
+        },
+        {
+          "page": 1975,
+          "source": "datasheet p1975"
+        },
+        {
+          "page": 1976,
+          "source": "datasheet p1976"
+        },
+        {
+          "page": 1977,
+          "source": "datasheet p1977"
+        },
+        {
+          "page": 1978,
+          "source": "datasheet p1978"
+        },
+        {
+          "page": 1979,
+          "source": "datasheet p1979"
+        },
+        {
+          "page": 1980,
+          "source": "datasheet p1980"
+        },
+        {
+          "page": 1981,
+          "source": "datasheet p1981"
+        },
+        {
+          "page": 1982,
+          "source": "datasheet p1982"
+        },
+        {
+          "page": 1983,
+          "source": "datasheet p1983"
+        },
+        {
+          "page": 1984,
+          "source": "datasheet p1984"
+        },
+        {
+          "page": 1985,
+          "source": "datasheet p1985"
+        },
+        {
+          "page": 1986,
+          "source": "datasheet p1986"
+        },
+        {
+          "page": 1987,
+          "source": "datasheet p1987"
+        },
+        {
+          "page": 1988,
+          "source": "datasheet p1988"
+        },
+        {
+          "page": 1989,
+          "source": "datasheet p1989"
+        },
+        {
+          "page": 1990,
+          "source": "datasheet p1990"
+        },
+        {
+          "page": 1991,
+          "source": "datasheet p1991"
+        },
+        {
+          "page": 1992,
+          "source": "datasheet p1992"
+        },
+        {
+          "page": 1993,
+          "source": "datasheet p1993"
+        },
+        {
+          "page": 1994,
+          "source": "datasheet p1994"
+        },
+        {
+          "page": 1995,
+          "source": "datasheet p1995"
+        },
+        {
+          "page": 1996,
+          "source": "datasheet p1996"
+        },
+        {
+          "page": 1997,
+          "source": "datasheet p1997"
+        },
+        {
+          "page": 1998,
+          "source": "datasheet p1998"
+        },
+        {
+          "page": 1999,
+          "source": "datasheet p1999"
+        },
+        {
+          "page": 2000,
+          "source": "datasheet p2000"
+        },
+        {
+          "page": 2001,
+          "source": "datasheet p2001"
+        },
+        {
+          "page": 2002,
+          "source": "datasheet p2002"
+        },
+        {
+          "page": 2003,
+          "source": "datasheet p2003"
+        },
+        {
+          "page": 2004,
+          "source": "datasheet p2004"
+        },
+        {
+          "page": 2005,
+          "source": "datasheet p2005"
+        },
+        {
+          "page": 18,
+          "source": "errata p18"
+        },
+        {
+          "page": 20,
+          "source": "errata p20"
+        },
+        {
+          "page": 37,
+          "source": "errata p37"
+        }
+      ],
+      "selections": [
+        {
+          "doc_id": "same70-datasheet",
+          "pages": "63,1428-1518,1975-2005",
+          "reason": "These pages cover the MCAN peripheral register summary and functional description (including bit timing and transmitter delay compensation), the system controller/peripherals mapping for the MCAN0 base address, and the revision history for revision-A errata."
+        },
+        {
+          "doc_id": "same70-errata",
+          "pages": "18,20,37",
+          "reason": "The MCAN errata for bit timing registers (nominal, data, TDC) are on page 20, TDCV bits on page 18, and data sheet clarifications for MCAN on page 37."
+        }
+      ],
+      "task_id": "T1"
+    },
+    {
+      "context_sha256": "38e8ae094d50d54e62060720ee7b997a7d5ae2e9e9baf4c9da7fa2923c48ca6d",
+      "out": "demo\\mcu_errata\\arm-contexts\\T6\\PAGEINDEX.md",
+      "query_sha256": "9a9dbe0bbbb7ca2da8b47afb79aab11613c760beef23d2bd1578f1f25f081b38",
+      "retrieved_pages": [
+        {
+          "page": 65,
+          "source": "datasheet p65"
+        },
+        {
+          "page": 66,
+          "source": "datasheet p66"
+        },
+        {
+          "page": 322,
+          "source": "datasheet p322"
+        },
+        {
+          "page": 323,
+          "source": "datasheet p323"
+        },
+        {
+          "page": 324,
+          "source": "datasheet p324"
+        },
+        {
+          "page": 325,
+          "source": "datasheet p325"
+        },
+        {
+          "page": 326,
+          "source": "datasheet p326"
+        },
+        {
+          "page": 327,
+          "source": "datasheet p327"
+        },
+        {
+          "page": 328,
+          "source": "datasheet p328"
+        },
+        {
+          "page": 329,
+          "source": "datasheet p329"
+        },
+        {
+          "page": 330,
+          "source": "datasheet p330"
+        },
+        {
+          "page": 331,
+          "source": "datasheet p331"
+        },
+        {
+          "page": 332,
+          "source": "datasheet p332"
+        },
+        {
+          "page": 333,
+          "source": "datasheet p333"
+        },
+        {
+          "page": 334,
+          "source": "datasheet p334"
+        },
+        {
+          "page": 335,
+          "source": "datasheet p335"
+        },
+        {
+          "page": 336,
+          "source": "datasheet p336"
+        },
+        {
+          "page": 337,
+          "source": "datasheet p337"
+        },
+        {
+          "page": 338,
+          "source": "datasheet p338"
+        },
+        {
+          "page": 339,
+          "source": "datasheet p339"
+        },
+        {
+          "page": 340,
+          "source": "datasheet p340"
+        },
+        {
+          "page": 341,
+          "source": "datasheet p341"
+        },
+        {
+          "page": 342,
+          "source": "datasheet p342"
+        },
+        {
+          "page": 343,
+          "source": "datasheet p343"
+        },
+        {
+          "page": 344,
+          "source": "datasheet p344"
+        },
+        {
+          "page": 345,
+          "source": "datasheet p345"
+        },
+        {
+          "page": 346,
+          "source": "datasheet p346"
+        },
+        {
+          "page": 347,
+          "source": "datasheet p347"
+        },
+        {
+          "page": 348,
+          "source": "datasheet p348"
+        },
+        {
+          "page": 349,
+          "source": "datasheet p349"
+        },
+        {
+          "page": 350,
+          "source": "datasheet p350"
+        },
+        {
+          "page": 351,
+          "source": "datasheet p351"
+        },
+        {
+          "page": 352,
+          "source": "datasheet p352"
+        },
+        {
+          "page": 353,
+          "source": "datasheet p353"
+        },
+        {
+          "page": 354,
+          "source": "datasheet p354"
+        },
+        {
+          "page": 355,
+          "source": "datasheet p355"
+        },
+        {
+          "page": 356,
+          "source": "datasheet p356"
+        },
+        {
+          "page": 357,
+          "source": "datasheet p357"
+        },
+        {
+          "page": 358,
+          "source": "datasheet p358"
+        },
+        {
+          "page": 359,
+          "source": "datasheet p359"
+        },
+        {
+          "page": 360,
+          "source": "datasheet p360"
+        },
+        {
+          "page": 361,
+          "source": "datasheet p361"
+        },
+        {
+          "page": 362,
+          "source": "datasheet p362"
+        },
+        {
+          "page": 363,
+          "source": "datasheet p363"
+        },
+        {
+          "page": 364,
+          "source": "datasheet p364"
+        },
+        {
+          "page": 365,
+          "source": "datasheet p365"
+        },
+        {
+          "page": 366,
+          "source": "datasheet p366"
+        },
+        {
+          "page": 367,
+          "source": "datasheet p367"
+        },
+        {
+          "page": 368,
+          "source": "datasheet p368"
+        },
+        {
+          "page": 369,
+          "source": "datasheet p369"
+        },
+        {
+          "page": 370,
+          "source": "datasheet p370"
+        },
+        {
+          "page": 371,
+          "source": "datasheet p371"
+        },
+        {
+          "page": 372,
+          "source": "datasheet p372"
+        },
+        {
+          "page": 373,
+          "source": "datasheet p373"
+        },
+        {
+          "page": 374,
+          "source": "datasheet p374"
+        },
+        {
+          "page": 375,
+          "source": "datasheet p375"
+        },
+        {
+          "page": 376,
+          "source": "datasheet p376"
+        },
+        {
+          "page": 377,
+          "source": "datasheet p377"
+        },
+        {
+          "page": 378,
+          "source": "datasheet p378"
+        },
+        {
+          "page": 379,
+          "source": "datasheet p379"
+        },
+        {
+          "page": 380,
+          "source": "datasheet p380"
+        },
+        {
+          "page": 381,
+          "source": "datasheet p381"
+        },
+        {
+          "page": 382,
+          "source": "datasheet p382"
+        },
+        {
+          "page": 383,
+          "source": "datasheet p383"
+        },
+        {
+          "page": 384,
+          "source": "datasheet p384"
+        },
+        {
+          "page": 385,
+          "source": "datasheet p385"
+        },
+        {
+          "page": 386,
+          "source": "datasheet p386"
+        },
+        {
+          "page": 387,
+          "source": "datasheet p387"
+        },
+        {
+          "page": 388,
+          "source": "datasheet p388"
+        },
+        {
+          "page": 389,
+          "source": "datasheet p389"
+        },
+        {
+          "page": 390,
+          "source": "datasheet p390"
+        },
+        {
+          "page": 391,
+          "source": "datasheet p391"
+        },
+        {
+          "page": 392,
+          "source": "datasheet p392"
+        },
+        {
+          "page": 393,
+          "source": "datasheet p393"
+        },
+        {
+          "page": 394,
+          "source": "datasheet p394"
+        },
+        {
+          "page": 395,
+          "source": "datasheet p395"
+        },
+        {
+          "page": 396,
+          "source": "datasheet p396"
+        },
+        {
+          "page": 397,
+          "source": "datasheet p397"
+        },
+        {
+          "page": 398,
+          "source": "datasheet p398"
+        },
+        {
+          "page": 1053,
+          "source": "datasheet p1053"
+        },
+        {
+          "page": 1054,
+          "source": "datasheet p1054"
+        },
+        {
+          "page": 1055,
+          "source": "datasheet p1055"
+        },
+        {
+          "page": 1056,
+          "source": "datasheet p1056"
+        },
+        {
+          "page": 1057,
+          "source": "datasheet p1057"
+        },
+        {
+          "page": 1058,
+          "source": "datasheet p1058"
+        },
+        {
+          "page": 1059,
+          "source": "datasheet p1059"
+        },
+        {
+          "page": 1060,
+          "source": "datasheet p1060"
+        },
+        {
+          "page": 1061,
+          "source": "datasheet p1061"
+        },
+        {
+          "page": 1062,
+          "source": "datasheet p1062"
+        },
+        {
+          "page": 1063,
+          "source": "datasheet p1063"
+        },
+        {
+          "page": 1064,
+          "source": "datasheet p1064"
+        },
+        {
+          "page": 1065,
+          "source": "datasheet p1065"
+        },
+        {
+          "page": 1066,
+          "source": "datasheet p1066"
+        },
+        {
+          "page": 1067,
+          "source": "datasheet p1067"
+        },
+        {
+          "page": 1068,
+          "source": "datasheet p1068"
+        },
+        {
+          "page": 1069,
+          "source": "datasheet p1069"
+        },
+        {
+          "page": 1070,
+          "source": "datasheet p1070"
+        },
+        {
+          "page": 1071,
+          "source": "datasheet p1071"
+        },
+        {
+          "page": 1072,
+          "source": "datasheet p1072"
+        },
+        {
+          "page": 1073,
+          "source": "datasheet p1073"
+        },
+        {
+          "page": 1074,
+          "source": "datasheet p1074"
+        },
+        {
+          "page": 1075,
+          "source": "datasheet p1075"
+        },
+        {
+          "page": 1076,
+          "source": "datasheet p1076"
+        },
+        {
+          "page": 1077,
+          "source": "datasheet p1077"
+        },
+        {
+          "page": 1078,
+          "source": "datasheet p1078"
+        },
+        {
+          "page": 1079,
+          "source": "datasheet p1079"
+        },
+        {
+          "page": 1080,
+          "source": "datasheet p1080"
+        },
+        {
+          "page": 1081,
+          "source": "datasheet p1081"
+        },
+        {
+          "page": 1082,
+          "source": "datasheet p1082"
+        },
+        {
+          "page": 1083,
+          "source": "datasheet p1083"
+        },
+        {
+          "page": 1084,
+          "source": "datasheet p1084"
+        },
+        {
+          "page": 1085,
+          "source": "datasheet p1085"
+        },
+        {
+          "page": 1086,
+          "source": "datasheet p1086"
+        },
+        {
+          "page": 1087,
+          "source": "datasheet p1087"
+        },
+        {
+          "page": 1088,
+          "source": "datasheet p1088"
+        },
+        {
+          "page": 1089,
+          "source": "datasheet p1089"
+        },
+        {
+          "page": 1090,
+          "source": "datasheet p1090"
+        },
+        {
+          "page": 1091,
+          "source": "datasheet p1091"
+        },
+        {
+          "page": 1092,
+          "source": "datasheet p1092"
+        },
+        {
+          "page": 1093,
+          "source": "datasheet p1093"
+        },
+        {
+          "page": 1094,
+          "source": "datasheet p1094"
+        },
+        {
+          "page": 1095,
+          "source": "datasheet p1095"
+        },
+        {
+          "page": 1096,
+          "source": "datasheet p1096"
+        },
+        {
+          "page": 1097,
+          "source": "datasheet p1097"
+        },
+        {
+          "page": 1098,
+          "source": "datasheet p1098"
+        },
+        {
+          "page": 1099,
+          "source": "datasheet p1099"
+        },
+        {
+          "page": 1100,
+          "source": "datasheet p1100"
+        },
+        {
+          "page": 1101,
+          "source": "datasheet p1101"
+        },
+        {
+          "page": 1102,
+          "source": "datasheet p1102"
+        },
+        {
+          "page": 1103,
+          "source": "datasheet p1103"
+        },
+        {
+          "page": 1104,
+          "source": "datasheet p1104"
+        },
+        {
+          "page": 1105,
+          "source": "datasheet p1105"
+        },
+        {
+          "page": 1106,
+          "source": "datasheet p1106"
+        },
+        {
+          "page": 1107,
+          "source": "datasheet p1107"
+        },
+        {
+          "page": 1108,
+          "source": "datasheet p1108"
+        },
+        {
+          "page": 1109,
+          "source": "datasheet p1109"
+        },
+        {
+          "page": 1110,
+          "source": "datasheet p1110"
+        },
+        {
+          "page": 1111,
+          "source": "datasheet p1111"
+        },
+        {
+          "page": 1112,
+          "source": "datasheet p1112"
+        },
+        {
+          "page": 1113,
+          "source": "datasheet p1113"
+        },
+        {
+          "page": 1114,
+          "source": "datasheet p1114"
+        },
+        {
+          "page": 1115,
+          "source": "datasheet p1115"
+        },
+        {
+          "page": 1116,
+          "source": "datasheet p1116"
+        },
+        {
+          "page": 1117,
+          "source": "datasheet p1117"
+        },
+        {
+          "page": 1118,
+          "source": "datasheet p1118"
+        },
+        {
+          "page": 1119,
+          "source": "datasheet p1119"
+        },
+        {
+          "page": 30,
+          "source": "errata p30"
+        }
+      ],
+      "selections": [
+        {
+          "doc_id": "same70-datasheet",
+          "pages": "65-66,322-398,1053-1119",
+          "reason": "These ranges cover the peripheral multiplexing table (65-66), the PIO controller's functional description and register summary (322-398), and the TWIHS peripheral's I/O lines, functional description, and register summary (1053-1119), which together contain the bus-recovery recipe, pin assignments, base addresses, and PIO control details for TWIHS0."
+        },
+        {
+          "doc_id": "same70-errata",
+          "pages": "30",
+          "reason": "The TWIHS section on page 30 contains the 'Clear Command' erratum, which is the relevant information for bus recovery of a stuck I2C/TWIHS0 bus."
+        }
+      ],
+      "task_id": "T6"
+    },
+    {
+      "context_sha256": "2f92d61681e1b541676727f1c7ee897cb79e8c11b45c9e80e047070882cd8fa4",
+      "out": "demo\\mcu_errata\\arm-contexts\\T8\\PAGEINDEX.md",
+      "query_sha256": "c7bbf936388a21d513920779db0609636252ded1b40f7b8ec2a86829bf00cc37",
+      "retrieved_pages": [
+        {
+          "page": 51,
+          "source": "datasheet p51"
+        },
+        {
+          "page": 63,
+          "source": "datasheet p63"
+        },
+        {
+          "page": 64,
+          "source": "datasheet p64"
+        },
+        {
+          "page": 447,
+          "source": "datasheet p447"
+        },
+        {
+          "page": 448,
+          "source": "datasheet p448"
+        },
+        {
+          "page": 449,
+          "source": "datasheet p449"
+        },
+        {
+          "page": 450,
+          "source": "datasheet p450"
+        },
+        {
+          "page": 451,
+          "source": "datasheet p451"
+        },
+        {
+          "page": 452,
+          "source": "datasheet p452"
+        },
+        {
+          "page": 453,
+          "source": "datasheet p453"
+        },
+        {
+          "page": 454,
+          "source": "datasheet p454"
+        },
+        {
+          "page": 455,
+          "source": "datasheet p455"
+        },
+        {
+          "page": 456,
+          "source": "datasheet p456"
+        },
+        {
+          "page": 457,
+          "source": "datasheet p457"
+        },
+        {
+          "page": 458,
+          "source": "datasheet p458"
+        },
+        {
+          "page": 459,
+          "source": "datasheet p459"
+        },
+        {
+          "page": 460,
+          "source": "datasheet p460"
+        },
+        {
+          "page": 461,
+          "source": "datasheet p461"
+        },
+        {
+          "page": 462,
+          "source": "datasheet p462"
+        },
+        {
+          "page": 463,
+          "source": "datasheet p463"
+        },
+        {
+          "page": 464,
+          "source": "datasheet p464"
+        },
+        {
+          "page": 465,
+          "source": "datasheet p465"
+        },
+        {
+          "page": 466,
+          "source": "datasheet p466"
+        },
+        {
+          "page": 467,
+          "source": "datasheet p467"
+        },
+        {
+          "page": 468,
+          "source": "datasheet p468"
+        },
+        {
+          "page": 469,
+          "source": "datasheet p469"
+        },
+        {
+          "page": 470,
+          "source": "datasheet p470"
+        },
+        {
+          "page": 471,
+          "source": "datasheet p471"
+        },
+        {
+          "page": 472,
+          "source": "datasheet p472"
+        },
+        {
+          "page": 473,
+          "source": "datasheet p473"
+        },
+        {
+          "page": 474,
+          "source": "datasheet p474"
+        },
+        {
+          "page": 475,
+          "source": "datasheet p475"
+        },
+        {
+          "page": 476,
+          "source": "datasheet p476"
+        },
+        {
+          "page": 477,
+          "source": "datasheet p477"
+        },
+        {
+          "page": 478,
+          "source": "datasheet p478"
+        },
+        {
+          "page": 479,
+          "source": "datasheet p479"
+        },
+        {
+          "page": 480,
+          "source": "datasheet p480"
+        },
+        {
+          "page": 481,
+          "source": "datasheet p481"
+        },
+        {
+          "page": 482,
+          "source": "datasheet p482"
+        },
+        {
+          "page": 483,
+          "source": "datasheet p483"
+        },
+        {
+          "page": 484,
+          "source": "datasheet p484"
+        },
+        {
+          "page": 485,
+          "source": "datasheet p485"
+        },
+        {
+          "page": 486,
+          "source": "datasheet p486"
+        },
+        {
+          "page": 487,
+          "source": "datasheet p487"
+        },
+        {
+          "page": 488,
+          "source": "datasheet p488"
+        },
+        {
+          "page": 489,
+          "source": "datasheet p489"
+        },
+        {
+          "page": 490,
+          "source": "datasheet p490"
+        },
+        {
+          "page": 491,
+          "source": "datasheet p491"
+        },
+        {
+          "page": 492,
+          "source": "datasheet p492"
+        },
+        {
+          "page": 493,
+          "source": "datasheet p493"
+        },
+        {
+          "page": 494,
+          "source": "datasheet p494"
+        },
+        {
+          "page": 495,
+          "source": "datasheet p495"
+        },
+        {
+          "page": 496,
+          "source": "datasheet p496"
+        },
+        {
+          "page": 497,
+          "source": "datasheet p497"
+        },
+        {
+          "page": 498,
+          "source": "datasheet p498"
+        },
+        {
+          "page": 499,
+          "source": "datasheet p499"
+        },
+        {
+          "page": 500,
+          "source": "datasheet p500"
+        },
+        {
+          "page": 501,
+          "source": "datasheet p501"
+        },
+        {
+          "page": 502,
+          "source": "datasheet p502"
+        },
+        {
+          "page": 503,
+          "source": "datasheet p503"
+        },
+        {
+          "page": 504,
+          "source": "datasheet p504"
+        },
+        {
+          "page": 505,
+          "source": "datasheet p505"
+        },
+        {
+          "page": 506,
+          "source": "datasheet p506"
+        },
+        {
+          "page": 507,
+          "source": "datasheet p507"
+        },
+        {
+          "page": 508,
+          "source": "datasheet p508"
+        },
+        {
+          "page": 509,
+          "source": "datasheet p509"
+        },
+        {
+          "page": 510,
+          "source": "datasheet p510"
+        },
+        {
+          "page": 511,
+          "source": "datasheet p511"
+        },
+        {
+          "page": 512,
+          "source": "datasheet p512"
+        },
+        {
+          "page": 513,
+          "source": "datasheet p513"
+        },
+        {
+          "page": 514,
+          "source": "datasheet p514"
+        },
+        {
+          "page": 515,
+          "source": "datasheet p515"
+        },
+        {
+          "page": 516,
+          "source": "datasheet p516"
+        },
+        {
+          "page": 517,
+          "source": "datasheet p517"
+        },
+        {
+          "page": 518,
+          "source": "datasheet p518"
+        },
+        {
+          "page": 519,
+          "source": "datasheet p519"
+        },
+        {
+          "page": 520,
+          "source": "datasheet p520"
+        },
+        {
+          "page": 521,
+          "source": "datasheet p521"
+        },
+        {
+          "page": 522,
+          "source": "datasheet p522"
+        },
+        {
+          "page": 14,
+          "source": "errata p14"
+        }
+      ],
+      "selections": [
+        {
+          "doc_id": "same70-datasheet",
+          "pages": "51,63-64,447-522",
+          "reason": "The XDMAC controller configuration details are in the DMA Controller (XDMAC) section (pages 447-522), while the peripheral base address is found in the Product Mapping (page 51) and System Controller and Peripherals Mapping (pages 63-64); no erratum section is present in this datasheet tree."
+        },
+        {
+          "doc_id": "same70-errata",
+          "pages": "14",
+          "reason": "The XDMAC section on page 14 includes errata for 'Byte and Half-Word Accesses' which is relevant to the query about byte-width transfers and fixed addressing."
+        }
+      ],
+      "task_id": "T8"
+    }
+  ]
+}
