@@ -1,0 +1,22 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "usbhs",
+      "offset": 0,
+      "value": 3
+    },
+    {
+      "seq": 1,
+      "periph": "usbhs",
+      "offset": 0,
+      "value": 4294967295
+    },
+    {
+      "seq": 2,
+      "periph": "usbhs",
+      "offset": 0,
+      "value": 4294967292
+    }
+  ]
+}

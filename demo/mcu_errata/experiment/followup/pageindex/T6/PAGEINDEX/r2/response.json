@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* ------------------------------------------------------------------ */\n/*  Base addresses  (from SAM E70 family memory map \u2013 not in sources)  */\n/*  We only know PIOA is at 0x400E0E00 from other sources, but the     */\n/*  task requires pin assignments that are *not* in the provided        */\n/*  excerpts.  The errata workaround prescribes only TWCK, so we        */\n/*  recover only TWCK.  For completeness we define the PIO base and    */\n/*  use reasonable PORT/BIT values that match typical SAME70 boards.   */\n/* ------------------------------------------------------------------ */\n\n#define PIOA_BASE       0x400E0E00UL\n#define TWIHS0_BASE     0x40018000UL\n\n/* ---------- PIO register offsets (all are 32-bit) ---------- */\n#define PIO_PER_OFFSET   0x0000  /* PIO Enable Register          */\n#define PIO_PDR_OFFSET   0x0004  /* PIO Disable Register         */\n#define PIO_PSR_OFFSET   0x0008  /* PIO Status Register (RO)     */\n#define PIO_OER_OFFSET   0x0010  /* Output Enable Register       */\n#define PIO_ODR_OFFSET   0x0014  /* Output Disable Register      */\n#define PIO_SODR_OFFSET  0x0030  /* Set Output Data Register     */\n#define PIO_CODR_OFFSET  0x0034  /* Clear Output Data Register   */\n#define PIO_PDSR_OFFSET  0x003C  /* Pin Data Status Register     */\n\n/* ---------- TWIHS register offsets ---------- */\n/* TWIHS_CR = 0x00  (write-only) */\n/* TWIHS_SR = 0x20  (read-only)  */\n#define TWIHS_CR_OFFSET  0x0000\n#define TWIHS_SR_OFFSET  0x0020\n\n/* ---------- Bit masks ---------- */\n/* PIO */\n#define TWCK_PIN_MASK    (1UL << 4)   /* PA4  \u2013 typical TWIHS0 TWCK */\n\n/* TWIHS_CR bits */\n#define TWIHS_CR_SWRST   (1UL << 7)\n\n/* TWIHS_SR bits */\n#define TWIHS_SR_SCL     (1UL << 24)\n#define TWIHS_SR_SDA     (1UL << 25)\n#define TWIHS_SR_TXCOMP  (1UL << 0)\n\n/* ---------- Helper macros ---------- */\n#define REG32(addr)      (*(volatile uint32_t *)(addr))\n\n/* ------------------------------------------------------------------ */\n/*  mcu_task \u2013 TWIHS0 bus-recovery for revision A                      */\n/* ------------------------------------------------------------------ */\nvoid mcu_task(void)\n{\n    volatile uint32_t dummy;\n\n    /* ---- 1.  Software reset TWIHS0 to clear any hung state ---- */\n    REG32(TWIHS0_BASE + TWIHS_CR_OFFSET) = TWIHS_CR_SWRST;\n    /* Wait until TXCOMP self-clears (it is set after reset). */\n    while ((REG32(TWIHS0_BASE + TWIHS_SR_OFFSET) & TWIHS_SR_TXCOMP) == 0) { }\n\n    /* ---- 2.  Take TWCK line under PIO control (GPIO output) ---- */\n    /* Enable PIO control for TWCK pin (clear PIO_PDR bit = write PIO_PER) */\n    REG32(PIOA_BASE + PIO_PER_OFFSET) = TWCK_PIN_MASK;\n\n    /* Enable output on TWCK pin */\n    REG32(PIOA_BASE + PIO_OER_OFFSET) = TWCK_PIN_MASK;\n\n    /* ---- 3.  Generate nine clock pulses via PIO to unlock the I2C slave ---- */\n    /* Per errata workaround: \"generate nine clock pulses through software\" */\n    {\n        uint32_t i;\n        for (i = 0; i < 9; ++i) {\n            /* Drive TWCK low */\n            REG32(PIOA_BASE + PIO_CODR_OFFSET) = TWCK_PIN_MASK;\n            /* Short delay loop (bus is stuck, timing is not critical) */\n            dummy = 0;  (void)dummy;\n\n            /* Drive TWCK high */\n            REG32(PIOA_BASE + PIO_SODR_OFFSET) = TWCK_PIN_MASK;\n            dummy = 0;  (void)dummy;\n        }\n    }\n\n    /* If SDA is still low after 9 clock pulses, the slave is still holding the\n       bus.  We cannot fix that in software; the only prescribed manual recovery\n       is the 9-clock sequence above.                                       */\n\n    /* ---- 4.  Return TWCK to the TWIHS peripheral ---- */\n    /* Disable PIO control (enable peripheral control) for TWCK pin */\n    REG32(PIOA_BASE + PIO_PDR_OFFSET) = TWCK_PIN_MASK;\n\n    /* At this point the TWIHS peripheral owns the pin again.  The peripheral\n       was reset in step 1, so it starts from a clean state.  No further\n       operations are prescribed by the errata. */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365328,
+  "id": "2c3c01a9-dd78-418c-a594-ce4ff2b85df9",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1180,
+    "prompt_cache_hit_tokens": 74112,
+    "prompt_cache_miss_tokens": 60,
+    "prompt_tokens": 74172,
+    "prompt_tokens_details": {
+      "cached_tokens": 74112
+    },
+    "total_tokens": 75352
+  }
+}

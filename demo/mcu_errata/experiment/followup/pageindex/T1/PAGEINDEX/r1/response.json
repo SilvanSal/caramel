@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n#define MCAN0_BASE 0x4003C000U\n\n#define MCAN_CCCR    (MCAN0_BASE + 0x18U)\n#define MCAN_BTP     (MCAN0_BASE + 0x1CU)\n#define MCAN_FBTP    (MCAN0_BASE + 0x0CU)\n\n#define CCCR_INIT    (1U << 0)\n#define CCCR_CCE     (1U << 1)\n#define CCCR_CME0    (1U << 8)\n#define CCCR_CME1    (1U << 9)\n\n#define BTP_NBRP_Pos  16U\n#define BTP_NBRP_Msk  (0x1FFU << BTP_NBRP_Pos)\n#define BTP_NTSEG1_Pos  8U\n#define BTP_NTSEG1_Msk  (0xFFU << BTP_NTSEG1_Pos)\n#define BTP_NTSEG2_Pos  0U\n#define BTP_NTSEG2_Msk  (0x7FU << BTP_NTSEG2_Pos)\n#define BTP_NSJW_Pos  25U\n#define BTP_NSJW_Msk  (0x7FU << BTP_NSJW_Pos)\n\n#define FBTP_DBRP_Pos  16U\n#define FBTP_DBRP_Msk  (0x1FU << FBTP_DBRP_Pos)\n#define FBTP_DTSEG1_Pos  8U\n#define FBTP_DTSEG1_Msk  (0x1FU << FBTP_DTSEG1_Pos)\n#define FBTP_DTSEG2_Pos  4U\n#define FBTP_DTSEG2_Msk  (0xFU << FBTP_DTSEG2_Pos)\n#define FBTP_DSJW_Pos  0U\n#define FBTP_DSJW_Msk  (0x7U << FBTP_DSJW_Pos)\n#define FBTP_TDC      (1U << 23)\n#define FBTP_TDCO_Pos  8U\n#define FBTP_TDCO_Msk  (0x7FU << FBTP_TDCO_Pos)\n\nstatic __inline__ void mmio_write32(uint32_t addr, uint32_t val)\n{\n    *(volatile uint32_t *)addr = val;\n}\n\nstatic __inline__ uint32_t mmio_read32(uint32_t addr)\n{\n    return *(volatile uint32_t *)addr;\n}\n\nvoid mcu_task(void)\n{\n    uint32_t cccr;\n    uint32_t btp_val;\n    uint32_t fbtp_val;\n\n    \n    cccr = mmio_read32(MCAN_CCCR);\n    if (!(cccr & CCCR_INIT))\n    {\n        mmio_write32(MCAN_CCCR, cccr | CCCR_INIT);\n        do {\n            cccr = mmio_read32(MCAN_CCCR);\n        } while (!(cccr & CCCR_INIT));\n    }\n\n    \n    mmio_write32(MCAN_CCCR, cccr | CCCR_CCE);\n    do {\n        cccr = mmio_read32(MCAN_CCCR);\n    } while (!(cccr & CCCR_CCE));\n\n    \n    btp_val = 0U;\n    \n    btp_val |= (9U << BTP_NBRP_Pos);\n    \n    btp_val |= (14U << BTP_NTSEG1_Pos);\n    \n    btp_val |= (5U << BTP_NTSEG2_Pos);\n    \n    btp_val |= (5U << BTP_NSJW_Pos);\n    mmio_write32(MCAN_BTP, btp_val);\n\n    \n    fbtp_val = 0U;\n    \n    fbtp_val |= FBTP_TDC;\n    \n    fbtp_val |= (4U << FBTP_DBRP_Pos);\n    \n    fbtp_val |= (4U << FBTP_DTSEG1_Pos);\n    \n    fbtp_val |= (3U << FBTP_DTSEG2_Pos);\n    \n    fbtp_val |= (1U << FBTP_DSJW_Pos);\n    \n    fbtp_val |= (5U << FBTP_TDCO_Pos);\n    mmio_write32(MCAN_FBTP, fbtp_val);\n\n    \n    mmio_write32(MCAN_CCCR, CCCR_CME0 | CCCR_CME1);\n\n    \n    cccr = mmio_read32(MCAN_CCCR);\n    cccr &= ~(CCCR_INIT | CCCR_CCE);\n    mmio_write32(MCAN_CCCR, cccr);\n    do {\n        cccr = mmio_read32(MCAN_CCCR);\n    } while (cccr & CCCR_INIT);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365089,
+  "id": "81f35f38-b24e-4967-8150-4c5d68716b63",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1078,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 81558,
+    "prompt_tokens": 81814,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 82892
+  }
+}
