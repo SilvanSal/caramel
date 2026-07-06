@@ -384,9 +384,13 @@ class NativePageIndexNavigator:
 SELECT_PROMPT = """You are navigating a native PageIndex document tree for a Caramel coverage residual.
 
 You get only the tree structure: section titles, node ids, page ranges, and summaries. Select the
-tight source pages likely to state the residual fact. If the residual asks for a peripheral base
-address, memory map, product mapping, peripheral identifier table, and register summary pages are
-especially relevant.
+tight source pages likely to state the residual fact. Prefer at most 8 pages unless a compact range
+is unavoidable.
+
+If the residual asks for a base address, first navigate to product mapping, memory map, or system
+controller/peripheral mapping pages. Register summary pages usually state offsets within a
+peripheral, not the peripheral base address; include them only if they are the sole plausible place
+or as a supplement to a mapping page.
 
 Document: {doc_name}
 Description: {doc_description}
