@@ -1,0 +1,31 @@
+{
+  "build_cost": {
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "llm_calls": 0,
+    "note": "No LLM tree-building was run; the 3.4 MB datasheet was not sent to a model.",
+    "output_tokens": 0
+  },
+  "built_at": "deterministic-zero-llm-build",
+  "pageindex": {
+    "license": "MIT",
+    "pinned_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+    "upstream": "https://github.com/VectifyAI/PageIndex"
+  },
+  "source_discipline": "exactly demo/mcu_errata/extracted/*.txt; no PDFs, knowledge files, or generated sources",
+  "sources": [
+    {
+      "bytes": 3364260,
+      "pages": 2007,
+      "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+      "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+    },
+    {
+      "bytes": 59353,
+      "pages": 42,
+      "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+      "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+    }
+  ],
+  "tree_builder": "deterministic page-marker adapter for PageIndex-compatible workspace"
+}

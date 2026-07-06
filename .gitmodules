@@ -1,0 +1,3 @@
+[submodule "demo/mcu_errata/infra/pageindex/vendor/PageIndex"]
+	path = demo/mcu_errata/infra/pageindex/vendor/PageIndex
+	url = https://github.com/VectifyAI/PageIndex.git

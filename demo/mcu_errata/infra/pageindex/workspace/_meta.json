@@ -1,0 +1,16 @@
+{
+  "same70-datasheet": {
+    "doc_description": "PageIndex-compatible tree built from the frozen extracted text pages.",
+    "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+    "page_count": 2007,
+    "path": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\caramel-pageindex-d2\\demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+    "type": "pdf"
+  },
+  "same70-errata": {
+    "doc_description": "PageIndex-compatible tree built from the frozen extracted text pages.",
+    "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+    "page_count": 42,
+    "path": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\caramel-pageindex-d2\\demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+    "type": "pdf"
+  }
+}
