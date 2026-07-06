@@ -157,7 +157,7 @@ _New (B-src, 2026-07-06):_
 
 - [~] C1 — ruff/mypy dev tooling + lint P5 code (separate worktree session, task chip started 07-05)
 - [ ] C2 — merge C1's worktree branch back to master when done
-- [~] C3 — P5-S10 ratified `supersedes_source` edge + S08 report renderer gaps
+- [x] C3 — P5-S10 ratified `supersedes_source` edge + S08 report renderer gaps
   (source overrides, verification, coverage/coverage_note) — Codex, 07-06
 
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
