@@ -177,7 +177,17 @@ _New (B-src, 2026-07-06):_
   framing implied; no verification layer found; candidate future customer/partner if their scope
   hits domain-consequential logic. Team/funding not publicly found (evidence gap, flagged).
   Committed `specs/strategy/competitor-landscape.md` + this tracker update together (not pushed).
-- [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
+- [x] D2 — **PREP DONE 2026-07-06 (Codex, branch `slice/D2-pageindex-baseline`, not pushed).**
+  PageIndex installed only in the mcu_errata experiment layer as a pinned submodule
+  (`VectifyAI/PageIndex` @ `f413c66fee0bfbb7291c389333f9cc1adac68d57`, MIT); deterministic
+  PageIndex-compatible workspace built over exactly the two `extracted/*.txt` files. Tree-build cost:
+  **0 LLM calls / 0 tokens**; the 3.4 MB datasheet was not sent to a model. SAMPLE contexts rendered
+  for qualified tasks T1/T6/T8 from frozen GRAG-v2 queries using operator-configured
+  `DEEPSEEK_API_KEY` + `deepseek-v4-flash` (3 sample calls, 67,300 total tokens), labelled SAMPLE and
+  not counted. Design note: `demo/mcu_errata/experiment/pageindex-prep.md`; infra:
+  `demo/mcu_errata/infra/pageindex_baseline.py` + `infra/pageindex/`. Counted screen remains
+  **operator-gated**: needs predictions, fresh freeze, `ALLOWED_ARMS` addition, and explicit
+  authorization before any subject calls.
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
 - [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);
