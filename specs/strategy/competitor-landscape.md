@@ -159,11 +159,31 @@ Researched who actually buys correctness tooling in the embedded/industrial worl
   team explicitly buying "verified-claim" or "cite-or-flag" tooling for hard-domain codegen. This
   is an honest evidence gap, not a negative result — it means the thesis is untested against a real
   buyer conversation, not that the market doesn't exist.
+- **Follow-up (2026-07-06, targeted re-check): does a Bosch-class company actually pay for this
+  category, concretely?** Yes, confirmed with a named example — **Robert Bosch AG is a direct,
+  named customer of TraceTronic**, buying `ecu.test` (automotive test-automation/ALM-adjacent
+  tooling) specifically to verify ECU diagnostic-service behavior against the UDS protocol
+  standard ("ensure the correct functionality of a large number of diagnostic services via the
+  standardized communication protocol UDS in engine control units"). TraceTronic's customer list
+  also names Audi, BMW, Continental, Daimler, Denso, Ford, Porsche, Siemens, VW — over 400
+  customers total — so this is not a one-off. TraceTronic has also partnered with **Jama Software**
+  since 2016 (integration between test execution and requirements traceability). Separately, Jama's
+  own public customer logos include **Siemens, Panasonic Automotive, Texas Instruments, ON
+  Semiconductor, Boeing (via CDG-Inmedius), Rockwell Collins, Nikola Motor**; Polarion's named case
+  studies include **SK hynix** (automotive semiconductor, Korea's first ASPICE Level 2) and **NIO**
+  (16% R&D productivity gain). No case study directly ties Bosch to Jama or Polarion by name — Bosch's
+  *confirmed* spend in this exact space is on TraceTronic's test-verification layer, one hop from
+  requirements traceability, not requirements traceability itself. **Net: the buyer category is real
+  and Bosch specifically is a paying customer of adjacent verification tooling** — this upgrades the
+  hypothesis from "plausible, unvalidated" to "plausible, and the budget line demonstrably exists at
+  Bosch for a neighboring tool category," though still short of a named buyer for a *verified-claim/
+  cite-or-flag* product specifically, which nobody sells yet.
 - **Net assessment**: the certification-evidence hook is a plausible, differentiated wedge into a
-  market with confirmed spend on adjacent tooling (tool qualification, requirements traceability),
-  but nothing surfaced this pass validates it against an actual buyer. Recommend this become a
-  conversation-validation item (talk to one silicon-vendor enablement team or tier-1 supplier),
-  not a research-desk item — the desk research here has reached its ceiling.
+  market with confirmed spend on adjacent tooling (tool qualification, requirements traceability,
+  and now confirmed test-automation spend at Bosch itself). Recommend this become a
+  conversation-validation item (talk to one silicon-vendor enablement team or tier-1 supplier —
+  TraceTronic's own customer/partner relationship with Jama is a plausible warm path in), not a
+  research-desk item — the desk research here has reached its ceiling.
 
 ### 9b. Arctory — competitor / partner / customer verdict
 
@@ -182,10 +202,24 @@ site, a third-party Medium writeup, TUM/UnternehmerTUM ecosystem listings) consi
 **manufacturing *business/operations* apps** — shopfloor-facing software around machines (MES/QMS/
 ERP-integrated workflow and reporting apps) — not PLC ladder logic, IEC 61131-3 code, or real-time
 machine-control programs. This is a materially different artifact class from what Caramel targets
-(hard-domain code with silent-residual risk). **Team, funding stage, and round size were not found
-publicly this pass** — no Crunchbase/Tracxn/press entry located, LinkedIn founder profile
-(Johannes Mohren) was not accessible via fetch. This is a genuine gap; the operator's own TUM
-network may have non-public information this research pass could not reach.
+(hard-domain code with silent-residual risk).
+
+**Founders (confirmed, follow-up 2026-07-06):** two co-founders, **Eden Chabanet** and **Johannes
+Mohren**. Confirmed via a TUM Venture Labs podcast episode — *Entrepreneurial Realities* (the
+Software & AI TUM Venture Lab's podcast, produced/hosted by **Antoine Leboyer**, Managing Director
+of that lab; not "Liebermann" as sometimes misspelled), episode **#97, "200 New Shopfloor Apps in
+Six Months — A Conversation with Eden Chabanet and Johannes Mohren of Arctory,"** aired 2026-06-08,
+29:26 runtime. Only episode metadata/description was retrievable (title, air date, guest names,
+topic list: vibe coding in demanding professional environments, focused-platform vs. generalist
+positioning, IT's changing role, German mid-market growth) — **no transcript or audio content was
+accessible this pass**, so nothing from the actual conversation (technical detail, funding figures,
+customer names) could be verified beyond what the title/description state. The episode title itself
+is a traction data point: **~200 shopfloor apps built in six months**, consistent with the LinkedIn
+"6-month retrospective" post found separately (same claim, no further metrics disclosed there
+either). **Funding amount, round stage, and team size beyond the two named co-founders were still
+not found publicly this pass** — no Crunchbase/Tracxn/press funding entry located. This is a genuine
+gap, not a negative result; the operator's own TUM network may have non-public information this
+research pass could not reach.
 
 **Verdict: unrelated-adjacent today, not a competitor** on the evidence available. Arctory's
 artifact (manufacturing ops apps) doesn't overlap with Caramel's target (verified hard-domain code
@@ -305,6 +339,19 @@ Arctory: arctory.ai/en/ · medium.com/@ethanbrooks42/lovable-for-manufacturing-o
 without-software-developers-6717799e0803 · b2match.com (W3+ Matchmaking listing) ·
 ultimatedemoday.com (UnternehmerTUM). LinkedIn founder profile (johannes-mohren-48b82b175) fetch
 failed (HTTP 999 — likely auth-gated); no Crunchbase/Tracxn/press funding record located.
+
+**Follow-up pass, 2026-07-06 (same day, operator-requested):** creators.spotify.com/pod/profile/
+entrepreneurial-realities (episode list) · creators.spotify.com/pod/profile/entrepreneurial-realities/
+episodes/97---200-new-Shopfloor-Apps-in-Six-Months--A-Conversation-with-Eden-Chabanet-and-Johannes-
+Mohren-of-Arctory-e3k9jr2 (metadata only, no transcript available) · de.linkedin.com/posts/
+johannes-mohren-48b82b175_r%C3%BCckblick-6-monate-startup-arctory (6-month retrospective post) ·
+tum-venture-labs.de (Antoine Leboyer, MD Software & AI lab).
+
+Industrial-buyer follow-up (Bosch): tracetronic.com/company/customers · tracetronic.com/products/
+ecu-test · mathworks.com/products/connections/product_detail/tracetronic-ecu-test.html ·
+globenewswire.com/2016/08/17/1182596 (Jama–TraceTronic partnership) · jamasoftware.com/company/
+customers · polarion.plm.automation.siemens.com → siemens.com/en-us/products/polarion/
+customer-success-stories (SK hynix, NIO, Vaillant, iThera Medical).
 
 ## 13. Superseded section — 2026-06-16 version (kept for history, do not re-cite as current)
 
