@@ -36,3 +36,5 @@ pnpm-debug.log*
 *.log
 tmp/
 demo/mcu_errata/vendor/
+# PageIndex JsonLogger writes ./logs/*.json at CWD during native tree builds
+/logs/
