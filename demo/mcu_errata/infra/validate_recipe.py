@@ -39,12 +39,57 @@ MISSING_CITATION = "missing_citation"
 BAD_ASSUMPTION = "bad_assumption"
 BAD_DERIVATION = "bad_derivation"
 BAD_STRUCTURE = "bad_structure"
+BIT_POSITION_NOT_DELIVERED = "bit_position_not_delivered"
 
 TASK_LOCATOR = "task"
 
 # Boilerplate CAPS tokens the renderer itself emits that are NOT domain facts (packet title,
 # assumption labels). Kept tiny and explicit so it can never launder an invented register/value.
 RENDER_VOCAB = frozenset({"CARAMEL", "ASSUMPTION", "ASSUMPTIONS"})
+
+_BIT_WORD = re.compile(r"\bbits?\s+(\d+(?::\d+)?)\b", flags=re.IGNORECASE)
+_BIT_BRACKET = re.compile(r"\[(\d{2,}(?::\d+)?)\]")
+
+
+def _bit_position_refs(text: str) -> list[str]:
+    """Bit-position references that must be present in delivered evidence spans."""
+    refs: dict[str, None] = {}
+    for match in _BIT_WORD.finditer(text):
+        refs.setdefault(match.group(1), None)
+    for match in _BIT_BRACKET.finditer(text):
+        refs.setdefault(match.group(1), None)
+    return list(refs)
+
+
+def _delivered_span_text(bundle: EvidenceBundle) -> str:
+    return "\n".join(bundle.spans_by_locator.values()).lower()
+
+
+def _bit_position_delivered(ref: str, delivered_spans: str) -> bool:
+    ref_lower = ref.lower()
+    if ref_lower in delivered_spans:
+        return True
+    return f"bit {ref_lower}" in delivered_spans or f"bits {ref_lower}" in delivered_spans
+
+
+def _step_strings(step: dict) -> list[str]:
+    """Strings in a step that can carry bit positions."""
+    texts = [str(step.get("text", ""))]
+    for key in ("register", "offset", "value", "packed_value"):
+        if key in step:
+            texts.append(str(step[key]))
+    for field in step.get("field_breakdown", []):
+        if isinstance(field, dict):
+            texts.extend(str(v) for v in field.values())
+        else:
+            texts.append(str(field))
+    for item_name in ("derivations", "assumptions"):
+        for item in step.get(item_name, []):
+            if isinstance(item, dict):
+                texts.extend(str(v) for v in item.values())
+            else:
+                texts.append(str(item))
+    return texts
 
 
 def _tokens(text: str) -> list[str]:
@@ -142,6 +187,7 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
     # task): the mechanical guarantee is "no unflagged invention", and the evidence set is fixed. Each
     # step must still carry >=1 real (range-tolerant) citation so the audit trail names real pages.
     corpus = bundle.allowed_text()
+    delivered_spans = _delivered_span_text(bundle)
     known_pages = _known_pages(bundle)
 
     for i, step in enumerate(steps, start=1):
@@ -150,6 +196,14 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
         if not text:
             errors.append(f"{BAD_STRUCTURE}: {where} has empty text")
             continue
+
+        for ref_text in _step_strings(step):
+            for bit_ref in _bit_position_refs(ref_text):
+                if not _bit_position_delivered(bit_ref, delivered_spans):
+                    errors.append(
+                        f"{BIT_POSITION_NOT_DELIVERED}: {where} uses bit position {bit_ref!r} "
+                        "that is absent from delivered evidence spans"
+                    )
 
         citations = [str(c).strip() for c in step.get("citations", []) if str(c).strip()]
         if not citations:

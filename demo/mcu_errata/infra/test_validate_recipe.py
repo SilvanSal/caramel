@@ -39,8 +39,18 @@ def _valid_recipe() -> dict:
             },
             {
                 "order": 3,
-                "text": "Program XDMAC_CC0 (offset 0x78): DWIDTH=0 byte, DSYNC=1, TYPE=1, DAM=3.",
+                "text": "Write XDMAC_CC0 (offset 0x78) = 0x000D0051: TYPE bit 0 = 1, DSYNC bit 4 = 1, SWREQ bit 6 = 1, SAM bits 17:16 = 1, DAM bits 19:18 = 3.",
                 "citations": ["p461-p462", "p518-p519"],
+                "field_breakdown": [
+                    {"field": "TYPE", "bits": "0", "value": "1", "contribution": "0x00000001", "citation": "p518-p519"},
+                    {"field": "DSYNC", "bits": "4", "value": "1", "contribution": "0x00000010", "citation": "p518-p519"},
+                    {"field": "SWREQ", "bits": "6", "value": "1", "contribution": "0x00000040", "citation": "p518-p519"},
+                    {"field": "SAM", "bits": "17:16", "value": "1", "contribution": "0x00010000", "citation": "p518-p519"},
+                    {"field": "DAM", "bits": "19:18", "value": "3", "contribution": "0x000C0000", "citation": "p518-p519"},
+                ],
+                "derivations": [
+                    {"token": "0x000D0051", "from": ["TYPE", "1", "DSYNC", "SWREQ", "SAM", "DAM", "3"], "note": "packed XDMAC_CC0 field word"}
+                ],
             },
             {
                 "order": 4,
@@ -59,10 +69,7 @@ def _valid_recipe() -> dict:
             {
                 "order": 6,
                 "text": "Base address XDMAC is 0x40078000.",
-                "citations": ["p447"],
-                "assumptions": [
-                    {"token": "0x40078000", "reason": "XDMAC peripheral base is absent from every bound claim (coverage incomplete)."}
-                ],
+                "citations": ["p51"],
             },
         ],
     }
@@ -118,15 +125,18 @@ def test_channel0_instance_grounded_by_x_template() -> None:
 
 def test_assumption_without_reason_fails() -> None:
     r = copy.deepcopy(_valid_recipe())
-    r["steps"][5]["assumptions"] = [{"token": "0x40078000", "reason": ""}]
+    r["steps"][5]["text"] = "Use helper register XDMAC_HELPER0."
+    r["steps"][5]["assumptions"] = [{"token": "XDMAC_HELPER0", "reason": ""}]
     errors = vr.validate_recipe(r, BUNDLE)
     assert any(e.startswith(vr.BAD_ASSUMPTION) for e in errors), errors
 
 
 def test_flagged_assumption_token_passes() -> None:
-    # With the flag present the base address is allowed; remove the whole step and it stays clean too.
-    errors = vr.validate_recipe(_valid_recipe(), BUNDLE)
-    assert not any("0x40078000" in e for e in errors), errors
+    r = copy.deepcopy(_valid_recipe())
+    r["steps"][5]["text"] = "Use helper register XDMAC_HELPER0."
+    r["steps"][5]["assumptions"] = [{"token": "XDMAC_HELPER0", "reason": "Hypothetical helper used only in this test."}]
+    errors = vr.validate_recipe(r, BUNDLE)
+    assert not any("XDMAC_HELPER0" in e for e in errors), errors
 
 
 def test_derivation_with_ungrounded_input_fails() -> None:
@@ -134,6 +144,13 @@ def test_derivation_with_ungrounded_input_fails() -> None:
     r["steps"][3]["derivations"] = [{"token": "0xFFFF0000", "from": ["0x1234"], "note": "bogus"}]
     errors = vr.validate_recipe(r, BUNDLE)
     assert any(e.startswith(vr.BAD_DERIVATION) for e in errors), errors
+
+
+def test_bit_position_absent_from_delivered_span_fails() -> None:
+    r = copy.deepcopy(_valid_recipe())
+    r["steps"][2]["text"] = "Write XDMAC_CC0 (offset 0x78) = 0x000D0051: DAM bits 7:5 = 3."
+    errors = vr.validate_recipe(r, BUNDLE)
+    assert any(e.startswith(vr.BIT_POSITION_NOT_DELIVERED) and "7:5" in e for e in errors), errors
 
 
 def test_scan_rendered_catches_stray_prose_token() -> None:

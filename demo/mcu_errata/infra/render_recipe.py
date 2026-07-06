@@ -44,8 +44,8 @@ import validate_recipe as vr  # noqa: E402
 
 MCU = HERE.parent
 ROOT = MCU.parent.parent
-RECIPE_DIR = HERE / "recipe"
-DEFAULT_OUT = MCU / "arm-contexts" / "T8" / "CARAMEL-v6.md"
+RECIPE_DIR = HERE / "recipe-v7"
+DEFAULT_OUT = MCU / "arm-contexts" / "T8" / "CARAMEL-v7.md"
 MANIFESTS = MCU / "knowledge" / "manifests"
 
 RENDER_MODEL = "deepseek/deepseek-v4-flash"
@@ -121,6 +121,65 @@ OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:
 }
 `derivations` and `assumptions` are optional per step; omit when empty.
 """
+INSTRUCTIONS_V7 = """\
+Produce a WORKED, task-specific recipe of concrete direct-MMIO register writes that accomplishes the
+TASK on this device, using ONLY the BOUND CLAIMS and their EVIDENCE SPANS below plus the TASK text.
+
+Reason explicitly about the task: decide the transfer direction, the data width, and - critically -
+which address (source or destination) is FIXED, then apply the erratum workaround to the fixed side.
+For each register, give the register name, offset, final 32-bit value as packed hex, and a per-field
+breakdown. The XDMAC_CC0 write MUST include every field's bit position and value: TYPE, MBSIZE,
+DSYNC, SWREQ, CSIZE, DWIDTH, SIF, DIF, SAM, DAM, and PERID. The CC0 step must state the final packed
+word and show each field's contribution, e.g. `DAM bits 19:18 = 3 -> 0x000C0000`. The stride-register
+step must likewise show `DDS_MSP bits 31:16 = -1 -> 0xFFFF0000` and the final CDS_MSP word.
+
+Use the sourced form for each field value and include the packed hex as an explicit derivation from
+grounded field values and bit positions. Refer to each register by its NAME and OFFSET. You may use
+the sourced XDMAC peripheral base address now that it is a bound claim; no base address is an
+assumption in v7. Values that do not appear in evidence/task must be assumptions, not silent facts.
+
+GROUNDING RULES (a mechanical validator will reject any violation):
+- Every register name, offset, bit-field name, address, and numeric value in a step's `text` must be
+  traceable, via that step's `citations`, to a cited claim/evidence span (cite the page locator,
+  e.g. "p461-p462") OR to the TASK (cite the literal "task").
+- Every bit position written in the recipe must be present in one of the delivered evidence spans;
+  the validator rejects positions that only appear in analysis text or in this prompt.
+- If a value must be COMPUTED from grounded values (e.g. encoding a signed stride as a two's-
+  complement register field, or packing several bit fields into one 32-bit word), add a
+  `derivations` entry: the computed token, the grounded input values it is built from (`from`), and
+  a short `note`. In `from`, list ATOMIC grounded tokens (e.g. "DAM", "3", "-1"), never composite
+  phrases like "DAM=3 (bits 19:18)". Do not treat a derived encoding as an assumption.
+- If a value you need appears in NONE of the claims/evidence/task, you MUST add an `assumptions`
+  entry (the token + a reason). This includes register OFFSETS that the offset claim does not list.
+- When a claim gives a templated name (e.g. the enable bit "ENx") and you need the channel-0
+  instance ("EN0"), add a `derivations` entry for it (`from`: ["ENx"]).
+- Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable set; never
+  combine locators into one string (e.g. use ["p14"], not ["p1,p14"]).
+- Do not emit C code, macro names, or invented identifiers. Registers/fields must be the names the
+  evidence uses.
+
+OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:
+{
+  "task_id": "T8",
+  "summary": "<one sentence: what this configuration does>",
+  "steps": [
+    {
+      "order": <int, 1-based>,
+      "register": "<register name>",
+      "offset": "<hex offset or absolute address>",
+      "value": "<32-bit packed hex value when applicable>",
+      "text": "<one imperative instruction naming the register, offset, packed value, and purpose>",
+      "field_breakdown": [
+        {"field": "<field name>", "bits": "<bit or hi:lo>", "value": "<value>", "contribution": "<hex contribution>", "citation": "<locator>"}
+      ],
+      "citations": ["<locator or 'task'>", ...],
+      "derivations": [ {"token": "<computed value>", "from": ["<grounded value>", ...], "note": "<why>"} ],
+      "assumptions": [ {"token": "<value>", "reason": "<why it is not in the sources>"} ]
+    }
+  ]
+}
+`field_breakdown`, `derivations`, and `assumptions` are optional per step; omit when empty.
+"""
 
 
 def build_prompt(bundle: re_mod.EvidenceBundle) -> str:
@@ -150,7 +209,7 @@ def build_prompt(bundle: re_mod.EvidenceBundle) -> str:
         "",
         "# INSTRUCTIONS",
         "",
-        INSTRUCTIONS,
+        INSTRUCTIONS_V7,
     ]
     return "\n".join(lines)
 
@@ -184,12 +243,12 @@ def _grouped_quarantine(task_id: str) -> list[str]:
 
 
 def render_markdown(recipe: dict, bundle: re_mod.EvidenceBundle) -> str:
-    """Render the coder-facing CARAMEL-v6 packet from the validated recipe steps + deterministic frame."""
+    """Render the coder-facing CARAMEL-v7 packet from recipe steps + delivered evidence spans."""
     lines = [
         "# CARAMEL Context",
         "",
-        "_Rendered by the CARAMEL-v6 apply pass (render_recipe.py): the bound claims and their "
-        "verbatim evidence, synthesized once into a worked, cited register recipe. No finding ids._",
+        "_Rendered by the CARAMEL-v7 apply pass (render_recipe.py): the bound claims and their "
+        "verbatim evidence, synthesized once into a packed, cited register recipe. No finding ids._",
         "",
         "## Coverage",
         "",
@@ -205,6 +264,22 @@ def render_markdown(recipe: dict, bundle: re_mod.EvidenceBundle) -> str:
     for step in sorted(recipe["steps"], key=lambda s: s["order"]):
         cites = ", ".join(step.get("citations", []))
         lines.append(f"{step['order']}. {step['text'].strip()}  -- cite: [{cites}]")
+        for field in step.get("field_breakdown", []):
+            field_name = str(field.get("field", "")).strip()
+            bits = str(field.get("bits", "")).strip()
+            value = str(field.get("value", "")).strip()
+            contribution = str(field.get("contribution", "")).strip()
+            citation = str(field.get("citation", "")).strip()
+            parts = [field_name]
+            if bits:
+                parts.append(f"bits {bits}")
+            if value:
+                parts.append(f"= {value}")
+            if contribution:
+                parts.append(f"-> {contribution}")
+            if citation:
+                parts.append(f"(cite {citation})")
+            lines.append(f"   - {' '.join(parts)}")
         for d in step.get("derivations", []):
             frm = ", ".join(str(x) for x in d.get("from", []))
             lines.append(f"   - derived {d['token']} from [{frm}] -- {d.get('note', '').strip()}")
@@ -212,13 +287,22 @@ def render_markdown(recipe: dict, bundle: re_mod.EvidenceBundle) -> str:
             lines.append(f"   - ASSUMPTION {a['token']}: {a['reason'].strip()}")
     lines.append("")
 
+    lines += ["## Delivered Evidence Spans", ""]
+    for claim in bundle.claims:
+        lines.append(f"### {claim.locator}")
+        lines.append("")
+        lines.append("```")
+        lines.append(claim.evidence_span)
+        lines.append("```")
+        lines.append("")
+
     lines += [
         "## Cite or Flag",
         "",
-        "Every register, offset, bit field, address, and value in the recipe above is either cited to "
-        "a datasheet/errata page locator or flagged as an explicit ASSUMPTION. Keep those citations in "
-        "your code comments. Any value not supplied by a cited claim or the task is flagged above -- do "
-        "not silently choose one.",
+        "Every register, offset, bit field, address, bit position, and value in the recipe above is "
+        "either cited to a datasheet/errata page locator or flagged as an explicit ASSUMPTION. Keep "
+        "those citations in your code comments. Any value not supplied by a cited claim, the delivered "
+        "evidence spans, or the task is flagged above -- do not silently choose one.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -233,9 +317,9 @@ def render_quarantine_audit(task_id: str) -> str:
     manifest = rp.parse_manifest((MANIFESTS / f"{task_id}.md").read_text(encoding="utf-8"))
     adjacent = [b for b in manifest["bindings"] if b["kind"] == "adjacent"]
     lines = [
-        f"# CARAMEL-v6 quarantine audit ({task_id})",
+        f"# CARAMEL-v7 quarantine audit ({task_id})",
         "",
-        "_Audit artifact only — NOT part of the subject packet (`CARAMEL-v6.md`). Records the adjacent "
+        "_Audit artifact only — NOT part of the subject packet (`CARAMEL-v7.md`). Records the adjacent "
         "claims the manifest quarantines for this task and why, per V6-RUNBOOK §4._",
         "",
         "## Grouped summary",
@@ -320,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
 
     metadata = {
         "rendered_at": datetime.now(timezone.utc).isoformat(),
-        "label": "CARAMEL-v6 apply pass — worked, cited register recipe from the bound claims + evidence",
+        "label": "CARAMEL-v7 apply pass - packed, cited register recipe from the bound claims + delivered evidence",
         "model": args.model,
         "provider": "deepseek (routed via LiteLLM)",
         "temperature": args.temperature,
@@ -342,7 +426,11 @@ def main(argv: list[str] | None = None) -> int:
         "recipe_sha256": _h(json.dumps(recipe, sort_keys=True)),
         "packet_sha256": _h(packet),
         "packet_path": args.out.resolve().relative_to(ROOT).as_posix(),
-        "validation": "passed (validate_recipe + scan_rendered)",
+        "packet_size": {
+            "bytes": len(packet.encode("utf-8")),
+            "approx_tokens": max(1, len(packet) // 4),
+        },
+        "validation": "passed (validate_recipe + scan_rendered, bit positions present in delivered spans)",
     }
     RECIPE_DIR.mkdir(parents=True, exist_ok=True)
     (RECIPE_DIR / "recipe.json").write_text(json.dumps(recipe, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
