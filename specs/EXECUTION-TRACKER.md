@@ -135,12 +135,21 @@ _All three resolved by operator 2026-07-06 (Fable session):_
 
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
 
-- [ ] D1 — prompt prepared 07-06 (operator dispatches in a separate window) — competitor
-  landscape research — self-contained brief committed at
-  **specs/strategy/competitor-research-brief.md** (now incl. §Strategy addendum: industrial-buyer
-  hypothesis Bosch/Siemens-class + certification-evidence hook, and **Arctory** (TUM,
-  "Lovable for industrial machines") — competitor/partner/customer verdict required); hand it to
-  a research agent in any window
+- [x] D1 — **COMPLETE 2026-07-06 (Claude Sonnet 5 session).** Rewrote
+  `specs/strategy/competitor-landscape.md` to the brief's structure (per-tool verdict columns a–e,
+  threat assessment, ranked closest-three, who-would-pay section); supersedes the 2026-06-16 moat-
+  framing version (kept in git history). Headline: nothing found combines all five verdict axes.
+  Closest three: **PaperQA2+ContraCrow** (verification+contradiction, but human-QA not codegen,
+  not persisted) · **Tessl** (durable gated artifact, but gates quality/security not evidence) ·
+  **Code Metal/AUI class** (mechanical gate at gen-time, but closed-world oracle not open-world
+  source verification). SVD+errata coupling niche: honest nothing-found. Industrial-buyer
+  hypothesis: certification-evidence hook is plausible but unvalidated against a named buyer —
+  Jama/Polarion/BTC/Parasoft hold the adjacent budget line, none touch codegen. **Arctory verdict:
+  unrelated-adjacent, not a competitor** — public evidence shows manufacturing *ops/business* app
+  generation (UI/DB/workflow/ERP-MES integration), not PLC/machine-control code as the brief's
+  framing implied; no verification layer found; candidate future customer/partner if their scope
+  hits domain-consequential logic. Team/funding not publicly found (evidence gap, flagged).
+  Committed `specs/strategy/competitor-landscape.md` + this tracker update together (not pushed).
 - [ ] D2 — PageIndex as baseline arm in the NEXT qualification screen (replaces GraphRAG arm per §0b.7)
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
