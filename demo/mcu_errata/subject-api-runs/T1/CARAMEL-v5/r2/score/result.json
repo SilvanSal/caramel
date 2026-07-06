@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "demo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\output.c",
+  "output_sha256": "1096dd45b578daffdb9df1bb59aaba337367241e61843f3f2b339d0add74d7cd",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:17:5: warning: missing terminating ' character\n   17 | Here's the implementation:\n      |     ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:17:5: error: missing terminating ' character\n   17 | Here's the implementation:\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:19:1: error: stray '`' in program\n   19 | ```c\n      | ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:19:2: error: stray '`' in program\n   19 | ```c\n      |  ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:19:3: error: stray '`' in program\n   19 | ```c\n      |   ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:17:1: error: unknown type name 'Here'\n   17 | Here's the implementation:\n      | ^~~~\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:19:5: error: expected ';' before 'void'\n   19 | ```c\n      |     ^\n      |     ;\n......\n   68 | void mcu_task(void)\n      | ~~~~ \ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:158:1: error: stray '`' in program\n  158 | ```\n      | ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:158:2: error: stray '`' in program\n  158 | ```\n      |  ^\ndemo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\wrapped_subject.c:158:3: error: stray '`' in program\n  158 | ```\n      |   ^\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T1",
+  "trace_json": "demo\\mcu_errata\\subject-api-runs\\T1\\CARAMEL-v5\\r2\\score\\trace.json"
+}

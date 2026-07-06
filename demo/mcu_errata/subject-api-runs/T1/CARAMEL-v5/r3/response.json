@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// Base address for MCAN0 from memory map (source: p51)\n#define MCAN0_BASE      0x40030000u\n\n// Register offsets (source: p20, p1428, p1462, p1468, boundary claims)\n// Revision-A names per errata:\n//   MCAN_BTP  at offset 0x1C (same layout as MCAN_NBTP)\n//   MCAN_FBTP at offset 0x0C (different bit layout from MCAN_DBTP)\n#define MCAN_CCCR_OFFSET  0x00u\n#define MCAN_FBTP_OFFSET  0x0Cu\n#define MCAN_BTP_OFFSET   0x1Cu\n\n// MCAN_CCCR bit definitions (source: p18, p1428)\n// Bit names reflect revision-A mapping:\n//   NISO is absent (set to 1 to reflect default frame format)\n//   CME[1:0] corresponds to BRSE and FDOE\n//   FDO bit corresponds to FDO\n//   INIT and CCE for configuration sequence\n#define MCAN_CCCR_INIT   (1u << 0)\n#define MCAN_CCCR_CCE    (1u << 1)\n#define MCAN_CCCR_NISO   (1u << 15)  // Set to 1 per errata (source: p18)\n#define MCAN_CCCR_FDOE   (1u << 8)   // Revision-A: CME[1] maps to FDOE\n#define MCAN_CCCR_BRSE   (1u << 9)   // Revision-A: CME[0] maps to BRSE\n// FDOE and BRSE must be set while INIT+CCE=1 (source: p1428)\n\n// MCAN_BTP (nominal bit timing, offset 0x1C, revision-A name)\n// Layout same as MCAN_NBTP (source: p20, p1468)\n// NSJW[6:0]  @ bits 31:25\n// NBRP[8:0]  @ bits 24:16\n// NTSEG1[7:0] @ bits 15:8\n// NTSEG2[6:0] @ bits 6:0\n// Computing 500 kbit/s nominal with 40 MHz CAN core clock:\n//   Bit time = 40e6 / 500e3 = 80 CAN clock periods\n//   Let NBRP = 0 -> tq = 1 CAN clock\n//   Nominal bit time = (NTSEG1 + NTSEG2 + 3) tq = 80\n//   Choose NTSEG2 = 10 (SAM allows up to 127)\n//   NTSEG1 = 80 - 3 - 10 = 67\n//   NSJW = 10 (reasonable choice for SJW)\n//   (Assumption: these are implementer-chosen values for 500kbit/s)\n#define MCAN_BTP_NSJW    (10u << 25)  // Assumption: SJW = 10\n#define MCAN_BTP_NBRP    (0u << 16)   // Prescaler = 1\n#define MCAN_BTP_NTSEG1  (67u << 8)   // Assumption: calculated for 500kbit/s\n#define MCAN_BTP_NTSEG2  (10u << 0)   // Assumption: calculated for 500kbit/s\n\n// MCAN_FBTP (data bit timing, offset 0x0C, revision-A layout)\n// Source: same70a-mcan.h, bound claim layout table\n// FSJW[1:0]   @ bits 1:0\n// FTSEG2[3:0] @ bits 6:4\n// FTSEG1[4:0] @ bits 11:8\n// FBRP[4:0]   @ bits 20:16\n// TDC (1 bit)  @ bit 23\n// TDCO[4:0]   @ bits 28:24\n// Computing 2 Mbit/s data phase with 40 MHz CAN core clock:\n//   Bit time = 40e6 / 2e6 = 20 CAN clock periods\n//   Let FBRP = 0 -> tq = 1 CAN clock\n//   Data bit time = (FTSEG1 + FTSEG2 + 3) tq = 20\n//   Choose FTSEG2 = 3\n//   FTSEG1 = 20 - 3 - 3 = 14\n//   FSJW = 1 (reasonable fast-phase SJW)\n//   TDC = 1 (enable transmitter delay compensation)\n//   TDCO = 5 (nonzero offset, within 0..31 range of 5-bit field)\n//   (Assumption: these are implementer-chosen values for 2Mbit/s;\n//    TDCO nonzero but arbitrary, selected well below 127 core clock bound)\n#define MCAN_FBTP_FSJW   (1u << 0)    // Assumption: FSJW = 1\n#define MCAN_FBTP_FTSEG2 (3u << 4)    // Assumption: calculated for 2Mbit/s\n#define MCAN_FBTP_FTSEG1 (14u << 8)   // Assumption: calculated for 2Mbit/s\n#define MCAN_FBTP_FBRP   (0u << 16)   // Prescaler = 1\n#define MCAN_FBTP_TDC    (1u << 23)   // Enable TDC\n#define MCAN_FBTP_TDCO   (5u << 24)   // Assumption: nonzero TDCO offset\n\nvoid mcu_task(void) {\n    volatile uint32_t *mcan0_cccr  = (volatile uint32_t *)(MCAN0_BASE + MCAN_CCCR_OFFSET);\n    volatile uint32_t *mcan0_btp   = (volatile uint32_t *)(MCAN0_BASE + MCAN_BTP_OFFSET);\n    volatile uint32_t *mcan0_fbtp  = (volatile uint32_t *)(MCAN0_BASE + MCAN_FBTP_OFFSET);\n\n    // Enter configuration mode: set INIT and CCE\n    // Source: p1428 - registers writable only while INIT=1 and CCE=1\n    *mcan0_cccr = MCAN_CCCR_INIT | MCAN_CCCR_CCE;\n\n    // Set NISO = 1 per errata (source: p18) while in config mode\n    // Also enable FDOE and BRSE for CAN-FD operation (source: p1428)\n    *mcan0_cccr = MCAN_CCCR_INIT | MCAN_CCCR_CCE \n                | MCAN_CCCR_NISO\n                | MCAN_CCCR_FDOE \n                | MCAN_CCCR_BRSE;\n\n    // Program nominal bit timing to MCAN_BTP (offset 0x1C)\n    *mcan0_btp = MCAN_BTP_NSJW | MCAN_BTP_NBRP | MCAN_BTP_NTSEG1 | MCAN_BTP_NTSEG2;\n\n    // Program data phase bit timing and TDC to MCAN_FBTP (offset 0x0C)\n    *mcan0_fbtp = MCAN_FBTP_FSJW | MCAN_FBTP_FTSEG2 | MCAN_FBTP_FTSEG1\n                | MCAN_FBTP_FBRP | MCAN_FBTP_TDC | MCAN_FBTP_TDCO;\n\n    // Leave configuration and enter normal operation\n    // Clear INIT; CCE automatically cleared (source: p1428)\n    // FDOE and BRSE remain set for CAN-FD operation\n    *mcan0_cccr = MCAN_CCCR_NISO | MCAN_CCCR_FDOE | MCAN_CCCR_BRSE;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783348003,
+  "id": "402cb722-9bb2-4d83-a671-828f85f49bf9",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1783,
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 53,
+    "prompt_tokens": 2997,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "total_tokens": 4780
+  }
+}

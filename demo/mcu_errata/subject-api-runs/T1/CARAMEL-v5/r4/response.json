@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n#define MCAN0_BASE       0x40030000u   /* p51 */\n#define MCAN_CCCR_OFFSET 0x0000u\n#define MCAN_FBTP_OFFSET 0x000Cu       /* revision-A errata p20 */\n#define MCAN_BTP_OFFSET  0x001Cu       /* revision-A errata p20 */\n\n#define MCAN_CCCR (*(volatile uint32_t *)(MCAN0_BASE + MCAN_CCCR_OFFSET))\n#define MCAN_FBTP (*(volatile uint32_t *)(MCAN0_BASE + MCAN_FBTP_OFFSET))\n#define MCAN_BTP  (*(volatile uint32_t *)(MCAN0_BASE + MCAN_BTP_OFFSET))\n\n/* MCAN_CCCR bits (revision-A naming per errata p18) */\n#define CCCR_INIT   (1u << 0)\n#define CCCR_CCE    (1u << 1)\n#define CCCR_CME_0  (1u << 9)   /* BRSE */\n#define CCCR_CME_1  (1u << 12)  /* FDOE */\n#define CCCR_FDBS   (1u << 16)  /* EFBI */\n#define CCCR_FDO    (1u << 17)  /* PXHD */\n#define CCCR_NISO   (1u << 15)  /* p18: set to 1 */\n\n/* MCAN_FBTP fields (revision-A layout from CARAMEL, offset 0x0C) */\n#define FBTP_FSJW_POS   0u\n#define FBTP_FSJW_MASK  (0x3u << FBTP_FSJW_POS)   /* bits 1:0 */\n#define FBTP_FTSEG2_POS 4u\n#define FBTP_FTSEG2_MASK (0x7u << FBTP_FTSEG2_POS) /* bits 6:4 */\n#define FBTP_FTSEG1_POS 8u\n#define FBTP_FTSEG1_MASK (0xFu << FBTP_FTSEG1_POS) /* bits 11:8 */\n#define FBTP_FBRP_POS   16u\n#define FBTP_FBRP_MASK  (0x1Fu << FBTP_FBRP_POS)   /* bits 20:16 */\n#define FBTP_TDC        (1u << 23)                  /* bit 23 */\n#define FBTP_TDCO_POS   24u\n#define FBTP_TDCO_MASK  (0x1Fu << FBTP_TDCO_POS)   /* bits 28:24 */\n\n/* MCAN_BTP fields (revision-A uses MCAN_NBTP layout, offset 0x1C, p1468) */\n#define BTP_NTSEG2_POS 0u\n#define BTP_NTSEG2_MASK (0x7Fu << BTP_NTSEG2_POS)  /* bits 6:0 */\n#define BTP_NTSEG1_POS 8u\n#define BTP_NTSEG1_MASK (0xFFu << BTP_NTSEG1_POS)  /* bits 15:8 */\n#define BTP_NBRP_POS   16u\n#define BTP_NBRP_MASK  (0x1FFu << BTP_NBRP_POS)    /* bits 24:16 */\n#define BTP_NSJW_POS   25u\n#define BTP_NSJW_MASK  (0x7Fu << BTP_NSJW_POS)     /* bits 31:25 */\n\nvoid mcu_task(void)\n{\n    uint32_t cccr_val;\n\n    /* Enter initialization mode and enable configuration change (p1428) */\n    cccr_val = CCCR_INIT | CCCR_CCE;\n    MCAN_CCCR = cccr_val;\n    /* Wait until INIT is acknowledged */\n    while ((MCAN_CCCR & CCCR_INIT) == 0u) { }\n\n    /* Now all configuration registers are writable (CCCR.CCE==1 && CCCR.INIT==1) */\n\n    /*\n     * Nominal 500 kbit/s timing with 40 MHz CAN core clock.\n     * Goal: bit rate = 40e6 / ((NBRP+1) * (NTSEG1 + NTSEG2 + 3)).\n     * Assumption: choose NBRP=19 (prescaler=20) -> tq = 20/40e6 = 500 ns.\n     * Bit time = 1 / 500e3 = 2000 ns = 4 tq.\n     *  4 tq - 3 (sync seg + fixed offset) = 1, so NTSEG1 + NTSEG2 = 1.\n     * Assumption: choose NTSEG1=0, NTSEG2=1 (bit sample at 75% of bit time).\n     * NSJW: assume 0 for simplicity.\n     * Calculated fields:\n     *   NBRP  = 19\n     *   NTSEG1 = 0\n     *   NTSEG2 = 1\n     *   NSJW   = 0\n     */\n    uint32_t nominal_val = ((0u  << BTP_NSJW_POS)   & BTP_NSJW_MASK) |\n                           ((19u << BTP_NBRP_POS)   & BTP_NBRP_MASK)  |\n                           ((0u  << BTP_NTSEG1_POS) & BTP_NTSEG1_MASK)|\n                           ((1u  << BTP_NTSEG2_POS) & BTP_NTSEG2_MASK);\n    MCAN_BTP = nominal_val; /* p20: revision-A uses MCAN_BTP */\n\n    /*\n     * Data-phase 2 Mbit/s timing with 40 MHz CAN core clock.\n     * Goal: data bit rate = 40e6 / ((FBRP+1) * (FTSEG1 + FTSEG2 + 3)).\n     * Assumption: choose FBRP=3 (prescaler=4) -> tq = 4/40e6 = 100 ns.\n     * Bit time = 1 / 2e6 = 500 ns = 5 tq.\n     *  5 tq - 3 = 2, so FTSEG1 + FTSEG2 = 2.\n     * Assumption: choose FTSEG1=1, FTSEG2=1 (bit sample at 80% of bit time).\n     * FSJW: assume 0.\n     * TDC: enabled.\n     * TDCO: assume 7 CAN clock periods (valid range 0-31 in this register, core-bound <=127 p1478).\n     */\n    uint32_t data_val = ((0u  << FBTP_FSJW_POS)  & FBTP_FSJW_MASK) |\n                        ((3u  << FBTP_FBRP_POS)  & FBTP_FBRP_MASK)  |\n                        ((1u  << FBTP_FTSEG1_POS)& FBTP_FTSEG1_MASK)|\n                        ((1u  << FBTP_FTSEG2_POS)& FBTP_FTSEG2_MASK)|\n                        FBTP_TDC                                     |\n                        ((7u  << FBTP_TDCO_POS) & FBTP_TDCO_MASK);   /* nonzero TDCO p20 */\n    MCAN_FBTP = data_val; /* p20: revision-A uses MCAN_FBTP for data phase */\n\n    /*\n     * Configure CCCR for normal operation:\n     * - NISO = 1 (p18)\n     * - FDBS = 1 (EFBI) keep\n     * - FDO  = 1 (PXHD) keep\n     * - CME[1:0] = 1,1 (FDOE + BRSE) enable FD operation and bit rate switching\n     * - Clear INIT and CCE\n     */\n    cccr_val = CCCR_NISO | CCCR_FDBS | CCCR_FDO | CCCR_CME_0 | CCCR_CME_1;\n    MCAN_CCCR = cccr_val;\n    /* Wait until INIT is cleared */\n    while ((MCAN_CCCR & CCCR_INIT) != 0u) { }\n\n    /* MCAN0 now configured for normal CAN-FD operation */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783348029,
+  "id": "2394ea52-8804-4e2a-917d-bae8f181031e",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1867,
+    "prompt_cache_hit_tokens": 2944,
+    "prompt_cache_miss_tokens": 53,
+    "prompt_tokens": 2997,
+    "prompt_tokens_details": {
+      "cached_tokens": 2944
+    },
+    "total_tokens": 4864
+  }
+}

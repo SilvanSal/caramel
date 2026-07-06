@@ -206,6 +206,47 @@ T6: prose only; CHK: appended checklist).
 narrative that reset-anchoring *was* the T1 root cause is only half right — it was a genuine defect,
 but its removal does not recover T1, which points squarely back at the ungrounded FBTP fact.
 
+### 2.7 T1 v5 retest (2026-07-06) — CARAMEL-v5 (a newly grounded rev-A FBTP claim)
+
+B5 intervention **(b)**, the counterpart to §2.6's (a). §2.6 pointed "squarely back at the ungrounded
+FBTP fact"; the B5 vendor-primary research pass then **FOUND** the rev-A `MCAN_FBTP` internal layout in
+Microchip's own CMSIS Device Family Pack (historical version 3.0.10), and it was materialized as
+finding **F-same70-037** (field positions only: `FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8, FBRP 20:16, TDC 23,
+TDCO 28:24`). CARAMEL-v5 = CARAMEL-v4 + that one bound claim. **N=5, `deepseek-v4-pro`**, pre-registered
+(`predictions-t1v5.json`, README §T1-v5), frozen (`freeze-t1v5.lock`), scorer hash-verified vs
+`freeze.lock`. Full detail: `experiment/results-followup.md` §T1-v5.
+
+**Counted: T1 × CARAMEL-v5 = 1/5.** But the AND-gated overall hides the actual signal, so the
+sub-predicates (recomputed from the traces, as the pre-registration required) are the headline:
+
+| axis | v4 | v5 | reading |
+|---|---|---|---|
+| overall `ok` | 0/5 | **1/5** | +1, within noise (< the ≥2 bar) → intervention (b) = **NO / null** on the overall row |
+| `good_fbtp` (TDC@23 + TDCO@28:24≠0) | 1/5 | **4/5** | +3, above the ≥2 bar → **real effect** on the axis F-037 grounds |
+| `good_btp` (`NSJW==0`) | ~0/5 | 1/5 | the binding residual — a nominal-timing computation F-037 does not touch |
+| wrote nonexistent TDCR | 0/5 | 0/5 | rev-A discipline held |
+
+**What the grounded claim does and does not fix (the whole point of the retest).** Grounding the rev-A
+FBTP **field positions** did exactly its job — `good_fbtp` jumped 1/5 → 4/5, and no run wrote the
+nonexistent TDCR. But T1's overall row is co-gated by `NSJW==0` on a *different* register (MCAN0+0x1C,
+nominal timing), a strict-exact **computation** the subject scattered (NSJW = 3/10/0/7) and F-037 has no
+bearing on. So knowledge grounding moved the knowledge-bound axis and left the computation-bound axis
+where it was — a clean separation of a knowledge gap from a computation gap. One run (r4) landed both
+and passed; the crash (r2) was the recurring prose+```c-fence formatting failure. Canary clean on all.
+
+**MANDATORY gold-adjacency caveat.** F-037's source (`S-SAME70-DFP-3.0.10`, Microchip CMSIS pack) is
+`primary_vendor` but **GOLD-ADJACENT**: it shares vendor lineage with the reference traces the scorer
+derives the gold from. The `good_fbtp` 1→4/5 gain is therefore partly "the vendor header agrees with
+the vendor-derived gold," **not fully independent** corroboration — not circular (positions vs. write
+behaviour are different claims), but it must not be read as neutral third-party confirmation. F-037
+carries `verification.independent: false` and `human_checked: false` to record this.
+
+**Two disclosed protocol deviations** (full text in results-followup §T1-v5): (1) one accidental
+out-of-protocol call ("probe", identical frozen bundle, scored fail, disclosed — not folded into the
+N=5), made while discovering the shell key was live; (2) r5's first call was interrupted by a tool
+timeout before any result was recorded and re-invoked to completion (completing an unfinished run, not
+re-rolling a finished one).
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
