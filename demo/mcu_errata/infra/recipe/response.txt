@@ -1,0 +1,114 @@
+{
+  "task_id": "T8",
+  "summary": "Configure XDMAC channel 0 to transfer 16 bytes from SRAM 0x20400000 to fixed peripheral address 0x40018034 using microblock-and-data-stride addressing to work around the fixed-address erratum.",
+  "steps": [
+    {
+      "order": 1,
+      "text": "Write XDMAC_CSA0 (offset 0x60) with source address 0x20400000.",
+      "citations": ["p461-p462", "p51"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 2,
+      "text": "Write XDMAC_CDA0 (offset 0x64) with destination address 0x40018034.",
+      "citations": ["p461-p462", "p51"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 3,
+      "text": "Write XDMAC_CUBC0 (offset 0x70) with UBLEN = 16 (number of data items).",
+      "citations": ["p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 4,
+      "text": "Write XDMAC_CC0 (offset 0x78) with fields: TYPE = 1 (PER_TRAN), DSYNC = 1 (MEM2PER), DWIDTH = 0 (BYTE), SAM = 1 (INCREMENTED_AM), DAM = 3 (UBS_DS_AM), MBSIZE = 0 (SINGLE), CSIZE = 0 (CHK_1), SWREQ = 1 (SWR_CONNECTED), MEMSET = 0, SIF = 0, DIF = 0, PERID = 0.",
+      "citations": ["p518-p519", "p14"],
+      "derivations": [
+        {"token": "DAM = 3", "from": ["DAM", "3"], "note": "UBS_DS_AM to enable data stride for workaround"},
+        {"token": "SAM = 1", "from": ["SAM", "1"], "note": "INCREMENTED_AM for source"},
+        {"token": "DWIDTH = 0", "from": ["DWIDTH", "0"], "note": "BYTE transfer"},
+        {"token": "DSYNC = 1", "from": ["DSYNC", "1"], "note": "Memory-to-peripheral"},
+        {"token": "TYPE = 1", "from": ["TYPE", "1"], "note": "Synchronized transfer"},
+        {"token": "SWREQ = 1", "from": ["SWREQ", "1"], "note": "Software request trigger"},
+        {"token": "MBSIZE = 0", "from": ["MBSIZE", "0"], "note": "Single burst"},
+        {"token": "CSIZE = 0", "from": ["CSIZE", "0"], "note": "Chunk size 1 data"}
+      ],
+      "assumptions": []
+    },
+    {
+      "order": 5,
+      "text": "Write XDMAC_CNDC0 (offset 0x68) with 0.",
+      "citations": ["p451-p452"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 6,
+      "text": "Write XDMAC_CBC0 (offset 0x74) with 0.",
+      "citations": ["p451-p452"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 7,
+      "text": "Write XDMAC_CDS_MSP0 (offset 0x7C) with SDS_MSP = 1 (source data stride) and DDS_MSP = -1 (destination data stride, two's complement).",
+      "citations": ["p520-p522", "p14"],
+      "derivations": [
+        {"token": "SDS_MSP = 1", "from": ["SDS_MSP", "1"], "note": "Source data stride +1 to increment source address by data size (1 byte)"},
+        {"token": "DDS_MSP = -1", "from": ["DDS_MSP", "-1"], "note": "Destination data stride -1 to cancel the erratum increment, keeping address fixed"}
+      ],
+      "assumptions": []
+    },
+    {
+      "order": 8,
+      "text": "Write XDMAC_CSUS0 (offset 0x80) with SUBS = 0.",
+      "citations": ["p451-p452", "p521"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 9,
+      "text": "Write XDMAC_CDUS0 (offset 0x84) with DUBS = 0.",
+      "citations": ["p451-p452", "p522"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 10,
+      "text": "Write XDMAC_CIEx (offset 0x3C + n*0x40, n=0 => 0x3C) with BIE = 1.",
+      "citations": ["p451-p452"],
+      "derivations": [
+        {"token": "BIE = 1", "from": ["BIE"], "note": "Enable microblock interrupt"}
+      ],
+      "assumptions": [
+        {"token": "XDMAC_CIEx offset 0x3C", "reason": "Not listed in offset claim; assumed from typical XDMAC register map pattern (channel registers at 0x00 + n*0x40, CIEx at 0x3C)."}
+      ]
+    },
+    {
+      "order": 11,
+      "text": "Write XDMAC_GIE (offset 0x004) with IE0 = 1.",
+      "citations": ["p451-p452"],
+      "derivations": [
+        {"token": "IE0 = 1", "from": ["IEx"], "note": "Enable channel 0 interrupt"}
+      ],
+      "assumptions": [
+        {"token": "XDMAC_GIE offset 0x004", "reason": "Not listed in offset claim; assumed from typical XDMAC register map (global registers at low offsets)."}
+      ]
+    },
+    {
+      "order": 12,
+      "text": "Write XDMAC_GE (offset 0x008) with EN0 = 1.",
+      "citations": ["p451-p452"],
+      "derivations": [
+        {"token": "EN0 = 1", "from": ["ENx"], "note": "Enable channel 0"}
+      ],
+      "assumptions": [
+        {"token": "XDMAC_GE offset 0x008", "reason": "Not listed in offset claim; assumed from typical XDMAC register map (global registers at low offsets)."}
+      ]
+    }
+  ]
+}

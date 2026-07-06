@@ -74,19 +74,34 @@ TASK on this device, using ONLY the BOUND CLAIMS and their EVIDENCE SPANS below 
 
 Reason explicitly about the task: decide the transfer direction, the data width, and — critically —
 which address (source or destination) is FIXED, then apply the erratum workaround to the fixed side.
-Give every register its offset and the concrete value(s) to write, decomposed into named bit fields
-where a claim defines them.
+For each register, give its offset and the value to write EXPRESSED AS BIT FIELDS (field name =
+value), using the sourced field names and values; do NOT pre-pack the fields into a single hex word —
+the implementer packs them. Use the sourced form for each field value (decimal small values as the
+evidence tables do; a signed stride as the sourced signed number, noting the field is two's-
+complement). Refer to each register by its NAME and OFFSET only (e.g. "XDMAC_CSA0 (offset 0x60)"); do
+NOT introduce a base-address symbol or C macro (no "XDMAC_BASE"). State the XDMAC peripheral base
+ONCE, as a single assumption step, since the offset claim does not list it; all other steps use
+register name + offset. The only hex you write are register OFFSETS and full ADDRESSES the
+task/claims supply; write field values, counts, and strides in the form the evidence uses.
 
 GROUNDING RULES (a mechanical validator will reject any violation):
 - Every register name, offset, bit-field name, address, and numeric value in a step's `text` must be
   traceable, via that step's `citations`, to a cited claim/evidence span (cite the page locator,
   e.g. "p461-p462") OR to the TASK (cite the literal "task").
 - If a value must be COMPUTED from grounded values (e.g. encoding a signed stride as a two's-
-  complement register field), add a `derivations` entry: the computed token, the grounded input
-  values it is built from (`from`), and a short `note`. Do not treat a derived encoding as an
-  assumption.
+  complement register field, or packing several bit fields into one 32-bit word), add a
+  `derivations` entry: the computed token, the grounded input values it is built from (`from`), and
+  a short `note`. In `from`, list ATOMIC grounded tokens (e.g. "DAM", "3", "-1"), never composite
+  phrases like "DAM=3 (bits 19:18)". Do not treat a derived encoding as an assumption.
 - If a value you need appears in NONE of the claims/evidence/task, you MUST add an `assumptions`
-  entry (the token + a reason). Never silently choose it.
+  entry (the token + a reason). This includes register OFFSETS that the offset claim does not list
+  (e.g. the global channel-enable register) — flag the offset, do not guess it as if sourced.
+- When a claim gives a templated name (e.g. the enable bit "ENx") and you need the channel-0
+  instance ("EN0"), add a `derivations` entry for it (`from`: ["ENx"]).
+- Write a signed stride as the sourced signed number (e.g. -1) and note the field is two's-
+  complement; do NOT compute its hex encoding (the implementer does that).
+- Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable set; never
+  combine locators into one string (e.g. use ["p14"], not ["p1,p14"]).
 - Do not emit C code, macro names, or invented identifiers. Registers/fields must be the names the
   evidence uses.
 
@@ -120,7 +135,23 @@ def build_prompt(bundle: re_mod.EvidenceBundle) -> str:
         lines.append(claim.evidence_span)
         lines.append("```")
         lines.append("")
-    lines += [f"# COVERAGE: {bundle.coverage}", "", bundle.coverage_note, "", "# INSTRUCTIONS", "", INSTRUCTIONS]
+    locator_list = ", ".join(f'"{c.locator}"' for c in bundle.claims)
+    lines += [
+        f"# COVERAGE: {bundle.coverage}",
+        "",
+        bundle.coverage_note,
+        "",
+        "# CITABLE LOCATORS",
+        "",
+        f"Cite ONLY from this exact set (plus the literal \"task\"): {locator_list}. Never invent a "
+        "locator or a variant of one. In each step cite EVERY locator whose evidence contains a value "
+        "used in that step (e.g. a SRAM address is grounded on the memory-map locator AND the register "
+        "offset on the channel-summary locator -> cite both).",
+        "",
+        "# INSTRUCTIONS",
+        "",
+        INSTRUCTIONS,
+    ]
     return "\n".join(lines)
 
 
@@ -225,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--task", default="T8")
     ap.add_argument("--model", default=RENDER_MODEL)
     ap.add_argument("--temperature", type=float, default=0.0)
-    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--max-tokens", type=int, default=8192)
     args = ap.parse_args(argv)
 
     load_dotenv(ROOT / ".env")
@@ -241,9 +272,22 @@ def main(argv: list[str] | None = None) -> int:
         temperature=args.temperature,
         max_tokens=args.max_tokens,
         response_format={"type": "json_object"},
+        # deepseek-v4 is a thinking model; disable reasoning so the token budget goes to the JSON
+        # (mirrors subject_runner.py). Passed via extra_body so litellm forwards it to the raw body.
+        extra_body={"thinking": {"type": "disabled"}},
     )
     raw = response.choices[0].message.content or ""
-    recipe = _extract_json(raw)
+    finish = response.choices[0].finish_reason
+    if finish not in ("stop", None):
+        print(f"WARNING: model finish_reason={finish!r} (possible truncation)", file=sys.stderr)
+    RECIPE_DIR.mkdir(parents=True, exist_ok=True)
+    (RECIPE_DIR / "response.raw.txt").write_text(raw, encoding="utf-8", newline="\n")
+    try:
+        recipe = _extract_json(raw)
+    except (ValueError, json.JSONDecodeError) as exc:
+        print(f"MODEL DID NOT RETURN PARSEABLE JSON: {exc}", file=sys.stderr)
+        print(f"  raw response saved to {RECIPE_DIR / 'response.raw.txt'}", file=sys.stderr)
+        return 1
 
     errors = vr.validate_recipe(recipe, bundle)
     if errors:

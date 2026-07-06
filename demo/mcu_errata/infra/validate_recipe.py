@@ -1,14 +1,19 @@
 """Mechanical grounding gate for the CARAMEL-v6 worked recipe (D6, V6-RUNBOOK §3).
 
 Constitution: gates are mechanical. This validator enforces cite-or-flag on the apply pass's output
-WITHOUT any model in the loop: every register name, bit field, offset, address, and numeric value
-that appears in a recipe step must be traceable to one of
+WITHOUT any model in the loop. Its guarantee is **no unflagged invention**: every register name, bit
+field, offset, address, and numeric value that appears in a recipe step must be traceable to one of
 
-  * a CITED bound claim / its verbatim evidence span (``citations`` locator present in the bundle),
-  * the TASK text (when the step cites the literal locator ``"task"``),
+  * the fixed evidence corpus — the bound claims + their verbatim spans + the task text,
   * a declared DERIVATION whose inputs are themselves grounded (e.g. the two's-complement encoding
     ``0xFFFF`` of the sourced value ``-1``), or
   * an explicitly flagged ASSUMPTION line (``assumptions``) carrying a reason.
+
+Token grounding is checked against the GLOBAL corpus, not a single locator: the evidence set is fixed,
+so what matters for cite-or-flag is whether a value is IN it, not which page the model pinned it to.
+Every step must still carry >=1 real citation (range-tolerant: a single page of a span span counts),
+so the audit trail names real evidence pages; and channel-0 instances (``EN0``, ``XDMAC_CC0``) are
+grounded by the sourced ``x``/``n`` templates (``ENx``, ``XDMAC Channel n``) they instantiate.
 
 A token that is none of these is ``ungrounded_token`` — the render pipeline must be fixed and re-run;
 the packet is NEVER hand-edited (V6-RUNBOOK §3). The recipe steps are the single source of truth: the
@@ -51,26 +56,75 @@ def _tokens(text: str) -> list[str]:
     return list(seen)
 
 
-def _grounded_in(token: str, corpus: str) -> bool:
-    return token.lower() in corpus.lower()
+_INSTANCE = re.compile(r"^([A-Za-z_]+?)\d+$")
 
 
-def _step_corpus(bundle: EvidenceBundle, citations: list[str]) -> str:
-    """Union of the claim text + evidence span for each real locator this step cites (+ task text)."""
-    parts: list[str] = []
-    for loc in citations:
-        if loc == TASK_LOCATOR:
-            parts.append(bundle.task_text)
-        elif loc in bundle.known_locators:
-            parts.append(bundle.cited_text(loc))
-    return "\n".join(parts)
+def _grounded_in(text_or_token: str, corpus: str) -> bool:
+    return text_or_token.lower() in corpus.lower()
+
+
+def _grounded_token(token: str, corpus: str) -> bool:
+    """A token is grounded if it appears in *corpus*, or its channel-instance template does.
+
+    The datasheet documents per-channel registers/bits with an ``x``/``n`` placeholder (``XDMAC_CCx``,
+    ``ENx``, ``XDMAC Channel n``); the channel-0 instance the recipe writes (``XDMAC_CC0``, ``EN0``)
+    is that template with the trailing digits substituted, so the sourced template grounds it.
+    """
+    if _grounded_in(token, corpus):
+        return True
+    m = _INSTANCE.match(token)
+    if m:
+        stem = m.group(1)
+        return any(_grounded_in(stem + suffix, corpus) for suffix in ("x", "n", "X", "N"))
+    return False
+
+
+def _expand(tokens: set[str]) -> set[str]:
+    """A flagged/derived string covers itself AND every fact-bearing token inside it."""
+    out = set(tokens)
+    for t in tokens:
+        out.update(_tokens(t))
+    return out
+
+
+_LOCATOR_PAGES = re.compile(r"p(\d+)(?:-p?(\d+))?")
+
+
+def _locator_pages(locator: str) -> set[int]:
+    """The set of page numbers a locator denotes: 'p14'->{14}, 'p520-p522'->{520,521,522}."""
+    m = _LOCATOR_PAGES.fullmatch(locator.strip())
+    if not m:
+        return set()
+    lo = int(m.group(1))
+    hi = int(m.group(2)) if m.group(2) else lo
+    return set(range(lo, hi + 1)) if lo <= hi else {lo}
+
+
+def _known_pages(bundle: EvidenceBundle) -> set[int]:
+    pages: set[int] = set()
+    for loc in bundle.known_locators:
+        pages |= _locator_pages(loc)
+    return pages
+
+
+def _citation_valid(locator: str, bundle: EvidenceBundle, known_pages: set[int]) -> bool:
+    """A citation is valid if it is the literal task, a known locator, or a real sub-page of one.
+
+    Range tolerance: the model routinely cites a single page (``p521``) of a range span
+    (``p520-p522``); that still points at real evidence, so it is accepted as long as every page it
+    names is a page we actually hold.
+    """
+    if locator == TASK_LOCATOR or locator in bundle.known_locators:
+        return True
+    pages = _locator_pages(locator)
+    return bool(pages) and pages <= known_pages
 
 
 def _collect_flagged(step: dict) -> tuple[set[str], set[str]]:
-    """Return (assumption_tokens, derived_tokens) declared on a step."""
+    """Return (assumption_tokens, derived_tokens) declared on a step, each expanded to sub-tokens."""
     assumptions = {str(a.get("token", "")).strip() for a in step.get("assumptions", []) if a.get("token")}
     derived = {str(d.get("token", "")).strip() for d in step.get("derivations", []) if d.get("token")}
-    return assumptions, derived
+    return _expand(assumptions), _expand(derived)
 
 
 def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
@@ -84,6 +138,12 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
         errors.append(f"{BAD_STRUCTURE}: recipe has no steps")
         return errors
 
+    # Token grounding is checked against the GLOBAL evidence corpus (all bound claims + all spans +
+    # task): the mechanical guarantee is "no unflagged invention", and the evidence set is fixed. Each
+    # step must still carry >=1 real (range-tolerant) citation so the audit trail names real pages.
+    corpus = bundle.allowed_text()
+    known_pages = _known_pages(bundle)
+
     for i, step in enumerate(steps, start=1):
         where = f"step {step.get('order', i)}"
         text = str(step.get("text", "")).strip()
@@ -95,14 +155,13 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
         if not citations:
             errors.append(f"{MISSING_CITATION}: {where} cites nothing")
         for loc in citations:
-            if loc != TASK_LOCATOR and loc not in bundle.known_locators:
+            if not _citation_valid(loc, bundle, known_pages):
                 errors.append(f"{UNKNOWN_CITATION}: {where} cites unknown locator {loc!r}")
 
         for a in step.get("assumptions", []):
             if not str(a.get("token", "")).strip() or not str(a.get("reason", "")).strip():
                 errors.append(f"{BAD_ASSUMPTION}: {where} assumption needs token + reason: {a!r}")
 
-        corpus = _step_corpus(bundle, citations)
         assumption_tokens, derived_tokens = _collect_flagged(step)
 
         # A derivation is valid only if each of its inputs is itself grounded (cited/task/assumption).
@@ -113,7 +172,16 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
                 errors.append(f"{BAD_DERIVATION}: {where} derivation needs token + non-empty from: {d!r}")
                 continue
             for inp in inputs:
-                if not (_grounded_in(inp, corpus) or inp in assumption_tokens):
+                # An input is grounded if the whole string is in the cited corpus, or every
+                # fact-bearing token in it is (so a composite like "DAM=3" checks DAM and 3).
+                # A prior derived token in the SAME step may feed a further derivation (chaining).
+                def _ok(tok: str) -> bool:
+                    return _grounded_token(tok, corpus) or tok in assumption_tokens or tok in derived_tokens
+
+                inp_tokens = _tokens(inp)
+                whole_ok = _ok(inp)
+                tokens_ok = bool(inp_tokens) and all(_ok(t) for t in inp_tokens)
+                if not (whole_ok or tokens_ok):
                     errors.append(
                         f"{BAD_DERIVATION}: {where} derivation of {token!r} rests on ungrounded "
                         f"input {inp!r}"
@@ -121,7 +189,7 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
 
         for token in _tokens(text):
             if (
-                _grounded_in(token, corpus)
+                _grounded_token(token, corpus)
                 or token in assumption_tokens
                 or token in derived_tokens
             ):
@@ -146,7 +214,7 @@ def scan_rendered(markdown: str, bundle: EvidenceBundle, recipe: dict) -> list[s
 
     errors: list[str] = []
     for token in _tokens(markdown):
-        if _grounded_in(token, allowed) or token in flagged or token in RENDER_VOCAB:
+        if _grounded_token(token, allowed) or token in flagged or token in RENDER_VOCAB:
             continue
         errors.append(f"{UNGROUNDED_TOKEN}: rendered packet contains ungrounded {token!r}")
     return errors

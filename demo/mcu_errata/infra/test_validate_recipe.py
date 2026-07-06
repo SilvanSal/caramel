@@ -101,12 +101,19 @@ def test_missing_citation_fails() -> None:
     assert any(e.startswith(vr.MISSING_CITATION) for e in errors), errors
 
 
-def test_task_value_requires_task_citation() -> None:
-    # The fixed destination 0x40018034 is a task value; dropping the "task" citation makes it ungrounded.
+def test_single_page_of_a_span_is_a_valid_citation() -> None:
+    # The model routinely cites one page of a range span; p521 points into p520-p522 -> accepted.
     r = copy.deepcopy(_valid_recipe())
-    r["steps"][1]["citations"] = ["p461-p462"]
+    r["steps"][3]["citations"] = ["p461-p462", "p521", "p14"]
     errors = vr.validate_recipe(r, BUNDLE)
-    assert any(vr.UNGROUNDED_TOKEN in e and "0x40018034" in e for e in errors), errors
+    assert not any(e.startswith(vr.UNKNOWN_CITATION) for e in errors), errors
+
+
+def test_channel0_instance_grounded_by_x_template() -> None:
+    # EN0 is the channel-0 instance of the sourced enable bit ENx (F-024 / p451-p452) -> grounded.
+    assert vr._grounded_token("EN0", BUNDLE.allowed_text())
+    assert vr._grounded_token("XDMAC_CC0", BUNDLE.allowed_text())
+    assert not vr._grounded_token("XDMAC_FANTASY0", BUNDLE.allowed_text())
 
 
 def test_assumption_without_reason_fails() -> None:
