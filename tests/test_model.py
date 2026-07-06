@@ -28,6 +28,7 @@ from caramel.model import (
     SourceIntegrity,
     StatusEnum,
     SupportedBy,
+    SupersedesSource,
 )
 
 
@@ -221,11 +222,64 @@ class TestOptionalFieldsAbsentIsValid:
         assert f.constrains == []
         assert f.implemented_by == []
         assert f.supersedes is None
+        assert f.supersedes_source == []
         assert f.non_vacuity_check is None
         assert f.non_vacuity_rationale is None
         assert f.decision_ref is None
         assert f.assumption_risk is None
         assert f.last_reviewed is None
+
+
+class TestSupersedesSourceEdge:
+    """P5-S10: finding -> source override edges are typed and not silently ignored."""
+
+    def test_finding_loads_supersedes_source_edge(self) -> None:
+        f = Finding(
+            **_minimal_finding(
+                supersedes_source=[
+                    {
+                        "id": "S-001",
+                        "locator": "p1462",
+                        "note": "Errata supersedes the datasheet register field.",
+                    }
+                ]
+            )
+        )
+
+        assert f.supersedes_source == [
+            SupersedesSource(
+                id="S-001",
+                locator="p1462",
+                note="Errata supersedes the datasheet register field.",
+            )
+        ]
+
+    def test_finding_malformed_supersedes_source_errors(self) -> None:
+        with pytest.raises(ValidationError) as missing_note:
+            Finding(
+                **_minimal_finding(
+                    supersedes_source=[{"id": "S-001", "locator": "p1462"}]
+                )
+            )
+        assert any(e["loc"] == ("supersedes_source", 0, "note") for e in missing_note.value.errors())
+
+        with pytest.raises(ValidationError) as extra_field:
+            Finding(
+                **_minimal_finding(
+                    supersedes_source=[
+                        {
+                            "id": "S-001",
+                            "locator": "p1462",
+                            "note": "Errata supersedes the datasheet passage.",
+                            "excerpt_sha256": "0" * 64,
+                        }
+                    ]
+                )
+            )
+        assert any(
+            e["loc"] == ("supersedes_source", 0, "excerpt_sha256")
+            for e in extra_field.value.errors()
+        )
 
 
 # ---------------------------------------------------------------------------

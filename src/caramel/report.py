@@ -61,6 +61,23 @@ def _scope_lines(finding: Finding) -> list[str]:
     return lines
 
 
+def _supersedes_source_lines(finding: Finding) -> list[str]:
+    lines: list[str] = []
+    if finding.supersedes_source:
+        lines.append("  - Overrides source:")
+        for edge in finding.supersedes_source:
+            lines.append(f"    - {edge.id} @ {edge.locator} — {edge.note}")
+    return lines
+
+
+def _verification_lines(finding: Finding) -> list[str]:
+    if finding.verification is None:
+        return []
+    checked_by = finding.verification.checked_by or "(not recorded)"
+    independent = "true" if finding.verification.independent else "false"
+    return [f"  - Verification: checked_by={checked_by}; independent={independent}"]
+
+
 def _warning_lines(finding: Finding, sources_dir: Path) -> list[str]:
     """Every outstanding warning for a finding, in plain language, deduped and sorted."""
     warnings: set[str] = set()
@@ -74,6 +91,8 @@ def _claim_block(finding: Finding, sources: dict[str, Source], sources_dir: Path
     lines = [f"### {finding.id} — [{finding.claim_role.value}] {finding.claim}  (confidence: {confidence})"]
     lines += _source_line(finding, sources)
     lines += _scope_lines(finding)
+    lines += _supersedes_source_lines(finding)
+    lines += _verification_lines(finding)
     if finding.layout is not None:
         lines += render_layout_lines(finding.layout, indent="  ")
     warnings = _warning_lines(finding, sources_dir)
@@ -113,6 +132,15 @@ def render_report(
         if ts.as_of:
             axes.append(f"as-of={ts.as_of}")
         lines += [f"## Task scope: {', '.join(axes) or '(empty)'}", ""]
+
+    lines += [
+        "## Manifest coverage",
+        "",
+        f"Coverage: **{manifest.coverage.value}**",
+    ]
+    if manifest.coverage_note:
+        lines.append(f"Coverage note: {manifest.coverage_note}")
+    lines.append("")
 
     lines += ["## Claims this slice's code rests on", ""]
     routed = sorted(result.invariant + result.generative)

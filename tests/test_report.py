@@ -52,6 +52,17 @@ def _corpus() -> dict[str, Finding]:
                     verification={"checked_by": "author", "independent": False}),
         _convention("F-old", "The legacy rule."),
         _convention("F-override", "The current rule.", supersedes="F-old"),
+        _convention(
+            "F-source-override",
+            "The errata-defined register layout overrides the datasheet layout.",
+            supersedes_source=[
+                {
+                    "id": "S-rvendor",
+                    "locator": "p1462",
+                    "note": "Errata supersedes the datasheet CAN bit-timing passage.",
+                }
+            ],
+        ),
         _evidence("F-revA", "S-rvendor", "p1", _VENDOR_HASH,
                   "Register FOO is at offset 0x0C.",
                   scope={"device_family": "SAM E70", "silicon_revisions": ["A"]}),
@@ -59,10 +70,11 @@ def _corpus() -> dict[str, Finding]:
     return {f.id: f for f in findings}
 
 
-def _render(task_scope=None, gap_state=None) -> str:
+def _render(task_scope=None, gap_state=None, manifest=None) -> str:
     corpus = _corpus()
     sources = load_sources(RSOURCES)
-    manifest = SliceManifest(slice="t-report", seeds=list(corpus))
+    if manifest is None:
+        manifest = SliceManifest(slice="t-report", seeds=list(corpus))
     result = route(build_corpus_graph(corpus), manifest, task_scope=task_scope)
     return render_report(corpus, sources, manifest, result, RSOURCES,
                          gap_state=gap_state, title="t-report")
@@ -94,7 +106,33 @@ def test_report_surfaces_weak_source_flag() -> None:
 def test_report_shows_self_checked_verification_warning() -> None:
     text = _render()
     sc_block = text.split("### F-selfcheck")[1].split("###")[0]
+    assert "Verification: checked_by=author; independent=false" in sc_block
     assert "verification_self_checked_only" in sc_block
+
+
+def test_report_renders_source_overrides_in_claim_block() -> None:
+    text = _render()
+    block = text.split("### F-source-override")[1].split("###")[0]
+    assert "Overrides source:" in block
+    assert "S-rvendor @ p1462" in block
+    assert "Errata supersedes the datasheet CAN bit-timing passage." in block
+
+
+def test_report_renders_manifest_coverage_note() -> None:
+    corpus = _corpus()
+    manifest = SliceManifest(
+        slice="t-report",
+        seeds=list(corpus),
+        bindings=[{"id": "F-source-override", "binding": "applies", "reason": "fixture"}],
+        coverage="incomplete",
+        coverage_note="rev-A MCAN_FBTP internal bit-field positions remain unknown",
+    )
+
+    text = _render(manifest=manifest)
+
+    assert "## Manifest coverage" in text
+    assert "Coverage: **incomplete**" in text
+    assert "rev-A MCAN_FBTP internal bit-field positions remain unknown" in text
 
 
 # --- E-P5-08.4 overrides + scope-excluded -------------------------------------
@@ -135,6 +173,18 @@ def test_report_deterministic() -> None:
     ts = TaskScope(device_family="SAM E70", silicon_revision="B")
     gs = {"termination": {"reason": "fixpoint", "iterations_run": 2}, "unresolved_gaps": []}
     assert _render(task_scope=ts, gap_state=gs) == _render(task_scope=ts, gap_state=gs)
+
+
+def test_report_deterministic_after_s10_fields() -> None:
+    corpus = _corpus()
+    manifest = SliceManifest(
+        slice="t-report",
+        seeds=list(corpus),
+        bindings=[{"id": "F-source-override", "binding": "applies", "reason": "fixture"}],
+        coverage="incomplete",
+        coverage_note="rev-A MCAN_FBTP internal bit-field positions remain unknown",
+    )
+    assert _render(manifest=manifest) == _render(manifest=manifest)
 
 
 # --- E-P5-08.7 CLI round-trip -------------------------------------------------
