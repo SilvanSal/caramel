@@ -156,8 +156,10 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     4. **T6·CHK vs V4 = diff 0: NULL, UNINFORMATIVE** (V4 at ceiling).
   Net: **no delivery effect detected.** Detail: REPORT §2.6 + §3, results-followup §Uptake (+ .json).
   Commits b596ca6 (renderer+tests) · 7e7f919 (packets) · f986c5e (ALLOWED_ARMS) · fb225f1 (freeze) ·
-  c6348d1 (results). NOT pushed (operator reviews). Next tier (if operator resumes): pick a mid-range
-  task to actually measure the checklist axis.
+  c6348d1 (results). **Reviewed + pushed by Fable session 07-06:** freeze-lock 61/61 hashes verify,
+  scorer hash-matches original freeze.lock, raw result.json tallies = reported 10/20, canary clean
+  20/20, v3→v4 diff = worked-packing+prose only, CHK = V4 body + 1:1 checklist, 202/202 tests green.
+  Next tier (if operator resumes): pick a mid-range task to actually measure the checklist axis.
 - FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); remaining
   path is an agent-run vendor-primary pass (Microchip CMSIS/ASF/Harmony headers), gold-adjacency
   caveat mandatory — see BPOST-RUNBOOK B5.
