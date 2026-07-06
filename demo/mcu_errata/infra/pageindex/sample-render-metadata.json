@@ -1,0 +1,558 @@
+{
+  "aggregate_usage": {
+    "input_tokens": 59356,
+    "llm_calls": 3,
+    "output_tokens": 7944,
+    "total_tokens": 67300
+  },
+  "env_requirement": "DEEPSEEK_API_KEY",
+  "label": "SAMPLE - counted screen must re-render under its own freeze",
+  "model": "deepseek-v4-flash",
+  "pageindex_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+  "provider": "deepseek",
+  "rendered_at": "2026-07-06T14:26:26.389454+00:00",
+  "tasks": [
+    {
+      "context_sha256": "fd96668672269b41d1e5bf99a0c044b503238374368c1fac9c81ed72c584c405",
+      "out": "demo\\mcu_errata\\arm-contexts\\T1\\PAGEINDEX-SAMPLE.md",
+      "query_sha256": "e6ff8b3e3c02f81757615c7fc3a8f4375130a162f9daeb0877000acc8836ae87",
+      "retrieved_pages": [
+        {
+          "score": 0.9474,
+          "source": "datasheet p43"
+        },
+        {
+          "score": 94.7364,
+          "source": "datasheet p44"
+        },
+        {
+          "score": 0.9474,
+          "source": "datasheet p45"
+        },
+        {
+          "score": 1.0109,
+          "source": "datasheet p524"
+        },
+        {
+          "score": 101.0928,
+          "source": "datasheet p525"
+        },
+        {
+          "score": 1.0109,
+          "source": "datasheet p526"
+        },
+        {
+          "score": 0.9371,
+          "source": "datasheet p1427"
+        },
+        {
+          "score": 93.7105,
+          "source": "datasheet p1428"
+        },
+        {
+          "score": 1.3228,
+          "source": "datasheet p1429"
+        },
+        {
+          "score": 132.283,
+          "source": "datasheet p1430"
+        },
+        {
+          "score": 113.1291,
+          "source": "datasheet p1431"
+        },
+        {
+          "score": 99.0246,
+          "source": "datasheet p1432"
+        },
+        {
+          "score": 0.9902,
+          "source": "datasheet p1433"
+        },
+        {
+          "score": 1.0895,
+          "source": "datasheet p1461"
+        },
+        {
+          "score": 108.9476,
+          "source": "datasheet p1462"
+        },
+        {
+          "score": 1.0895,
+          "source": "datasheet p1463"
+        },
+        {
+          "score": 0.9859,
+          "source": "datasheet p1477"
+        },
+        {
+          "score": 98.5922,
+          "source": "datasheet p1478"
+        },
+        {
+          "score": 0.9859,
+          "source": "datasheet p1479"
+        },
+        {
+          "score": 1.1486,
+          "source": "datasheet p1991"
+        },
+        {
+          "score": 114.86,
+          "source": "datasheet p1992"
+        },
+        {
+          "score": 100.6462,
+          "source": "datasheet p1993"
+        },
+        {
+          "score": 1.0065,
+          "source": "datasheet p1994"
+        },
+        {
+          "score": 1.0477,
+          "source": "datasheet p1998"
+        },
+        {
+          "score": 104.7677,
+          "source": "datasheet p1999"
+        },
+        {
+          "score": 1.0477,
+          "source": "datasheet p2000"
+        },
+        {
+          "score": 1.2424,
+          "source": "errata p6"
+        },
+        {
+          "score": 124.2391,
+          "source": "errata p7"
+        },
+        {
+          "score": 122.6502,
+          "source": "errata p8"
+        },
+        {
+          "score": 1.2265,
+          "source": "errata p9"
+        },
+        {
+          "score": 1.5145,
+          "source": "errata p19"
+        },
+        {
+          "score": 151.454,
+          "source": "errata p20"
+        },
+        {
+          "score": 1.5145,
+          "source": "errata p21"
+        },
+        {
+          "score": 0.9569,
+          "source": "errata p37"
+        },
+        {
+          "score": 95.6912,
+          "source": "errata p38"
+        },
+        {
+          "score": 0.9569,
+          "source": "errata p39"
+        }
+      ],
+      "task_id": "T1",
+      "usage": {
+        "input_tokens": 18660,
+        "llm_calls": 1,
+        "output_tokens": 3174,
+        "raw_usage": {
+          "completion_tokens": 3174,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2129
+          },
+          "elapsed_seconds": 29.631,
+          "estimated_prompt_tokens": 16614,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 18660,
+          "prompt_tokens": 18660,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "response_id": "164a23ef-da36-4272-bead-58380873d14d",
+          "total_tokens": 21834
+        },
+        "total_tokens": 21834
+      }
+    },
+    {
+      "context_sha256": "6091ba54a6f0be667fc45f1e5f7b393f211c342635430bed8a103b36ef5d3562",
+      "out": "demo\\mcu_errata\\arm-contexts\\T6\\PAGEINDEX-SAMPLE.md",
+      "query_sha256": "9a9dbe0bbbb7ca2da8b47afb79aab11613c760beef23d2bd1578f1f25f081b38",
+      "retrieved_pages": [
+        {
+          "score": 1.2098,
+          "source": "datasheet p253"
+        },
+        {
+          "score": 120.9763,
+          "source": "datasheet p254"
+        },
+        {
+          "score": 1.2098,
+          "source": "datasheet p255"
+        },
+        {
+          "score": 1.4544,
+          "source": "datasheet p323"
+        },
+        {
+          "score": 145.4439,
+          "source": "datasheet p324"
+        },
+        {
+          "score": 1.4544,
+          "source": "datasheet p325"
+        },
+        {
+          "score": 124.0045,
+          "source": "datasheet p326"
+        },
+        {
+          "score": 1.24,
+          "source": "datasheet p327"
+        },
+        {
+          "score": 1.2438,
+          "source": "datasheet p402"
+        },
+        {
+          "score": 124.3767,
+          "source": "datasheet p403"
+        },
+        {
+          "score": 1.2438,
+          "source": "datasheet p404"
+        },
+        {
+          "score": 1.2404,
+          "source": "datasheet p407"
+        },
+        {
+          "score": 124.0404,
+          "source": "datasheet p408"
+        },
+        {
+          "score": 1.2404,
+          "source": "datasheet p409"
+        },
+        {
+          "score": 1.1303,
+          "source": "datasheet p929"
+        },
+        {
+          "score": 113.0313,
+          "source": "datasheet p930"
+        },
+        {
+          "score": 1.1303,
+          "source": "datasheet p931"
+        },
+        {
+          "score": 1.5014,
+          "source": "datasheet p1052"
+        },
+        {
+          "score": 150.141,
+          "source": "datasheet p1053"
+        },
+        {
+          "score": 135.4297,
+          "source": "datasheet p1054"
+        },
+        {
+          "score": 1.3543,
+          "source": "datasheet p1055"
+        },
+        {
+          "score": 1.1462,
+          "source": "datasheet p1085"
+        },
+        {
+          "score": 114.6166,
+          "source": "datasheet p1086"
+        },
+        {
+          "score": 1.1462,
+          "source": "datasheet p1087"
+        },
+        {
+          "score": 1.1738,
+          "source": "datasheet p1192"
+        },
+        {
+          "score": 117.3814,
+          "source": "datasheet p1193"
+        },
+        {
+          "score": 1.1738,
+          "source": "datasheet p1194"
+        },
+        {
+          "score": 1.1288,
+          "source": "datasheet p1321"
+        },
+        {
+          "score": 112.8769,
+          "source": "datasheet p1322"
+        },
+        {
+          "score": 1.1288,
+          "source": "datasheet p1323"
+        },
+        {
+          "score": 1.1644,
+          "source": "datasheet p1348"
+        },
+        {
+          "score": 116.4397,
+          "source": "datasheet p1349"
+        },
+        {
+          "score": 1.1644,
+          "source": "datasheet p1350"
+        },
+        {
+          "score": 1.1968,
+          "source": "datasheet p1426"
+        },
+        {
+          "score": 119.6813,
+          "source": "datasheet p1427"
+        },
+        {
+          "score": 1.1968,
+          "source": "datasheet p1428"
+        },
+        {
+          "score": 1.1468,
+          "source": "errata p7"
+        },
+        {
+          "score": 114.6814,
+          "source": "errata p8"
+        },
+        {
+          "score": 1.1468,
+          "source": "errata p9"
+        },
+        {
+          "score": 1.3633,
+          "source": "errata p29"
+        },
+        {
+          "score": 136.3298,
+          "source": "errata p30"
+        },
+        {
+          "score": 1.3633,
+          "source": "errata p31"
+        }
+      ],
+      "task_id": "T6",
+      "usage": {
+        "input_tokens": 21928,
+        "llm_calls": 1,
+        "output_tokens": 1540,
+        "raw_usage": {
+          "completion_tokens": 1540,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1164
+          },
+          "elapsed_seconds": 15.985,
+          "estimated_prompt_tokens": 19681,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 21928,
+          "prompt_tokens": 21928,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "response_id": "ac86f52e-4c65-4c1d-9b33-c62a6ad70ad7",
+          "total_tokens": 23468
+        },
+        "total_tokens": 23468
+      }
+    },
+    {
+      "context_sha256": "3ca16944578f97cbec2a21dd176b22f4e5d38feb5f7f910d8588fb85a08594aa",
+      "out": "demo\\mcu_errata\\arm-contexts\\T8\\PAGEINDEX-SAMPLE.md",
+      "query_sha256": "c7bbf936388a21d513920779db0609636252ded1b40f7b8ec2a86829bf00cc37",
+      "retrieved_pages": [
+        {
+          "score": 1.7337,
+          "source": "datasheet p446"
+        },
+        {
+          "score": 173.3712,
+          "source": "datasheet p447"
+        },
+        {
+          "score": 1.7337,
+          "source": "datasheet p448"
+        },
+        {
+          "score": 1.5525,
+          "source": "datasheet p449"
+        },
+        {
+          "score": 155.2493,
+          "source": "datasheet p450"
+        },
+        {
+          "score": 167.1787,
+          "source": "datasheet p451"
+        },
+        {
+          "score": 145.3245,
+          "source": "datasheet p452"
+        },
+        {
+          "score": 147.424,
+          "source": "datasheet p453"
+        },
+        {
+          "score": 153.4982,
+          "source": "datasheet p454"
+        },
+        {
+          "score": 138.1878,
+          "source": "datasheet p455"
+        },
+        {
+          "score": 1.3819,
+          "source": "datasheet p456"
+        },
+        {
+          "score": 1.2684,
+          "source": "datasheet p518"
+        },
+        {
+          "score": 126.8389,
+          "source": "datasheet p519"
+        },
+        {
+          "score": 1.2684,
+          "source": "datasheet p520"
+        },
+        {
+          "score": 1.1871,
+          "source": "datasheet p576"
+        },
+        {
+          "score": 118.7131,
+          "source": "datasheet p577"
+        },
+        {
+          "score": 1.1871,
+          "source": "datasheet p578"
+        },
+        {
+          "score": 1.208,
+          "source": "datasheet p584"
+        },
+        {
+          "score": 120.8028,
+          "source": "datasheet p585"
+        },
+        {
+          "score": 1.208,
+          "source": "datasheet p586"
+        },
+        {
+          "score": 1.2154,
+          "source": "datasheet p772"
+        },
+        {
+          "score": 121.5407,
+          "source": "datasheet p773"
+        },
+        {
+          "score": 1.2154,
+          "source": "datasheet p774"
+        },
+        {
+          "score": 1.2633,
+          "source": "datasheet p939"
+        },
+        {
+          "score": 126.3289,
+          "source": "datasheet p940"
+        },
+        {
+          "score": 1.2633,
+          "source": "datasheet p941"
+        },
+        {
+          "score": 1.1631,
+          "source": "datasheet p1842"
+        },
+        {
+          "score": 116.3079,
+          "source": "datasheet p1843"
+        },
+        {
+          "score": 1.1631,
+          "source": "datasheet p1844"
+        },
+        {
+          "score": 1.354,
+          "source": "errata p6"
+        },
+        {
+          "score": 135.402,
+          "source": "errata p7"
+        },
+        {
+          "score": 1.354,
+          "source": "errata p8"
+        },
+        {
+          "score": 2.1414,
+          "source": "errata p13"
+        },
+        {
+          "score": 214.1447,
+          "source": "errata p14"
+        },
+        {
+          "score": 2.1414,
+          "source": "errata p15"
+        }
+      ],
+      "task_id": "T8",
+      "usage": {
+        "input_tokens": 18768,
+        "llm_calls": 1,
+        "output_tokens": 3230,
+        "raw_usage": {
+          "completion_tokens": 3230,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1873
+          },
+          "elapsed_seconds": 31.581,
+          "estimated_prompt_tokens": 16966,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 18768,
+          "prompt_tokens": 18768,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "response_id": "da12413b-2212-4627-8b6e-4a48718bb0fe",
+          "total_tokens": 21998
+        },
+        "total_tokens": 21998
+      }
+    }
+  ]
+}
