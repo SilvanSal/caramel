@@ -119,14 +119,23 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     B1 fix alone does NOT recover T1 (2026-07-06).** So the reset-anchoring was a real defect but
     not T1's binding constraint; T1 is knowledge-bound, and this research pass supplies the
     grounding the retest would need.
-- [ ] B-src — prompt prepared 07-06 (Fable session; operator dispatches in a separate window) —
-  source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
-  never committed, so excerpt hashes can't resolve → `caramel validate`/route flag dirty and the
-  T1 report withholds all findings. Fix = author Source files (S05-convention passage blocks) for
-  the datasheet/errata excerpts the findings cite, from `extracted/` — mechanical but sizeable;
-  makes the corpus fully validate-clean and the T1 report exhibit complete. Also unblocks the 3
-  recorded S08 renderer gaps as testable (supersedes_source, verification records, coverage_note
-  rendering — candidate core slice P5-S10).
+- [x] B-src — DONE (Opus, 07-06; branch `slice/B-src-source-provisioning`, NOT pushed — operator
+  reviews). Authored `demo/mcu_errata/knowledge/sources/S-DS60001527.md` (datasheet) +
+  `S-DS80000767J.md` (errata) with 24 S05 passage blocks (verbatim from `extracted/`); migrated all
+  41 `supported_by` cites to the two source ids and rehashed over the authored passages (frozen
+  hashes were not `extracted/` preimages — replaced; one, p1431, recomputed byte-identical, proving
+  the method faithful). Evidence-floor dirty **36/36 → 3/36**. T1 `route` now routes the applies
+  findings; `report` renders **11 bound claims** with primary_vendor evidence (was: withheld all 34)
+  — **gap 1 CLOSED**. Census: `experiment/B-src-census.md`. 202/202 tests green; no `src/` changes.
+  - **3 residual = finding-level LOCATOR errors (recorded, not fabricated):** F-015 (cited p338-p339,
+    evidence §32.5.2 p326), F-016 (cited p338-p339, evidence §32.5.4 p327), F-021 (cited p40-p41,
+    evidence Signal Description List p21-p23). All `adjacent` in T1 (do not touch the exhibit). B-src
+    held `locator` unchanged per scope; correcting the 3 locators → author passages → 0/36 dirty is an
+    **operator decision** (see queue).
+  - **Unblocks P5-S10** (supersedes_source + verification + coverage_note rendering): the 3 S08
+    renderer gaps re-confirmed to still reproduce against the now claim-bearing T1 report — testable.
+    `supersedes_source` targets (p1462/p1468) now exist as passages, so the ratified §10 edge is
+    resolvable once schematized (its ids still point at old cite-ids — P5-S10 migrates them).
 
 ## OPERATOR DECISION QUEUE (needs Silvan; everything else is dispatchable)
 
@@ -138,6 +147,14 @@ _All three resolved by operator 2026-07-06 (Fable session):_
    quotable vendor-primary source is found.
 3. ~~D1 research agent dispatch~~ — **AUTHORIZED** (token budget OK); prompt prepared 07-06,
    operator runs it in a separate window.
+
+_New (B-src, 2026-07-06):_
+4. **B-src locator corrections (3 findings).** B-src found F-015/F-016/F-021 cite the wrong
+   datasheet page (evidence is at p326 / p327 / p21-p23, not the cited p338-p339 / p40-p41) and
+   held `locator` unchanged per scope, leaving them flagged (3/36 evidence-floor dirty). Decision:
+   authorize correcting those 3 locators + authoring the p326/p327/p21-p23 passages → 0/36 dirty?
+   All 3 are `adjacent` in T1 so this does not change the T1 exhibit; it only cleans whole-corpus
+   validate. See `experiment/B-src-census.md` §1.
 
 ## C. Core hygiene
 
