@@ -236,6 +236,8 @@ def normalize_packed_values(recipe: dict) -> dict:
         if step.get("value") != packed_token:
             old_value = str(step.get("value", "")).strip()
             step["value"] = packed_token
+            if old_value and old_value in str(step.get("text", "")):
+                step["text"] = str(step["text"]).replace(old_value, packed_token)
             derivations = step.setdefault("derivations", [])
             if isinstance(derivations, list):
                 if old_value:

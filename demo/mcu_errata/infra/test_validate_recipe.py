@@ -186,8 +186,10 @@ def test_t8_rejects_wrong_source_addressing_mode() -> None:
 def test_normalize_packed_values_recomputes_from_field_breakdown() -> None:
     r = copy.deepcopy(_valid_recipe())
     r["steps"][2]["value"] = "0x000C0C01"
+    r["steps"][2]["text"] = "Write XDMAC_CC0 with value 0x000C0C01."
     normalized = vr.normalize_packed_values(r)
     assert normalized["steps"][2]["value"] == "0x000D0051"
+    assert "0x000D0051" in normalized["steps"][2]["text"]
 
 
 def test_scan_rendered_catches_stray_prose_token() -> None:
