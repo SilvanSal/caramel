@@ -4,7 +4,7 @@ citation: "Microchip SAME70 CMSIS Device Family Pack (Microchip.SAME70_DFP), his
 integrity: green
 source_format: other
 extraction_confidence: high
-locator_ambiguity: unambiguous
+locator_ambiguity: none
 human_checked: false
 human_check_reason: "GOLD-ADJACENT (BPOST-RUNBOOK.md B5; REPORT.md MANDATORY gold-adjacency caveat): this Microchip CMSIS register header shares vendor lineage (Atmel/Microchip) with the experiment's reference traces (reference-src/*, derived from vendor HAL/ASF). It is authoritative for the register field layout but is NOT independent of the gold; any experiment writeup citing a claim backed by this source MUST disclose the adjacency. human_checked stays false pending an independent (non-vendor-HAL) corroboration of the rev-A MCAN_FBTP field positions."
 reliability:

@@ -91,3 +91,18 @@ primary-vendor evidence** (data gap 1 CLOSED by B-src), correct quarantining of 
 scope-excluded findings, and honest withholding of 3 locator-error findings. The three S08 renderer
 gaps (supersedes_source, verification, coverage_note) still reproduce and are now testable against a
 live claim-bearing report — the candidate **P5-S10** slice. Nothing was faked.
+
+## Addendum 2026-07-06 (post P5-S10 + T1 v5, Fable review pass): gaps 2–4 CLOSED
+
+Re-rendered with the P5-S10 renderer over the post-retest corpus (same command as above; the
+manifest is now the F-037-inclusive version). All three renderer gaps are CLOSED in the live report:
+- **Gap 2 (`supersedes_source`)**: F-033/034/037 render *Overrides source* blocks. The F-033/034
+  edges were migrated in this pass from the pre-B-src cite-ids (`ds-mcan-dbtp`/`ds-mcan-nbtp`) to
+  `S-DS60001527`, so they resolve to authored passages (p1462/p1468) — the B-src census §6 handoff.
+- **Gap 3 (verification)**: per-claim *Verification* lines render, including F-037's honest
+  `independent=false` (gold-adjacent, self-checked) vs the W1b `independent=true` records.
+- **Gap 4 (coverage)**: *Manifest coverage* renders `incomplete` + the updated coverage_note (FBTP
+  positions grounded via F-037; the concrete 40 MHz data-phase VALUES remain implementer-supplied).
+Also fixed in this pass: the T1-v5 source `S-SAME70-DFP-3.0.10.md` declared `locator_ambiguity:
+unambiguous` (not in the enum) — the raw-dict validators tolerated it but the CLI's typed `Source`
+load crashed `caramel report`; corrected to `none`.

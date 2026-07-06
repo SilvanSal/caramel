@@ -35,6 +35,7 @@ seeds:
 - F-same70-032
 - F-same70-033
 - F-same70-034
+- F-same70-037
 bindings:
 - id: F-same70-001
   binding: applies
@@ -183,6 +184,12 @@ bindings:
   reason: Revision-A nominal register is MCAN_BTP at 0x1C; errata 10.9 is a name change only, so the MCAN_NBTP
     layout is usable for nominal timing on rev A.
   proposed_by: T1-manifest
+- id: F-same70-037
+  binding: applies
+  reason: Grounds the revision-A MCAN_FBTP internal bit-field layout (FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8,
+    FBRP 20:16, TDC 23, TDCO 28:24, offset 0x0C) that F-033 flagged as the residual gap; this is exactly
+    the rev-A data-phase register the task must pack (TDC/TDCO positions), previously model-supplied.
+  proposed_by: T1-manifest
 coverage: incomplete
 coverage_note: 'Bound claims now cover the revision-A MCAN errata overrides, protected-configuration sequence,
   CAN-FD enable gating, MCAN0 base address, AND (new) the datasheet register-layout facts: MCAN_DBTP layout/offset
@@ -190,10 +197,13 @@ coverage_note: 'Bound claims now cover the revision-A MCAN errata overrides, pro
   the nominal/data bit-timing arithmetic and 8 MHz->500 kbit/s reset examples (F-032), the revision-A
   MCAN_FBTP name+0x0C offset with a documented bit-field difference from MCAN_DBTP (F-033), and the revision-A
   MCAN_BTP name+0x1C offset which errata 10.9 documents as a name change only, so the MCAN_NBTP layout
-  applies for nominal timing (F-034). Coverage is STILL incomplete for one precisely-characterized residual
-  gap: the revision-A MCAN_FBTP *internal* data-phase bit-field positions (and the position of TDCO within
-  MCAN_FBTP) are not enumerated in the extracted datasheet or errata and were deliberately not invented.
-  Nominal (BTP) timing is fully grounded; the data-phase (FBTP) field positions and the concrete 40 MHz
-  timing tuples remain implementer-supplied and must be flagged as assumptions.'
+  applies for nominal timing (F-034). NEW (T1 v5): the revision-A MCAN_FBTP *internal* bit-field positions
+  -- FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8, FBRP 20:16, TDC 23, TDCO 28:24 at offset 0x0C -- are now GROUNDED
+  (F-037), materialized from the historical vendor CMSIS register header; treat this register-layout source
+  as authoritative but vendor-derived (gold-adjacent). Nominal (BTP) timing is fully grounded. Coverage is
+  STILL incomplete for one residual: the concrete 40 MHz data-phase field VALUES -- the exact 2 Mbit/s
+  FSJW/FTSEG1/FTSEG2/FBRP tuple, and the specific nonzero TDCO offset -- are an implementer computation,
+  not a stated value, and must be flagged as assumptions. What is grounded is where each field sits; what
+  the subject must still compute is what value to write into it.'
 ---
 Core-format T1 slice manifest (B-post B4), translated verbatim from the bespoke knowledge/manifests/T1.md so `caramel route`/`report` can consume the migrated corpus.
