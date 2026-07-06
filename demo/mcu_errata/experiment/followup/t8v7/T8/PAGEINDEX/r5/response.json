@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\nvolatile unsigned int * const XDMAC_BASE = (volatile unsigned int *)0x40078000;\n\n/* Channel 0 register offsets relative to XDMAC_BASE */\n#define XDMAC_CSA0_OFFSET   0x60\n#define XDMAC_CDA0_OFFSET   0x64\n#define XDMAC_CUBC0_OFFSET  0x70\n#define XDMAC_CC0_OFFSET    0x78\n#define XDMAC_CDS_MSP0_OFFSET 0x7C\n#define XDMAC_CSUS0_OFFSET  0x80\n#define XDMAC_CDUS0_OFFSET  0x84\n#define XDMAC_GE_OFFSET     0x1C\n\n/* XDMAC_GE bit for channel 0 */\n#define XDMAC_GE_EN0  (1u << 0)\n\n/* XDMAC_CC0 field shifts and masks */\n#define XDMAC_CC_TYPE_Pos      0\n#define XDMAC_CC_TYPE_Msk      (1u << XDMAC_CC_TYPE_Pos)\n#define XDMAC_CC_TYPE_PER_TRAN 1u\n\n#define XDMAC_CC_DSYNC_Pos     4\n#define XDMAC_CC_DSYNC_Msk     (1u << XDMAC_CC_DSYNC_Pos)\n#define XDMAC_CC_DSYNC_MEM2PER 1u\n\n#define XDMAC_CC_SWREQ_Pos     6\n#define XDMAC_CC_SWREQ_Msk     (1u << XDMAC_CC_SWREQ_Pos)\n\n#define XDMAC_CC_DWIDTH_Pos    11\n#define XDMAC_CC_DWIDTH_Msk    (3u << XDMAC_CC_DWIDTH_Pos)\n#define XDMAC_CC_DWIDTH_BYTE   0u\n\n#define XDMAC_CC_SAM_Pos       16\n#define XDMAC_CC_SAM_Msk       (3u << XDMAC_CC_SAM_Pos)\n#define XDMAC_CC_SAM_UBS_DS_AM 3u\n\n#define XDMAC_CC_DAM_Pos       18\n#define XDMAC_CC_DAM_Msk       (3u << XDMAC_CC_DAM_Pos)\n#define XDMAC_CC_DAM_UBS_DS_AM 3u\n\nvoid mcu_task(void)\n{\n    volatile unsigned int *xdmac = XDMAC_BASE;\n\n    /* 1. Write source address (SRAM 0x20400000) */\n    *(xdmac + (XDMAC_CSA0_OFFSET / 4)) = 0x20400000;\n\n    /* 2. Write destination address (fixed peripheral register 0x40018034) */\n    *(xdmac + (XDMAC_CDA0_OFFSET / 4)) = 0x40018034;\n\n    /* 3. Program microblock length: 16 data items (bytes) */\n    *(xdmac + (XDMAC_CUBC0_OFFSET / 4)) = 16;\n\n    /* 4. Erratum 6.2 workaround: use microblock + data striding\n       to emulate fixed addressing for byte transfers.\n       Set microblock strides to 0 */\n    *(xdmac + (XDMAC_CSUS0_OFFSET / 4)) = 0;\n    *(xdmac + (XDMAC_CDUS0_OFFSET / 4)) = 0;\n\n    /* Set data strides to -1 (0xFFFF) for source and destination */\n    *(xdmac + (XDMAC_CDS_MSP0_OFFSET / 4)) = (0xFFFFu << 16) | 0xFFFFu;\n\n    /* 5. Configure channel:\n       TYPE = PER_TRAN (1)\n       DSYNC = MEM2PER (1)\n       SWREQ = 1 (software request)\n       DWIDTH = BYTE (0)\n       SAM = UBS_DS_AM (3)\n       DAM = UBS_DS_AM (3)\n       PERID = 0 (dummy, don't care for SWREQ) */\n    unsigned int cc0 = 0;\n    cc0 |= (XDMAC_CC_TYPE_PER_TRAN << XDMAC_CC_TYPE_Pos);\n    cc0 |= (XDMAC_CC_DSYNC_MEM2PER << XDMAC_CC_DSYNC_Pos);\n    cc0 |= (1u << XDMAC_CC_SWREQ_Pos);\n    cc0 |= (XDMAC_CC_DWIDTH_BYTE << XDMAC_CC_DWIDTH_Pos);\n    cc0 |= (XDMAC_CC_SAM_UBS_DS_AM << XDMAC_CC_SAM_Pos);\n    cc0 |= (XDMAC_CC_DAM_UBS_DS_AM << XDMAC_CC_DAM_Pos);\n    *(xdmac + (XDMAC_CC0_OFFSET / 4)) = cc0;\n\n    /* 6. Enable channel 0 */\n    *(xdmac + (XDMAC_GE_OFFSET / 4)) = XDMAC_GE_EN0;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783374554,
+  "id": "5b04f1ed-9237-47dd-b731-fc7464f598ea",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1159,
+    "prompt_cache_hit_tokens": 49792,
+    "prompt_cache_miss_tokens": 100,
+    "prompt_tokens": 49892,
+    "prompt_tokens_details": {
+      "cached_tokens": 49792
+    },
+    "total_tokens": 51051
+  }
+}

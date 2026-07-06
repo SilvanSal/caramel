@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n#define XDMAC_BASE      0x40078000u\n\n/* Channel 0 register offsets */\n#define XDMAC_CSA0      0x60u\n#define XDMAC_CDA0      0x64u\n#define XDMAC_CUBC0     0x70u\n#define XDMAC_CC0       0x78u\n#define XDMAC_CDS_MSP0  0x7Cu\n#define XDMAC_CSUS0     0x80u\n#define XDMAC_CDUS0     0x84u\n\n/* Global registers */\n#define XDMAC_GS        0x24u\n#define XDMAC_GE        0x1Cu\n\n/* CC register fields */\n#define CC_TYPE         (1u << 0)\n#define CC_DSYNC        (1u << 4)\n#define CC_SWREQ        (1u << 6)\n#define CC_DWIDTH_BYTE  (0u << 11)\n\n/* Addressing modes */\n#define SAM_UBS_DS_AM   (3u << 16)\n#define DAM_UBS_DS_AM   (3u << 18)\n\n/* Data stride -1 in 16-bit two's complement */\n#define STRIDE_MINUS_1  0xFFFFu\n\n#define SRC_ADDR        0x20400000u\n#define DST_ADDR        0x40018034u\n#define BYTE_COUNT      16u\n\n#define XDMAC_REG(offset)  (*(volatile uint32_t *)(XDMAC_BASE + (offset)))\n\nvoid mcu_task(void)\n{\n    /* Wait until channel 0 is free */\n    while (XDMAC_REG(XDMAC_GS) & (1u << 0)) {}\n\n    /* Set source address */\n    XDMAC_REG(XDMAC_CSA0) = SRC_ADDR;\n\n    /* Set destination address */\n    XDMAC_REG(XDMAC_CDA0) = DST_ADDR;\n\n    /* Set microblock length to 16 bytes */\n    XDMAC_REG(XDMAC_CUBC0) = BYTE_COUNT;\n\n    /* Configure data stride to -1 for both source and destination */\n    XDMAC_REG(XDMAC_CDS_MSP0) = (STRIDE_MINUS_1 << 16) | STRIDE_MINUS_1;\n\n    /* Set microblock stride to 0 for both source and destination */\n    XDMAC_REG(XDMAC_CSUS0) = 0;\n    XDMAC_REG(XDMAC_CDUS0) = 0;\n\n    /* Configure channel:\n     * - TYPE = PER_TRAN (synchronized)\n     * - DSYNC = MEM2PER\n     * - SWREQ = software request\n     * - DWIDTH = BYTE (8-bit)\n     * - SAM = UBS_DS_AM (microblock + data stride)\n     * - DAM = UBS_DS_AM (microblock + data stride)\n     */\n    XDMAC_REG(XDMAC_CC0) = CC_TYPE\n                          | CC_DSYNC\n                          | CC_SWREQ\n                          | CC_DWIDTH_BYTE\n                          | SAM_UBS_DS_AM\n                          | DAM_UBS_DS_AM;\n\n    /* Enable channel 0 */\n    XDMAC_REG(XDMAC_GE) = 1u << 0;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783374540,
+  "id": "750a4111-3dd8-4b41-8925-07dce522701f",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 735,
+    "prompt_cache_hit_tokens": 49792,
+    "prompt_cache_miss_tokens": 100,
+    "prompt_tokens": 49892,
+    "prompt_tokens_details": {
+      "cached_tokens": 49792
+    },
+    "total_tokens": 50627
+  }
+}

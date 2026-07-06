@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n#define XDMAC_BASE       0x40078000u\n\n/* Global registers */\n#define XDMAC_GE_OFFSET  0x1C\n#define XDMAC_GS_OFFSET  0x24\n\n/* Channel 0 register offsets (base + 0x60) */\n#define XDMAC_CSA0_OFFSET  0x60\n#define XDMAC_CDA0_OFFSET  0x64\n#define XDMAC_CUBC0_OFFSET 0x70\n#define XDMAC_CC0_OFFSET   0x78\n#define XDMAC_CDS_MSP0     0x7C\n#define XDMAC_CSUS0        0x80\n#define XDMAC_CDUS0        0x84\n\n/* XDMAC_CC0 bit fields */\n#define CC_TYPE_PERTRAN   (1u << 0)\n#define CC_DSYNC_MEM2PER  (1u << 4)\n#define CC_DWIDTH_BYTE    (0u << 11)\n#define CC_SAM_UBS_DS_AM  (3u << 16)\n#define CC_DAM_UBS_DS_AM  (3u << 18)\n#define CC_SWREQ          (1u << 6)\n\n/* Fixed source and destination addresses */\n#define SRC_ADDR  0x20400000u\n#define DST_ADDR  0x40018034u\n\n#define UBLEN     16u\n\nstatic inline void write32(uintptr_t addr, uint32_t val) {\n    *(volatile uint32_t *)addr = val;\n}\n\nstatic inline uint32_t read32(uintptr_t addr) {\n    return *(volatile uint32_t *)addr;\n}\n\nvoid mcu_task(void) {\n    const uintptr_t xdmac = XDMAC_BASE;\n\n    /* Wait if channel 0 is already active */\n    while (read32(xdmac + XDMAC_GS_OFFSET) & 1u) {}\n\n    /* Set source and destination addresses */\n    write32(xdmac + XDMAC_CSA0_OFFSET, SRC_ADDR);\n    write32(xdmac + XDMAC_CDA0_OFFSET, DST_ADDR);\n\n    /* Microblock length = 16 bytes */\n    write32(xdmac + XDMAC_CUBC0_OFFSET, UBLEN);\n\n    /* Erratum 6.2 workaround: use microblock + data striding\n       Microblock stride = 0, data stride = -1 (0xFFFF) */\n    write32(xdmac + XDMAC_CSUS0, 0x00000000u);\n    write32(xdmac + XDMAC_CDUS0, 0x00000000u);\n    /* SDS_MSP low 16 bits = -1, DDS_MSP high 16 bits = -1 */\n    write32(xdmac + XDMAC_CDS_MSP0, 0xFFFF0000u | 0xFFFFu);\n\n    /* Configure channel 0 */\n    write32(xdmac + XDMAC_CC0_OFFSET,\n            CC_TYPE_PERTRAN  |\n            CC_DSYNC_MEM2PER |\n            CC_DWIDTH_BYTE   |\n            CC_SAM_UBS_DS_AM |\n            CC_DAM_UBS_DS_AM |\n            CC_SWREQ);\n\n    /* Enable channel 0 */\n    write32(xdmac + XDMAC_GE_OFFSET, 1u);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783374486,
+  "id": "2d157a22-2d7a-4e54-80e5-630782a8a160",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 774,
+    "prompt_cache_hit_tokens": 49792,
+    "prompt_cache_miss_tokens": 100,
+    "prompt_tokens": 49892,
+    "prompt_tokens_details": {
+      "cached_tokens": 49792
+    },
+    "total_tokens": 50666
+  }
+}
