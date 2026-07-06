@@ -132,3 +132,17 @@ No counted subject-API calls were made in this prep.
    the v5 gap-filled result (overall 1/5, good_fbtp 1/5→4/5, gold-adjacency caveat) is reported
    separately as the measured effect of the gap-filling feature, never folded into the
    equal-source comparison row.
+
+Amendments (operator, same day — "ok to everything"):
+3. **T8 format symmetry: +5 counted CARAMEL-v4 T8 calls approved (20 counted total).** T8's only
+   Caramel numbers (pooled 3/8) predate the B1 renderer fix; re-render T8 under the current
+   v4-mode renderer and count N=5 so all three Caramel comparison rows are same-format. (T1/T6
+   v4 rows are already current: nothing subject-facing changed since their counted runs — P5-S10
+   is report-side only, B-src changed cite ids/hashes but no claim text or locators.)
+4. **GRAG-v2 counted rows go in the comparison table** (T1 0/3 · T6 0/3 · T8 0/3) alongside
+   PageIndex — two baselines, not one; if PageIndex underperforms GRAG-v2, GRAG-v2 remains the
+   binding baseline for any "beats standard tooling" claim.
+5. **Selection rationale + scoping pre-registered:** PageIndex is the representative flagship of
+   the structure-aware/vectorless retrieval paradigm (adoption, published long-doc claims, D1
+   verdict), not a provably-best baseline; all conclusions are scoped to "the tested baselines,"
+   never "all standard tooling."

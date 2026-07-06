@@ -222,6 +222,10 @@ _New (B-src, 2026-07-06):_
      Caramel comparison arm for T1 is **CARAMEL-v4 (0/5), NOT v5**; the v5 result (overall 1/5,
      good_fbtp 4/5) is quoted separately, as the gap-filling feature's own measured effect.
      PageIndex sees exactly the two `extracted/*.txt` docs.
+  3. **Amendments (operator, 07-06):** +5 counted CARAMEL-v4 T8 calls for format symmetry
+     (**20 counted total**); GRAG-v2 counted rows included in the comparison table (two baselines);
+     PageIndex selection rationale + "tested baselines, not all tooling" scoping pre-registered.
+     Full riders verbatim in `pageindex-prep.md` §Operator decisions.
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
 - [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);
