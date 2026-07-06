@@ -27,3 +27,11 @@ This record verifies only the candidate finding F-same70-038. It does not certif
 completeness, does not edit any T8 manifest or counted context, and does not authorize a counted T8
 retest. The verification is self-checked by the building agent, so an independent review can still
 upgrade the audit trail later.
+
+## D8 re-check
+
+Re-checked on 2026-07-06 for the D8 T8-v7 rematch. The finding still meets the local verification
+convention used in `knowledge/verification.md`: it cites a committed local source passage, its
+`excerpt_sha256` matches `S-DS60001527#p51`, the claim is narrow and falsifiable, and the verification
+record states the self-check limit (`independent: false`). No packet or manifest binding was implied
+until the D8 content-change step.
