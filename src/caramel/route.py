@@ -73,7 +73,8 @@ def build_corpus_graph(findings: dict[str, Finding]) -> nx.MultiDiGraph:
 
     Node per finding (`type="finding"`, `finding=obj`); placeholder nodes (`type="missing"`) for
     referenced ids absent from the corpus. Edges (dependant → dependency) keyed by `kind`:
-    `derived_from`, `supported_by`, `constrains`, `contradicts`, `supersedes`, `implements`.
+    `derived_from`, `supported_by`, `supersedes_source`, `constrains`, `contradicts`,
+    `supersedes`, `implements`.
     """
     g: nx.MultiDiGraph = nx.MultiDiGraph()
     for fid, finding in findings.items():
@@ -89,6 +90,8 @@ def build_corpus_graph(findings: dict[str, Finding]) -> nx.MultiDiGraph:
             _link(fid, dep, "derived_from", "missing")
         for sb in finding.supported_by:
             _link(fid, sb.id, "supported_by", "source")
+        for edge in finding.supersedes_source:
+            _link(fid, edge.id, "supersedes_source", "source")
         for ref in finding.constrains:
             _link(fid, ref, "constrains", "ref")
         for edge in finding.contradicts:

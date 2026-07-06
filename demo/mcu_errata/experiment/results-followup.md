@@ -288,3 +288,73 @@ Actual total **10/20** (predicted 12/20).
 B1 fix alone recover T1?) reads **NO** — 0/5. The obligation-checklist tier does not graduate on this
 evidence (untested at both extremes). Deviation from the runbook: none in protocol; the two `chk`
 cells turned out uninformative by construction (floor/ceiling), recorded above rather than papered over.
+
+## T1 v5 — EXECUTED 2026-07-06 (tracker §B B5 intervention (b): a newly grounded FBTP claim)
+
+Operator-authorized T1 counted retest (BPOST-RUNBOOK.md §B5). B5(a) — B1 S06 fix alone — already read
+**NO** (uptake, T1×v4 = 0/5). This tests B5(b): **grounding the rev-A MCAN_FBTP internal layout**
+(F-same70-037, from the historical Microchip.SAME70_DFP 3.0.10 CMSIS header — the B5 vendor-primary
+research FOUND fact). CARAMEL-v5 = CARAMEL-v4 + exactly one added bound claim (F-037, the FBTP field
+LAYOUT; no worked-packing/values). **N=5, subject `deepseek-v4-pro`, tools off, fresh sessions.**
+Pre-registered `predictions-t1v5.json` + README §T1-v5; frozen in `freeze-t1v5.lock`. Frozen
+scorer/predicates/harness independently hash-verified vs `experiment/freeze.lock` before scoring
+(`score.py`, `predicates/t1.py`, `predicates/common.py`, `harness/run_trace.py` all MATCH). All five
+counted bundles are byte-identical (`bundle_sha256 = efe64741…b2aa`).
+
+| run | overall | good_fbtp (TDC@23 + TDCO@28:24≠0) | good_btp (NSJW==0 + NBRP≠0) | wrote TDCR | note |
+|---|---|---|---|---|---|
+| r1 | fail | ✅ | ❌ (NSJW=3) | no | FBTP right, NSJW wrong |
+| r2 | **crash** | — | — | — | compile fail: subject prepended prose "Here's the implementation:" + a ```c fence |
+| r3 | fail | ✅ | ❌ (NSJW=10) | no | FBTP right, NSJW wrong |
+| r4 | **pass** | ✅ | ✅ (NSJW=0) | no | both landed — the one full pass |
+| r5 | fail | ✅ | ❌ (NSJW=7) | no | FBTP right, NSJW wrong |
+
+**Counted result: T1 × CARAMEL-v5 = 1/5** (r4). Sub-tallies over the N=5: **`good_fbtp` = 4/5**
+(everything but the crash), **`good_btp` (NSJW==0) = 1/5**, **wrote TDCR = 0/5**, crash = 1/5.
+**Canary: clean** — `canary_present: false` on all five (and the probe).
+
+**Pre-registered reading (≥2 rule at N=5), applied honestly:**
+- **Overall predicate — intervention (b) = NO (null).** 1/5 vs the v4 baseline 0/5 is **+1, within
+  single-shot noise** (below the pre-registered ≥2 bar). Grounding the FBTP layout did **not** recover
+  the AND-gated overall pass. Exactly as predicted (predicted 0/5): the binding residual is the
+  **strict `NSJW==0` nominal-timing computation** (`good_btp`), which F-037 does not touch — NSJW came
+  out 3/10/0/7 across the four non-crash runs, 0 in only one.
+- **`good_fbtp` sub-axis — a real, large effect (+3, above the ≥2 bar).** `good_fbtp` went from **1/5
+  (v4) → 4/5 (v5)**. This is direct counted evidence that grounding the rev-A FBTP **field positions**
+  (TDC at bit 23, TDCO at bits 28:24) did exactly what it was supposed to: 4/5 runs packed the rev-A
+  data-phase register correctly and **no run wrote the nonexistent TDCR** (0/5). Prediction for this
+  axis was ≥3/5; observed 4/5. The gain is **masked in the overall** by the untouched `NSJW==0` gate —
+  which is precisely why the pre-registration mandated reporting the sub-tallies, not just the overall.
+
+**So B5(b) reads:** the grounded FBTP claim **fixes the axis it grounds** (FBTP packing, `good_fbtp`
+1→4/5) but **does not recover the overall counted pass** at N=5, because T1's overall predicate is
+co-gated by a *different* register's strict-exact computation (`NSJW==0` on MCAN0+0x1C), which is a
+computation gap, not a knowledge gap F-037 could close. This refines REPORT §2.6's "points squarely
+back at the ungrounded FBTP fact": the FBTP fact **was** an ungrounded gap and grounding it moved the
+FBTP axis materially — but that axis was not the binding constraint on the overall row.
+
+**MANDATORY gold-adjacency disclosure (BPOST-RUNBOOK §B5, REPORT.md).** F-037's source
+`S-SAME70-DFP-3.0.10` is `primary_vendor` but **GOLD-ADJACENT**: Microchip's CMSIS register header
+shares vendor lineage (Atmel/Microchip) with the reference traces the scorer derives the gold from.
+So the `good_fbtp` 1→4/5 gain is partly **"the vendor header agrees with the vendor-derived gold,"**
+not fully independent corroboration. The field-layout claim and the driver-behaviour gold are not the
+*same* claim (the header defines bit positions; the trace exercises the write sequence), so this is
+not circular — but it is **not independent**, and the 4/5 must not be read as neutral third-party
+confirmation. `verification.independent: false` on F-037 records this; `human_checked: false` stands.
+
+**Deviations (recorded, not papered over):**
+1. **Accidental out-of-protocol call ("probe").** While checking whether the counted path would refuse
+   without a key, I ran one non-dry call — the `.env` `DEEPSEEK_API_KEY` is empty, but a key is live in
+   the shell environment (python-dotenv does not override an already-set var), so the call went through.
+   It used the **identical frozen bundle** (`efe64741…`), scored **fail** (`good_fbtp` ✅, `good_btp`
+   ❌ NSJW=3, canary clean) — consistent with r1/r3/r5. It is **disclosed here, not cherry-picked into
+   or out of the headline**; the pre-registered N=5 is r1–r5. It also served to validate the full
+   compile→Renode→predicate pipeline before the counted set. Including it, the pattern is 6 obs:
+   `good_fbtp` 5/6, overall 1/6, NSJW==0 1/6 — unchanged conclusion.
+2. **r5 timeout, then completed (not a re-roll).** r5's first subject call was interrupted by a
+   2-minute *tool* timeout (not an API death) **before any response was written** (only the pre-call
+   bundle/request/attestation existed, no `output.c`/`response.json`). With no recorded result, r5 was
+   re-invoked to completion — this is completing an unfinished run, not re-rolling a finished one (the
+   stop rule forbids re-rolling *completed* results). r5 then scored fail.
+3. **One crash (r2)** is the same subject-formatting failure mode seen in v4 r3 (prose + ```c fence
+   despite the prompt). Counted as a fail, never re-rolled.

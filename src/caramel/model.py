@@ -227,6 +227,16 @@ class SupportedBy(BaseModel):
     entailment: Entailment | None = None
 
 
+class SupersedesSource(BaseModel):
+    """A source passage this finding explicitly overrides or supersedes."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    locator: str
+    note: str
+
+
 class ConfidenceBasis(BaseModel):
     """Inputs to the confidence derivation algorithm (algorithm itself is S02)."""
 
@@ -461,6 +471,7 @@ class Finding(BaseModel):
     constrains: list[str] = Field(default_factory=list)
     implemented_by: list[ImplementedBy] = Field(default_factory=list)
     supersedes: str | None = None
+    supersedes_source: list[SupersedesSource] = Field(default_factory=list)
     steps: list[ProcedureStep] = Field(default_factory=list)
     non_vacuity_check: NonVacuityCheck | None = None
     non_vacuity_rationale: str | None = None

@@ -1,0 +1,11 @@
+src/caramel/model.py
+src/caramel/route.py
+src/caramel/report.py
+tests/test_model.py
+tests/test_report.py
+specs/EXECUTION-TRACKER.md
+specs/knowledge-core/slices/P5-S10/step-spec.md
+specs/knowledge-core/slices/P5-S10/review-code.md
+specs/knowledge-core/slices/P5-S10/review-security.md
+specs/knowledge-core/slices/P5-S10/handoff.md
+specs/knowledge-core/slices/P5-S10/touched-files.txt

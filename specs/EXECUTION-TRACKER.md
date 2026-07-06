@@ -80,7 +80,9 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 (reset-value anchoring) — a real negative result now driving the B-post format fix. Do NOT push
 (operator reviews).
 
-- [x] B-post — B1–B4 DONE, B5 operator-gated (skipped) (Opus, 07-05); **reviewed, merged to master
+- [x] B-post — B1–B4 DONE (Opus, 07-05); B5 research half FOUND (07-06) + **retest half EXECUTED
+  07-06 (T1 × CARAMEL-v5 = 1/5; good_fbtp 1/5→4/5; intervention (b) NO on overall, real effect on
+  the grounded axis — see the B5 detail below and REPORT §2.7)**; **reviewed, merged to master
   (`8620b37`), and pushed by Fable session 07-05** (198/198 green pre- and post-merge).
   Canonical brief: **demo/mcu_errata/BPOST-RUNBOOK.md**. Corpus schema-load 15/36→36/36.
   - [x] B1 — S06 worked-packing fix + regression test (slice P5-S09). `render_layout_lines` renders
@@ -119,6 +121,30 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     B1 fix alone does NOT recover T1 (2026-07-06).** So the reset-anchoring was a real defect but
     not T1's binding constraint; T1 is knowledge-bound, and this research pass supplies the
     grounding the retest would need.
+  - [x] **B5 (retest half) — EXECUTED 2026-07-06 (Opus, this session; branch `slice/t1-v5-retest`,
+    NOT pushed — Fable session reviews).** Operator-authorized counted T1 retest of intervention
+    **(b)** (newly grounded FBTP claim). Materialized **F-same70-037** (rev-A `MCAN_FBTP` layout:
+    FSJW 1:0, FTSEG2 6:4, FTSEG1 11:8, FBRP 20:16, TDC 23, TDCO 28:24) from CMSIS pack 3.0.10 as
+    source `S-SAME70-DFP-3.0.10` (S05, `primary_vendor`, **gold-adjacent**, `human_checked: false`,
+    `independent: false`); `caramel validate` PASS, evidence-floor **0/37**. Re-bound to the bespoke
+    T1 manifest; rendered **CARAMEL-v5** (FBTP claim now an S06 field table; no worked-packing —
+    layout grounded, concrete values not). Pre-registered `predictions-t1v5.json` + README §T1-v5
+    (≥2 rule at N=5); added CARAMEL-v5 to `ALLOWED_ARMS` (separate commit); froze `freeze-t1v5.lock`
+    (62 files); frozen scorer/predicates/harness hash-verified vs `freeze.lock`. **Counted N=5
+    (`deepseek-v4-pro`): T1 × CARAMEL-v5 = 1/5.** Per the ≥2 rule, +1 vs v4's 0/5 = within noise →
+    **intervention (b) = NO on the overall predicate** (binding residual is the strict `NSJW==0`
+    nominal-timing computation, which F-037 does not touch). BUT the axis F-037 grounds moved for
+    real: **`good_fbtp` 1/5 → 4/5** (+3, above the bar), `good_btp` 1/5, wrote-TDCR 0/5, canary
+    clean — grounding the FBTP field positions fixed the FBTP-packing axis while the overall stays
+    gated by a different register's computation (clean knowledge-gap vs computation-gap split).
+    **Gold-adjacency disclosed everywhere** the result is stated (source shares vendor lineage with
+    the gold; the `good_fbtp` gain is not fully independent). Deviations: one disclosed accidental
+    "probe" call (identical frozen bundle, scored fail, NOT folded into the N=5); r5's first call was
+    tool-timeout-interrupted before any result and re-invoked to completion (not a re-roll).
+    Writeups: `experiment/results-followup.md` §T1-v5, `REPORT.md` §2.7. (Lock named `freeze-t1v5.lock`,
+    not the anticipated `-t1v4-`: v4 was the uptake *delivery* arm, this FBTP-grounded arm is v5. The
+    core `T1-core.md`/`T1-report.md` audit exhibit was deliberately NOT re-bound — P5-S10-adjacent;
+    F-037's `supersedes_source` edge is inert until then.)
 - [x] B-src — DONE (Opus, 07-06; branch `slice/B-src-source-provisioning`, NOT pushed — operator
   reviews). Authored `demo/mcu_errata/knowledge/sources/S-DS60001527.md` (datasheet) +
   `S-DS80000767J.md` (errata) with 24 S05 passage blocks (verbatim from `extracted/`); migrated all
@@ -157,7 +183,7 @@ _New (B-src, 2026-07-06):_
 
 - [~] C1 — ruff/mypy dev tooling + lint P5 code (separate worktree session, task chip started 07-05)
 - [ ] C2 — merge C1's worktree branch back to master when done
-- [~] C3 — P5-S10 ratified `supersedes_source` edge + S08 report renderer gaps
+- [x] C3 — P5-S10 ratified `supersedes_source` edge + S08 report renderer gaps
   (source overrides, verification, coverage/coverage_note) — Codex, 07-06
 
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
