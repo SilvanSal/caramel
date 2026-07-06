@@ -1,32 +1,49 @@
-# T1 knowledge report — exhibit notes & recorded gaps (B-post B4)
+# T1 knowledge report — exhibit notes & recorded gaps (B-post B4; refreshed B-src 2026-07-06)
 
-_2026-07-05. Companion to `T1-report.md`, the first live `caramel report` over the migrated (B2)
-mcu_errata corpus. `T1-report.md` is a reproducible rendered artifact:_
+_2026-07-05, refreshed 2026-07-06 after B-src. Companion to `T1-report.md`, the live `caramel
+report` over the migrated (B2) + source-provisioned (B-src) mcu_errata corpus. `T1-report.md` is a
+reproducible rendered artifact:_
 
 ```
 caramel report --slice demo/mcu_errata/knowledge/manifests/T1-core.md \
   --findings-dir demo/mcu_errata/knowledge/findings \
+  --sources-dir demo/mcu_errata/knowledge/sources \
   --device "SAM E70/S70/V70/V71" --revision A \
   --out demo/mcu_errata/knowledge/reports/T1-report.md
 ```
 
+**`--sources-dir` added (B-src).** The original B4 command omitted it, so it defaulted to a
+nonexistent `knowledge/sources` (relative to repo root) — that default is exactly why gap 1 below
+existed (every finding read as dirty). With the B-src source files committed, this command now
+resolves evidence and renders bound claims.
+
 ## What the exhibit demonstrates (positive)
 - **The corpus is now core-readable.** `route`/`report` load all 34 T1 findings under the core
   `Finding` schema and run to completion — the W1/W4 `ValidationError` blocker is gone (B2).
-- **The gate withholds honestly.** Every claim lands in *Withheld — not routable (dirty/unverified)*
-  because no local source passage resolves its `excerpt_sha256`. This is the cite-or-flag pillar
-  working as designed: nothing is silently certified as verified without resolvable evidence.
+- **Bound claims now render with evidence (B-src).** The report renders **11 bound claims**
+  (generative F-001/003/004/006/007/032; invariant/constraint F-002/005/028/033/034), each with a
+  resolvable `S-DS…@pXX — tier primary_vendor — hash present` evidence line. 17 findings are
+  quarantined *Adjacent*, 3 (F-029/030/031, rev-B layout) are *Excluded by task scope* for the
+  rev-A task, and 3 are honestly *Withheld* (see gap 1). This is the cite-or-flag pillar working:
+  nothing is certified without resolvable evidence, and now the evidence resolves.
 
 ## Recorded gaps (B4 asked for four things; here is what the renderer can and cannot express)
 
-**1. Evidence-floor DATA gap (not a renderer gap) — blocks the whole per-claim exhibit.**
-`knowledge/sources/` was never committed for this corpus, so `compute_dirty` cannot resolve any
-excerpt hash and marks all 34 findings dirty. The renderer *does* support the per-claim block
-(`_claim_block` → claim/role/confidence + `_scope_lines` + `_source_line` + `_warning_lines`,
-exercised by test_report), but it only renders for routable claims — of which there are zero here.
-So the **scope blocks** B4 wanted are supported by the renderer but empty in this run. Fixing this
-needs the original source passage text (cannot be reconstructed to match the frozen sha256 values;
-fabricating text to a hash is impossible). Out of B-post scope; flagged for the operator.
+**1. Evidence-floor DATA gap — CLOSED (B-src, 2026-07-06).**
+`knowledge/sources/` is now committed: two document Source files (`S-DS60001527.md` datasheet,
+`S-DS80000767J.md` errata) holding 24 S05 passage blocks copied verbatim from `extracted/`. All 41
+`supported_by` cites were migrated to the two source ids and rehashed over the authored passages
+(the frozen sha256 values were not preimages of `extracted/` spans and were replaced — sanctioned;
+census `experiment/B-src-census.md` §4–5). Evidence-floor dirty findings dropped **36/36 → 3/36**,
+so `compute_dirty` now clears the routable claims and the per-claim block renders with real evidence
++ scope + `hash present`. The **scope blocks** B4 wanted are now populated (11 bound claims).
+
+_Residual (3/36, recorded not fabricated):_ F-015, F-016, F-021 carry **locator errors** — the cited
+datasheet page does not contain the claim's evidence (it is in a different section: p326 / p327 /
+p21–p23 respectively). Per the STOP-and-record guardrail, no passage was authored at the wrong page,
+so these stay *Withheld*. All three are `adjacent` (quarantined) in T1, so they do not touch the
+bound-claim exhibit. Correcting their locators is an operator decision (B-src held `locator`
+unchanged); doing so would take the corpus to 0/36 evidence-floor dirty. See census §1.
 
 **2. `supersedes_source` NOT rendered — renderer gap (S08). Confirms B3.**
 The report's *Overrides applied* section keys on `finding.supersedes` (finding→finding). F-033/034
@@ -50,7 +67,26 @@ is invisible in the report. Its *resolution history* (targeted re-read → resea
 which this manual T1 arc never produced. Fix = render coverage/coverage_note, and (larger) let the
 report ingest a resolution-history record for manually-resolved gaps.
 
+## Renderer gaps 2–4 — re-confirmed and now TESTABLE (B-src, 2026-07-06)
+With the corpus source-provisioned, the report renders real bound claims, so the three S08 renderer
+gaps below are no longer latent — they can be verified against this live exhibit. Re-checked the
+freshly rendered `T1-report.md`: **all three still reproduce.**
+- **Gap 2 (`supersedes_source` not rendered).** F-033/034's finding→source override block is absent
+  from the report (no *Overrides source* section). current-decisions **§10 is now RATIFIED
+  (2026-07-06)**: `supersedes_source` becomes a first-class rendered edge — schema + report
+  rendering + tests — as candidate slice **P5-S10**, which B-src explicitly unblocks (the p1462 /
+  p1468 target passages now exist, so once schematized the edge is resolvable; census §6).
+- **Gap 3 (`verification` records not rendered).** F-029..034 carry
+  `verification: {checked_by: opus-d-agent, independent: true}`; the report shows no verification
+  line. (The only "independent" string in the report is "revision-independent" inside a claim's
+  scope text — not a rendered record.) Small S08 follow-up; folds into the P5-S10 renderer work.
+- **Gap 4 (coverage / coverage_note not rendered).** The manifest's `coverage: incomplete` +
+  FBTP-residual `coverage_note` are printed by `caramel route` but not emitted by `caramel report`.
+  Also P5-S10 renderer scope.
+
 ## Net
-The exhibit is real and honest: it proves core-readability and correct withholding, and it surfaces
-one data gap (sources) plus three concrete `caramel report` (S08) renderer gaps. None were faked. The
-supersedes_source gap (2) is the strongest single piece of evidence for the B3 recommendation.
+The exhibit is real and honest: core-readable, **now with 11 bound claims resolving to
+primary-vendor evidence** (data gap 1 CLOSED by B-src), correct quarantining of adjacent +
+scope-excluded findings, and honest withholding of 3 locator-error findings. The three S08 renderer
+gaps (supersedes_source, verification, coverage_note) still reproduce and are now testable against a
+live claim-bearing report — the candidate **P5-S10** slice. Nothing was faked.
