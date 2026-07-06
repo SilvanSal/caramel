@@ -100,13 +100,15 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     withholds all 34 findings honestly (missing sources). Recorded 3 S08 renderer gaps (supersedes_source
     not rendered [B3 case]; verification records not rendered; coverage_note/FBTP-history not rendered) +
     1 sources data gap. Not faked. — Opus, 07-05
-  - [ ] B5 — OPERATOR-GATED. **B5(a) "S06 fix alone" is now ANSWERED by the Uptake experiment
+  - [~] B5 — **AUTHORIZED by operator 07-06** (research pass now; counted retest only if a quotable
+    vendor-primary source lands). Dispatched to research agent 07-06 (Fable session).
+    **B5(a) "S06 fix alone" is now ANSWERED by the Uptake experiment
     (§D5, arm V4 = CARAMEL-v4): T1 0/5 — the B1 fix alone does NOT recover T1 (2026-07-06).** So the
     reset-anchoring was a real defect but not T1's binding constraint; T1 is knowledge-bound. What
     remains gated here is now the LOAD-BEARING path: the vendor-primary FBTP research pass (Microchip
     CMSIS/ASF/Harmony headers; gold-adjacency caveat) and a retest WITH a newly grounded FBTP claim —
     that, not delivery format, is what the 0/5 points to.
-- [ ] B-src — source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
+- [~] B-src — STARTED 07-06 (Fable session) — source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
   never committed, so excerpt hashes can't resolve → `caramel validate`/route flag dirty and the
   T1 report withholds all findings. Fix = author Source files (S05-convention passage blocks) for
   the datasheet/errata excerpts the findings cite, from `extracted/` — mechanical but sizeable;
@@ -116,13 +118,13 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 
 ## OPERATOR DECISION QUEUE (needs Silvan; everything else is dispatchable)
 
-1. **Ratify or amend current-decisions §10 (PROPOSED, from B3):** no `override` claim_role;
-   promote `supersedes_source` to a first-class rendered edge. Evidence: all 9 overrides migrated
-   cleanly to role+scope; the frontmatter block is currently inert.
-2. **BPOST B5 authorization** (vendor-primary FBTP research + grounded retest) — optional,
-   token-cheap, only worthwhile after the Uptake experiment reads out.
-3. **D1 research agent dispatch** — deferred by operator 07-05 (session-token budget); brief is
-   ready when tokens are.
+_All three resolved by operator 2026-07-06 (Fable session):_
+1. ~~Ratify §10~~ — **RATIFIED**: no `override` claim_role; `supersedes_source` becomes a
+   first-class rendered edge (candidate slice P5-S10). current-decisions §10 updated.
+2. ~~BPOST B5 authorization~~ — **AUTHORIZED**: vendor-primary FBTP research pass (Microchip
+   CMSIS/ASF/Harmony headers, gold-adjacency caveat mandatory); counted T1 retest only if a
+   quotable vendor-primary source is found.
+3. ~~D1 research agent dispatch~~ — **AUTHORIZED** (token budget OK); dispatched 07-06.
 
 ## C. Core hygiene
 
@@ -131,7 +133,8 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
 
 ## D. Competitive positioning (canonical: current-decisions §0b.7–8)
 
-- [ ] D1 — competitor landscape research — self-contained brief committed at
+- [~] D1 — DISPATCHED 07-06 (research agent, Fable session) — competitor landscape research —
+  self-contained brief committed at
   **specs/strategy/competitor-research-brief.md** (now incl. §Strategy addendum: industrial-buyer
   hypothesis Bosch/Siemens-class + certification-evidence hook, and **Arctory** (TUM,
   "Lovable for industrial machines") — competitor/partner/customer verdict required); hand it to

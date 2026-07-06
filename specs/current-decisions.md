@@ -212,10 +212,12 @@ the difficult-source / human-check metadata.
   declarative metadata, not a document-ingestion/parser slice. Hard document parsing remains a
   separate ingestion feature / human-review workflow.
 
-## 10. FINDINGS-SPEC v0.3 — `override` claim_role vs edge semantics (PROPOSED, operator ratifies)
+## 10. FINDINGS-SPEC v0.3 — `override` claim_role vs edge semantics (RATIFIED 2026-07-06)
 
 _Drafted 2026-07-05 from the B-post B2 migration of the mcu_errata corpus (the motivating case).
-Recommendation only; the core `ClaimRole` enum is **not** changed by this draft._
+**Ratified by operator 2026-07-06 (Fable session):** no `override` claim_role; `supersedes_source`
+promoted to a first-class rendered edge (dedicated slice: schema + report rendering + tests —
+candidate P5-S10, pairs with B-src source provisioning). The core `ClaimRole` enum is unchanged._
 
 **Question.** The pre-core errata corpus used a `claim_role: override` (9 findings) that is not in
 the core enum `{generative, invariant, constraint, procedure}`. Does the core need an `override`
