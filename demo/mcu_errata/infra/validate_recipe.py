@@ -40,6 +40,8 @@ BAD_ASSUMPTION = "bad_assumption"
 BAD_DERIVATION = "bad_derivation"
 BAD_STRUCTURE = "bad_structure"
 BIT_POSITION_NOT_DELIVERED = "bit_position_not_delivered"
+BAD_PACKING = "bad_packing"
+BAD_T8_SEMANTICS = "bad_t8_semantics"
 
 TASK_LOCATOR = "task"
 
@@ -132,6 +134,135 @@ def _expand(tokens: set[str]) -> set[str]:
     return out
 
 
+def _hex_forms(value: int) -> set[str]:
+    """Common hex spellings a model may use for a derived contribution."""
+    if value < 0:
+        return set()
+    return {hex(value), f"0x{value:08X}", f"0x{value:X}", f"0x{value:08x}"}
+
+
+def _parse_bits(bits: object) -> tuple[int, int] | None:
+    text = str(bits).strip()
+    if not text:
+        return None
+    if ":" in text:
+        hi_text, lo_text = text.split(":", 1)
+        hi, lo = int(hi_text), int(lo_text)
+    else:
+        hi = lo = int(text)
+    if hi < lo or hi > 31 or lo < 0:
+        return None
+    return hi, lo
+
+
+def _parse_value(value: object) -> int | None:
+    text = str(value).strip()
+    if not text:
+        return None
+    if text.startswith("-"):
+        match = re.match(r"-\d+", text)
+    else:
+        match = re.search(r"0x[0-9A-Fa-f]+|-?\d+", text)
+    if match is None:
+        return None
+    token = match.group(0)
+    return int(token, 16) if token.lower().startswith("0x") else int(token)
+
+
+def _parse_hex(value: object) -> int | None:
+    match = re.search(r"0x[0-9A-Fa-f]+", str(value))
+    if match is None:
+        return None
+    return int(match.group(0), 16)
+
+
+def _valid_field_contribution(field: dict) -> int | None:
+    bits = _parse_bits(field.get("bits"))
+    value = _parse_value(field.get("value"))
+    contribution = _parse_hex(field.get("contribution"))
+    if bits is None or value is None or contribution is None:
+        return None
+    hi, lo = bits
+    width = hi - lo + 1
+    encoded = value
+    if value < 0:
+        encoded = (1 << width) + value
+    if encoded < 0 or encoded >= (1 << width):
+        return None
+    expected = encoded << lo
+    return contribution if contribution == expected else None
+
+
+def _auto_derived_tokens(step: dict) -> set[str]:
+    """Field-breakdown contributions are deterministic derivations when self-consistent."""
+    derived: set[str] = set()
+    contributions: list[int] = []
+    for field in step.get("field_breakdown", []):
+        if not isinstance(field, dict):
+            continue
+        contribution = _valid_field_contribution(field)
+        if contribution is None:
+            continue
+        contributions.append(contribution)
+        derived.update(_hex_forms(contribution))
+        raw = str(field.get("contribution", "")).strip()
+        if raw:
+            derived.add(raw)
+    packed = _parse_hex(step.get("value", ""))
+    if packed is not None and contributions and packed == sum(contributions):
+        derived.update(_hex_forms(packed))
+        derived.add(str(step.get("value", "")).strip())
+    return _expand(derived)
+
+
+def _field_map(step: dict) -> dict[str, dict]:
+    fields: dict[str, dict] = {}
+    for field in step.get("field_breakdown", []):
+        if isinstance(field, dict) and field.get("field"):
+            fields[str(field["field"]).strip()] = field
+    return fields
+
+
+def _clean_value(value: object) -> str:
+    return str(value).strip().split()[0]
+
+
+def _t8_semantic_errors(step: dict, where: str) -> list[str]:
+    register = str(step.get("register", ""))
+    errors: list[str] = []
+    fields = _field_map(step)
+    if register == "XDMAC_CC0":
+        required = {
+            "TYPE": "1",
+            "MBSIZE": "0",
+            "DSYNC": "1",
+            "SWREQ": "1",
+            "CSIZE": "0",
+            "DWIDTH": "0",
+            "SIF": "0",
+            "DIF": "0",
+            "SAM": "1",
+            "DAM": "3",
+            "PERID": "0",
+        }
+        for name, expected in required.items():
+            actual = _clean_value(fields.get(name, {}).get("value", ""))
+            if actual != expected:
+                errors.append(f"{BAD_T8_SEMANTICS}: {where} {name} value {actual!r} != {expected!r}")
+        packed = _parse_hex(step.get("value", ""))
+        if packed != 0x000D0051:
+            errors.append(f"{BAD_PACKING}: {where} XDMAC_CC0 packed value must be 0x000D0051")
+    if register == "XDMAC_CDS_MSP0":
+        packed = _parse_hex(step.get("value", ""))
+        if packed != 0xFFFF0000:
+            errors.append(f"{BAD_PACKING}: {where} XDMAC_CDS_MSP0 packed value must be 0xFFFF0000")
+    if register == "XDMAC_CDUS0":
+        packed = _parse_hex(step.get("value", ""))
+        if packed not in (0, None):
+            errors.append(f"{BAD_PACKING}: {where} XDMAC_CDUS0 value must be 0")
+    return errors
+
+
 _LOCATOR_PAGES = re.compile(r"p(\d+)(?:-p?(\d+))?")
 
 
@@ -217,6 +348,8 @@ def validate_recipe(recipe: dict, bundle: EvidenceBundle) -> list[str]:
                 errors.append(f"{BAD_ASSUMPTION}: {where} assumption needs token + reason: {a!r}")
 
         assumption_tokens, derived_tokens = _collect_flagged(step)
+        derived_tokens |= _auto_derived_tokens(step)
+        errors.extend(_t8_semantic_errors(step, where))
 
         # A derivation is valid only if each of its inputs is itself grounded (cited/task/assumption).
         for d in step.get("derivations", []):

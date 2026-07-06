@@ -132,6 +132,9 @@ breakdown. The XDMAC_CC0 write MUST include every field's bit position and value
 DSYNC, SWREQ, CSIZE, DWIDTH, SIF, DIF, SAM, DAM, and PERID. The CC0 step must state the final packed
 word and show each field's contribution, e.g. `DAM bits 19:18 = 3 -> 0x000C0000`. The stride-register
 step must likewise show `DDS_MSP bits 31:16 = -1 -> 0xFFFF0000` and the final CDS_MSP word.
+For this task, the source address is the 16-byte stream and must increment normally, so use
+`SAM bits 17:16 = 1`; the destination is the fixed peripheral register and must use the erratum
+workaround, so use `DAM bits 19:18 = 3` plus `DDS_MSP bits 31:16 = -1`.
 
 Use the sourced form for each field value and include the packed hex as an explicit derivation from
 grounded field values and bit positions. Refer to each register by its NAME and OFFSET. You may use

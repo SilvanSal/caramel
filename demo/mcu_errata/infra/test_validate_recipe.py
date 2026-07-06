@@ -39,14 +39,23 @@ def _valid_recipe() -> dict:
             },
             {
                 "order": 3,
+                "register": "XDMAC_CC0",
+                "offset": "0x78",
+                "value": "0x000D0051",
                 "text": "Write XDMAC_CC0 (offset 0x78) = 0x000D0051: TYPE bit 0 = 1, DSYNC bit 4 = 1, SWREQ bit 6 = 1, SAM bits 17:16 = 1, DAM bits 19:18 = 3.",
                 "citations": ["p461-p462", "p518-p519"],
                 "field_breakdown": [
                     {"field": "TYPE", "bits": "0", "value": "1", "contribution": "0x00000001", "citation": "p518-p519"},
+                    {"field": "MBSIZE", "bits": "2:1", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
                     {"field": "DSYNC", "bits": "4", "value": "1", "contribution": "0x00000010", "citation": "p518-p519"},
                     {"field": "SWREQ", "bits": "6", "value": "1", "contribution": "0x00000040", "citation": "p518-p519"},
+                    {"field": "CSIZE", "bits": "10:8", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+                    {"field": "DWIDTH", "bits": "12:11", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+                    {"field": "SIF", "bits": "13", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+                    {"field": "DIF", "bits": "14", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
                     {"field": "SAM", "bits": "17:16", "value": "1", "contribution": "0x00010000", "citation": "p518-p519"},
                     {"field": "DAM", "bits": "19:18", "value": "3", "contribution": "0x000C0000", "citation": "p518-p519"},
+                    {"field": "PERID", "bits": "30:24", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
                 ],
                 "derivations": [
                     {"token": "0x000D0051", "from": ["TYPE", "1", "DSYNC", "SWREQ", "SAM", "DAM", "3"], "note": "packed XDMAC_CC0 field word"}
@@ -54,8 +63,15 @@ def _valid_recipe() -> dict:
             },
             {
                 "order": 4,
+                "register": "XDMAC_CDS_MSP0",
+                "offset": "0x7C",
+                "value": "0xFFFF0000",
                 "text": "Write XDMAC_CDS_MSP0 (offset 0x7C) = 0xFFFF0000: DDS_MSP bits 31:16 = 0xFFFF encode destination data stride -1.",
                 "citations": ["p461-p462", "p520-p522", "p14"],
+                "field_breakdown": [
+                    {"field": "DDS_MSP", "bits": "31:16", "value": "-1", "contribution": "0xFFFF0000", "citation": "p520-p522"},
+                    {"field": "SDS_MSP", "bits": "15:0", "value": "0", "contribution": "0x00000000", "citation": "p520-p522"},
+                ],
                 "derivations": [
                     {"token": "0xFFFF0000", "from": ["-1"], "note": "two's-complement 16-bit -1 = 0xFFFF in DDS_MSP[31:16]"},
                     {"token": "0xFFFF", "from": ["-1"], "note": "two's-complement 16-bit -1"},
@@ -63,6 +79,9 @@ def _valid_recipe() -> dict:
             },
             {
                 "order": 5,
+                "register": "XDMAC_CDUS0",
+                "offset": "0x84",
+                "value": "0x00000000",
                 "text": "Write XDMAC_CDUS0 (offset 0x84) = 0 (destination microblock stride 0).",
                 "citations": ["p461-p462", "p14"],
             },
@@ -151,6 +170,17 @@ def test_bit_position_absent_from_delivered_span_fails() -> None:
     r["steps"][2]["text"] = "Write XDMAC_CC0 (offset 0x78) = 0x000D0051: DAM bits 7:5 = 3."
     errors = vr.validate_recipe(r, BUNDLE)
     assert any(e.startswith(vr.BIT_POSITION_NOT_DELIVERED) and "7:5" in e for e in errors), errors
+
+
+def test_t8_rejects_wrong_source_addressing_mode() -> None:
+    r = copy.deepcopy(_valid_recipe())
+    for field in r["steps"][2]["field_breakdown"]:
+        if field["field"] == "SAM":
+            field["value"] = "3"
+            field["contribution"] = "0x00030000"
+    r["steps"][2]["value"] = "0x000F0051"
+    errors = vr.validate_recipe(r, BUNDLE)
+    assert any(e.startswith(vr.BAD_T8_SEMANTICS) and "SAM" in e for e in errors), errors
 
 
 def test_scan_rendered_catches_stray_prose_token() -> None:
