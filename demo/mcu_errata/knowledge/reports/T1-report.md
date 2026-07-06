@@ -73,10 +73,13 @@ _Rendered by `caramel report` from verified artifacts. No model synthesis: every
 - F-same70-012: TWIHS bus recovery does not apply to MCAN.
 - F-same70-013: TWIHS hold timing does not apply to MCAN.
 - F-same70-014: TWIHS_CR facts do not apply to MCAN.
+- F-same70-015: General PIO control is not needed by the MCAN0-only direct-MMIO task as written.
+- F-same70-016: General PIO output control is not needed by the MCAN0-only direct-MMIO task as written.
 - F-same70-017: PCK output erratum does not apply to MCAN0 configuration.
 - F-same70-018: External PCK output programming does not apply because the MCAN peripheral clock is already selected.
 - F-same70-019: PCK output glitch-prevention sequencing does not apply because the MCAN peripheral clock is already selected.
 - F-same70-020: PMC PCK register offsets are not needed because the MCAN peripheral clock is already selected.
+- F-same70-021: PCK1 pin routing does not apply to MCAN0 configuration.
 - F-same70-022: XDMAC fixed-address erratum does not apply to MCAN.
 - F-same70-023: XDMAC capabilities do not apply to MCAN.
 - F-same70-024: XDMAC setup sequence does not apply to MCAN.
@@ -89,12 +92,6 @@ _Rendered by `caramel report` from verified artifacts. No model synthesis: every
 - F-same70-029: scope silicon_revisions ['B']; task targets rev 'A'
 - F-same70-030: scope silicon_revisions ['B']; task targets rev 'A'
 - F-same70-031: scope silicon_revisions ['B']; task targets rev 'A'
-
-## Withheld — not routable (dirty / unverified)
-
-- F-same70-015
-- F-same70-016
-- F-same70-021
 
 ## Gaps & resolution
 

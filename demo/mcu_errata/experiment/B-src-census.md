@@ -3,25 +3,26 @@
 _Coder/corpus pass over the full findings + new sources diff · 2026-07-06 · Opus_
 
 **Result.** Authored the two document-level Source files the corpus was missing
-(`knowledge/sources/S-DS60001527.md` datasheet, `S-DS80000767J.md` errata) with **24 S05
+(`knowledge/sources/S-DS60001527.md` datasheet, `S-DS80000767J.md` errata) with **27 S05
 passage blocks** — each a verbatim contiguous span copied from `extracted/*.txt` at the page
 locator the findings cite. Migrated all **41 `supported_by[]` cites** across the 36 findings
 (id `ds-*` → `S-DS60001527`, `errata-*` → `S-DS80000767J`; `excerpt_sha256` recomputed over the
 authored passage via `caramel.excerpt.compute_excerpt_hash`). Claim text, `claim_role`, `scope`,
 `confidence`, `entailment` verdicts, and `supersedes_source` blocks are **byte-untouched**.
 
-**Evidence-floor dirty findings: 36/36 → 3/36.** The three residual (F-015, F-016, F-021) are
-recorded finding-level **locator errors**, not provisioning failures — see Deviations §1. Each
-authored passage was read and confirmed to entail its citing claim(s) before its hash was written
-(entailment eyeball column below); no passage was stretched or fabricated.
+**Evidence-floor dirty findings: 36/36 → 0/36.** Every cite now resolves to a local passage that
+entails its claim. Each authored passage was read and confirmed to entail its citing claim(s)
+before its hash was written (entailment eyeball column below); no passage was stretched or
+fabricated. Three findings (F-015, F-016, F-021) were first found to carry **locator errors** (the
+cited page did not contain the evidence); those were **corrected with operator approval
+(2026-07-06)** to the pages that actually state the claim — see Deviations §1.
 
-## Passage inventory (24 blocks; passage id = locator, verbatim from `extracted/`)
+## Passage inventory (27 blocks; passage id = locator, verbatim from `extracted/`)
 
 - **Errata `S-DS80000767J`** (6): p14, p18, p20, p29, p30, p32.
-- **Datasheet `S-DS60001527`** (18): p34, p37, p51, p257, p268-p269, p447, p451-p452, p461-p462,
-  p518-p519, p520-p522, p807-p808, p813-p814, p1094-p1096, p1428, p1431, p1462, p1468, p1478.
-- **NOT authored** (2 locators, 3 cites): p338-p339 (F-015, F-016) and p40-p41 (F-021) — the cited
-  page does not contain the claim's evidence (Deviations §1).
+- **Datasheet `S-DS60001527`** (21): p21-p23, p34, p37, p51, p257, p268-p269, p326, p327, p447,
+  p451-p452, p461-p462, p518-p519, p520-p522, p807-p808, p813-p814, p1094-p1096, p1428, p1431,
+  p1462, p1468, p1478. (p326, p327, p21-p23 are the corrected-locator passages — Deviations §1.)
 
 Shared passages (one block, several citing claims): errata **p18** ← F-001/002; errata **p20** ←
 F-003/004/005/033/034; errata **p30** ← F-012/013; ds **p257** ← F-018/019; ds **p1428** ←
@@ -57,12 +58,12 @@ F-006/007/008; ds **p1462** ← F-029/032/033; ds **p1468** ← F-030/032/034; d
 | F-010 | ds-usbhs-ctrl | p807-p808 | 0c95ff16de81 → ff29046c746a | support |
 | F-011 | ds-usbhs-devctrl | p813-p814 | 0565a53a8a45 → 212d72ca128b | support |
 | F-014 | ds-twihs-cr | p1094-p1096 | 5211379b9086 → a2390375ee20 | support |
-| **F-015** | ds-pio-mode | p338-p339 | 2ada4d00a895 → *(unchanged)* | **LOCATOR ERROR — §1** |
-| **F-016** | ds-pio-output | p338-p339 | e9bd92b1c234 → *(unchanged)* | **LOCATOR ERROR — §1** |
+| F-015 | ds-pio-mode | p338-p339 → **p326** | 2ada4d00a895 → 13f124e658a6 | support (§32.5.2; locator corrected — §1) |
+| F-016 | ds-pio-output | p338-p339 → **p327** | e9bd92b1c234 → eaab37e88805 | support (§32.5.4; locator corrected — §1) |
 | F-018 | ds-pmc-pck | p257 | db904110aec7 → ae59c6e6c7d4 | support |
 | F-019 | ds-pmc-disable-before-change | p257 | 6b58110f3780 → ae59c6e6c7d4 | support |
 | F-020 | ds-pmc-regs | p268-p269 | a42df6cc93e6 → 19b3dbbf4327 | support |
-| **F-021** | ds-pck-pin | p40-p41 | 854c0423bcac → *(unchanged)* | **LOCATOR ERROR — §1** |
+| F-021 | ds-pck-pin | p40-p41 → **p21-p23** | 854c0423bcac → 75fa014d4613 | support (Signal Desc. List; locator corrected — §1) |
 | F-023 | ds-xdmac-cap | p447 | 49ef591557a9 → 11cbf1025ae4 | support |
 | F-024 | ds-xdmac-sequence | p451-p452 | 35d788677afa → 236a98f8dbb7 | support |
 | F-025 | ds-xdmac-regmap | p461-p462 | fbaddab9d361 → 7b64ee0cd227 | support |
@@ -86,27 +87,28 @@ F-006/007/008; ds **p1462** ← F-029/032/033; ds **p1468** ← F-030/032/034; d
 
 ## Deviations & notes
 
-**§1 — Three finding-level LOCATOR ERRORS (STOP-and-record; not fabricated).** For F-015, F-016,
-F-021 the cited datasheet page does **not** contain the claim's evidence, which is present verbatim
-elsewhere in the same document. Per the task guardrail ("if extracted text does not support a
-claim, STOP and record it… do not stretch a passage"), no passage was authored at the wrong page;
-the finding keeps its (wrong) locator and its stale ephemeral hash and stays flagged
-`missing_local_evidence`. The correct pages are identified for operator adjudication:
-- **F-015** (ds-pio-mode) cites **p338-p339** = the PIO *register summary* (register names/offsets
-  only). The behavioral claim ("PIO_PER/PIO_PDR select PIO-vs-peripheral control via
-  PIO_ABCDSR0/1; after reset lines are PIO-controlled") is stated in **§32.5.2 on p326**.
-- **F-016** (ds-pio-output) cites **p338-p339**. The claim ("writing PIO_OER enables the output
-  driver; PIO_SODR/PIO_CODR set/clear the data") is stated in **§32.5.4 Output Control on p327**.
-- **F-021** (ds-pck-pin) cites **p40-p41** (USART Functions table / Power Supplies). The claim
-  ("PCK0–PCK2 are programmable clock output pins; PCK1 has no dedicated signal") is in the
-  **Signal Description List on p21–p23** (`PCK0–PCK2 Programmable Clock Output`; `No dedicated
-  signal, PCK1`).
+**§1 — Three finding-level LOCATOR ERRORS — found, then CORRECTED with operator approval
+(2026-07-06).** For F-015, F-016, F-021 the originally-cited datasheet page did **not** contain the
+claim's evidence (it was present verbatim elsewhere in the same document). These were first
+recorded per the STOP-and-record guardrail (no passage authored at the wrong page); the operator
+then authorized correcting the locators. Each was pointed at the page that actually states the
+claim, the passage authored there, and the cite rehashed — confirmed `support` before hashing:
+- **F-015** (ds-pio-mode) `p338-p339` (PIO *register summary*, names/offsets only) → **p326**,
+  §32.5.2 I/O Line or Peripheral Function Selection: "the selection is controlled with the Enable
+  Register (PIO_PER) and the Disable Register (PIO_PDR)… controlled by the corresponding on-chip
+  peripheral selected in the Peripheral ABCD Select registers (PIO_ABCDSR0 and PIO_ABCDSR1)… After
+  reset, the I/O lines are controlled by the PIO Controller."
+- **F-016** (ds-pio-output) `p338-p339` → **p327**, §32.5.4 Output Control: "When the I/O line is
+  controlled by the PIO Controller… by writing the Output Enable Register (PIO_OER)… the Set Output
+  Data Register (PIO_SODR) and the Clear Output Data Register (PIO_CODR)."
+- **F-021** (ds-pck-pin) `p40-p41` (USART Functions / Power Supplies) → **p21-p23**, Signal
+  Description List: "PCK0–PCK2 Programmable Clock Output" (p21) and the ISI_MCK entry "Image sensor
+  Reference clock. No dedicated signal, PCK1 can be used." (p23).
 
-  All three are `binding: adjacent` in the T1 slice (quarantined, not applicable to the MCAN0
-  task), so they do **not** affect the T1 report's bound claims. Recommended follow-up (operator
-  decision, out of B-src's "locator unchanged" scope): correct the three locators to p326 / p327 /
-  p21-p23, author those passages, and rehash — that would take the corpus to 0/36 evidence-floor
-  dirty.
+Only the `locator` and `excerpt_sha256` lines changed on these three findings; claim text, role,
+scope, confidence, id (already `S-DS60001527`), and entailment verdict are untouched. All three are
+`binding: adjacent` in T1, so the correction does not change the T1 bound-claim exhibit — it moves
+them from *Withheld* to *Adjacent* and takes the corpus to **0/36** evidence-floor dirty.
 
 **§2 — p1428 passage spans the page boundary (p1427–p1429).** The three claims that cite locator
 `p1428` straddle the page break: F-008 (MCAN clocked via PMC; bus clock ≥ CAN clock) is the tail
@@ -162,16 +164,15 @@ root) — which is *why* gap 1 existed (every finding read as dirty). The re-ren
 
 ## Verification
 
-- `check_excerpt_hashes` over the corpus: **33/36 clean**, 3 flagged (F-015/016/021,
-  `missing_local_evidence` on the absent p338-p339 / p40-p41 passages). Evidence-floor dirty
-  36/36 → 3/36.
+- `check_excerpt_hashes` over the corpus: **36/36 clean**, dirty set empty. Evidence-floor dirty
+  36/36 → **0/36**.
 - `caramel route --slice T1-core … --sources-dir …/sources --device "SAM E70/S70/V70/V71"
-  --revision A`: the `applies` findings now route (generative F-001/003/004/006/007/032;
-  invariant F-002/005/028/033/034) — no longer dirty. F-029/030/031 are correctly `scope_excluded`
-  (rev-B layout vs rev-A task, pre-existing scope behavior). F-015/016/021 surface as `flagged`.
+  --revision A`: the `applies` findings route (generative F-001/003/004/006/007/032; invariant
+  F-002/005/028/033/034). F-029/030/031 are correctly `scope_excluded` (rev-B layout vs rev-A task,
+  pre-existing scope behavior); no finding is dirty.
 - `caramel report … T1-report.md`: renders **11 bound claims** with resolvable `primary_vendor`
-  evidence (`hash present`), 17 adjacent + 3 scope-excluded quarantined, and honestly withholds the
-  3 flagged findings. (Was: withheld all 34.) Gap 1 CLOSED.
+  evidence (`hash present`), 20 adjacent + 3 scope-excluded quarantined, **no Withheld section**.
+  (Was: withheld all 34.) Gap 1 CLOSED.
 - Full suite: `.venv/Scripts/python.exe -m pytest -q tests demo/mcu_errata/infra` → **202 passed**
   (unchanged; no `src/` edits).
 

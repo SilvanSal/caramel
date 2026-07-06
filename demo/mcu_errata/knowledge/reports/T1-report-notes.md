@@ -37,13 +37,14 @@ resolves evidence and renders bound claims.
 census `experiment/B-src-census.md` §4–5). Evidence-floor dirty findings dropped **36/36 → 3/36**,
 so `compute_dirty` now clears the routable claims and the per-claim block renders with real evidence
 + scope + `hash present`. The **scope blocks** B4 wanted are now populated (11 bound claims).
+Evidence-floor dirty is **0/36** and the report has **no Withheld section**.
 
-_Residual (3/36, recorded not fabricated):_ F-015, F-016, F-021 carry **locator errors** — the cited
-datasheet page does not contain the claim's evidence (it is in a different section: p326 / p327 /
-p21–p23 respectively). Per the STOP-and-record guardrail, no passage was authored at the wrong page,
-so these stay *Withheld*. All three are `adjacent` (quarantined) in T1, so they do not touch the
-bound-claim exhibit. Correcting their locators is an operator decision (B-src held `locator`
-unchanged); doing so would take the corpus to 0/36 evidence-floor dirty. See census §1.
+_Locator errors found and corrected (operator-approved, 2026-07-06):_ F-015, F-016, F-021 originally
+cited a datasheet page that did not contain the claim's evidence. With operator approval the three
+locators were corrected to the pages that state the claim — F-015→**p326** (§32.5.2), F-016→**p327**
+(§32.5.4), F-021→**p21-p23** (Signal Description List) — passages authored there and rehashed. All
+three are `adjacent` in T1, so they moved from *Withheld* to *Adjacent* without changing the
+bound-claim exhibit. See census §1.
 
 **2. `supersedes_source` NOT rendered — renderer gap (S08). Confirms B3.**
 The report's *Overrides applied* section keys on `finding.supersedes` (finding→finding). F-033/034

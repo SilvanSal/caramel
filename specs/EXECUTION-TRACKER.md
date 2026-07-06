@@ -126,12 +126,12 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
   hashes were not `extracted/` preimages — replaced; one, p1431, recomputed byte-identical, proving
   the method faithful). Evidence-floor dirty **36/36 → 3/36**. T1 `route` now routes the applies
   findings; `report` renders **11 bound claims** with primary_vendor evidence (was: withheld all 34)
-  — **gap 1 CLOSED**. Census: `experiment/B-src-census.md`. 202/202 tests green; no `src/` changes.
-  - **3 residual = finding-level LOCATOR errors (recorded, not fabricated):** F-015 (cited p338-p339,
-    evidence §32.5.2 p326), F-016 (cited p338-p339, evidence §32.5.4 p327), F-021 (cited p40-p41,
-    evidence Signal Description List p21-p23). All `adjacent` in T1 (do not touch the exhibit). B-src
-    held `locator` unchanged per scope; correcting the 3 locators → author passages → 0/36 dirty is an
-    **operator decision** (see queue).
+  — **gap 1 CLOSED**. Evidence-floor dirty **0/36**. Census: `experiment/B-src-census.md`. 202/202
+  tests green; no `src/` changes.
+  - **3 locator errors FOUND then CORRECTED (operator-approved 07-06):** F-015 (p338-p339→**p326**,
+    §32.5.2), F-016 (p338-p339→**p327**, §32.5.4), F-021 (p40-p41→**p21-p23**, Signal Description
+    List) — cited page didn't contain the evidence; corrected to the page that does, passages
+    authored + rehashed. All `adjacent` in T1 (moved Withheld→Adjacent; exhibit unchanged).
   - **Unblocks P5-S10** (supersedes_source + verification + coverage_note rendering): the 3 S08
     renderer gaps re-confirmed to still reproduce against the now claim-bearing T1 report — testable.
     `supersedes_source` targets (p1462/p1468) now exist as passages, so the ratified §10 edge is
@@ -149,12 +149,9 @@ _All three resolved by operator 2026-07-06 (Fable session):_
    operator runs it in a separate window.
 
 _New (B-src, 2026-07-06):_
-4. **B-src locator corrections (3 findings).** B-src found F-015/F-016/F-021 cite the wrong
-   datasheet page (evidence is at p326 / p327 / p21-p23, not the cited p338-p339 / p40-p41) and
-   held `locator` unchanged per scope, leaving them flagged (3/36 evidence-floor dirty). Decision:
-   authorize correcting those 3 locators + authoring the p326/p327/p21-p23 passages → 0/36 dirty?
-   All 3 are `adjacent` in T1 so this does not change the T1 exhibit; it only cleans whole-corpus
-   validate. See `experiment/B-src-census.md` §1.
+4. ~~B-src locator corrections (3 findings)~~ — **APPROVED + DONE (operator, 07-06).**
+   F-015/F-016/F-021 locators corrected to p326 / p327 / p21-p23, passages authored + rehashed;
+   evidence-floor dirty now **0/36**. See `experiment/B-src-census.md` §1.
 
 ## C. Core hygiene
 
