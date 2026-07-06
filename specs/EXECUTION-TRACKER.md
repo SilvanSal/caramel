@@ -211,9 +211,17 @@ _New (B-src, 2026-07-06):_
   for qualified tasks T1/T6/T8 from frozen GRAG-v2 queries using operator-configured
   `DEEPSEEK_API_KEY` + `deepseek-v4-flash` (3 sample calls, 67,300 total tokens), labelled SAMPLE and
   not counted. Design note: `demo/mcu_errata/experiment/pageindex-prep.md`; infra:
-  `demo/mcu_errata/infra/pageindex_baseline.py` + `infra/pageindex/`. Counted screen remains
-  **operator-gated**: needs predictions, fresh freeze, `ALLOWED_ARMS` addition, and explicit
-  authorization before any subject calls.
+  `demo/mcu_errata/infra/pageindex_baseline.py` + `infra/pageindex/`.
+  **OPERATOR DECISIONS (07-06, Fable session): counted screen AUTHORIZED with two riders.**
+  1. **Native tree build APPROVED** — run PageIndex's own LLM tree build (operator-configured key,
+     record cost) before counting; the deterministic page-node workspace stays as a fallback/
+     secondary arm, never the headline baseline (avoids the GRAG-v1 degenerate-baseline attack).
+  2. **Equal-source rule pre-registered:** the researched DFP header (F-037 /
+     `S-SAME70-DFP-3.0.10`) is a **gap-filling feature, switched OFF for the baseline
+     comparison** — it would be unfair to a retrieval arm that cannot expand its sources. The
+     Caramel comparison arm for T1 is **CARAMEL-v4 (0/5), NOT v5**; the v5 result (overall 1/5,
+     good_fbtp 4/5) is quoted separately, as the gap-filling feature's own measured effect.
+     PageIndex sees exactly the two `extracted/*.txt` docs.
 - [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
 - [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
 - [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);

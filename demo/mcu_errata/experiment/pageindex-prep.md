@@ -117,3 +117,18 @@ Before PageIndex can be counted:
 5. Obtain explicit operator authorization for counted subject calls.
 
 No counted subject-API calls were made in this prep.
+
+## Operator decisions (2026-07-06, via Fable session) — counted screen AUTHORIZED with riders
+
+1. **Native tree build APPROVED.** Run PageIndex's own LLM tree build over the two equal-source
+   docs before counting (operator-configured key; record calls/tokens/cost in build-metadata). The
+   deterministic page-node workspace above must not be the headline baseline — a loss against a
+   degenerate tree invites the GRAG-v1 criticism. It may be kept as a labelled secondary arm.
+2. **Equal-source rule (pre-register verbatim).** The researched vendor-header knowledge (F-037 /
+   `S-SAME70-DFP-3.0.10`, found by the B5 research rung) is a **gap-filling feature and is
+   switched OFF for this baseline comparison** — a retrieval arm cannot expand its own sources, so
+   including it would be unfair. Concretely: PageIndex sees exactly the two `extracted/*.txt`
+   documents; the Caramel comparison arm for T1 is **CARAMEL-v4 (counted 0/5), not CARAMEL-v5**;
+   the v5 gap-filled result (overall 1/5, good_fbtp 1/5→4/5, gold-adjacency caveat) is reported
+   separately as the measured effect of the gap-filling feature, never folded into the
+   equal-source comparison row.
