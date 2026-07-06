@@ -324,6 +324,27 @@ _New (B-src, 2026-07-06):_
   discriminator thesis on T8. Detail: REPORT §2.9 + results-followup §T8-v6 (+ `results-t8v6.json`,
   `predictions-t8v6.json`). **Open item:** a packed-hex v6 variant (deliver the ready CC0 word, not just
   fields) is the natural next test of whether bit-packing delivery closes the gap — needs operator go.
+- [x] D8 - T8 v7 rematch - **COUNTED SCREEN EXECUTED 2026-07-06 (branch
+  `slice/d8-t8-v7-rematch` off D6 tip `3538ff1`, D7 cherry-picked, NOT pushed).** Fresh residual
+  backstop for `XDMAC_CC` field bit positions returned FOUND in the extracted datasheet corpus
+  (selected p460-p467; accepted p461 quote delivers `DAM[1:0]` at bits 19:18 and the other channel
+  configuration fields). Cost: 3 flash calls / 26,951 tokens / $0.00186309. Materialized
+  F-same70-039 and rechecked F-same70-038; F-037 vendor-header gap-fill remains OFF. CARAMEL-v7
+  delivered packed register words plus field breakdown and evidence spans (`CC0=0x000D0051`,
+  `CDS_MSP0=0xFFFF0000`, `CDUS_MSP0=0`); render cost one flash call / 10,480 tokens / $0.0006916392,
+  packet approx. 4,346 tokens / 17,792 bytes. Freeze `freeze-t8v7.lock` (83 files, scorer hash-verified),
+  pre-registration `predictions-t8v7.json`, exactly 10 counted `deepseek-v4-pro` calls, N=5, fixed order
+  T8xCARAMEL-v7 then T8xPAGEINDEX, canary clean 10/10, no early stop. **Result:**
+  | Task | stale D2 PageIndex | same-day PageIndex | CARAMEL-v6 | CARAMEL-v7 |
+  |---|---|---|---|---|
+  | T8 | **3/5** | **0/5** | 1/5 | **5/5** |
+  Reading (a) fired: v7 >=4/5 and beat the same-day PageIndex control, scoped to tested baselines and
+  this subject/date. Drift caveat also mandatory: PageIndex moved from stale 3/5 to same-day 0/5, so
+  stale rows stay visible. Write-level check: all five v7 passes wrote `CC0=0x000D0051` (`DAM=3`),
+  `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0`; non-crash PageIndex failures wrote no relevant
+  channel registers. Contamination hazard disclosed (D6/D8 text named DAM/field list); v7 mitigates by
+  requiring bit positions in delivered evidence spans. Detail: REPORT §2.10 + results-followup §T8-v7
+  (+ `results-t8v7.json`, `predictions-t8v7.json`).
 
 **D3 note:** FinanceBench-style QA benchmarks measure the layer PageIndex optimizes (find the
 passage, answer). Caramel's claim is a different layer (verified claims → gated codegen → audit

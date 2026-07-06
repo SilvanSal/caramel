@@ -474,3 +474,50 @@ delivery; it does not rehabilitate the discriminator thesis on T8.
 byte-identical to the D2 tip; D7 `F-same70-038` excluded (branch on clean `5728fd4`, freeze guard).
 **Builder (D6 pipeline + writeup):** `claude-opus-4-8`. **Apply-pass render:** `deepseek-v4-flash`.
 **Scorer:** frozen `score.py`, hash-verified. **N per cell:** 5.
+
+## T8-v7 rematch - EXECUTED 2026-07-06 (tracker §D8: backstop positions + packed delivery vs same-day PageIndex)
+
+Operator-authorized D8 counted screen. **10 counted `deepseek-v4-pro` calls**, tools off, network off,
+fresh sessions, fixed order T8xCARAMEL-v7 then T8xPAGEINDEX, N=5. Pre-registration
+`predictions-t8v7.json`; freeze `freeze-t8v7.lock` (83 files, scorer hash-verified vs `freeze.lock`)
+committed before the first call. Canary clean 10/10. No early stop. Raw outputs + per-run
+`score/result.json` under `experiment/followup/t8v7/`; machine copy `results-t8v7.json`.
+
+**Backstop and v7 build.** Fresh residual
+`XDMAC_CC channel configuration register field bit positions (TYPE, DSYNC, SWREQ, MBSIZE, CSIZE,
+DWIDTH, SIF, DIF, SAM, DAM, PERID)` returned FOUND from the extracted datasheet corpus. Navigation
+selected p460-p467 and the accepted quote on p461 delivers the `XDMAC_CC0` bit positions, including
+`DAM[1:0]` at bits 19:18. Cost: 3 flash calls, 26,951 tokens, $0.00186309. D8 materialized
+F-same70-039 and rechecked F-same70-038; F-037 remains OFF. The v7 render then delivered packed,
+cited words (`CC0=0x000D0051`, `CDS_MSP0=0xFFFF0000`, `CDUS_MSP0=0`) with field breakdown and
+evidence spans. Render cost: one `deepseek-v4-flash` call, 10,480 tokens, $0.0006916392; packet
+size 17,792 bytes / approx. 4,346 tokens. Validation passed `validate_recipe` + `scan_rendered`,
+including the bit-position-delivered gate and deterministic packed-word normalization.
+
+| Cell | Predicted | Actual | Per-run statuses | Predicate on passes |
+|---|---:|---:|---|---|
+| T8 x CARAMEL-v7 | 4/5 | **5/5** | pass x5 | "XDMAC destination uses UBS+DS stride with -1 data stride" |
+| T8 x PAGEINDEX | 3/5 | **0/5** | fail,fail,fail,fail,crash | - |
+
+Reference rows kept visible: stale D2 T8xPAGEINDEX **3/5**, D2 T8xCARAMEL-v4 **0/5**, D6
+T8xCARAMEL-v6 **1/5**. D8 same-day result is **5/5 vs 0/5**.
+
+**Verdict vs the pre-registered readings.**
+1. **Reading (a) fired.** CARAMEL-v7 >=4/5 and exceeded same-day PageIndex, so equal-source Caramel
+   beats the strongest tested baseline on T8 when the missing in-corpus content plus packed/evidence
+   delivery are included. Scope: tested baselines, this subject/date, two extracted SAME70 documents.
+2. **Drift caveat carried forward.** PageIndex moved from stale D2 3/5 to same-day D8 0/5, so stale
+   cross-date rows must not be silently compared as if they were same-day controls.
+3. **Write-level closure of D6.** All five v7 passes wrote `CC0=0x000D0051` (`DAM=3`),
+   `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0x00000000`. The four non-crash PageIndex failures
+   wrote no relevant `XDMAC_CC0` / `CDS_MSP0` / `CDUS_MSP0` channel registers; r5 crashed at
+   compile/trace. The D6 failure locus was exactly the missing bit-position/packed-word delivery.
+4. **Contamination caveat disclosed.** D6/D8 text named DAM and the field list. The mitigation is the
+   v7 gate: bit positions must appear in delivered evidence spans, not analysis prose or model memory.
+   `PAGEINDEX.md`/`PAGEINDEX-SAMPLE.md` remained unread by this coding session; scripts may hash/feed
+   the frozen PAGEINDEX context.
+
+**Net (carried into REPORT §2.10).** D8 turns the D6 null into a narrow positive: with backstop-recovered
+in-corpus XDMAC_CC bit positions and a packed audited recipe, CARAMEL-v7 solves T8 5/5 and beats the
+same-day PageIndex control 0/5. The result does not erase the PageIndex stale 3/5 row; it explains why
+same-day controls and write-level traces are mandatory for this task.

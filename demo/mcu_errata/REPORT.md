@@ -401,6 +401,54 @@ self-checked (`verification.independent: false`) and it carries the normal non-v
 warning. D7 did not rebind or re-render any counted T8 context. A counted T8 retest with repaired
 coverage is a proposed, operator-gated follow-up only.
 
+### 2.10 T8 v7 rematch (2026-07-06) - backstop-recovered positions plus packed delivery (D8)
+
+D8 ran the proposed T8 repair, with a fresh same-day PageIndex control. It started from the D6 tip,
+cherry-picked the D7 backstop machinery, then asked a new residual: `XDMAC_CC channel configuration
+register field bit positions (TYPE, DSYNC, SWREQ, MBSIZE, CSIZE, DWIDTH, SIF, DIF, SAM, DAM, PERID)`.
+The recall backstop returned FOUND from the already-ingested datasheet (selected p460-p467; final quote
+on p461 gives `XDMAC_CC0` bit fields, including `DAM[1:0]` at bits 19:18 and `PERID[6:0]` at 30:24).
+Cost: 3 flash calls, 26,951 tokens, $0.00186309. D8 materialized F-same70-039 and rechecked F-same70-038;
+both are in-corpus backstop findings over the two extracted SAME70 documents. The vendor-header
+gap-fill F-037 stayed OFF.
+
+**CARAMEL-v7** rendered a packed, cited register recipe: `XDMAC_CC0 = 0x000D0051` with a field
+breakdown showing `DAM bits 19:18 = 3`, `CDS_MSP0 = 0xFFFF0000` for destination data stride -1, and
+`CDUS_MSP0 = 0`. The v7 validator rejects recipes whose delivered evidence spans do not include the
+bit positions and deterministically normalizes the derived packed words before validation. Render cost:
+one `deepseek-v4-flash` call, 10,480 tokens, $0.0006916392; packet size 17,792 bytes / approx. 4,346
+tokens. This is the smallest useful repair: it adds the missing in-corpus content and moves the
+last-mile packing burden out of the subject's head.
+
+**Counted rematch.** Pre-registered (`predictions-t8v7.json`) and frozen (`freeze-t8v7.lock`, 83 files,
+scorer hash verified against the original freeze) before the first subject call. Exactly 10 counted
+`deepseek-v4-pro` calls, N=5, fixed order T8 x CARAMEL-v7 then T8 x PAGEINDEX, tools/network off, fresh
+sessions, canary clean 10/10, no early stop.
+
+| Task | Stale D2 PageIndex | Same-day PageIndex | CARAMEL-v4 | CARAMEL-v6 | **CARAMEL-v7** |
+|---|---:|---:|---:|---:|---:|
+| T8 | 3/5 | **0/5** | 0/5 | 1/5 | **5/5** |
+
+Pre-registered reading **(a)** fires: v7 is >=4/5 and beats the same-day PageIndex control, so
+equal-source Caramel beats the strongest tested baseline on T8, scoped to these tested baselines and
+this subject/date. The **drift caveat** also fires in spirit: the same PageIndex arm moved from the
+stale D2 row 3/5 to 0/5 in the D8 same-day control. Therefore the defensible headline is the same-day
+one (5/5 vs 0/5), with all stale cross-date rows kept visible.
+
+**Write-level check.** All five v7 passes wrote the same relevant channel registers:
+`CC0=0x000D0051` (`DAM=3`), `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0x00000000`. The four
+non-crash same-day PageIndex failures wrote no relevant `XDMAC_CC0` / `CDS_MSP0` / `CDUS_MSP0` channel
+registers; the fifth PageIndex run crashed at compile/trace and was counted as a fail. This closes the
+D6 failure locus directly: once the in-corpus bit positions and packed words are delivered, the subject
+uses the UBS+DS destination stride workaround reliably.
+
+**Honesty caveat.** The D6/D8 discussion and prompt name DAM and the field list, so there is a position
+contamination hazard. The mitigation is mechanical: v7 accepts bit positions only when they are present
+in the delivered evidence spans, and `PAGEINDEX.md` / `PAGEINDEX-SAMPLE.md` remained unread by this
+coding session (freeze/subject scripts may hash or feed the PAGEINDEX context). D8 is therefore not a
+surprise-retrieval claim; it is a controlled content-plus-delivery repair over the same two extracted
+documents.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
