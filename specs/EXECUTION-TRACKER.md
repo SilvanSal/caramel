@@ -282,6 +282,30 @@ _New (B-src, 2026-07-06):_
   materialized claim. See BPOST-RUNBOOK B5 and
   `experiment/followup/research-fbtp/vendor-primary/REPORT.md`. Counted T1 v4 retest with this
   grounding still needs separate operator authorization.
+- [x] D6 — T8 delivery head-to-head — **COUNTED SCREEN EXECUTED 2026-07-06 (Claude Opus 4.8 session,
+  branch `slice/d6-t8-recipe-head-to-head` off the clean D2 tip `5728fd4`, NOT pushed — Fable reviews).**
+  Tests §2.8's delivery diagnosis directly: **CARAMEL-v6**, an apply pass that holds the bound claims
+  constant (same as v4, F-037 OFF) and synthesizes them once — via one `deepseek-v4-flash` LiteLLM call
+  (~$0.0006), gated by a mechanical cite-or-flag validator (`infra/validate_recipe.py`) + `scan_rendered`,
+  quarantine moved to a sibling audit artifact — into a worked, cited register recipe (`DAM=3`, dest data
+  stride −1, dest microblock stride 0). Apply-pass model saw ONLY task + claims + evidence (PageIndex
+  answer UNREAD; D7 `F-same70-038` excluded via the clean base + a freeze guard). 10 counted
+  `deepseek-v4-pro` calls, N=5, fixed order, canary clean 10/10, `freeze-t8v6.lock` (74 files, scorer
+  hash-verified vs `freeze.lock`) before the first call. **Result (predicted 7/10; fires pre-registered
+  reading (d)):**
+  | Task | PageIndex | CARAMEL-v4 | CARAMEL-v6 | CARAMEL-v1 |
+  |---|---|---|---|---|
+  | T8 | **3/5** | 0/5 | **1/5** | **0/5** |
+  **CARAMEL-v6 (1/5) did NOT beat PageIndex (3/5).** The apply pass moved v4 by at most +1 (noise); the
+  worked recipe did not rescue T8. Two honest causes: (1) **drift** — v1's historical pooled 5/8 collapsed
+  to 0/5 (this subject/date fails T8 across all equal-source Caramel arms); (2) the failure locus is
+  **bit-packing, not fact-synthesis** — all 3 non-crash v6 fails wrote DAM at the wrong bit (24/22/16 vs
+  19:18); the one pass packed DAM at 18. Confound (disclosed): v6 used field lists not packed hex, a
+  builder choice forced by the grounding gate. **Net:** honest null; sharpens §2.8 (T8 residual = final
+  bit-packing) and surfaces a cite-or-flag-vs-worked-delivery tension; does not rehabilitate the
+  discriminator thesis on T8. Detail: REPORT §2.9 + results-followup §T8-v6 (+ `results-t8v6.json`,
+  `predictions-t8v6.json`). **Open item:** a packed-hex v6 variant (deliver the ready CC0 word, not just
+  fields) is the natural next test of whether bit-packing delivery closes the gap — needs operator go.
 
 **D3 note:** FinanceBench-style QA benchmarks measure the layer PageIndex optimizes (find the
 passage, answer). Caramel's claim is a different layer (verified claims → gated codegen → audit

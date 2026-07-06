@@ -313,6 +313,60 @@ Caramel's edge over PageIndex, where it exists, is on T6 (5/5 vs 4/5) via ground
 margin. This is a wanted, falsifiable result: a competent baseline dissolved two of the three
 qualified tasks, and the writeup carries it rather than the thesis.
 
+### 2.9 T8 delivery head-to-head (2026-07-06) — can a worked apply-pass recipe beat PageIndex? (D6)
+
+§2.8 diagnosed the T8×CARAMEL-v4 0/5 (vs PageIndex 3/5) as a **delivery** effect: the v4 packet holds
+the winning claim (F-027) but leaves the fact→register-programming synthesis to the subject. D6 tests
+the fix directly: **CARAMEL-v6**, an "apply pass" that — holding the bound claims constant, exactly as
+v4 binds them (F-022..028, F-037 OFF) — synthesizes them once into a WORKED, cited register recipe.
+One `deepseek/deepseek-v4-flash` call (via LiteLLM, the model class PageIndex's render used) turned
+the claims + their hash-verified verbatim evidence spans into the recipe; two mechanical gates
+(`validate_recipe` grounding + `scan_rendered`) passed before the packet was written; the quarantine
+moved to a sibling audit artifact (the §2.8 de-noise). The apply-pass model saw ONLY task + claims +
+evidence — never the gold, the predicate, or PageIndex's answer (unread this window). **10 counted
+`deepseek-v4-pro` calls, N=5, fixed order** T8×CARAMEL (v1) then T8×CARAMEL-v6; pre-registered
+(`predictions-t8v6.json`) and frozen (`freeze-t8v6.lock`, 74 files, `score.py` hash-verified vs
+`freeze.lock`, with a built-in guard that the D7 `F-same70-038` base candidate is absent) before the
+first call; canary clean 10/10; no early stop.
+
+**Comparison table (counted, all same date 2026-07-06).**
+
+| Task | PageIndex (equal-source) | CARAMEL-v4 | **CARAMEL-v6 (apply pass)** | CARAMEL-v1 |
+|---|---:|---:|---:|---:|
+| T8 | 3/5 | 0/5 | **1/5** | 0/5 |
+
+Predicted 7/10 (v1 3/5, v6 4/5); actual **1/10**. This fires pre-registered reading **(d)** (both new
+cells ≤2/5): the delivery hypothesis is **in doubt for T8**, and the null is reported as staked.
+
+**Reading (honest, exactly as pre-registered).**
+- **CARAMEL-v6 (1/5) did NOT beat PageIndex (3/5).** The "beat" bar was ≥4/5; the apply pass moved the
+  equal-source Caramel arm by at most +1 over v4 (0/5→1/5), which is single-shot noise below the ≥2
+  effect band. On the counted metric the worked recipe did **not** rescue T8.
+- **The v1 baseline did not replicate — cross-date drift.** T8×CARAMEL-v1 scored **0/5** against its
+  historical *pooled* ~5/8 (that 5/8 spanned earlier qualification/first-run dates; this counted N=5
+  is 2026-07-06). Per reading (d), the collapse of the baseline that once worked is itself a
+  drift signal: this subject, at this date, fails T8 across *every* equal-source Caramel arm (v1 0/5,
+  v4 0/5, v6 1/5). The head-to-head vs PageIndex is same-date and clean; the v1 non-replication is not.
+- **The failure locus is bit-PACKING, not fact-synthesis.** All three non-crash v6 fails wrote the DAM
+  field at the wrong bit position (24, 22, 16) instead of bits **19:18**; the single v6 pass packed DAM
+  at bit 18. The recipe stated `DAM = 3 (UBS_DS_AM)` and the destination data stride `-1` as *fields* —
+  it removed the fact-synthesis burden §2.8 identified, but the subject still had to pack those fields
+  into `XDMAC_CC0`/`XDMAC_CDS_MSP0`, and that is where these subjects err. So §2.8's "synthesis" gap
+  refines: the residual is the final bit-level packing, one layer below the fact the packet delivers.
+- **Delivery-design disclosure (see §3).** v6 expressed register values as field lists (`DAM=3`) rather
+  than pre-packed hex words. That was a *builder* choice forced by the mechanical grounding gate: a
+  ready-to-write packed word (e.g. the two's-complement `0xFFFF` stride) is a *derived* value the
+  render model produced only unreliably under cite-or-flag, whereas field names/values are directly
+  grounded. The most helpful delivery is thus the hardest to mechanically ground — a real tension, and
+  a confound on this null: a packed-hex v6 might have carried the DAM position the field-list v6 did not.
+
+**Net.** The delivery fix did **not** beat PageIndex on T8, and the v1 baseline drifted, so D6 returns
+an honest null rather than the "equal-source Caramel beats the strongest tested baseline" result it was
+built to try for. It *sharpens* §2.8 in one way — the T8 residual is bit-packing, not fact-synthesis —
+and it surfaces a genuine tension between cite-or-flag grounding and maximally-worked delivery. It does
+not rehabilitate the discriminator thesis on T8; if anything it confirms §2.8's net (a competent
+baseline still leads on T8) and adds that even a worked, audit-preserving apply pass did not close the gap.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
@@ -354,6 +408,26 @@ qualified tasks, and the writeup carries it rather than the thesis.
 - **Claims remain unvalidated at scale.** Per constitution §6, correctness is measured, not assumed;
   these are small-N results on one MCU family. Nothing here establishes a general or statistically
   powered claim about the knowledge layer.
+- **D6 fairness rules honored (stated for the record).** For the §2.9 head-to-head: `PAGEINDEX.md` /
+  `PAGEINDEX-SAMPLE.md` were **not read** at any point in the window, so the v6 recipe is not derived
+  from PageIndex's answer (no circularity); the apply-pass model saw only task + bound claims +
+  evidence spans; the 7 T8 bound findings and the manifest are byte-identical to the D2 tip (evidence
+  spans re-verified against each finding's `excerpt_sha256` at render time); and the parallel D7
+  `F-same70-038` base candidate is **excluded** — the branch is based on the clean D2 tip `5728fd4`,
+  and the freeze aborts if F-038 is present.
+- **The v6 delivery format was a builder choice, disclosed.** CARAMEL-v6 expresses register values as
+  field lists (`DAM=3`), not pre-packed hex words. This was forced by the mechanical grounding gate,
+  not by evidence: a packed word is a *derived* value that `render_recipe` produced unreliably under
+  cite-or-flag, so field-lists were the cleanly-groundable form. It is a confound on the §2.9 null
+  (3/4 non-crash v6 fails were DAM bit-position errors the field-list did not pin) and the natural
+  next variant is a packed-hex v6 — flagged in Open items, not run this window.
+- **The v6 packet is a single committed render of a stochastic apply pass.** deepseek-v4-flash at
+  temperature 0 is not perfectly deterministic on this provider; the packet under test is the one
+  committed artifact (hashes in `render-metadata.json`), frozen before the counted calls — the same
+  discipline as PageIndex's committed native tree + render, not re-run at score time.
+- **D6 builder/model split.** The D6 pipeline (runbook, apply-pass renderer, recipe gate, freeze,
+  screen, this writeup) was built by **Claude Opus 4.8** (`claude-opus-4-8`); the apply-pass *render*
+  model was `deepseek-v4-flash` (1 call, ~$0.0006); the counted subject was `deepseek-v4-pro`.
 
 ## 4. Open items
 

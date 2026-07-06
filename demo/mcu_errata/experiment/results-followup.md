@@ -419,3 +419,58 @@ gap-filling from a gold-adjacent vendor header. Two follow-ups are now decidable
 
 **Builder model (native tree + render):** `deepseek-v4-flash` (LiteLLM). **Scorer:** frozen
 `score.py`, hash-verified. **N per cell:** 5.
+
+## T8-v6 head-to-head — EXECUTED 2026-07-06 (tracker §D6: can a worked apply-pass recipe beat PageIndex)
+
+Operator-authorized D6 counted screen. **10 counted `deepseek-v4-pro` calls**, tools off, network off,
+fresh sessions, fixed order T8×CARAMEL (v1) then T8×CARAMEL-v6, N=5. Pre-registration
+`predictions-t8v6.json`; freeze `freeze-t8v6.lock` (74 files, sha256 `71ebf151…`, `score.py` MATCHES
+`freeze.lock` `4626bfb0…`, D7 `F-same70-038` absence guard passed) committed before the first call.
+Canary clean 10/10 (evaluator canary + `F-same70-` finding-id leak both 0). No early stop. Raw
+outputs + per-run `score/result.json` under `experiment/followup/t8v6/`; machine copy
+`results-t8v6.json`.
+
+**CARAMEL-v6 build** (`infra/recipe/render-metadata.json`): one `deepseek/deepseek-v4-flash` apply
+pass via LiteLLM (6798 in / 1578 out tok, ~$0.0006) synthesized the SAME 7 T8 bound claims v4 binds
+(F-022..028, F-037 OFF) + their hash-verified verbatim evidence spans into a worked, cited register
+recipe; two mechanical gates (`validate_recipe` grounding + `scan_rendered`) passed before the packet
+was written; the 21-item quarantine moved to a sibling audit artifact (`CARAMEL-v6.quarantine.md`, not
+in the subject bundle). The apply-pass model saw ONLY task + claims + evidence (not gold, predicate,
+or PageIndex's answer). The recipe correctly states the erratum workaround as register writes — `DAM=3`
+(UBS_DS), destination data stride `-1`, destination microblock stride `0` — with per-line citations
+and the XDMAC base + enable-register offsets flagged as assumptions (coverage incomplete).
+
+| Cell | Predicted | Actual | Per-run statuses | Predicate on passes |
+|---|---:|---:|---|---|
+| T8 × CARAMEL (v1) | 3/5 | **0/5** | fail,fail,fail,crash,fail | — |
+| T8 × CARAMEL-v6 | 4/5 | **1/5** | crash,fail,**pass**,fail,fail | "XDMAC destination uses UBS+DS stride with −1 data stride" |
+
+Standing from D2 (same date): T8×PAGEINDEX **3/5**, T8×CARAMEL-v4 **0/5**. Predicted 7/10; actual **1/10**.
+
+**Verdict vs the pre-registered readings — reading (d) fired** (both new cells ≤2/5).
+1. **CARAMEL-v6 1/5 did NOT beat PageIndex 3/5.** The "beat" bar was ≥4/5; the apply pass moved the
+   equal-source arm 0/5→1/5 over v4, single-shot noise below the ≥2 band. The delivery fix did not
+   rescue T8 on the counted metric.
+2. **v1 0/5 — cross-date non-replication of the baseline.** The historical pooled ~5/8 did not hold;
+   this subject at this date fails T8 across every equal-source Caramel arm (v1 0/5, v4 0/5, v6 1/5).
+   Per reading (d) this is a drift signal on the v1 baseline (the head-to-head vs PageIndex is same-date).
+3. **Failure locus = bit-PACKING, not fact-synthesis.** All three non-crash v6 fails wrote the DAM
+   field at the wrong bit position (24 / 22 / 16) instead of **19:18**; the one v6 pass packed DAM at
+   bit 18. The recipe stated `DAM=3` as a *field*, leaving the packing to the subject — refining §2.8's
+   "synthesis" gap down to the final bit-level packing. The two crashes are genuine subject-code compile
+   failures (8/10 scored cleanly), counted as fails, never re-rolled.
+4. **Confound (disclosed).** v6 used field lists, not packed hex words — a builder choice forced by the
+   grounding gate (a packed two's-complement word is a *derived* value the render model produced
+   unreliably under cite-or-flag). The most helpful delivery is the hardest to mechanically ground; a
+   packed-hex v6 is the natural next variant (tracker §D6 open item), not run this window.
+
+**Net (carried into REPORT §2.9, honest).** The worked apply-pass recipe did **not** beat PageIndex on
+T8, and the v1 baseline drifted — an honest null, not the "equal-source Caramel beats the strongest
+tested baseline" result D6 tried for. It sharpens §2.8 (the T8 residual is bit-packing, one layer below
+the delivered fact) and surfaces a real tension between cite-or-flag grounding and maximally-worked
+delivery; it does not rehabilitate the discriminator thesis on T8.
+
+**Fairness (stated):** `PAGEINDEX.md`/`PAGEINDEX-SAMPLE.md` unread this window; bound claims + manifest
+byte-identical to the D2 tip; D7 `F-same70-038` excluded (branch on clean `5728fd4`, freeze guard).
+**Builder (D6 pipeline + writeup):** `claude-opus-4-8`. **Apply-pass render:** `deepseek-v4-flash`.
+**Scorer:** frozen `score.py`, hash-verified. **N per cell:** 5.
