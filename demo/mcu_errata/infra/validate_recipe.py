@@ -234,9 +234,15 @@ def normalize_packed_values(recipe: dict) -> dict:
         packed = sum(contributions)
         packed_token = f"0x{packed:08X}"
         if step.get("value") != packed_token:
+            old_value = str(step.get("value", "")).strip()
             step["value"] = packed_token
             derivations = step.setdefault("derivations", [])
             if isinstance(derivations, list):
+                if old_value:
+                    derivations[:] = [
+                        item for item in derivations
+                        if not (isinstance(item, dict) and str(item.get("token", "")).strip() == old_value)
+                    ]
                 derivations.append(
                     {
                         "token": packed_token,

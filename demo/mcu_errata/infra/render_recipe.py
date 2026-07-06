@@ -291,7 +291,11 @@ def render_markdown(recipe: dict, bundle: re_mod.EvidenceBundle) -> str:
     lines.append("")
 
     lines += ["## Delivered Evidence Spans", ""]
+    seen_locators: set[str] = set()
     for claim in bundle.claims:
+        if claim.locator in seen_locators:
+            continue
+        seen_locators.add(claim.locator)
         lines.append(f"### {claim.locator}")
         lines.append("")
         lines.append("```")
