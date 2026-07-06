@@ -367,6 +367,40 @@ and it surfaces a genuine tension between cite-or-flag grounding and maximally-w
 not rehabilitate the discriminator thesis on T8; if anything it confirms §2.8's net (a competent
 baseline still leads on T8) and adds that even a worked, audit-preserving apply pass did not close the gap.
 
+### 2.9a Recall backstop (2026-07-06) - in-corpus gap filler over named residuals (D7)
+
+D7 built a demo-layer recall backstop for one failure class exposed by the PageIndex screen: a
+coverage residual names a fact as missing, but the fact is still in the already-ingested corpus. The
+backstop receives only the residual string plus exactly the two `extracted/*.txt` documents, navigates
+the D2 native PageIndex tree (`VectifyAI/PageIndex @ f413c66`, `deepseek-v4-flash` through LiteLLM),
+and returns a proposal only: FOUND with a candidate quote+locator, or honest NOT_FOUND_IN_CORPUS. It
+does not edit packets, manifests, or counted contexts.
+
+**Falsifiable pair.** Positive T8 residual `XDMAC peripheral base address`: final run FOUND
+datasheet p51 with the verbatim quote `XDMAC 58 0x40078000`, candidate fact "The XDMAC peripheral
+base address is 0x40078000." Negative T1 residual `rev-A MCAN_FBTP internal register layout`:
+NOT_FOUND_IN_CORPUS; it navigated to the MCAN datasheet register-layout pages and errata rename page
+but did not fabricate rev-A FBTP bit positions. Final pair cost: 6 flash calls, 75,722 tokens,
+$0.00907421. Result artifacts and traces live under
+`demo/mcu_errata/experiment/recall-backstop/`.
+
+**Honesty details.** The first live T8 attempt selected XDMAC register-summary pages p460-p522,
+which contain offsets but not the peripheral base address, and correctly returned NOT_FOUND. That
+failure is preserved as `t8-xdmac-peripheral-base-address-attempt1-not-found.json`; the navigation
+prompt was then tightened to prefer product/memory mapping pages for base-address residuals. Also:
+this result has a contamination hazard. REPORT section 2.8 already says PageIndex navigates well on
+T8, and the T8 v4 packet itself contains the p51 product-memory-map line while its coverage note
+declares the XDMAC base residual missing. The evidence here is therefore the recorded trace
+discipline, not surprise.
+
+**Materialized candidate.** Because the positive candidate was verified against the existing
+`S-DS60001527#p51` source passage, D7 materialized F-same70-038 (XDMAC base address 0x40078000) with
+`provenance: in_corpus_backstop` and a separate self-verification record
+`verification-backstop-F038.md`. F-038 is gate-eligible, but its verification is explicitly
+self-checked (`verification.independent: false`) and it carries the normal non-vacuity human-review
+warning. D7 did not rebind or re-render any counted T8 context. A counted T8 retest with repaired
+coverage is a proposed, operator-gated follow-up only.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7

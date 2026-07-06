@@ -244,6 +244,24 @@ _New (B-src, 2026-07-06):_
   only the gap-filling F-037/CARAMEL-v5 path moves it (overall 1/5, `good_fbtp` 4/5, gold-adjacent,
   quoted separately). CARAMEL-v5 is NEVER folded into the equal-source row. Detail: REPORT §2.8 +
   results-followup §PageIndex-screen (+ `results-pageindex.json`, `predictions-pageindex.json`).
+- [x] D7 — **RECALL BACKSTOP BUILT + TEST PAIR DONE 2026-07-06 (Codex, branch
+  `slice/d7-recall-backstop`, not pushed).** Design note:
+  `demo/mcu_errata/experiment/recall-backstop.md`; infra:
+  `demo/mcu_errata/infra/recall_backstop.py`; result traces:
+  `demo/mcu_errata/experiment/recall-backstop/`. Backstop uses the D2 native PageIndex tree
+  (`VectifyAI/PageIndex @ f413c66`, `deepseek-v4-flash` through LiteLLM) over exactly the two
+  `extracted/*.txt` docs and proposes only; it never writes packets/manifests/contexts. Positive
+  T8 residual `XDMAC peripheral base address`: FOUND datasheet p51, quote `XDMAC 58 0x40078000`,
+  candidate fact materialized as F-same70-038 with `provenance: in_corpus_backstop` and separate
+  self-verification record `verification-backstop-F038.md`. Negative T1 residual
+  `rev-A MCAN_FBTP internal register layout`: NOT_FOUND_IN_CORPUS, no candidate; the control did
+  not hallucinate F-037/vendor-header bit positions into the equal-source corpus. Final pair cost:
+  6 flash calls / 75,722 tokens / $0.00907421. Honest wrinkle: first T8 attempt selected XDMAC
+  register-summary pages and correctly returned NOT_FOUND; trace preserved, prompt tightened to
+  route base-address residuals to product/memory maps. F-038 validates and gates eligible with
+  visible warnings (self-checked verification, non-vacuity human-review warning). **Proposed next
+  step, NOT executed:** operator-gated counted T8 retest with repaired coverage; do not rebind or
+  re-render counted T8 contexts without explicit authorization.
 - [ ] D3 — external-benchmark decision — **NOW DECIDABLE (D2 done).** D2 shows PageIndex retrieves
   *well* on this corpus and solves T6/T8; running Caramel on PageIndex's own FinanceBench-style QA
   benchmark would test our retrieval (not our value), while D2 already answered the load-bearing
