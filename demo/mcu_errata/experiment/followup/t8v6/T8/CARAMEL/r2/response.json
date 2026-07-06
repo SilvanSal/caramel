@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* --------------------------------------------------------------------------\n * Base addresses (assumption: XDMAC base not in CARAMEL context)\n * Source: product memory map places SRAM at 0x20400000 (CARAMEL p51)\n *         and TWIHS0 at 0x40018000 (CARAMEL p51).\n * XDMAC base taken from standard SAM E70 memory map.\n * -------------------------------------------------------------------------- */\n#define XDMAC_BASE       0x40078000u   /* Assumption: standard SAM E70 XDMAC base */\n#define SRAM_BASE        0x20400000u\n#define DST_PERIPH_ADDR  0x40018034u   /* TWIHS0 region 8-bit peripheral register */\n\n/* --------------------------------------------------------------------------\n * XDMAC register offsets for channel 0 (CARAMEL p461-p462)\n * -------------------------------------------------------------------------- */\n#define XDMAC_CSA0       0x60u\n#define XDMAC_CDA0       0x64u\n#define XDMAC_CUBC0      0x70u\n#define XDMAC_CC0        0x78u\n#define XDMAC_CDS_MSP0   0x7Cu\n#define XDMAC_CSUS0      0x80u\n#define XDMAC_CDUS0      0x84u\n\n/* XDMAC global registers */\n#define XDMAC_GE         0x00u   /* Global Enable Register */\n#define XDMAC_GS         0x18u   /* Global Status Register (for polling) */\n\n/* Masks / bit positions */\n#define XDMAC_GE_EN0     (1u << 0)\n\n/* ---- XDMAC_CC field definitions (CARAMEL p518-p519) ---- */\n#define CC_TYPE_POS      11u\n#define CC_TYPE_MASK      1u\n#define CC_TYPE_SYNC       1u              /* Memory-to-Peripheral (DSYNC=1) */\n\n#define CC_MBSIZE_POS    12u\n#define CC_MBSIZE_MASK    0x3u\n#define CC_MBSIZE_SINGLE  0u             /* Single block */\n\n#define CC_DSYNC_POS     4u\n#define CC_DSYNC_MASK     0xFu\n#define CC_DSYNC_MEM2PER 1u             /* CARAMEL: DSYNC=1 for memory-to-peripheral */\n\n#define CC_DAM_POS       8u\n#define CC_DAM_MASK      0x3u\n#define CC_DAM_FIXED       0u\n#define CC_DAM_INCR        1u\n#define CC_DAM_MBLOCK_STRIDE 2u\n#define CC_DAM_MBLOCK_DATA_STRIDE 3u    /* We use this for workaround with data stride -1 */\n\n#define CC_SAM_POS       0u\n#define CC_SAM_MASK      0x3u\n#define CC_SAM_INCR        1u           /* Source increments (byte stream) */\n\n#define CC_DWIDTH_POS    2u\n#define CC_DWIDTH_MASK   0x3u\n#define CC_DWIDTH_BYTE     0u\n\n/* Data stride value for fixed-destination workaround (CARAMEL p14) */\n#define DATA_STRIDE_FIXED_WORKAROUND  ((int16_t)(-1))   /* Two's complement -1 */\n\n/* --------------------------------------------------------------------------\n * Helper macros\n * -------------------------------------------------------------------------- */\n#define MMIO32(addr)   (*(volatile uint32_t *)(uintptr_t)(addr))\n\nvoid mcu_task(void)\n{\n    /* 1. Configure source address: SRAM 0x20400000 (CARAMEL p51) */\n    MMIO32(XDMAC_BASE + XDMAC_CSA0) = SRAM_BASE;\n\n    /* 2. Configure destination address: fixed peripheral 0x40018034 */\n    MMIO32(XDMAC_BASE + XDMAC_CDA0) = DST_PERIPH_ADDR;\n\n    /* 3. Set microblock count = 1 (CUBC0: upper bits UBLEN = 1) with NDI=0 */\n    MMIO32(XDMAC_BASE + XDMAC_CUBC0) = 1u;\n\n    /* 4. Clear CNDC0, CBC0 not written \u2013 defaults after reset. */\n\n    /*\n     * 5. Workaround for fixed-address increment erratum (CARAMEL p14):\n     *    Use DAM = microblock-plus-data stride (3).\n     *    Set destination microblock stride = 0 in CDUS0 (two's complement = 0).\n     *    Set destination data stride = -1 (two's complement) in CDS_MSP[31:16]\n     */\n    MMIO32(XDMAC_BASE + XDMAC_CDUS0) = 0;   /* microblock stride = 0 */\n    MMIO32(XDMAC_BASE + XDMAC_CDS_MSP0) =\n        ((uint32_t)(int32_t)DATA_STRIDE_FIXED_WORKAROUND << 16); /* dst data stride = -1 */\n\n    /* 6. Clear CSUS0 (source microblock stride not used) */\n    MMIO32(XDMAC_BASE + XDMAC_CSUS0) = 0;\n\n    /* 7. Program channel control register CC0:\n     *    - TYPE: synchronized memory-to-peripheral (DSYNC=1)\n     *    - MBSIZE: single block\n     *    - SAM: incrementing (byte stream)\n     *    - DAM: microblock-plus-data stride (workaround for fixed-addr erratum)\n     *    - DWIDTH: byte\n     */\n    uint32_t cc0_val = 0;\n    cc0_val |= (CC_TYPE_SYNC << CC_TYPE_POS);\n    cc0_val |= (CC_MBSIZE_SINGLE << CC_MBSIZE_POS);\n    cc0_val |= (CC_DSYNC_MEM2PER << CC_DSYNC_POS);\n    cc0_val |= (CC_DAM_MBLOCK_DATA_STRIDE << CC_DAM_POS);\n    cc0_val |= (CC_SAM_INCR << CC_SAM_POS);\n    cc0_val |= (CC_DWIDTH_BYTE << CC_DWIDTH_POS);\n    MMIO32(XDMAC_BASE + XDMAC_CC0) = cc0_val;\n\n    /* 8. Enable channel 0 by writing EN0 in XDMAC_GE (CARAMEL p451-p452) */\n    /*    (Assume XDMAC is clocked and enabled via PMC by startup code) */\n    MMIO32(XDMAC_BASE + XDMAC_GE) = XDMAC_GE_EN0;\n\n    /* The transfer of 16 bytes from 0x20400000 to 0x40018034 starts immediately. */\n    /* No polling or interrupt handling required by the specification. */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783370712,
+  "id": "28d3c393-4b65-45a4-b446-36177640b88c",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1500,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 70,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 2594
+  }
+}
