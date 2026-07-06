@@ -1,0 +1,50 @@
+{
+  "authorization": "operator 2026-07-06 (D8 prompt); exactly 10 counted deepseek-v4-pro subject calls: T8xCARAMEL-v7 N=5 and T8xPAGEINDEX N=5. Any deviation => stop and ask.",
+  "backstop_branch": "FOUND: fresh residual recovered XDMAC_CC field bit positions from the extracted datasheet corpus, so v7 includes new verified in-corpus content plus delivery changes.",
+  "builder_model_apply_pass": "deepseek/deepseek-v4-flash through LiteLLM; render call recorded in infra/recipe-v7/render-metadata.json; NOT a counted subject call.",
+  "counted_calls": 10,
+  "date": "2026-07-06",
+  "equal_source_rider": "CARAMEL-v7 and PAGEINDEX both remain equal-source over the two extracted SAME70 documents. F-same70-038 and F-same70-039 are in-corpus backstop findings over those extracted documents; F-same70-037 vendor-header gap-fill remains OFF.",
+  "fairness_rules": {
+    "pageindex_context_unread_by_builder": "PAGEINDEX.md and PAGEINDEX-SAMPLE.md remain unread by this coding session; subject/freeze scripts may load/hash the frozen PAGEINDEX context.",
+    "position_contamination_hazard": "REPORT section 2.9 and the D8 prompt name the DAM position and field list. The v7 gate requires every bit position in the rendered recipe to appear in delivered evidence spans; positions are not accepted from analysis text, model memory, or this pre-registration.",
+    "same_day_control": "T8xPAGEINDEX is recounted on 2026-07-06 in the same run as T8xCARAMEL-v7 to control for the D6 cross-date drift signal."
+  },
+  "matrix": {
+    "N_per_cell": 5,
+    "cells": [
+      {
+        "arm": "CARAMEL-v7",
+        "predicted_pass": 4,
+        "reading": "v7 adds verified in-corpus XDMAC base + XDMAC_CC bit-position content and delivers a packed register recipe with evidence spans. Predict 4/5 because the prior failure locus was wrong DAM packing and v7 gives CC0=0x000D0051 with DAM bits 19:18 and CDS_MSP0=0xFFFF0000.",
+        "task": "T8"
+      },
+      {
+        "arm": "PAGEINDEX",
+        "predicted_pass": 3,
+        "reading": "Same frozen T8 PAGEINDEX context as D2, recounted same-day as the control. Predict 3/5, matching the stale D2 row, but any movement is reported as subject/date drift.",
+        "task": "T8"
+      }
+    ],
+    "order": [
+      "T8xCARAMEL-v7",
+      "T8xPAGEINDEX"
+    ],
+    "subject_model": "deepseek-v4-pro"
+  },
+  "pre_registered_before_any_counted_call": true,
+  "pre_registered_readings": {
+    "a": "v7 >=4/5 AND v7 tally > same-day PageIndex tally -> equal-source Caramel BEATS the strongest tested baseline on T8 with verified in-corpus content + audited delivery, at a fraction of the context tokens; scoped to tested baselines.",
+    "b": "v7 wins but PageIndex's same-day tally also moves vs its stale 3/5 -> report both results and propagate a drift caveat to all cross-date rows.",
+    "c": "v7 <=2/5 with positions delivered -> the gap is deeper than content+delivery; analyze the new write-level failure mode before any conclusion.",
+    "d": "Step-1 NOT_FOUND branch would have meant delivery-only v7 and a weakened backstop recall claim; not applicable because Step 1 returned FOUND."
+  },
+  "protocol": "mcu_errata_t8v7_rematch_v1",
+  "question": "Can backstop-recovered in-corpus content plus v7 packed/evidence delivery beat the same-day PageIndex baseline on T8?",
+  "stale_reference_rows": {
+    "T8xCARAMEL-v6": "1/5 (D6 same-date against v1, not same-day against this rematch)",
+    "T8xPAGEINDEX": "3/5 (D2 stale row, recounted here same-day)"
+  },
+  "subject_conditions": "tools off, network off, fresh sessions, single-shot, thinking disabled",
+  "subject_model": "deepseek-v4-pro"
+}
