@@ -1,0 +1,518 @@
+{
+  "candidate": null,
+  "created_at": "2026-07-06T20:12:05.200902+00:00",
+  "navigation_trace": {
+    "retrieved_pages": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1455",
+        "page": 1455,
+        "sha256": "5d74adf91a7760c06bc943b2530f6eb737059af035882e7baa5f692ee871f77f"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1456",
+        "page": 1456,
+        "sha256": "c1b1a64edc46a56d07eba1b43f6e242577080537c8eb45f3d29bec998a5d1b36"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1457",
+        "page": 1457,
+        "sha256": "c6d6964e68b6ed2a404064e9e7469e7cafc316e95a24f2eebfd09e428cccf158"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1458",
+        "page": 1458,
+        "sha256": "03577cbcc5b191e1f6a4241dc53505fd33b1e7fdeb6863caf190793c00e43102"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1459",
+        "page": 1459,
+        "sha256": "dec4709fc1419d2e4209edb627d823ef26b36edb88b05bddc7a39af0df3aa1e5"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1460",
+        "page": 1460,
+        "sha256": "c4767f3425a716f1171908ae9c19772938df41e579799fd2506a023774f794f5"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1461",
+        "page": 1461,
+        "sha256": "51fca932549a925c45fb7973c94aa953df8e871e42b7be06f31ecd353eb0d84f"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1462",
+        "page": 1462,
+        "sha256": "006fb6fd0bc85d7c192fec314daf152526ec8551fb57a041ace6425ce97f8f78"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1463",
+        "page": 1463,
+        "sha256": "6fdf53e00c057bc25fa97c8ce82391405906e3dfb50f9340bb02b6e2dfc1ac25"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1464",
+        "page": 1464,
+        "sha256": "eefebaf1059c567824e0dbf7a93b47320039654409add1c571fbea7ef1b3b2e5"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1465",
+        "page": 1465,
+        "sha256": "c269c421a68a8c4c2ad93c3f94d8b5b39b00e4a784c6a7c4472cf5cfa244355d"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1466",
+        "page": 1466,
+        "sha256": "85ed68a531b7bb9a5930c03b27849bce2bc7cb862219142e24ed02e9a3919ab7"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1467",
+        "page": 1467,
+        "sha256": "dcdc8d16e401a85b5f7d9ccfb1005ec12cefab5315e3c32291ee28be96c5f1d8"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1468",
+        "page": 1468,
+        "sha256": "a8a480ecfbf7370eb580d38c15bc28be50a5732d97c438d9a167cb759d94f061"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1469",
+        "page": 1469,
+        "sha256": "3ee95dd7e73fd68c0964b0a7c4bdf2648540b39f7581783b41b3fd8954f61ad9"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1470",
+        "page": 1470,
+        "sha256": "001f6c6d1d30f148279ec4c4dd16c9c4047d33d86fb8509df6beba9b019fe608"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1471",
+        "page": 1471,
+        "sha256": "2425395615255080a2149a9a0b69990815b446dcc281fbb32f85036ec7080d79"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1472",
+        "page": 1472,
+        "sha256": "c8d4f20a33e1b85bd0c781d2f324afa6b85374536bb7e1a90e2b3e838361dfb5"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1473",
+        "page": 1473,
+        "sha256": "6db00764dc4d0040ed658281d928fc0697018796d78fca174a08a40bb98ea61c"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1474",
+        "page": 1474,
+        "sha256": "1ac250c7001980ac69d441af11d5c256dd2e034f272255aac3cea7098e147b34"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1475",
+        "page": 1475,
+        "sha256": "fd8d56d74c53c853191cd24237c2013336566f225c9c84a392e021021264d0ce"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1476",
+        "page": 1476,
+        "sha256": "37e56d3ae3b61ca76efd740a8771eda3d47077c968a6ebcab16fe261f26b9ea3"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1477",
+        "page": 1477,
+        "sha256": "a7b3cbbf10b6158ae3e2b74acbd59d04d86a144362490cc7238664cb5f13ec30"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1478",
+        "page": 1478,
+        "sha256": "0188f85fc23e3f418bf3fb6a917a4e621a681e2c4e481efdf1eb2f8c163a0087"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1479",
+        "page": 1479,
+        "sha256": "630cc7ff0adbb5b780ed9b7c7a600ee943b967991622c1e0ea5c5341e8a9a1fd"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1480",
+        "page": 1480,
+        "sha256": "241a3022cd35dc719280b3548e88a5ccb2af338e4bb61c32f8ad5f69361c111c"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1481",
+        "page": 1481,
+        "sha256": "e169c8af45c65880fc523e9b8a3fa05008f5b57b4788fc1199a5dbb9af2308fe"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1482",
+        "page": 1482,
+        "sha256": "13b29fc7618bf64cfa25bfad80adfade04f70394dbb209f8e8ace1f9522a95b8"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1483",
+        "page": 1483,
+        "sha256": "67ae470e31e224494db231a81a41769a28d6d9e3ea55ff1187cb7d70401ff737"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1484",
+        "page": 1484,
+        "sha256": "d01fd26b3c99f785094aaca5afc6bde0743086b499cdb15e5f733d0d10373655"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1485",
+        "page": 1485,
+        "sha256": "c172fa19ef64a6fc8bc0c2b4ecfb7b0ed3883d9292a0920499e6e99ea0b931d7"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1486",
+        "page": 1486,
+        "sha256": "189d57c8e9c8976a53a6958d8541b5c9cf5033e9b56c2cf917929913e713e65b"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1487",
+        "page": 1487,
+        "sha256": "3def862604040675051561664e4f96a281351265249e74938926de75f0f38123"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1488",
+        "page": 1488,
+        "sha256": "3ed976e3556921bbfde07d9ef537d12ee9d23bf1e3a84343cb70c1d40f2df163"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1489",
+        "page": 1489,
+        "sha256": "ccceb9146d68ed522df3039e19e0b6124e5215f9f4879852f9ab004e5ccb6142"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1490",
+        "page": 1490,
+        "sha256": "e42a2194d5c48f3a6fc1378bb4dd4281b6de681c916cd24c55421c57b2c5ad5c"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1491",
+        "page": 1491,
+        "sha256": "144ad7a47d4783aaa6caeac57d20212be22dfc0d1699bea28c1fc2ff16c129f4"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1492",
+        "page": 1492,
+        "sha256": "1e4676d32a64f43b67568cbfc041fcffeb308923ea118d112f1fc55aa1bd87c1"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1493",
+        "page": 1493,
+        "sha256": "4c5368e1e669427f43054b09c8cfb3662eceac45b829fdec11dfb2c6ddd497e8"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1494",
+        "page": 1494,
+        "sha256": "14534ba7da3c4cf792d907d29e258c5332028a7f0a115057240e6fcabe0fe20f"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1495",
+        "page": 1495,
+        "sha256": "75a7b750a282601233ba05662834837f9623ff9afe6f5c79a5c846a26da70114"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1496",
+        "page": 1496,
+        "sha256": "64d82c3e0c4e543ebce987987e97dce172438a335644030e9186c837ae39e1c4"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1497",
+        "page": 1497,
+        "sha256": "0d39d13875de00c2d37116ced6d40ffcca2f6b3e531d7a5af429f598f54f8a46"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1498",
+        "page": 1498,
+        "sha256": "6fcc4137a03b2b306beac01c51a705460013848528e4c3a52cd350dc90434198"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1499",
+        "page": 1499,
+        "sha256": "a0e98538ec9f9815973f21a845fa16bf39f043a6cff38bad596b1cc4373895a3"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1500",
+        "page": 1500,
+        "sha256": "80accbd113f54f99492b4b4c96451bc42e51aa4b4cf067ff41e22284fe92233b"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1501",
+        "page": 1501,
+        "sha256": "d3ce51b5643c72d60d32d04f74019bd6aa4bb237e41ad31aff76c4c07df5e1b3"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1502",
+        "page": 1502,
+        "sha256": "8b15b833d55e4fe8726a7f9ccac71b3b42434ce736282c351c74254db48949ba"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1503",
+        "page": 1503,
+        "sha256": "92b36fb16bd44402dbb02fc61fa5a229135e01697be3949820402fea02910d48"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1504",
+        "page": 1504,
+        "sha256": "93788c84ede05a9e95515e35d32d206d2ceea33b3c82f1d5a860fdbe381e2097"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1505",
+        "page": 1505,
+        "sha256": "acd39a5727b51ccf4c2335ecb6bf2211dcd15cde7861490f508139e7c16b41d4"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1506",
+        "page": 1506,
+        "sha256": "3f98429875e20dafb37ddddd3d22f8b5c19419079029438b02e9cf6e841bdd5a"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1507",
+        "page": 1507,
+        "sha256": "8a38d8e1a68cc1131c84447dc01115a7a09b0241dc23a681a461bf41e0ddf17c"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1508",
+        "page": 1508,
+        "sha256": "c623a73ace7f33a8e2b23888de1837c80388dc44f27355f43602564b8c800eb7"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1509",
+        "page": 1509,
+        "sha256": "cf1c3a461960830ef196eac88cd5d06cbae5332a49bb6c1e28e8633228310514"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1510",
+        "page": 1510,
+        "sha256": "8d6ada7da93152a7b2bad9f1e45ef415c2e19f07175ccb6801c26d06f4b1df22"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1511",
+        "page": 1511,
+        "sha256": "75536c97dffc7252b5038f05839ca97d5ec316547af06b4fcf0fff7ee54c8199"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1512",
+        "page": 1512,
+        "sha256": "e6a2378411afd09522081800b07a2329be5e0ffbf59a1950e2957335bdcddb82"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1513",
+        "page": 1513,
+        "sha256": "1e4a45da2f482326be944e96b25730bc2835d2f5c1af413c13e88dd275510a95"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1514",
+        "page": 1514,
+        "sha256": "43774e7263d9aaa7fbcfdc09a5d1a1cfe612d1bf53ef1423aa30d0f643eb1714"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1515",
+        "page": 1515,
+        "sha256": "455726b47b92a2113aed4db016043ea10e395183ebf04c025c708778f45bcb42"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1516",
+        "page": 1516,
+        "sha256": "3afcbc2fe939566213f06155ccf6cf9b6b8be00f07088cf2dd39443b04513f40"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1517",
+        "page": 1517,
+        "sha256": "2d2a70c219380a11ff0d4cb09e4ac7403a622063dbc77e6937d84323fa4624e6"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p1518",
+        "page": 1518,
+        "sha256": "fd99772815f0bb138e4db75fe71fb295d9c698b52510929867c6c6d21a6202d0"
+      },
+      {
+        "doc_id": "same70-errata",
+        "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "locator": "errata p20",
+        "page": 20,
+        "sha256": "f8007cdd9d6f4546cd3c2eec3c7224b460f302a5dc0b0675a1cdef087be33004"
+      }
+    ],
+    "selections": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "pages": "1455-1518",
+        "reason": "The MCAN register summary section (pages 1455-1518) contains the internal register layout for all MCAN registers, including the MCAN_FBTP register."
+      },
+      {
+        "doc_id": "same70-errata",
+        "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "pages": "20",
+        "reason": "The MCAN Data Bit Timing and Prescaler Register (MCAN_FBTP) is addressed on page 20 within the MCAN section."
+      }
+    ]
+  },
+  "outcome": "NOT_FOUND_IN_CORPUS",
+  "provenance": {
+    "corpus_boundary": "exactly demo/mcu_errata/extracted/*.txt",
+    "model": "deepseek/deepseek-v4-flash",
+    "pageindex_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+    "pageindex_upstream": "https://github.com/VectifyAI/PageIndex",
+    "proposal_only": true,
+    "provider_route": "LiteLLM",
+    "source": "in_corpus_backstop",
+    "sources": [
+      {
+        "bytes": 3364260,
+        "doc_id": "same70-datasheet",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+      },
+      {
+        "bytes": 59353,
+        "doc_id": "same70-errata",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+      }
+    ],
+    "verification_required": true
+  },
+  "raw_candidate_json": {
+    "notes": "The excerpts do not contain any verbatim description of the internal register layout for the rev-A MCAN_FBTP register. The errata mentions the name change from MCAN_DBTP to MCAN_FBTP for rev-A, but does not provide the register layout. The datasheet provides the layout for MCAN_DBTP, not specifically for MCAN_FBTP.",
+    "outcome": "NOT_FOUND_IN_CORPUS",
+    "raw_model_output": "{\n  \"outcome\": \"NOT_FOUND_IN_CORPUS\",\n  \"notes\": \"The excerpts do not contain any verbatim description of the internal register layout for the rev-A MCAN_FBTP register. The errata mentions the name change from MCAN_DBTP to MCAN_FBTP for rev-A, but does not provide the register layout. The datasheet provides the layout for MCAN_DBTP, not specifically for MCAN_FBTP.\"\n}"
+  },
+  "residual": "rev-A MCAN_FBTP internal register layout",
+  "residual_sha256": "f915d75c5bf7d3d1a6adb7453ccd0d8c494927df1e1cffd3da0d2f01f0e67ca9",
+  "schema": "caramel.mcu_errata.recall_backstop.v1",
+  "usage": {
+    "cost_usd": 0.00597475,
+    "errors": 0,
+    "input_tokens": 51450,
+    "llm_calls": 3,
+    "output_tokens": 3767,
+    "total_tokens": 55217
+  }
+}
