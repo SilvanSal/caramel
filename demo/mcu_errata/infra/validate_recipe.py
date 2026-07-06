@@ -429,11 +429,11 @@ def scan_rendered(markdown: str, bundle: EvidenceBundle, recipe: dict) -> list[s
     assumption/derived token anywhere in the recipe. Catches anything boilerplate/prose introduced
     that ``validate_recipe`` (which only sees step ``text``) would not.
     """
-    allowed = bundle.allowed_text()
+    allowed = bundle.allowed_text() + "\n" + bundle.coverage_note
     flagged: set[str] = set()
     for step in recipe.get("steps", []):
         a, d = _collect_flagged(step)
-        flagged |= a | d
+        flagged |= a | d | _auto_derived_tokens(step)
 
     errors: list[str] = []
     for token in _tokens(markdown):
