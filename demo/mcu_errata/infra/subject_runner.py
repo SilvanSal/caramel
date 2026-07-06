@@ -33,7 +33,7 @@ RUNS_DIR = MCU / "subject-api-runs"
 DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
 FROZEN_SUBJECT_MODEL = "deepseek-v4-pro"
 ALLOWED_ARMS = {"A", "RAG", "GRAG", "CARAMEL", "CARAMEL-v2", "CARAMEL-v3", "GRAG2",
-                "CARAMEL-v4", "CARAMEL-v4chk", "CARAMEL-v5"}
+                "CARAMEL-v4", "CARAMEL-v4chk", "CARAMEL-v5", "PAGEINDEX"}
 ALLOWED_TASKS = {f"T{i}" for i in range(1, 9)}
 
 
