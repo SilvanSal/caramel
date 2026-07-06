@@ -1,0 +1,153 @@
+{
+  "task_id": "T8",
+  "summary": "Configure XDMAC channel 0 to transfer 16 bytes from SRAM 0x20400000 to fixed peripheral address 0x40018034 using byte width and erratum workaround (microblock+data stride with stride -1 on destination).",
+  "steps": [
+    {
+      "order": 1,
+      "register": "XDMAC_CSA0",
+      "offset": "0x60",
+      "value": "0x20400000",
+      "text": "Write XDMAC_CSA0 (offset 0x60) with source address 0x20400000.",
+      "field_breakdown": [
+        {"field": "SA", "bits": "31:0", "value": "0x20400000", "contribution": "0x20400000", "citation": "p51"}
+      ],
+      "citations": ["p51", "p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 2,
+      "register": "XDMAC_CDA0",
+      "offset": "0x64",
+      "value": "0x40018034",
+      "text": "Write XDMAC_CDA0 (offset 0x64) with destination address 0x40018034.",
+      "field_breakdown": [
+        {"field": "DA", "bits": "31:0", "value": "0x40018034", "contribution": "0x40018034", "citation": "task"}
+      ],
+      "citations": ["task", "p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 3,
+      "register": "XDMAC_CUBC0",
+      "offset": "0x70",
+      "value": "0x00000010",
+      "text": "Write XDMAC_CUBC0 (offset 0x70) with UBLEN = 16 (0x10) for 16 bytes.",
+      "field_breakdown": [
+        {"field": "UBLEN", "bits": "23:0", "value": "16", "contribution": "0x000010", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452", "p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 4,
+      "register": "XDMAC_CC0",
+      "offset": "0x78",
+      "value": "0x000C4101",
+      "text": "Write XDMAC_CC0 (offset 0x78) with value 0x000C4101: TYPE=1 (synchronized), MBSIZE=0 (single), DSYNC=1 (mem2per), SWREQ=1 (software request), CSIZE=0 (chunk 1), DWIDTH=0 (byte), SIF=0, DIF=0, SAM=1 (incremented), DAM=3 (UBS_DS_AM), PERID=0.",
+      "field_breakdown": [
+        {"field": "TYPE", "bits": "0", "value": "1", "contribution": "0x00000001", "citation": "p518-p519"},
+        {"field": "MBSIZE", "bits": "2:1", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+        {"field": "DSYNC", "bits": "4", "value": "1", "contribution": "0x00000010", "citation": "p518-p519"},
+        {"field": "SWREQ", "bits": "6", "value": "1", "contribution": "0x00000040", "citation": "p518-p519"},
+        {"field": "CSIZE", "bits": "10:8", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+        {"field": "DWIDTH", "bits": "12:11", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+        {"field": "SIF", "bits": "13", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+        {"field": "DIF", "bits": "14", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"},
+        {"field": "SAM", "bits": "17:16", "value": "1", "contribution": "0x00010000", "citation": "p518-p519"},
+        {"field": "DAM", "bits": "19:18", "value": "3", "contribution": "0x000C0000", "citation": "p518-p519"},
+        {"field": "PERID", "bits": "30:24", "value": "0", "contribution": "0x00000000", "citation": "p518-p519"}
+      ],
+      "citations": ["p451-p452", "p461-p462", "p518-p519"],
+      "derivations": [
+        {"token": "0x000C4101", "from": ["TYPE=1", "MBSIZE=0", "DSYNC=1", "SWREQ=1", "CSIZE=0", "DWIDTH=0", "SIF=0", "DIF=0", "SAM=1", "DAM=3", "PERID=0"], "note": "Packed from field values per bit positions."}
+      ],
+      "assumptions": []
+    },
+    {
+      "order": 5,
+      "register": "XDMAC_CNDC0",
+      "offset": "0x6C",
+      "value": "0x00000000",
+      "text": "Clear XDMAC_CNDC0 (offset 0x6C) to disable linked list.",
+      "field_breakdown": [
+        {"field": "NDE", "bits": "0", "value": "0", "contribution": "0x00000000", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452", "p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 6,
+      "register": "XDMAC_CBC0",
+      "offset": "0x74",
+      "value": "0x00000000",
+      "text": "Clear XDMAC_CBC0 (offset 0x74) to indicate single block.",
+      "field_breakdown": [
+        {"field": "BLEN", "bits": "11:0", "value": "0", "contribution": "0x00000000", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452", "p461-p462"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 7,
+      "register": "XDMAC_CDS_MSP0",
+      "offset": "0x7C",
+      "value": "0xFFFF0000",
+      "text": "Write XDMAC_CDS_MSP0 (offset 0x7C) with DDS_MSP = -1 (0xFFFF) and SDS_MSP = 0.",
+      "field_breakdown": [
+        {"field": "DDS_MSP", "bits": "31:16", "value": "-1 (0xFFFF)", "contribution": "0xFFFF0000", "citation": "p520-p522"},
+        {"field": "SDS_MSP", "bits": "15:0", "value": "0", "contribution": "0x00000000", "citation": "p520-p522"}
+      ],
+      "citations": ["p14", "p451-p452", "p461-p462", "p520-p522"],
+      "derivations": [
+        {"token": "0xFFFF", "from": ["-1"], "note": "Two's complement 16-bit representation of -1."}
+      ],
+      "assumptions": []
+    },
+    {
+      "order": 8,
+      "register": "XDMAC_CSUS0",
+      "offset": "0x80",
+      "value": "0x00000000",
+      "text": "Clear XDMAC_CSUS0 (offset 0x80) to disable source microblock stride.",
+      "field_breakdown": [
+        {"field": "SUBS", "bits": "23:0", "value": "0", "contribution": "0x00000000", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452", "p461-p462", "p520-p522"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 9,
+      "register": "XDMAC_CDUS0",
+      "offset": "0x84",
+      "value": "0x00000000",
+      "text": "Clear XDMAC_CDUS0 (offset 0x84) to disable destination microblock stride.",
+      "field_breakdown": [
+        {"field": "DUBS", "bits": "23:0", "value": "0", "contribution": "0x00000000", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452", "p461-p462", "p520-p522"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 10,
+      "register": "XDMAC_GE",
+      "offset": "0x20",
+      "value": "0x00000001",
+      "text": "Write XDMAC_GE (offset 0x20) with EN0=1 to enable channel 0.",
+      "field_breakdown": [
+        {"field": "EN0", "bits": "0", "value": "1", "contribution": "0x00000001", "citation": "p451-p452"}
+      ],
+      "citations": ["p451-p452"],
+      "derivations": [
+        {"token": "EN0", "from": ["ENx"], "note": "Channel 0 instance of ENx."}
+      ],
+      "assumptions": []
+    }
+  ]
+}
