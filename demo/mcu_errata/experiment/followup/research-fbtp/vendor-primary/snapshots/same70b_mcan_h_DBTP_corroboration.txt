@@ -1,0 +1,73 @@
+SNAPSHOT — verbatim excerpt, silicon-revision-B CMSIS component header (CORROBORATION ONLY,
+not the fact being sourced — shown to demonstrate the FBTP/DBTP field split the errata describes)
+================================================================================
+Source artifact : Microchip.SAME70_DFP (CMSIS Device Family Pack), version 3.0.10 (same .atpack
+                    as the same70a snapshot — both variants ship in one pack download)
+Download URL     : https://packs.download.microchip.com/Microchip.SAME70_DFP.3.0.10.atpack
+Retrieved         : 2026-07-06
+Path inside pack : same70b/include/component/mcan.h
+File role        : CMSIS-style register/bit-field header for the "same70b" device variant
+                    (device defines WITH a "B" suffix, e.g. __SAME70Q21B__ — revision B silicon,
+                    see snapshots/pdsc_device_revision_mapping.txt).
+
+--------------------------------------------------------------------------------
+VERBATIM EXCERPT (same70b/include/component/mcan.h, lines 769-812)
+--------------------------------------------------------------------------------
+
+/* -------- MCAN_DBTP : (MCAN Offset: 0x0c) (R/W 32) Data Bit Timing and Prescaler Register -------- */
+#if !(defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__))
+#if COMPONENT_TYPEDEF_STYLE == 'N'
+typedef union {
+  struct {
+    uint32_t DSJW:3;                    /**< bit:   0..2  Data (Re) Synchronization Jump Width     */
+    uint32_t :1;                        /**< bit:      3  Reserved */
+    uint32_t DTSEG2:4;                  /**< bit:   4..7  Data Time Segment After Sample Point     */
+    uint32_t DTSEG1:5;                  /**< bit:  8..12  Data Time Segment Before Sample Point    */
+    uint32_t :3;                        /**< bit: 13..15  Reserved */
+    uint32_t DBRP:5;                    /**< bit: 16..20  Data Bit Rate Prescaler                  */
+    uint32_t :2;                        /**< bit: 21..22  Reserved */
+    uint32_t TDC:1;                     /**< bit:     23  Transmitter Delay Compensation           */
+    uint32_t :8;                        /**< bit: 24..31  Reserved */
+  } bit;                                /**< Structure used for bit  access */
+  uint32_t reg;                         /**< Type used for register access */
+} MCAN_DBTP_Type;
+#endif
+#endif /* !(defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__)) */
+
+#define MCAN_DBTP_OFFSET                    (0x0C)                                        /**<  (MCAN_DBTP) Data Bit Timing and Prescaler Register  Offset */
+
+#define MCAN_DBTP_DSJW_Pos                  0
+#define MCAN_DBTP_DSJW_Msk                  (_U_(0x7) << MCAN_DBTP_DSJW_Pos)
+#define MCAN_DBTP_DSJW(value)               (MCAN_DBTP_DSJW_Msk & ((value) << MCAN_DBTP_DSJW_Pos))
+#define MCAN_DBTP_DTSEG2_Pos                4
+#define MCAN_DBTP_DTSEG2_Msk                (_U_(0xF) << MCAN_DBTP_DTSEG2_Pos)
+#define MCAN_DBTP_DTSEG2(value)             (MCAN_DBTP_DTSEG2_Msk & ((value) << MCAN_DBTP_DTSEG2_Pos))
+#define MCAN_DBTP_DTSEG1_Pos                8
+#define MCAN_DBTP_DTSEG1_Msk                (_U_(0x1F) << MCAN_DBTP_DTSEG1_Pos)
+#define MCAN_DBTP_DTSEG1(value)             (MCAN_DBTP_DTSEG1_Msk & ((value) << MCAN_DBTP_DTSEG1_Pos))
+#define MCAN_DBTP_DBRP_Pos                  16
+#define MCAN_DBTP_DBRP_Msk                  (_U_(0x1F) << MCAN_DBTP_DBRP_Pos)
+#define MCAN_DBTP_DBRP(value)               (MCAN_DBTP_DBRP_Msk & ((value) << MCAN_DBTP_DBRP_Pos))
+#define MCAN_DBTP_TDC_Pos                   23
+#define MCAN_DBTP_TDC_Msk                   (_U_(0x1) << MCAN_DBTP_TDC_Pos)
+#define MCAN_DBTP_TDC                       MCAN_DBTP_TDC_Msk
+#define   MCAN_DBTP_TDC_DISABLED_Val        _U_(0x0)
+#define   MCAN_DBTP_TDC_ENABLED_Val         _U_(0x1)
+#define MCAN_DBTP_TDC_DISABLED              (MCAN_DBTP_TDC_DISABLED_Val << MCAN_DBTP_TDC_Pos)
+#define MCAN_DBTP_TDC_ENABLED               (MCAN_DBTP_TDC_ENABLED_Val << MCAN_DBTP_TDC_Pos)
+#define MCAN_DBTP_MASK                      _U_(0x9F1FF7)                                  /**< \deprecated (MCAN_DBTP) Register MASK  (Use MCAN_DBTP_Msk instead)  */
+#define MCAN_DBTP_Msk                       _U_(0x9F1FF7)                                  /**< (MCAN_DBTP) Register Mask  */
+
+--------------------------------------------------------------------------------
+WHY THIS CORROBORATES (does not itself resolve the gap — the gap is the rev-A/FBTP layout,
+already supplied by the same70a snapshot):
+- Confirms errata DS80000767 §10.8: same MCAN offset 0x0C, genuinely different field layout.
+  FSJW is 2 bits @ pos 0 (FBTP) vs DSJW 3 bits @ pos 0 (DBTP); FTSEG2 3 bits @ pos 4 vs
+  DTSEG2 4 bits @ pos 4; FTSEG1 4 bits @ pos 8 vs DTSEG1 5 bits @ pos 8; FBRP/DBRP both
+  5 bits @ pos 16; TDC 1 bit @ pos 23 in both.
+- TDCO (Transceiver Delay Compensation Offset, bits 24-28) EXISTS in FBTP (rev-A) and does
+  NOT exist in DBTP (rev-B) at all — bits 24-31 are reserved in DBTP. This matches the W3
+  research finding (README.md) that "TDCO moved to a new TDCR register" in the post-rev-A
+  M_CAN generation — DBTP's own reserved space at the old TDCO position is the vendor-header
+  fingerprint of exactly that move.
+================================================================================

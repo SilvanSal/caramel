@@ -1,0 +1,20 @@
+Raw byte-identical vendor files, fetched 2026-07-06 directly from
+https://packs.download.microchip.com/Microchip.SAME70_DFP.3.0.10.atpack (HTTP 200, verified
+in-session; not cached from any third party or mirror).
+
+sha256                                                            file
+------------------------------------------------------------------ ----------------------------------
+acfae4c284e9e7503ac05fe31446705826e155d62cf1347c3229e86c3f0f2e9c  same70a_component_mcan.h
+f004217b45e28100545a220d0cc46eb73d667855ca153b12635c2e6559d55871  same70b_component_mcan.h
+89e4793a33e318d059df4c818c73e0e5a56a2348d980cf464080a65348c7fb63  Microchip.SAME70_DFP.3.0.10.pdsc
+
+Extracted paths within the .atpack (unmodified, full files, not excerpted):
+- same70a/include/component/mcan.h  -> same70a_component_mcan.h  (rev-A MCAN_FBTP layout: line ~69-116)
+- same70b/include/component/mcan.h  -> same70b_component_mcan.h  (rev-B MCAN_DBTP layout: line ~769-812)
+- Microchip.SAME70_DFP.pdsc         -> Microchip.SAME70_DFP.3.0.10.pdsc (device-revision mapping,
+  device Dname list starting line 94; release note line 8)
+
+Human-readable excerpts with citation metadata (what to actually read first):
+- ../same70a_mcan_h_FBTP.txt
+- ../same70b_mcan_h_DBTP_corroboration.txt
+- ../pdsc_device_revision_mapping.txt

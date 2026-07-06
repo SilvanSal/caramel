@@ -1,0 +1,70 @@
+SNAPSHOT — verbatim excerpt, pack descriptor (evidence that "same70a" = silicon revision A)
+================================================================================
+Source artifact : Microchip.SAME70_DFP.pdsc (pack descriptor XML), inside
+                    Microchip.SAME70_DFP version 3.0.10
+Download URL     : https://packs.download.microchip.com/Microchip.SAME70_DFP.3.0.10.atpack
+Retrieved         : 2026-07-06
+
+--------------------------------------------------------------------------------
+Pack header (lines 1-9):
+--------------------------------------------------------------------------------
+<package xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" ...>
+   <vendor>Microchip</vendor>
+   <url>http://packs.download.atmel.com/</url>
+   <name>SAME70_DFP</name>
+   <description>Microchip SAME70 Series Device Support</description>
+   <releases>
+      <release version="3.0.10" date="2019-02-14">Corrections to XML and header-files. Core
+      modules descriptions in ATDF and SVD changed for rev. B devices. [...] Succeeds
+      Atmel.SAME70_DFP 2.3.98.</release>
+
+--------------------------------------------------------------------------------
+All <device Dname="..."> entries in this pack version (line numbers from
+Microchip.SAME70_DFP.pdsc), showing the base-part-number (no suffix) vs
+"B"-suffix pairing, and which header directory each compiles against:
+--------------------------------------------------------------------------------
+line   94  <device Dname="ATSAME70J19">    -> compile header="same70a/include/sam.h"
+line  157  <device Dname="ATSAME70Q20">    -> compile header="same70a/include/sam.h"
+line  226  <device Dname="ATSAME70Q21">    -> compile header="same70a/include/sam.h"
+line  295  <device Dname="ATSAME70N19">    -> compile header="same70a/include/sam.h"
+line  359  <device Dname="ATSAME70J21">    -> compile header="same70a/include/sam.h"
+line  421  <device Dname="ATSAME70J20">    -> compile header="same70a/include/sam.h"
+line  674  <device Dname="ATSAME70Q19">    -> compile header="same70a/include/sam.h"
+line  872  <device Dname="ATSAME70N21">    -> compile header="same70a/include/sam.h"
+line  936  <device Dname="ATSAME70N20">    -> compile header="same70a/include/sam.h"
+line  484  <device Dname="ATSAME70Q21B">   -> compile header="same70b/include/sam.h" define="__SAME70Q21B__"
+line  552  <device Dname="ATSAME70J21B">   -> compile header="same70b/include/sam.h" define="__SAME70J21B__"
+line  613  <device Dname="ATSAME70J20B">   -> compile header="same70b/include/sam.h" define="__SAME70J20B__"
+line  743  <device Dname="ATSAME70Q20B">   -> compile header="same70b/include/sam.h" define="__SAME70Q20B__"
+line  811  <device Dname="ATSAME70J19B">   -> compile header="same70b/include/sam.h" define="__SAME70J19B__"
+line 1000  <device Dname="ATSAME70N21B">   -> compile header="same70b/include/sam.h" define="__SAME70N21B__"
+line 1062  <device Dname="ATSAME70N20B">   -> compile header="same70b/include/sam.h" define="__SAME70N20B__"
+line 1124  <device Dname="ATSAME70N19B">   -> compile header="same70b/include/sam.h" define="__SAME70N19B__"
+line 1186  <device Dname="ATSAME70Q19B">   -> compile header="same70b/include/sam.h" define="__SAME70Q19B__"
+
+--------------------------------------------------------------------------------
+WHY THIS ESTABLISHES same70a == silicon revision A
+--------------------------------------------------------------------------------
+Every base part number (ATSAME70J19, ATSAME70Q20, ATSAME70Q21, ...) has a matching
+"B"-suffixed part (ATSAME70J19B, ATSAME70Q20B, ATSAME70Q21B, ...) — this is Microchip's
+documented ordering-code convention for these families where the "B" suffix denotes
+silicon revision B (the revision the DS80000767 errata fixes forward to). The pack
+descriptor routes the "B" devices to the `same70b/` header tree (MCAN_DBTP, no TDCO field
+— see same70b_mcan_h_DBTP_corroboration.txt) and every non-"B" (base) device to the
+`same70a/` header tree (MCAN_FBTP, with TDCO — see same70a_mcan_h_FBTP.txt). This is a
+self-consistent, vendor-authored, currently-distributed mapping, not an inference from
+folder naming alone.
+
+--------------------------------------------------------------------------------
+NOTE ON CURRENCY (for the report's caveats)
+--------------------------------------------------------------------------------
+Confirmed present (same70a/ + same70b/ both shipped) in pack versions 3.0.10 (2019-02-14)
+through at least 4.4.78 (2020-09-24). Confirmed ABSENT (same70b/ only; same70a/ directory
+no longer shipped) by version 4.9.129 (2022-05-18) and in the current version 4.13.292
+(2026-01-31) as of this research pass. So the rev-A FBTP header is a genuine, quotable,
+vendor-authored artifact, but it must be cited to a specific historical pack version
+(3.0.10, or any version in the 3.0.10-4.4.78 window) — not to "the current SAME70_DFP pack",
+which has dropped rev-A device support entirely. All version .atpack files above were
+fetched directly from packs.download.microchip.com in this research pass (2026-07-06);
+none were cached from a third party.
+================================================================================

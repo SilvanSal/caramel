@@ -100,14 +100,25 @@ the one corpus-grounding win (T6 pin-mux 4/5) landed; the S06 worked-packing for
     withholds all 34 findings honestly (missing sources). Recorded 3 S08 renderer gaps (supersedes_source
     not rendered [B3 case]; verification records not rendered; coverage_note/FBTP-history not rendered) +
     1 sources data gap. Not faked. — Opus, 07-05
-  - [ ] B5 — **AUTHORIZED by operator 07-06** (research pass now; counted retest only if a quotable
-    vendor-primary source lands). Prompt prepared by Fable session 07-06; operator dispatches it
-    in a separate window. **B5(a) "S06 fix alone" is now ANSWERED by the Uptake experiment
-    (§D5, arm V4 = CARAMEL-v4): T1 0/5 — the B1 fix alone does NOT recover T1 (2026-07-06).** So the
-    reset-anchoring was a real defect but not T1's binding constraint; T1 is knowledge-bound. What
-    remains gated here is now the LOAD-BEARING path: the vendor-primary FBTP research pass (Microchip
-    CMSIS/ASF/Harmony headers; gold-adjacency caveat) and a retest WITH a newly grounded FBTP claim —
-    that, not delivery format, is what the 0/5 points to.
+  - [x] B5 (research half) — **FOUND, 2026-07-06 (research pass, this session).** Vendor-primary
+    research authorized by operator 07-06 (RUNBOOK §B5); the counted retest half stays
+    OPERATOR-GATED and was NOT run (no subject-API calls made). Verdict: the rev-A `MCAN_FBTP`
+    (offset 0x0C) bit-field layout (`FSJW`:0-1, `FTSEG2`:4-6, `FTSEG1`:8-11, `FBRP`:16-20,
+    `TDC`:23, `TDCO`:24-28) is quotable from Microchip's own CMSIS pack
+    `Microchip.SAME70_DFP` v3.0.10, fetched directly from `packs.download.microchip.com`
+    (`same70a/include/component/mcan.h`) — a first-party download, stronger than the
+    GitHub-hosted Harmony/ASF sources the runbook also authorized. The local `asf3-sam-mirror`
+    (`github.com/avrxml/asf`) has the identical layout verbatim but is confirmed a community
+    mirror, not an official Microchip/Atmel org — capped at `reputable_secondary`, same rule W3
+    already applied. **MANDATORY gold-adjacency caveat carried forward** (source shares vendor
+    lineage with the reference traces). Full writeup, raw vendor files + sha256, and rejected-
+    source log: `experiment/followup/research-fbtp/vendor-primary/REPORT.md`. This unblocks but
+    does not itself run — B5(b) "newly grounded FBTP claim" retest still needs operator
+    authorization + fresh pre-registration/freeze-t1v4.lock, per RUNBOOK §B5. **B5(a) "S06 fix
+    alone" was already ANSWERED by the Uptake experiment (§D5, arm V4 = CARAMEL-v4): T1 0/5 — the
+    B1 fix alone does NOT recover T1 (2026-07-06).** So the reset-anchoring was a real defect but
+    not T1's binding constraint; T1 is knowledge-bound, and this research pass supplies the
+    grounding the retest would need.
 - [ ] B-src — prompt prepared 07-06 (Fable session; operator dispatches in a separate window) —
   source provisioning (B2/B4 honest gap): `demo/mcu_errata/knowledge/sources/` was
   never committed, so excerpt hashes can't resolve → `caramel validate`/route flag dirty and the
@@ -174,9 +185,12 @@ _All three resolved by operator 2026-07-06 (Fable session):_
   scorer hash-matches original freeze.lock, raw result.json tallies = reported 10/20, canary clean
   20/20, v3→v4 diff = worked-packing+prose only, CHK = V4 body + 1:1 checklist, 202/202 tests green.
   Next tier (if operator resumes): pick a mid-range task to actually measure the checklist axis.
-- FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); remaining
-  path is an agent-run vendor-primary pass (Microchip CMSIS/ASF/Harmony headers), gold-adjacency
-  caveat mandatory — see BPOST-RUNBOOK B5.
+- FBTP grounding note: ask_expert rung CLOSED (operator not a domain expert, 07-05); vendor-primary
+  pass **FOUND, 2026-07-06** (Microchip.SAME70_DFP CMSIS pack v3.0.10, official
+  packs.download.microchip.com download) — gold-adjacency caveat mandatory, carried into any
+  materialized claim. See BPOST-RUNBOOK B5 and
+  `experiment/followup/research-fbtp/vendor-primary/REPORT.md`. Counted T1 v4 retest with this
+  grounding still needs separate operator authorization.
 
 **D3 note:** FinanceBench-style QA benchmarks measure the layer PageIndex optimizes (find the
 passage, answer). Caramel's claim is a different layer (verified claims → gated codegen → audit
