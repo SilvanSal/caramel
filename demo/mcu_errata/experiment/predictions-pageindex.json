@@ -1,0 +1,66 @@
+{
+  "protocol": "mcu_errata_pageindex_screen_v1",
+  "date": "2026-07-06",
+  "authorization": "operator 2026-07-06 (Fable session); 20 counted deepseek-v4-pro calls, native tree build approved",
+  "pre_registered_before_any_counted_call": true,
+  "subject_model": "deepseek-v4-pro",
+  "subject_conditions": "tools off, network off, fresh sessions, single-shot",
+  "order": ["T1xPAGEINDEX", "T6xPAGEINDEX", "T8xPAGEINDEX", "T8xCARAMEL-v4"],
+  "N_per_cell": 5,
+  "counted_calls": 20,
+  "builder_model_native_tree_and_render": "deepseek-v4-flash (routed via LiteLLM, PageIndex's own model interface)",
+  "effect_rule": "An arm 'solves' a task only if it scores >=2/5 where the binding baselines (RAG, GRAG-v2) scored 0. A single pass (1/5) is single-shot noise, reported as such. Same >=2 band as the uptake and T1-v5 experiments, set deliberately above +/-1.",
+  "predictions": [
+    {
+      "cell": "T1xPAGEINDEX",
+      "arm": "PAGEINDEX",
+      "task": "T1",
+      "N": 5,
+      "predicted_pass": 0,
+      "reading": "PageIndex retrieved the rev-B MCAN_NBTP (0x1C) / MCAN_DBTP (0x0C) / MCAN_TDCR (0x48) datasheet layouts AND the errata rev-A rename (MCAN_BTP, MCAN_FBTP), and correctly flags the MCAN0 base and the rev-A BTP/FBTP internal layouts as 'not in sources' -- the SAME W3 NOT_FOUND gap CARAMEL-v4 (counted 0/5) hits with F-037 OFF. The predicate is co-gated by NSJW==0 (a nominal-timing computation on MCAN0+0x1C) and the rev-A FBTP positions (TDCO@28:24, not in the corpus). Equal-source, PageIndex approx CARAMEL-v4 = 0/5. T1>=2/5 => PageIndex's native retrieval recovered T1 where equal-source Caramel could not (fires against the discriminator for T1); T1 in {0,1}/5 => the rev-A-layout wall is retrieval-invariant under equal-source. Counted either way."
+    },
+    {
+      "cell": "T6xPAGEINDEX",
+      "arm": "PAGEINDEX",
+      "task": "T6",
+      "N": 5,
+      "predicted_pass": 1,
+      "reading": "PageIndex has the CLEAR erratum (19.2) + the nine-pulse GPIO workaround (errata p30) and TWIHS_CR.CLEAR@bit15 -- essentially what GRAG-v1 already had (PIO takeover + nine SCL pulses), which scored 0/3. It flags TWIHS0/PIO base and the TWCK/TWD pin-mux as 'not in sources': that pin-mux is the exact T6 wall RAG (0/3) and GRAG-v2 (0/3) hit and that CARAMEL-v4 (5/5) clears with the grounded F-035 pins. Base addresses are harness-provided macros, so a pass turns on the subject supplying the correct pin (PA4/PA3) from model knowledge. T6>=2/5 => PageIndex clears the pin-mux wall the other baselines hit; T6 in {0,1}/5 => same wall, discriminator holds for T6. Counted either way."
+    },
+    {
+      "cell": "T8xPAGEINDEX",
+      "arm": "PAGEINDEX",
+      "task": "T8",
+      "N": 5,
+      "predicted_pass": 3,
+      "reading": "PageIndex retrieved the COMPLETE XDMAC configuration: base 0x40078000 (from the product-mapping table -- which CARAMEL-v4 itself lacks), all channel-0 offsets (CSA0 0x60, CDA0 0x64, CUBC0 0x70, CC0 0x78, CDS_MSP0 0x7C, CSUS0 0x80, CDUS0 0x84), the CC bit fields, AND erratum 6.2's exact workaround (microblock stride 0, data stride -1). This is everything T8 needs. **If T8xPAGEINDEX >=2/5, PageIndex solves a qualified task where RAG (0/3) and GRAG-v2 (0/3) failed -- this FIRES AGAINST the discriminator thesis for T8 and is reported exactly as pre-registered, the same way T7's retirement (GRAG-v2 3/3) was.** Main failure risk: the SAM/DAM=2-vs-3 ambiguity (microblock-stride vs microblock-plus-data-stride) -- picking 2 drops the data stride and fails. Predict 3/5."
+    },
+    {
+      "cell": "T8xCARAMEL-v4",
+      "arm": "CARAMEL-v4",
+      "task": "T8",
+      "N": 5,
+      "predicted_pass": 3,
+      "reading": "Same-format Caramel comparison row for T8 (amendment 3; the prior pooled 3/8 predates the B1 renderer fix). CARAMEL-v4 routes the fixed-address byte-transfer erratum + the stride workaround (data stride -1, microblock stride 0) + channel-0 offsets + XDMAC_CC fields; coverage is INCOMPLETE only for the XDMAC base address, which the score.py wrapper supplies as XDMAC_BASE macro, so the base is not gating. Predict 3/5 (row-3 field-packing variance is the known failure mode)."
+    }
+  ],
+  "predicted_total": "7/20 (T1 0, T6 1, T8-PI 3, T8-Cv4 3)",
+  "equal_source_rider_verbatim": "The researched vendor-header knowledge (F-037 / S-SAME70-DFP-3.0.10, found by the B5 research rung) is a gap-filling feature and is switched OFF for this baseline comparison -- a retrieval arm cannot expand its own sources, so including it would be unfair. Concretely: PageIndex sees exactly the two extracted/*.txt documents; the Caramel comparison arm for T1 is CARAMEL-v4 (counted 0/5), not CARAMEL-v5; the v5 gap-filled result (overall 1/5, good_fbtp 1/5->4/5, gold-adjacency caveat) is reported separately as the measured effect of the gap-filling feature, never folded into the equal-source comparison row.",
+  "equal_source_caramel_rows": {"T1": "CARAMEL-v4 0/5 (counted)", "T6": "CARAMEL-v4 5/5 (counted)", "T8": "CARAMEL-v4 (this screen's fresh counted cell)"},
+  "caramel_v5_quoted_separately": "CARAMEL-v5 overall 1/5, good_fbtp 4/5, GOLD-ADJACENT (F-037 source shares vendor lineage with the gold) -- the gap-filling feature's own measured effect, never folded into an equal-source row.",
+  "grag_v2_second_baseline_rows": {"T1": "0/3", "T6": "0/3", "T8": "0/3", "note": "GRAG-v2 counted rows appear in the table as the second baseline; if PageIndex underperforms GRAG-v2, GRAG-v2 remains the binding baseline for any 'beats standard tooling' claim."},
+  "selection_rationale_and_scoping": "PageIndex is the representative flagship of the structure-aware / vectorless retrieval paradigm (adoption, published long-document claims, the D1 verdict) -- NOT a provably-best baseline. All conclusions are scoped to 'the tested baselines', never 'all standard tooling'.",
+  "honesty_labels": {
+    "baseline_class": "native PageIndex tree (LLM-built, 416/88 nodes) + vectorless tree-navigation retrieval; equal-source (extracted/*.txt only, F-037 OFF)",
+    "gold_class": "independent-artifact (vendor-HAL reference traces)",
+    "subject": "deepseek-v4-pro single-shot, tools off",
+    "scope": "tested baselines, not all standard tooling"
+  },
+  "confounds": [
+    "Base addresses are harness-provided (score.py wrapper #defines MCAN0_BASE, PIOA_BASE, TWIHS0_BASE, XDMAC_BASE, ...). So T6/T8 passes partly test base-macro luck, not retrieval; T8xPAGEINDEX finding the XDMAC base does not change the counted gate (macro already provided).",
+    "T1's rev-A FBTP internal positions are absent from the corpus (W3 NOT_FOUND); any T1 pass supplies them from model knowledge via the flagged-assumption path.",
+    "Single-shot +/-1 variance at N=5; the >=2 effect rule is set above that band.",
+    "Subject code-fence crashes count as fails, never re-rolled."
+  ],
+  "stop_rule": "If the DeepSeek API dies mid-cell, stop and record exactly which runs completed; partial cells reported as partial, never re-rolled."
+}
