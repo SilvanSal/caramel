@@ -247,6 +247,72 @@ N=5), made while discovering the shell key was live; (2) r5's first call was int
 timeout before any result was recorded and re-invoked to completion (completing an unfinished run, not
 re-rolling a finished one).
 
+### 2.8 PageIndex screen (2026-07-06) — a strong structure-aware baseline vs the qualified tasks (D2)
+
+The operator-authorized D2 counted screen: does a **competent structure-aware / vectorless retrieval
+baseline** — PageIndex, the representative flagship of that paradigm — solve the tasks that plain RAG
+and GraphRAG could not? **20 counted `deepseek-v4-pro` calls, N=5, fixed order**; pre-registered
+(`predictions-pageindex.json`, README §PageIndex-screen) and frozen (`freeze-pageindex.lock`, scorer
+hash-verified vs `freeze.lock`) before the first call; canary clean 20/20; no early stop. The
+**PAGEINDEX** arm is PageIndex's OWN native LLM tree build (pinned submodule `VectifyAI/PageIndex @
+f413c66`) over EXACTLY the two `extracted/*.txt` docs (datasheet → 416-node tree, errata → 88-node
+tree; its `toc_transformer` + `list_to_tree`), then vectorless tree-navigation retrieval over that
+native tree. Equal-source: page content byte-identical to every other arm, **F-037 gap-fill OFF**.
+
+**Comparison table (counted).** Baselines and the equal-source Caramel arm; CARAMEL-v5 (gap-filling)
+quoted in its own row with its caveat, never folded in.
+
+| Task | RAG | GRAG-v2 | **PageIndex (native, equal-source)** | CARAMEL-v4 (equal-source) | CARAMEL-v5 (gap-fill, separate) |
+|---|---:|---:|---:|---:|---|
+| T1 | 0/3 | 0/3 | **0/5** | 0/5 | overall 1/5 · `good_fbtp` 4/5 — **gold-adjacent** |
+| T6 | 0/3 | 0/3 | **4/5** | 5/5 | — |
+| T8 | 0/3 | 0/3 | **3/5** | **0/5** | — |
+
+Predicted 7/20; actual **7/20** on the count, but two cells landed far from their point predictions
+(T6 4/5 vs 1/5; T8×CARAMEL-v4 0/5 vs 3/5) — the aggregate hides the real story.
+
+**Reading (honest, exactly as pre-registered — this fires against the discriminator thesis).**
+- **PageIndex SOLVES T6 (4/5) and T8 (3/5)** where the tested baselines were 0/3 — clearing the ≥2/5
+  effect bar on both. T6 passes emit the nine manual PIO TWCK pulses; T8 passes apply the UBS+DS
+  stride with data stride −1. Per the pre-registered stake, **this fires against the discriminator
+  thesis for T6 and T8**, reported exactly as pre-registered (the way T7's retirement was). Against
+  the PageIndex baseline the "qualified" status of T6 and T8 does not survive: a capable subject,
+  handed PageIndex's clean retrieval of the erratum + register facts, fills the residual (T6 pin-mux
+  from model knowledge + harness base macros; T8's complete striding recipe) and passes.
+- **On T8, PageIndex (3/5) BEATS the equal-source CARAMEL-v4 arm (0/5).** All five CARAMEL-v4 runs
+  fail the same way — "fixed-address byte DMA lacks striding workaround" — even though the v4 packet
+  *contains* that workaround claim (F-027: microblock stride 0, data stride −1), near-identical to the
+  prior T8 CARAMEL (v1) packet that pooled ~5/8. The bound claims are the same; the v4 *rendering*
+  differs (a 21-item per-claim quarantine list, and a Cite-or-Flag block that advertises "register
+  field tables … a worked packing" the T8 packet does not contain, plus an INCOMPLETE-coverage
+  "flag it as an assumption" instruction). The subject read the striding claim and did not apply it.
+  **This is a delivery effect, not missing content** — the same theme as §2.6's uptake test — and
+  here it cost Caramel the task while PageIndex's more worked-out retrieval won it. (N=5 vs a pooled
+  N=8 on different dates; the systematic single failure mode across all 5 argues delivery over noise,
+  but it is one cell — a T8×CARAMEL-v1 vs v4 head-to-head would settle it.)
+- **Only T1 survives as a discriminator under equal-source, and barely.** PageIndex 0/5 = CARAMEL-v4
+  0/5: PageIndex retrieved the rev-B MCAN_NBTP/DBTP/TDCR layouts and the errata rev-A *rename*
+  (MCAN_BTP/FBTP), and — correctly — flagged the rev-A internal layouts as "not in sources," the same
+  W3 NOT_FOUND wall Caramel hits with F-037 OFF. The only thing that moves T1 is the **gap-filling
+  feature** (CARAMEL-v5, F-037): overall 1/5, `good_fbtp` 1/5→4/5 — and that gain is **gold-adjacent**
+  (F-037's vendor CMSIS header shares lineage with the vendor-derived gold), reported separately per
+  §2.7, never folded into the equal-source row.
+- **GRAG-v2 stays the second baseline row** (0/3 on all three), but PageIndex now **outperforms**
+  GRAG-v2 on T6 and T8, so on those tasks PageIndex — not GRAG-v2 — is the strongest tested baseline,
+  and it is the binding one for any "beats-the-tested-baselines" statement (rider ii).
+
+**Net.** Against a strong structure-aware baseline, the discriminator thesis does **not** hold as
+stated: the earlier "tested baselines 0/45 vs Caramel 11/15" was measured against RAG and GraphRAG,
+both of which retrieve badly on this hardware corpus; PageIndex retrieves *well* (its native tree
+navigates straight to the MCAN/TWIHS/XDMAC sections) and thereby solves T6 (4/5) and T8 (3/5), and
+beats the equal-source Caramel packet on T8. What remains, scoped honestly to **the tested
+baselines**: (1) **T1 is the one task no equal-source arm solves** — a genuine knowledge-gap task
+whose resolution needs gap-filling from a gold-adjacent vendor header, not retrieval; (2) Caramel's
+*delivery* is load-bearing and fragile — the same claim rendered two ways is 5/8 vs 0/5 on T8; (3)
+Caramel's edge over PageIndex, where it exists, is on T6 (5/5 vs 4/5) via grounded pins, a one-run
+margin. This is a wanted, falsifiable result: a competent baseline dissolved two of the three
+qualified tasks, and the writeup carries it rather than the thesis.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7

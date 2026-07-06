@@ -226,8 +226,35 @@ _New (B-src, 2026-07-06):_
      (**20 counted total**); GRAG-v2 counted rows included in the comparison table (two baselines);
      PageIndex selection rationale + "tested baselines, not all tooling" scoping pre-registered.
      Full riders verbatim in `pageindex-prep.md` §Operator decisions.
-- [ ] D3 — external-benchmark decision: whether/what to run of PageIndex's benchmarks (FinanceBench measures retrieval-QA, not silent-residual codegen — see tracker note below); decide after D1
-- [ ] D4 — open-source decision (§0b.8): BLOCKED on a Caramel-vs-PageIndex result (D2)
+  **COUNTED SCREEN EXECUTED 2026-07-06 (branch `slice/d2-pageindex-counted`, NOT pushed — Fable
+  reviews).** Native tree built (PageIndex's own `toc_transformer`+`list_to_tree`, pinned submodule):
+  datasheet → **416-node** tree, errata → **88-node** tree, 29 calls / 96.5K tokens (`deepseek-v4-flash`),
+  submodule UNMODIFIED (2 runtime compat shims recorded). 20 counted `deepseek-v4-pro` calls, canary
+  clean 20/20, frozen scorer hash-verified vs `freeze.lock`, `freeze-pageindex.lock` (111 files)
+  committed before the first call. **Result (fires against the discriminator thesis, exactly as
+  pre-registered):**
+  | Task | RAG | GRAG-v2 | PageIndex | CARAMEL-v4 (equal-src) |
+  |---|---|---|---|---|
+  | T1 | 0/3 | 0/3 | **0/5** | 0/5 |
+  | T6 | 0/3 | 0/3 | **4/5** | 5/5 |
+  | T8 | 0/3 | 0/3 | **3/5** | **0/5** |
+  **PageIndex SOLVES T6 (4/5) and T8 (3/5)** where RAG/GRAG-v2 were 0/3, and **beats equal-source
+  CARAMEL-v4 on T8 (3/5 vs 0/5)** — the v4 packet held the striding claim but its rendering did not
+  elicit it (a delivery effect; §2.8). Only **T1** distinguishes under equal-source (both 0/5), and
+  only the gap-filling F-037/CARAMEL-v5 path moves it (overall 1/5, `good_fbtp` 4/5, gold-adjacent,
+  quoted separately). CARAMEL-v5 is NEVER folded into the equal-source row. Detail: REPORT §2.8 +
+  results-followup §PageIndex-screen (+ `results-pageindex.json`, `predictions-pageindex.json`).
+- [ ] D3 — external-benchmark decision — **NOW DECIDABLE (D2 done).** D2 shows PageIndex retrieves
+  *well* on this corpus and solves T6/T8; running Caramel on PageIndex's own FinanceBench-style QA
+  benchmark would test our retrieval (not our value), while D2 already answered the load-bearing
+  question (does standard tooling solve OUR tasks — yes, mostly). Recommend: skip a symmetric
+  FinanceBench run; if anything, a T8×CARAMEL-v1-vs-v4 head-to-head to nail the delivery-regression.
+  Operator decision pending.
+- [ ] D4 — open-source decision (§0b.8) — **NOW DECIDABLE (D2 done).** The Caramel-vs-PageIndex result
+  exists: on equal-source qualified tasks Caramel does NOT dominate a strong structure-aware baseline
+  (ties T1, ≈matches T6, loses T8 on delivery). The open-source case can no longer lean on a
+  "beats-standard-tooling" discriminator claim for these tasks; it must lean on the audit-trail /
+  cite-or-flag pillar and the T1 knowledge-gap case. Operator decision pending.
 - [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);
   line stays open for follow-up tiers.** Design note: specs/knowledge-core/packet-delivery.md.
   Runbook **demo/mcu_errata/UPTAKE-RUNBOOK.md** executed top-to-bottom: 2 arms × 2 tasks × N=5 = 20

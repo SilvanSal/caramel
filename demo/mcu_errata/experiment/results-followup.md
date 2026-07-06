@@ -358,3 +358,64 @@ confirmation. `verification.independent: false` on F-037 records this; `human_ch
    stop rule forbids re-rolling *completed* results). r5 then scored fail.
 3. **One crash (r2)** is the same subject-formatting failure mode seen in v4 r3 (prose + ```c fence
    despite the prompt). Counted as a fail, never re-rolled.
+
+## PageIndex screen — EXECUTED 2026-07-06 (tracker §D2: strong structure-aware baseline)
+
+Operator-authorized D2 counted screen. **20 counted `deepseek-v4-pro` calls**, tools off, network
+off, fresh sessions, fixed order T1×PAGEINDEX, T6×PAGEINDEX, T8×PAGEINDEX, T8×CARAMEL-v4, N=5.
+Pre-registration `predictions-pageindex.json` + README §PageIndex-screen; freeze
+`freeze-pageindex.lock` (111 files, sha256 `b88e0a2d…`, `score.py` MATCHES `freeze.lock`) committed
+before the first call. Canary clean 20/20 (`MCU_ERRATA_CANARY` + `F-same70-` hits 0; no leak status).
+No early stop. Raw outputs + per-run `score/result.json` under `experiment/followup/pageindex/`.
+Machine copy `results-pageindex.json`.
+
+**PAGEINDEX arm build** (`native_headline` in `infra/pageindex/build-metadata.json`): PageIndex's own
+LLM tree build (pinned submodule `f413c66`) over EXACTLY the two `extracted/*.txt` docs — datasheet →
+**416-node** tree, errata → **88-node** tree; PageIndex's `toc_transformer` (native TOC parse) +
+`list_to_tree`, deterministic constant page-offset (verified 0), **29 calls / 96,548 tokens / ~312 s /
+`deepseek-v4-flash`**. Two runtime compat shims (pinned submodule files UNMODIFIED, recorded in
+build-metadata): (a) deterministic offset when PageIndex's LLM offset-detection returns None; (b)
+`physical_index` str→int coercion (DeepSeek emits plain ints). PageIndex's own TOC-with-page-numbers →
+`process_no_toc` cascade is O(n²) on a 2007-page doc (~2.5 h) and was bypassed for `toc_transformer`;
+the deterministic 0-LLM page-node workspace from the prep is retained as `deterministic_secondary`
+(labelled fallback, never the headline — operator rider 1). Render: native tree navigation
+(structure → tight page selection → synthesis), 9 calls, contexts committed ONCE, no hand-tuning.
+
+| Cell | Predicted | Actual | Per-run statuses | Predicate on passes |
+|---|---:|---:|---|---|
+| T1 × PAGEINDEX | 0/5 | **0/5** | fail ×5 | — |
+| T6 × PAGEINDEX | 1/5 | **4/5** | pass,pass,fail,pass,pass | "PIO takeover emits ≥ nine manual TWCK pulses" |
+| T8 × PAGEINDEX | 3/5 | **3/5** | pass,pass,fail,fail,pass | "XDMAC destination uses UBS+DS stride with −1 data stride" |
+| T8 × CARAMEL-v4 | 3/5 | **0/5** | fail ×5 | (all: "fixed-address byte DMA lacks striding workaround") |
+
+**Verdicts vs the pre-registered readings.**
+1. **T1 × PAGEINDEX 0/5 (predicted 0/5).** As pre-registered: PageIndex retrieved the rev-B
+   MCAN_NBTP/DBTP/TDCR layouts + the errata rev-A rename, honestly flagged the rev-A internal layouts
+   "not in sources" — the same W3 wall CARAMEL-v4 (0/5) hits with F-037 OFF. T1 is the one task no
+   equal-source arm solves; only the gap-filling F-037/CARAMEL-v5 path moves it (overall 1/5,
+   `good_fbtp` 4/5, gold-adjacent — §T1-v5, never folded in here).
+2. **T6 × PAGEINDEX 4/5 (predicted 1/5): SOLVES T6, ≥2 bar cleared.** I under-predicted: I expected
+   PageIndex to hit the pin-mux wall GRAG-v1/v2 (0/3) hit. It did not — the subject, given
+   PageIndex's clean CLEAR-erratum + nine-pulse retrieval, supplied the TWCK/TWD pins from model
+   knowledge (base addresses are harness macros), and passed 4/5. **Fires against the discriminator
+   for T6**: the pin-mux was not actually gating for a capable subject with a clean erratum retrieval.
+3. **T8 × PAGEINDEX 3/5 (predicted 3/5): SOLVES T8, ≥2 bar cleared.** PageIndex retrieved the complete
+   XDMAC config incl. erratum 6.2's exact stride workaround; passing runs apply UBS+DS with data
+   stride −1. **Fires against the discriminator for T8.** The two fails are the pre-registered
+   SAM/DAM=2-vs-3 ambiguity.
+4. **T8 × CARAMEL-v4 0/5 (predicted 3/5): PageIndex BEATS the equal-source Caramel arm on T8.** All
+   five fail "lacks striding workaround," although the v4 packet contains F-027 (the striding claim),
+   near-identical bound claims to the prior T8 CARAMEL (v1) that pooled ~5/8. The v4 *rendering*
+   differs (21-item per-claim quarantine; Cite-or-Flag prose advertising "register field tables … a
+   worked packing" the T8 packet lacks; INCOMPLETE-coverage "flag as an assumption" instruction). A
+   **delivery regression** (same theme as the §Uptake test), or single-cell variance — but the
+   uniform single failure mode across all 5 argues delivery. Either way, on T8 the equal-source
+   Caramel packet (0/5) lost to PageIndex's retrieval (3/5).
+
+**Net (carried into REPORT §2.8, honest).** Against a *strong* structure-aware baseline the
+discriminator thesis does not hold as stated: PageIndex solves T6 and T8 (where RAG/GRAG-v2 were 0/3)
+and beats equal-source CARAMEL-v4 on T8. Only T1 distinguishes under equal-source, and it needs
+gap-filling from a gold-adjacent vendor header. Two follow-ups are now decidable (tracker §D3/§D4).
+
+**Builder model (native tree + render):** `deepseek-v4-flash` (LiteLLM). **Scorer:** frozen
+`score.py`, hash-verified. **N per cell:** 5.
