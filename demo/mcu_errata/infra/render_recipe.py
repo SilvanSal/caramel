@@ -375,6 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"MODEL DID NOT RETURN PARSEABLE JSON: {exc}", file=sys.stderr)
         print(f"  raw response saved to {RECIPE_DIR / 'response.raw.txt'}", file=sys.stderr)
         return 1
+    recipe = vr.normalize_packed_values(recipe)
 
     errors = vr.validate_recipe(recipe, bundle)
     if errors:
@@ -433,6 +434,7 @@ def main(argv: list[str] | None = None) -> int:
             "bytes": len(packet.encode("utf-8")),
             "approx_tokens": max(1, len(packet) // 4),
         },
+        "normalization": "packed step values deterministically recomputed from field_breakdown contributions before validation",
         "validation": "passed (validate_recipe + scan_rendered, bit positions present in delivered spans)",
     }
     RECIPE_DIR.mkdir(parents=True, exist_ok=True)

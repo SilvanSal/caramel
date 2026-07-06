@@ -215,6 +215,42 @@ def _auto_derived_tokens(step: dict) -> set[str]:
     return _expand(derived)
 
 
+def normalize_packed_values(recipe: dict) -> dict:
+    """Return *recipe* with step values deterministically packed from field contributions.
+
+    The apply-pass model supplies field-level contributions; the renderer, not the subject, performs
+    the final addition. This prevents arithmetic slips while preserving cite-or-flag grounding.
+    """
+    for step in recipe.get("steps", []):
+        contributions: list[int] = []
+        for field in step.get("field_breakdown", []):
+            if not isinstance(field, dict):
+                continue
+            contribution = _valid_field_contribution(field)
+            if contribution is not None:
+                contributions.append(contribution)
+        if not contributions:
+            continue
+        packed = sum(contributions)
+        packed_token = f"0x{packed:08X}"
+        if step.get("value") != packed_token:
+            step["value"] = packed_token
+            derivations = step.setdefault("derivations", [])
+            if isinstance(derivations, list):
+                derivations.append(
+                    {
+                        "token": packed_token,
+                        "from": [
+                            str(field.get("contribution"))
+                            for field in step.get("field_breakdown", [])
+                            if isinstance(field, dict) and field.get("contribution")
+                        ],
+                        "note": "Deterministically packed by render_recipe from validated field contributions.",
+                    }
+                )
+    return recipe
+
+
 def _field_map(step: dict) -> dict[str, dict]:
     fields: dict[str, dict] = {}
     for field in step.get("field_breakdown", []):

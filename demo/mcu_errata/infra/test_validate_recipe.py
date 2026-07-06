@@ -183,6 +183,13 @@ def test_t8_rejects_wrong_source_addressing_mode() -> None:
     assert any(e.startswith(vr.BAD_T8_SEMANTICS) and "SAM" in e for e in errors), errors
 
 
+def test_normalize_packed_values_recomputes_from_field_breakdown() -> None:
+    r = copy.deepcopy(_valid_recipe())
+    r["steps"][2]["value"] = "0x000C0C01"
+    normalized = vr.normalize_packed_values(r)
+    assert normalized["steps"][2]["value"] == "0x000D0051"
+
+
 def test_scan_rendered_catches_stray_prose_token() -> None:
     r = _valid_recipe()
     good_md = "# CARAMEL Context\nWrite XDMAC_CSA0 offset 0x60 = 0x20400000.\n"
