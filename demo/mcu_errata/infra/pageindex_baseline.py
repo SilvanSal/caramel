@@ -78,6 +78,13 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
+def display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path.resolve())
+
+
 def load_env_file(path: Path | None) -> list[str]:
     if path is None or not path.is_file():
         return []
@@ -193,7 +200,7 @@ def build_workspace() -> dict[str, object]:
 
     write_json(WORKSPACE / "_meta.json", meta)
     metadata = {
-        "built_at": utc_now(),
+        "built_at": "deterministic-zero-llm-build",
         "pageindex": {
             "upstream": PAGEINDEX_UPSTREAM,
             "license": PAGEINDEX_LICENSE,
@@ -437,7 +444,7 @@ def render_context(
     out_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     return {
         "task_id": task_id,
-        "out": str(out_path.relative_to(ROOT)),
+        "out": display_path(out_path),
         "query_sha256": sha256_text(query),
         "context_sha256": sha256_text(out_path.read_text(encoding="utf-8")),
         "retrieved_pages": [{"source": citation(page), "score": round(score, 4)} for score, page in hits],

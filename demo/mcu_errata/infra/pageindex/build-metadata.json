@@ -6,7 +6,7 @@
     "note": "No LLM tree-building was run; the 3.4 MB datasheet was not sent to a model.",
     "output_tokens": 0
   },
-  "built_at": "2026-07-06T14:23:03.440523+00:00",
+  "built_at": "deterministic-zero-llm-build",
   "pageindex": {
     "license": "MIT",
     "pinned_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
