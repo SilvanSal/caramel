@@ -118,9 +118,42 @@ render prompt says "cite by locator, never 'Claim N'". Load-bearing constants (2
 9 gate unit tests pass (`infra/test_validate_grounding.py`). All five packets built by this one
 finalized pipeline.
 
-## Step 2 — pre-register / freeze / counted run
+## Step 2 — pre-register / freeze / counted run — DONE
 
-- (pending)
+Pre-registration (`experiment/predictions.json`) + `experiment/freeze.lock` (5 packets, harness/
+gate/scorer/loader infra, test_data.h5 sha256+137/137, git HEAD) committed BEFORE the first counted
+call (commit af5e7e3). 65 counted deepseek-v4-pro calls, fixed order, gold withheld, resumable.
+
+**Result (`experiment/results.json`) — reading (c), clean null:**
+
+| problem | vanilla | +CARAMEL packet | +SciCode background |
+|---|---|---|---|
+| dbr_39 | 0/5 | **0/5** | 5/5 |
+| tweezer_32 | 0/5 | **0/5** | 5/5 |
+| dft_12 | 0/5 | **0/5** | 5/5 |
+| lanczos_5 (control) | 0/5 | 0/5 | — |
+| supg_54 (control) | 0/5 | 0/5 | — |
+
+No canary hits. 24/25 packet-arm outputs cite the packet's source locators (delivered AND used).
+
+**Write-level mechanism (why the null — uniform across headline problems):** the deciding fact is
+the problem-SPECIFIC convention/parametrization, which the task-blind topic-keyword corpus does not
+uniquely supply and the (task-specific) background pins exactly.
+- **dft_12:** gold uses Rydberg-scaled dimensionless units → `f = l(l+1)/x^2 - 2Z/x - eps`
+  (energy coeff 1). Packet delivered internally-consistent Hartree atomic units →
+  `f = l(l+1)/r^2 - 2*energy - 2/r` (energy coeff 2). Both standard; only the background's is THIS
+  problem's.
+- **dbr_39:** subject followed the delivered evidence and built the two-layer product correctly, but
+  in the Abeles FIELD-matrix basis (`A=cos, B=(i/n)sin, …`). Gold uses the wave-amplitude/Fresnel
+  basis (`A=(n1+n2)^2/4n1n2·e^-2iφ - …`). Correct physics, wrong basis → different numbers.
+- **tweezer_32:** honest coverage:incomplete — the backstop confirmed 3/4 load-bearing residuals
+  (geometry, dyadic Green's-function form, field phase) are absent from the public corpus. Background
+  supplies the exact dyadic propagator + force formula.
+
+The grounding/audit machinery worked perfectly (no unflagged invention, cite-or-flag, honest
+coverage, no leak). The limitation is corpus/convention SELECTION, not delivery: faithful grounding
+in a corpus carrying a different-but-standard convention yields wrong code. Controls behaved (no
+packet lift → reading (d) did NOT fire).
 
 ## Step 3 — writeup
 
