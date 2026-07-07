@@ -227,7 +227,7 @@ _New (B-src, 2026-07-06):_
      PageIndex selection rationale + "tested baselines, not all tooling" scoping pre-registered.
      Full riders verbatim in `pageindex-prep.md` §Operator decisions.
   **COUNTED SCREEN EXECUTED 2026-07-06 (branch `slice/d2-pageindex-counted`, NOT pushed — Fable
-  reviews).** Native tree built (PageIndex's own `toc_transformer`+`list_to_tree`, pinned submodule):
+  reviews).** **→ MERGED TO MASTER 2026-07-07 (merge commit `d326383`).** Native tree built (PageIndex's own `toc_transformer`+`list_to_tree`, pinned submodule):
   datasheet → **416-node** tree, errata → **88-node** tree, 29 calls / 96.5K tokens (`deepseek-v4-flash`),
   submodule UNMODIFIED (2 runtime compat shims recorded). 20 counted `deepseek-v4-pro` calls, canary
   clean 20/20, frozen scorer hash-verified vs `freeze.lock`, `freeze-pageindex.lock` (111 files)
@@ -245,7 +245,9 @@ _New (B-src, 2026-07-06):_
   quoted separately). CARAMEL-v5 is NEVER folded into the equal-source row. Detail: REPORT §2.8 +
   results-followup §PageIndex-screen (+ `results-pageindex.json`, `predictions-pageindex.json`).
 - [x] D7 — **RECALL BACKSTOP BUILT + TEST PAIR DONE 2026-07-06 (Codex, branch
-  `slice/d7-recall-backstop`, not pushed).** Design note:
+  `slice/d7-recall-backstop`, not pushed).** **→ MERGED TO MASTER 2026-07-07 (merge commit
+  `d326383`; the six D7 commits were cherry-picked into the merged d9 chain, source branch
+  force-deleted since its tip also carried two stray D6 duplicates never merged).** Design note:
   `demo/mcu_errata/experiment/recall-backstop.md`; infra:
   `demo/mcu_errata/infra/recall_backstop.py`; result traces:
   `demo/mcu_errata/experiment/recall-backstop/`. Backstop uses the D2 native PageIndex tree
@@ -302,6 +304,7 @@ _New (B-src, 2026-07-06):_
   grounding still needs separate operator authorization.
 - [x] D6 — T8 delivery head-to-head — **COUNTED SCREEN EXECUTED 2026-07-06 (Claude Opus 4.8 session,
   branch `slice/d6-t8-recipe-head-to-head` off the clean D2 tip `5728fd4`, NOT pushed — Fable reviews).**
+  **→ MERGED TO MASTER 2026-07-07 (merge commit `d326383`).**
   Tests §2.8's delivery diagnosis directly: **CARAMEL-v6**, an apply pass that holds the bound claims
   constant (same as v4, F-037 OFF) and synthesizes them once — via one `deepseek-v4-flash` LiteLLM call
   (~$0.0006), gated by a mechanical cite-or-flag validator (`infra/validate_recipe.py`) + `scan_rendered`,
@@ -325,7 +328,8 @@ _New (B-src, 2026-07-06):_
   `predictions-t8v6.json`). **Open item:** a packed-hex v6 variant (deliver the ready CC0 word, not just
   fields) is the natural next test of whether bit-packing delivery closes the gap — needs operator go.
 - [x] D8 - T8 v7 rematch - **COUNTED SCREEN EXECUTED 2026-07-06 (branch
-  `slice/d8-t8-v7-rematch` off D6 tip `3538ff1`, D7 cherry-picked, NOT pushed).** Fresh residual
+  `slice/d8-t8-v7-rematch` off D6 tip `3538ff1`, D7 cherry-picked, NOT pushed).** **→ MERGED TO MASTER
+  2026-07-07 (merge commit `d326383`).** Fresh residual
   backstop for `XDMAC_CC` field bit positions returned FOUND in the extracted datasheet corpus
   (selected p460-p467; accepted p461 quote delivers `DAM[1:0]` at bits 19:18 and the other channel
   configuration fields). Cost: 3 flash calls / 26,951 tokens / $0.00186309. Materialized
@@ -353,7 +357,9 @@ _New (B-src, 2026-07-06):_
   DAM/field list); v7 mitigates by requiring bit positions in delivered evidence spans. Detail: REPORT
   §2.10 (+ D9 correction) + results-followup §T8-v7 (+ `results-t8v7.json`, `predictions-t8v7.json`).
 - [x] D9 - harness validity fix + clean T8 re-count - **EXECUTED 2026-07-07 (branch
-  `slice/d9-harness-fix-recount` off D8 tip `b5b088c`, NOT pushed — Fable reviews).** The D8 same-day
+  `slice/d9-harness-fix-recount` off D8 tip `b5b088c`, NOT pushed — Fable reviews).** **→ MERGED TO
+  MASTER 2026-07-07 (merge commit `d326383`); this branch was the merge head — d9 ⊃ d8 ⊃ d6 + d7.**
+  The D8 same-day
   PageIndex 0/5 was a HARNESS ARTIFACT: the write-trace stub read all-ones, hanging a free-channel
   `while (XDMAC_GS & STx)` busy-wait before the first write; 4/5 PageIndex "fails" were ZERO-WRITE runs
   holding the complete workaround, mislabeled by the predicate. Fix = peripheral model ONLY
