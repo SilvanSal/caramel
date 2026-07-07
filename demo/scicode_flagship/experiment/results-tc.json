@@ -1,0 +1,73 @@
+{
+  "candidate": "scicode_flagship",
+  "arm": "CARAMEL-tc (task-conditioned re-selection)",
+  "subject_model": "deepseek-v4-pro",
+  "gold": "independent SciCode test_data.h5 (137/137 loader-verified), withheld from arm",
+  "frozen_git_head": "0ab4d2ac986d3aefb977a81c52b0c2c187f0e24d",
+  "canary_hit_any": false,
+  "counts": {
+    "tweezer_32/packet-tc": "3/5"
+  },
+  "f0_baseline": {
+    "tweezer_32/vanilla": "0/5",
+    "tweezer_32/packet": "0/5",
+    "tweezer_32/background": "5/5"
+  },
+  "runs": [
+    {
+      "problem": "tweezer_32",
+      "arm": "packet-tc",
+      "run": 1,
+      "outcome": "crash",
+      "detail": "exec: IndentationError: unexpected indent (<string>, line 2)",
+      "canary_hit": false,
+      "response_id": "e75d7159-7284-48bd-83bc-722856f87826",
+      "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+      "created_at": "2026-07-07T23:29:48.108509+00:00"
+    },
+    {
+      "problem": "tweezer_32",
+      "arm": "packet-tc",
+      "run": 2,
+      "outcome": "correct",
+      "detail": "3 cases",
+      "canary_hit": false,
+      "response_id": "f79a3b27-fa67-44da-be6b-75d450b9af4d",
+      "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+      "created_at": "2026-07-07T23:30:06.889010+00:00"
+    },
+    {
+      "problem": "tweezer_32",
+      "arm": "packet-tc",
+      "run": 3,
+      "outcome": "crash",
+      "detail": "exec: SyntaxError: invalid syntax (<string>, line 1)",
+      "canary_hit": false,
+      "response_id": "9b8ccbaf-4a94-45e8-9428-e28b80061ab7",
+      "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+      "created_at": "2026-07-07T23:30:27.301248+00:00"
+    },
+    {
+      "problem": "tweezer_32",
+      "arm": "packet-tc",
+      "run": 4,
+      "outcome": "correct",
+      "detail": "3 cases",
+      "canary_hit": false,
+      "response_id": "7a74978d-3f9b-4eb2-852f-d44488942329",
+      "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+      "created_at": "2026-07-07T23:30:44.031764+00:00"
+    },
+    {
+      "problem": "tweezer_32",
+      "arm": "packet-tc",
+      "run": 5,
+      "outcome": "correct",
+      "detail": "3 cases",
+      "canary_hit": false,
+      "response_id": "77aeb8cf-8b86-45d9-a0f8-915d1cb5dd93",
+      "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+      "created_at": "2026-07-07T23:30:59.991617+00:00"
+    }
+  ]
+}
