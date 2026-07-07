@@ -1,0 +1,102 @@
+```yaml
+- claim: "The characteristic matrix M of a single homogeneous dielectric layer at normal incidence has the form `M = [ [ cos(delta), (i/eta) * sin(delta) ], [ i * eta * sin(delta), cos(delta) ] ]`."
+  claim_role: generative
+  scope: "single homogeneous dielectric layer at normal incidence"
+  source_id: "S-001"
+  excerpt: |
+    For a single layer of refractive index n and physical thickness d, at normal
+    incidence, the characteristic matrix has the form
+
+        M = [ [ cos(delta),        (i/eta) * sin(delta) ],
+              [ i * eta * sin(delta), cos(delta)        ] ]
+- claim: "The elements of the characteristic matrix are written as `A = cos(delta)`, `B = (i/eta) sin(delta)`, `C = i eta sin(delta)`, `D = cos(delta)`."
+  claim_role: generative
+  scope: "characteristic matrix of a single homogeneous dielectric layer"
+  source_id: "S-001"
+  excerpt: |
+    The four
+    elements are conventionally written as A = cos(delta), B = (i/eta) sin(delta),
+    C = i eta sin(delta),
+    and D = cos(delta), so that the matrix is (A, B, C, D).
+- claim: "The characteristic matrix is unimodular: `A*D - B*C = 1`."
+  claim_role: invariant
+  scope: "characteristic matrix of a single homogeneous dielectric layer"
+  source_id: "S-001"
+  excerpt: |
+    The four
+    elements are conventionally written as A = cos(delta), B = (i/eta) sin(delta),
+    C = i eta sin(delta),
+    and D = cos(delta), so that the matrix is (A, B, C, D). The matrix is unimodular: A*D - B*C = 1.
+- claim: "The phase thickness delta is defined as `delta = 2 * pi * n * d / lambda`."
+  claim_role: generative
+  scope: "phase thickness of a layer with refractive index n and physical thickness d"
+  source_id: "S-001"
+  excerpt: |
+    The phase thickness (also called the layer phase or phase shift) is
+
+        delta = 2 * pi * n * d / lambda,
+- claim: "At normal incidence the optical admittance eta equals the refractive index n (`eta = n`) in free-space admittance units."
+  claim_role: invariant
+  scope: "optical admittance of a layer at normal incidence"
+  source_id: "S-001"
+  excerpt: |
+    At normal incidence the optical admittance eta equals the refractive index n (in free-space
+    admittance units), so eta = n may be substituted directly.
+- claim: "For a quarter-wave stack, the physical thickness d of a layer with refractive index n at the design wavelength lambda_b is set to `d = lambda_b / (4 * n)`."
+  claim_role: generative
+  scope: "quarter-wave layer in a distributed Bragg reflector"
+  source_id: "S-002"
+  excerpt: |
+    That is, the physical thickness of a layer of refractive index n
+    is set to
+
+        d = lambda_b / (4 * n),
+
+    so that the optical thickness n*d of every layer equals lambda_b / 4.
+- claim: "For a quarter-wave layer, the phase shift phi for incident light of wavelength lambda_in is `phi = pi * lambda_b / (2 * lambda_in)`."
+  claim_role: generative
+  scope: "quarter-wave layer in a distributed Bragg reflector"
+  source_id: "S-002"
+  excerpt: |
+    Because the phase thickness is
+    delta = 2*pi*n*d/lambda, substituting the quarter-wave thickness d = lambda_b/(4 n) makes the layer
+    index n cancel, giving the phase shift of a quarter-wave layer for incident light of wavelength
+    lambda_in as
+
+        phi = 2*pi*n*(lambda_b/(4 n))/lambda_in = pi * lambda_b / (2 * lambda_in).
+- claim: "For the Bragg wavelength (`lambda_in = lambda_b`), the phase shift phi of a quarter-wave layer equals `pi/2`."
+  claim_role: constraint
+  scope: "quarter-wave layer at the Bragg wavelength"
+  source_id: "S-002"
+  excerpt: |
+    This phase is therefore the same for both the high-index and the low-index layer of the pair, and at
+    the Bragg wavelength (lambda_in = lambda_b) it equals pi/2 — the origin of the name "quarter-wave".
+- claim: "The characteristic matrix of the whole multilayer stack is the ordered product `M_stack = M_1 * M_2 * ... * M_N` taken in the order in which light crosses them."
+  claim_role: generative
+  scope: "multilayer stack of thin films"
+  source_id: "S-003"
+  excerpt: |
+    When several layers are stacked, the characteristic matrix of the whole stack is the ordered product
+    of the individual layer characteristic matrices, taken in the order in which the light crosses them:
+
+        M_stack = M_1 * M_2 * ... * M_N.
+- claim: "The stack matrix for one period of a two-material DBR is `M = M(n1) * M(n2)`, where M(n1) and M(n2) are the single-layer matrices for the two materials using their own admittances `eta = n` and the shared quarter-wave phase phi."
+  claim_role: generative
+  scope: "one period of a two-material distributed Bragg reflector"
+  source_id: "S-003"
+  excerpt: |
+    For one period of a two-material distributed Bragg reflector the stack matrix is the product of the
+    two single-layer matrices, one for the first material (refractive index n1) and one for the second
+    (refractive index n2):
+
+        M = M(n1) * M(n2),
+
+    with each factor evaluated using that layer's own admittance eta = n while both share the same
+    quarter-wave phase phi.
+- claim: "Matrix multiplication in the stack product is not commutative; the order `M(n1)` then `M(n2)` must be preserved."
+  claim_role: constraint
+  scope: "multilayer stack matrix product"
+  source_id: "S-003"
+  excerpt: |
+    Matrix multiplication is not commutative, so the order M(n1) then M(n2) must be preserved.
+```

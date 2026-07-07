@@ -1,0 +1,33 @@
+{
+  "schema": "caramel.scicode_flagship.recall_backstop.v1",
+  "created_at": "2026-07-07T19:44:12.629464+00:00",
+  "problem": "dbr_39",
+  "residual": "i, the imaginary unit used in the off-diagonal characteristic matrix elements B and C",
+  "residual_sha256": "f8b636a965532b5ecc2f063bcaa73f48e088915a9a6c4db0f3619709906745a1",
+  "outcome": "FOUND",
+  "candidate": {
+    "candidate_fact": "The imaginary unit i appears in the off-diagonal characteristic matrix elements B and C for a lossless film.",
+    "quote": "The imaginary unit i appears in the off-diagonal elements because the layer imposes a phase, not an amplitude, change on a lossless film.",
+    "source_id": "S-001",
+    "provenance": "in_corpus_backstop",
+    "status": "candidate_unverified"
+  },
+  "provenance": {
+    "source": "in_corpus_backstop",
+    "proposal_only": true,
+    "verification_required": true,
+    "model": "deepseek-v4-pro",
+    "corpus_boundary": "exactly dbr_39/sources/*.md"
+  },
+  "raw_model_output": "{\n  \"outcome\": \"FOUND\",\n  \"candidate_fact\": \"The imaginary unit i appears in the off-diagonal characteristic matrix elements B and C for a lossless film.\",\n  \"quote\": \"The imaginary unit i appears in the off-diagonal elements because the layer imposes a phase, not an amplitude, change on a lossless film.\",\n  \"source_id\": \"S-001\",\n  \"notes\": \"The residual refers generically to 'the imaginary unit used in the off-diagonal characteristic matrix elements B and C,' matching the explicit statement in S-001 that i appears in those elements.\"\n}",
+  "usage": {
+    "prompt_tokens": 1472,
+    "completion_tokens": 128,
+    "total_tokens": 1600,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1472
+  }
+}

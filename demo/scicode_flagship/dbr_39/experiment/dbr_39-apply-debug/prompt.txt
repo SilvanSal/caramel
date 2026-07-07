@@ -1,0 +1,172 @@
+# TASK
+
+Dependencies available:
+import numpy as np
+
+Implement this function:
+Given the refractive indices of the two layers ($n_1$ and $n_2$), and that the layer thickness is set as quarter-wavelength of $\lambda_b$. Provide a function to calculate the phase shift $\phi$ of an incident light with the wavelength $\lambda_{in}$, and therefore the propagate matrix. The output should be a tuple of the matrix element (A,B,C,D).
+
+def matrix_elements(lambda_in, lambda_b, n1, n2):
+    '''Calculates the phase shift and the A/B/C/D matrix factors for a given wavelength.
+    Input:
+    lambda_in (float): Wavelength of the incident light in nanometers.
+    lambda_b (float): Resonant wavelength in nanometers.
+    n1 (float): Refractive index of the first material.
+    n2 (float): Refractive index of the second material.
+    Output:
+    matrix (2 by 2 numpy array containing 4 complex numbers): Matrix used in the calculation of the transmission coefficient.
+    '''
+    return matrix
+
+# BOUND CLAIMS (with cited evidence)
+
+## Claim 1 — locator S-001#p4  [invariant]
+At normal incidence the optical admittance eta equals the refractive index n (`eta = n`) in free-space admittance units.
+
+Evidence span (S-001#p4), verbatim:
+```
+At normal incidence the optical admittance eta equals the refractive index n (in free-space
+admittance units), so eta = n may be substituted directly.
+```
+
+## Claim 2 — locator S-002#p3  [constraint]
+For the Bragg wavelength (`lambda_in = lambda_b`), the phase shift phi of a quarter-wave layer equals `pi/2`.
+
+Evidence span (S-002#p3), verbatim:
+```
+This phase is therefore the same for both the high-index and the low-index layer of the pair, and at
+the Bragg wavelength (lambda_in = lambda_b) it equals pi/2 — the origin of the name "quarter-wave".
+```
+
+## Claim 3 — locator S-003#p3  [constraint]
+Matrix multiplication in the stack product is not commutative; the order `M(n1)` then `M(n2)` must be preserved.
+
+Evidence span (S-003#p3), verbatim:
+```
+Matrix
+multiplication is not commutative, so the order M(n1) then M(n2) must be preserved.
+```
+
+## Claim 4 — locator S-001#p1  [generative]
+The characteristic matrix M of a single homogeneous dielectric layer at normal incidence has the form `M = [ [ cos(delta), (i/eta) * sin(delta) ], [ i * eta * sin(delta), cos(delta) ] ]`.
+
+Evidence span (S-001#p1), verbatim:
+```
+For a single layer of refractive index n and physical thickness d, at normal
+incidence, the characteristic matrix has the form
+
+    M = [ [ cos(delta),        (i/eta) * sin(delta) ],
+          [ i * eta * sin(delta), cos(delta)        ] ]
+```
+
+## Claim 5 — locator S-001#p2  [generative]
+The elements of the characteristic matrix are written as `A = cos(delta)`, `B = (i/eta) sin(delta)`, `C = i eta sin(delta)`, `D = cos(delta)`.
+
+Evidence span (S-001#p2), verbatim:
+```
+The four
+elements are conventionally written as A = cos(delta), B = (i/eta) sin(delta), C = i eta sin(delta),
+and D = cos(delta), so that the matrix is (A, B, C, D).
+```
+
+## Claim 6 — locator S-001#p3  [generative]
+The phase thickness delta is defined as `delta = 2 * pi * n * d / lambda`.
+
+Evidence span (S-001#p3), verbatim:
+```
+The phase thickness (also called the layer phase or phase shift) is
+
+    delta = 2 * pi * n * d / lambda,
+```
+
+## Claim 7 — locator S-002#p1  [generative]
+For a quarter-wave stack, the physical thickness d of a layer with refractive index n at the design wavelength lambda_b is set to `d = lambda_b / (4 * n)`.
+
+Evidence span (S-002#p1), verbatim:
+```
+That is, the physical thickness of a layer of refractive index n
+is set to
+
+    d = lambda_b / (4 * n),
+
+so that the optical thickness n*d of every layer equals lambda_b / 4.
+```
+
+## Claim 8 — locator S-002#p2  [generative]
+For a quarter-wave layer, the phase shift phi for incident light of wavelength lambda_in is `phi = pi * lambda_b / (2 * lambda_in)`.
+
+Evidence span (S-002#p2), verbatim:
+```
+Because the phase thickness is
+delta = 2*pi*n*d/lambda, substituting the quarter-wave thickness d = lambda_b/(4 n) makes the layer
+index n cancel, giving the phase shift of a quarter-wave layer for incident light of wavelength
+lambda_in as
+
+    phi = 2*pi*n*(lambda_b/(4 n))/lambda_in = pi * lambda_b / (2 * lambda_in).
+```
+
+## Claim 9 — locator S-003#p1  [generative]
+The characteristic matrix of the whole multilayer stack is the ordered product `M_stack = M_1 * M_2 * ... * M_N` taken in the order in which light crosses them.
+
+Evidence span (S-003#p1), verbatim:
+```
+When several layers are stacked, the characteristic matrix of the whole stack is the ordered product
+of the individual layer characteristic matrices, taken in the order in which the light crosses them:
+
+    M_stack = M_1 * M_2 * ... * M_N.
+```
+
+## Claim 10 — locator S-003#p2  [generative]
+The stack matrix for one period of a two-material DBR is `M = M(n1) * M(n2)`, where M(n1) and M(n2) are the single-layer matrices for the two materials using their own admittances `eta = n` and the shared quarter-wave phase phi.
+
+Evidence span (S-003#p2), verbatim:
+```
+For one period of a two-material distributed Bragg reflector the stack matrix is the product of the
+two single-layer matrices, one for the first material (refractive index n1) and one for the second
+(refractive index n2):
+
+    M = M(n1) * M(n2),
+
+with each factor evaluated using that layer's own admittance eta = n while both share the same
+quarter-wave phase phi.
+```
+
+# CITABLE LOCATORS
+
+Cite ONLY from this exact set (plus the literal "task"): "S-001#p4", "S-002#p3", "S-003#p3", "S-001#p1", "S-001#p2", "S-001#p3", "S-002#p1", "S-002#p2", "S-003#p1", "S-003#p2". Never invent a locator.
+
+# INSTRUCTIONS
+
+Produce a WORKED, task-specific recipe that tells an implementer exactly how to compute the function
+in the TASK, using ONLY the BOUND CLAIMS and their EVIDENCE SPANS below plus the TASK text.
+
+Reason explicitly: identify what the function must return, then lay out the ordered computation
+steps — which formula/convention from which claim to apply, and in what order — so that a competent
+programmer can implement it without any further domain knowledge. Give formulas in plain-text math.
+
+GROUNDING RULES (a mechanical validator will reject any violation):
+- Every step's `text` must be traceable, via that step's `citations`, to a cited claim/evidence span
+  (cite the locator, e.g. "S-001#p1") OR to the TASK (cite the literal "task").
+- Every NUMERIC constant you write in a step must appear in a cited claim/evidence span or the task.
+  If you must COMPUTE a value from grounded quantities, add a `derivations` entry (the token, the
+  grounded inputs in `from`, a short `note`). If a needed value appears in NONE of the claims/
+  evidence/task, add an `assumptions` entry (token + reason) — do not invent it silently.
+- Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable locator set
+  (plus the literal "task"); never invent a locator.
+- Do not emit executable code; describe the computation in words + plain-text formulas.
+
+OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:
+{
+  "problem": "<the task id>",
+  "summary": "<one sentence: what the function computes>",
+  "steps": [
+    {
+      "order": <int, 1-based>,
+      "text": "<one instruction: what to compute and the formula/convention to use>",
+      "citations": ["<locator or 'task'>", ...],
+      "derivations": [ {"token": "<computed value>", "from": ["<grounded value>", ...], "note": "<why>"} ],
+      "assumptions": [ {"token": "<value>", "reason": "<why it is not in the sources>"} ]
+    }
+  ]
+}
+`derivations` and `assumptions` are optional per step; omit when empty.

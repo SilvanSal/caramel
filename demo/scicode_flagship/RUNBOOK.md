@@ -76,7 +76,27 @@ _Current core wins on conflict; each substitution recorded here._
 
 ## Step 1 — corpora + packets
 
-- (pending)
+**Infra built (`infra/`), general + reusable:** `harness.py` (gold/prompt/score, reuses
+scicode_screen), `build_extract.py` (task-blind extraction), `build_findings.py` (deterministic
+findings+manifest, per-problem prefix+seed rule), `build_apply.py` (apply-pass render + grounding
+gate + delivered evidence spans), `validate_grounding.py` (SciCode-general no-unflagged-invention
+gate), `recall_backstop.py` (in-corpus targeted reread).
+
+**dbr_39 — DONE, packet frozen.**
+- Sources: 3 public transfer-matrix references (Abeles characteristic matrix; DBR quarter-wave
+  stack; multilayer = ordered product). Selected by problem topic keywords only.
+- Extraction (task-blind, deepseek-v4-pro): 11 atomic findings. Conversion: 10 kept, 1 dropped
+  (passage overlap). Validated by core; route → 10 bound (7 generative, 3 invariant), 0 flagged.
+- Apply-pass: 7-step worked recipe, per-step citations, both gates pass (validate_grounding +
+  scan_rendered). Delivered evidence = all 10 spans (hash-verified). `packet_sha` 561bff31…
+- Coverage: `incomplete` — but the SOLE residual flagged was "i" (imaginary unit); recall backstop
+  returned FOUND (S-001 states "the imaginary unit i…"), so the incompleteness is a spurious
+  over-flag, not a real gap. Corpus is materially complete. Backstop record committed.
+- **Open (measured by the counted run, NOT touched — oracle-blind):** the worked recipe assembled
+  a SINGLE-layer matrix (n1 only) though the delivered evidence includes the two-material product
+  span S-003#p2. Whether the gold wants single-layer or the two-layer product is what the packet
+  vs background arms will decide. If the packet's single-layer synthesis is wrong and background is
+  right, that is a clean reading-(b)/(c) result, reported straight.
 
 ## Step 2 — pre-register / freeze / counted run
 

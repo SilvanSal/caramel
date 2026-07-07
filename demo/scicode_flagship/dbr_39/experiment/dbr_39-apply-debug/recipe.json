@@ -1,0 +1,80 @@
+{
+  "problem": "matrix_elements",
+  "steps": [
+    {
+      "assumptions": [],
+      "citations": [
+        "S-002#p2"
+      ],
+      "derivations": [],
+      "order": 1,
+      "text": "Compute the phase shift phi for the quarter-wave layer using the formula phi = pi * lambda_b / (2 * lambda_in)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p4"
+      ],
+      "derivations": [],
+      "order": 2,
+      "text": "Set the optical admittance eta equal to the refractive index n1 using the convention eta = n (free-space admittance units)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 3,
+      "text": "Compute A = cos(phi)."
+    },
+    {
+      "assumptions": [
+        {
+          "reason": "imaginary unit, standard in complex numbers, not explicitly defined in claims beyond the matrix form in S-001#p1",
+          "token": "i"
+        }
+      ],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 4,
+      "text": "Compute B = (i / eta) * sin(phi), where i is the imaginary unit."
+    },
+    {
+      "assumptions": [
+        {
+          "reason": "imaginary unit, standard in complex numbers, not explicitly defined in claims beyond the matrix form in S-001#p1",
+          "token": "i"
+        }
+      ],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 5,
+      "text": "Compute C = i * eta * sin(phi)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 6,
+      "text": "Compute D = cos(phi)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p1",
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 7,
+      "text": "Form the 2x2 matrix as [[A, B], [C, D]] using the computed values."
+    }
+  ],
+  "summary": "For a single quarter-wave layer at normal incidence, compute the phase shift phi and the (A,B,C,D) characteristic matrix elements using the refractive index n1, wavelength lambda_in and design wavelength lambda_b."
+}
