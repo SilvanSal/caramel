@@ -338,13 +338,46 @@ _New (B-src, 2026-07-06):_
   | Task | stale D2 PageIndex | same-day PageIndex | CARAMEL-v6 | CARAMEL-v7 |
   |---|---|---|---|---|
   | T8 | **3/5** | **0/5** | 1/5 | **5/5** |
-  Reading (a) fired: v7 >=4/5 and beat the same-day PageIndex control, scoped to tested baselines and
-  this subject/date. Drift caveat also mandatory: PageIndex moved from stale 3/5 to same-day 0/5, so
-  stale rows stay visible. Write-level check: all five v7 passes wrote `CC0=0x000D0051` (`DAM=3`),
-  `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0`; non-crash PageIndex failures wrote no relevant
-  channel registers. Contamination hazard disclosed (D6/D8 text named DAM/field list); v7 mitigates by
-  requiring bit positions in delivered evidence spans. Detail: REPORT §2.10 + results-followup §T8-v7
-  (+ `results-t8v7.json`, `predictions-t8v7.json`).
+  **⚠ CORRECTED by D9 (2026-07-07) — pre-fix harness; do not quote "5/5 vs 0/5".** The same-day
+  PageIndex **0/5** is artifact-contaminated: 4 of 5 runs are ZERO-WRITE — the code held the complete
+  workaround (DAM=3 @19:18, data stride `0xFFFF`, microblock stride 0) but hung on a free-channel
+  `while (XDMAC_GS & STx)` poll before its first write (the all-ones stub read never clears STx), and
+  the predicate mislabeled the hang. The stale D2 3/5 likewise hid one zero-write run (validity-filtered
+  **3/4**). Original reading text kept for the record below; superseded by §D9. Under the D9 harness fix
+  the OLD outputs re-score: D8 PageIndex 0/5→4/5, D2 PageIndex 3/5→4/5, CARAMEL-v7 stays 5/5.
+  _(Original D8 reading, pre-fix:)_ Reading (a) fired: v7 >=4/5 and beat the same-day PageIndex control,
+  scoped to tested baselines and this subject/date. Drift caveat also mandatory: PageIndex moved from
+  stale 3/5 to same-day 0/5, so stale rows stay visible. Write-level check: all five v7 passes wrote
+  `CC0=0x000D0051` (`DAM=3`), `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0`; non-crash PageIndex
+  failures wrote no relevant channel registers. Contamination hazard disclosed (D6/D8 text named
+  DAM/field list); v7 mitigates by requiring bit positions in delivered evidence spans. Detail: REPORT
+  §2.10 (+ D9 correction) + results-followup §T8-v7 (+ `results-t8v7.json`, `predictions-t8v7.json`).
+- [x] D9 - harness validity fix + clean T8 re-count - **EXECUTED 2026-07-07 (branch
+  `slice/d9-harness-fix-recount` off D8 tip `b5b088c`, NOT pushed — Fable reviews).** The D8 same-day
+  PageIndex 0/5 was a HARNESS ARTIFACT: the write-trace stub read all-ones, hanging a free-channel
+  `while (XDMAC_GS & STx)` busy-wait before the first write; 4/5 PageIndex "fails" were ZERO-WRITE runs
+  holding the complete workaround, mislabeled by the predicate. Fix = peripheral model ONLY
+  (`same70_trace.repl` `d2f9c7f5…`→`6ee0427a…`): `XDMAC_GS` (0x24) idle `STx=0` (DS60001527J p.494/451),
+  `XDMAC_CISx` (0x5C+x*0x40) `BIS`-done (p.451/461); all else all-ones. `score.py`/`predicates/t8.py`
+  byte-unchanged (scorer integrity vs `freeze.lock` intact). **Regression** over all 38 committed T8
+  outputs: 5 `fail→pass` flips, all previously zero-write (D2 PAGEINDEX/r4, D8 PAGEINDEX/r1–r4); no other
+  verdict moves; fix flips no non-artifact verdict (`experiment/diagnostics/d9-harness-fix/`). Pre-reg
+  `predictions-t8v9.json`, freeze `freeze-t8v9.lock` (83 files; contexts byte-identical to
+  `freeze-t8v7.lock`; harness change asserted), 10 counted `deepseek-v4-pro` calls, N=5, fixed order,
+  canary clean 10/10, no early stop. **Result (same-day, same fixed harness):**
+  | Task | CARAMEL-v7 | PAGEINDEX |
+  |---|---|---|
+  | T8 | **5/5** | **4/5** (r2 compile/trace crash; no zero-write runs) |
+  Pre-registered reading **(b)** — NO robust tally beat: the gap is one run and it is a PageIndex crash,
+  not a striding failure (5/5 vs 4/4 among compiling runs). Reading (d) does NOT fire (no zero-write runs
+  post-fix). Surviving equal-source claims, scoped to tested baselines/subject/date: **determinism**
+  (5/5 identical register programming), **cost** (v7 bundle ≈7.1× smaller, 18,989 vs 134,488 bytes),
+  **audit trail** (validate_recipe/scan_rendered grounding). The D8 "5/5 vs 0/5" headline is retired as
+  artifact-contaminated. Honesty: scorer/harness changed mid-experiment (hashes recorded); the fix was
+  designed after seeing PageIndex's failures (mitigated by the no-non-artifact-flip regression); crashes
+  stay counted as fails. Builder `claude-opus-4-8`; subject `deepseek-v4-pro`. Detail: REPORT §2.11 (+
+  §2.10 correction) + results-followup §T8-v9 (+ `results-t8v9.json`, `predictions-t8v9.json`,
+  `D9-RUNBOOK.md`).
 
 **D3 note:** FinanceBench-style QA benchmarks measure the layer PageIndex optimizes (find the
 passage, answer). Caramel's claim is a different layer (verified claims → gated codegen → audit

@@ -429,18 +429,35 @@ sessions, canary clean 10/10, no early stop.
 |---|---:|---:|---:|---:|---:|
 | T8 | 3/5 | **0/5** | 0/5 | 1/5 | **5/5** |
 
-Pre-registered reading **(a)** fires: v7 is >=4/5 and beats the same-day PageIndex control, so
-equal-source Caramel beats the strongest tested baseline on T8, scoped to these tested baselines and
-this subject/date. The **drift caveat** also fires in spirit: the same PageIndex arm moved from the
-stale D2 row 3/5 to 0/5 in the D8 same-day control. Therefore the defensible headline is the same-day
-one (5/5 vs 0/5), with all stale cross-date rows kept visible.
+_All rows above are **pre-fix harness** (scorer/harness lineage `same70_trace.repl` `d2f9c7f5…`).
+The Same-day PageIndex **0/5** in this row is **artifact-contaminated** and is corrected below and
+superseded by §2.11 — do not quote it._
 
-**Write-level check.** All five v7 passes wrote the same relevant channel registers:
-`CC0=0x000D0051` (`DAM=3`), `CDS_MSP0` high half `0xFFFF`, and `CDUS_MSP0=0x00000000`. The four
-non-crash same-day PageIndex failures wrote no relevant `XDMAC_CC0` / `CDS_MSP0` / `CDUS_MSP0` channel
-registers; the fifth PageIndex run crashed at compile/trace and was counted as a fail. This closes the
-D6 failure locus directly: once the in-corpus bit positions and packed words are delivered, the subject
-uses the UBS+DS destination stride workaround reliably.
+> **Correction (D9, 2026-07-07 — harness validity fix).** The D8 "5/5 vs 0/5" headline does **not**
+> survive. Four of the five same-day PageIndex "failures" are **zero-write** runs: the generated code
+> holds the *complete* correct workaround (DAM=3 at 19:18, data stride `0xFFFF`, microblock stride 0)
+> but opens with a defensive free-channel status poll — `while (read32(XDMAC_GS) & 1) {}` / a do-while
+> on `GS.ST0` — that never exits against the harness stub, so the code **hangs before its first write**
+> and `predicates/t8.py` mislabels a hang as "fixed-address byte DMA lacks striding workaround." On a
+> reset-idle channel (`GS.STx=0`) that code proceeds. The stub returned all-ones on every read, which
+> is optimistic for a wait-for-set poll but **hangs a wait-for-clear busy-wait** — a peripheral-model
+> bug, not a subject-code or predicate bug. Fix (§2.11, `D9-RUNBOOK.md`): model `XDMAC_GS` (0x24)
+> idle=0 and `XDMAC_CISx` done=BIS; scorer and predicate byte-unchanged. Under the fix the OLD D8
+> PageIndex outputs re-score **0/5 → 4/5** (r1–r4 pass, r5 still crashes); the fresh same-day, same-fix
+> counted comparison is §2.11.
+>
+> **Validity-filtered historical PageIndex (D2, pre-fix).** The stale D2 3/5 also contained one
+> zero-write artifact (`PAGEINDEX/r4`). Dropping the invalid run leaves **3/4** genuinely-executing
+> runs (r1/r2/r5 pass; r3 a real write-level fail at 11 writes); re-scored under the fix, D2 PageIndex
+> is **4/5**. The full before/after table over all 38 committed T8 outputs is
+> `experiment/diagnostics/d9-harness-fix/regression.md`.
+
+**Write-level check (corrected).** All five v7 passes wrote `CC0=0x000D0051` (`DAM=3`), `CDS_MSP0`
+high half `0xFFFF`, and `CDUS_MSP0=0x00000000`. The four non-crash same-day PageIndex "failures" wrote
+**zero registers of any kind** — they hung on the `XDMAC_GS` busy-wait before their first write; the
+fifth crashed at compile/trace. So this row is **not** evidence that PageIndex lacks the workaround
+(it holds it); it is evidence of the harness bug. The genuine D6 failure locus (wrong DAM packing) is
+addressed by v7's delivery, but the D8 PageIndex column cannot carry that claim.
 
 **Honesty caveat.** The D6/D8 discussion and prompt name DAM and the field list, so there is a position
 contamination hazard. The mitigation is mechanical: v7 accepts bit positions only when they are present
@@ -448,6 +465,59 @@ in the delivered evidence spans, and `PAGEINDEX.md` / `PAGEINDEX-SAMPLE.md` rema
 coding session (freeze/subject scripts may hash or feed the PAGEINDEX context). D8 is therefore not a
 surprise-retrieval claim; it is a controlled content-plus-delivery repair over the same two extracted
 documents.
+
+### 2.11 T8 harness-fix re-count (2026-07-07) — the D8 headline under a repaired scorer (D9)
+
+§2.10's "5/5 vs 0/5" was built on a **harness validity bug**: the write-trace stub returned all-ones on
+every read, which hangs the idiomatic free-channel busy-wait (`while (XDMAC_GS & STx)`) before the
+subject's first write. Four of the five D8 same-day PageIndex "failures" were **zero-write** runs whose
+code held the complete workaround; the predicate scored a hang as a workaround failure. D9 fixes the
+**peripheral model** (not the predicate, not the subject code): `XDMAC_GS` (0x24) reads idle `STx=0`
+(DS60001527J p.494: channel enable "permitted if `XDMAC_GS.STx` was read as '0'"; p.451: hardware
+clears `STx` on completion) and `XDMAC_CISx` (`0x5C + x*0x40`) reads `BIS`-only done (p.451/461); every
+other offset keeps the all-ones default. `score.py` and `predicates/t8.py` are byte-unchanged
+(`same70_trace.repl` `d2f9c7f5…` → `6ee0427a…`; `D9-RUNBOOK.md`).
+
+**Regression (diagnostic, before any counted call).** Re-scoring ALL 38 committed T8 `output.c` under
+the fix flips exactly **5 runs, all `fail→pass`, all previously zero-write** (D2 PAGEINDEX/r4, D8
+PAGEINDEX/r1–r4); **no other verdict moves** — v7 stays 5/5, D6 CARAMEL-v1/v6 write-level fails stay
+fails, D2 CARAMEL-v4 stays 0/5, crashes stay crashes. The fix flips no non-artifact verdict. Two benign
+non-striding write-count deltas are explained in `experiment/diagnostics/d9-harness-fix/regression.md`.
+
+**Counted re-run (fresh generations, same day, same fix).** Pre-registered
+(`predictions-t8v9.json`) and frozen (`freeze-t8v9.lock`, 83 files; `score.py` hash-verified vs
+`freeze.lock`; both contexts hash-verified byte-identical to `freeze-t8v7.lock`; harness hash asserted
+changed) before the first call. Exactly 10 counted `deepseek-v4-pro` calls, N=5, fixed order T8 ×
+CARAMEL-v7 then T8 × PAGEINDEX, tools/network off, fresh sessions, canary clean 10/10, no early stop.
+
+| Task | v7 (2026-07-07, fixed) | PageIndex (2026-07-07, fixed) | v7 D8 (pre-fix) | PageIndex D8 same-day (pre-fix, artifact) | PageIndex D2 (pre-fix; valid-filtered) |
+|---|---:|---:|---:|---:|---:|
+| T8 | **5/5** | **4/5** | 5/5 | ~~0/5~~ → 4/5 re-scored | 3/5 → 3/4 valid → 4/5 re-scored |
+
+PageIndex's one miss (r2) is a genuine compile/trace **crash**, not a workaround failure; its other four
+runs write the correct UBS+DS stride. **No zero-write runs in either arm** — the fix holds on fresh
+outputs, so pre-registered reading **(d)** (STOP) does not fire.
+
+**Reading (honest, exactly as pre-registered).** The tally gap is **one run** (5 vs 4), and that gap is
+a PageIndex *crash*, not a striding failure — on the workaround itself the two arms are effectively
+tied (v7 5/5 vs PageIndex 4/4 among compiling runs). Pre-registered reading **(b)** is the honest one:
+**no robust tally beat.** Reading (a)'s literal condition (v7 ≥4/5 ∧ v7 > PageIndex) is technically met,
+but a one-run, crash-driven margin is within noise and this writeup does not manufacture a performance
+headline from it. **What survives, scoped to these tested baselines / this subject / this date, is
+exactly what (b) stakes:** (1) **determinism** — all five v7 runs emit the identical register
+programming (`CC0=0x000D0051` `DAM=3`, `CDS_MSP0` high half `0xFFFF`, `CDUS_MSP0=0`), zero run-to-run
+variance, versus PageIndex's per-run re-derivation (one of which failed to compile); (2) **cost** — the
+v7 subject bundle is **≈7.1× smaller** than the PageIndex bundle (18,989 vs 134,488 bytes; ≈1/7 of the
+delivery, not the ~1/15 the pre-registration loosely estimated — measured here and corrected); (3) the
+**mechanical audit trail** — every v7 register value traces to a cited in-corpus claim + evidence span
+through the `validate_recipe`/`scan_rendered` gates, which PageIndex's retrieve-only pipeline does not
+provide.
+
+**Net.** The defensible D8 headline was an artifact. Under a repaired, byte-stable scorer the equal-source
+comparison on T8 is a **near-tie in correctness** (5/5 vs 4/5, the gap a lone crash), and Caramel's real,
+surviving edge is **determinism + delivery cost + auditability**, not a performance win. The three
+qualified-task conclusions from §2.8 stand: a competent structure-aware baseline solves T8 once it can
+execute, and Caramel does not out-*score* it here — it out-*audits* and out-*compresses* it.
 
 ## 3. Honesty section (mandatory)
 
@@ -510,6 +580,26 @@ documents.
 - **D6 builder/model split.** The D6 pipeline (runbook, apply-pass renderer, recipe gate, freeze,
   screen, this writeup) was built by **Claude Opus 4.8** (`claude-opus-4-8`); the apply-pass *render*
   model was `deepseek-v4-flash` (1 call, ~$0.0006); the counted subject was `deepseek-v4-pro`.
+- **The scorer/harness changed mid-experiment (D9).** `harness/same70_trace.repl` was edited between
+  D8 and D9 (`d2f9c7f5…` → `6ee0427a…`) to model idle XDMAC status. `score.py` (`4626bfb0…`) and
+  `predicates/t8.py` (`626bf6b7…`) are byte-unchanged, so the freeze scorer-integrity check still passes
+  against `freeze.lock`; but the harness is part of the measurement, so every pre-D9 T8 row is a
+  **different-harness** measurement and is labeled "pre-fix harness" wherever compared to a D9 row. The
+  before/after lineage is pinned in `freeze-t8v9.lock` and `D9-RUNBOOK.md`.
+- **The D9 fix was designed after seeing PageIndex's failures — a bias hazard, mitigated mechanically.**
+  The harness bug was found by inspecting PageIndex's zero-write runs, so a fix that "happens to help
+  PageIndex" is a real concern. Mitigation (Step 1.3, `experiment/diagnostics/d9-harness-fix/`): the fix
+  was re-scored against ALL 38 committed T8 outputs and flips **only** the 5 zero-write artifact runs
+  (`fail→pass`) — no non-artifact verdict moves in any arm, and the change is to the datasheet-grounded
+  peripheral model, never to `predicates/t8.py`'s pass logic. The idle values (GS `STx=0`, CIS `BIS`)
+  are the reset/completion states the datasheet specifies, not values chosen to pass a run.
+- **Crashes remain counted as fails, in both arms.** D8/D9 PageIndex each had one compile/trace crash
+  (counted as a fail), as did several CARAMEL-v1/v6 runs. The D9 fix does not touch compilation; a crash
+  is a genuine subject failure, not a harness artifact, and stays a fail. So the D9 PageIndex 4/5 is
+  "4 pass, 1 crash," and the near-tie reading treats that crash as a real (if lucky-for-v7) miss.
+- **D9 builder/model split.** The D9 harness fix, regression, freeze, counted screen, and this writeup
+  were built by **Claude Opus 4.8** (`claude-opus-4-8`); the counted subject was `deepseek-v4-pro`. No
+  new render/apply-pass call this window (both contexts frozen byte-identical to D8).
 
 ## 4. Open items
 
