@@ -4,23 +4,20 @@ _Rendered by the SciCode apply pass (build_apply.py): the bound claims and their
 
 ## Coverage
 
-coverage: incomplete
+coverage: complete
 
-coverage_note: Corpus does not determine: i. Implement only what the claims determine; flag each remaining choice as an assumption.
+coverage_note: The bound claims determine the computation; no unsourced value was needed.
 
 ## Worked Recipe
 
-For a single quarter-wave layer at normal incidence, compute the phase shift phi and the (A,B,C,D) characteristic matrix elements using the refractive index n1, wavelength lambda_in and design wavelength lambda_b.
+Computes the phase shift phi and the A/B/C/D elements of the characteristic matrix for a quarter-wave layer at normal incidence.
 
-1. Compute the phase shift phi for the quarter-wave layer using the formula phi = pi * lambda_b / (2 * lambda_in).  -- cite: [S-002#p2]
-2. Set the optical admittance eta equal to the refractive index n1 using the convention eta = n (free-space admittance units).  -- cite: [S-001#p4]
-3. Compute A = cos(phi).  -- cite: [S-001#p2]
-4. Compute B = (i / eta) * sin(phi), where i is the imaginary unit.  -- cite: [S-001#p2]
-   - ASSUMPTION i: imaginary unit, standard in complex numbers, not explicitly defined in claims beyond the matrix form in S-001#p1
-5. Compute C = i * eta * sin(phi).  -- cite: [S-001#p2]
-   - ASSUMPTION i: imaginary unit, standard in complex numbers, not explicitly defined in claims beyond the matrix form in S-001#p1
-6. Compute D = cos(phi).  -- cite: [S-001#p2]
-7. Form the 2x2 matrix as [[A, B], [C, D]] using the computed values.  -- cite: [S-001#p1, S-001#p2]
+1. Compute the phase shift phi for the quarter-wave layer using the formula from S-002#p2: phi = pi * lambda_b / (2 * lambda_in).  -- cite: [S-002#p2]
+2. Set the optical admittance eta equal to the refractive index n1 for the first layer and n2 for the second layer, as stated in S-001#p4: eta = n.  -- cite: [S-001#p4]
+3. Calculate the four elements of the characteristic matrix for a single layer using the formulas from S-001#p2: A = cos(phi), B = (i/eta) * sin(phi), C = i * eta * sin(phi), D = cos(phi), where phi is the phase shift computed in step 1 and eta is the appropriate admittance for each material.  -- cite: [S-001#p2]
+4. Construct the characteristic matrix for the first material M(n1) as a 2x2 array [[A1, B1], [C1, D1]] using eta = n1.  -- cite: [S-001#p1, S-003#p2]
+5. Construct the characteristic matrix for the second material M(n2) as a 2x2 array [[A2, B2], [C2, D2]] using eta = n2.  -- cite: [S-001#p1, S-003#p2]
+6. Compute the stack matrix for one period of the DBR by multiplying M(n1) and M(n2) in the order M = M(n1) * M(n2), as required by S-003#p2 and S-003#p3. The result is the 2x2 matrix to be returned.  -- cite: [S-003#p2, S-003#p3]
 
 ## Delivered Evidence Spans
 

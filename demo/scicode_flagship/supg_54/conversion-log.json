@@ -1,0 +1,37 @@
+{
+  "kept": [
+    {
+      "id": "F-supg-001",
+      "source_id": "S-001",
+      "passage": "p1"
+    },
+    {
+      "id": "F-supg-003",
+      "source_id": "S-001",
+      "passage": "p2"
+    },
+    {
+      "id": "F-supg-005",
+      "source_id": "S-001",
+      "passage": "p3"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "F-supg-002",
+      "reason": "overlaps earlier passage",
+      "source_id": "S-001"
+    },
+    {
+      "id": "F-supg-004",
+      "reason": "overlaps earlier passage",
+      "source_id": "S-001"
+    },
+    {
+      "id": "F-supg-006",
+      "reason": "overlaps earlier passage",
+      "source_id": "S-001"
+    }
+  ],
+  "unparseable_items": 0
+}

@@ -1,0 +1,6 @@
+ungrounded_number: step 2 uses number '3' with no citation/derivation/flag
+unknown_citation: step 4 cites unknown locator 'S-001#p6'
+unknown_citation: step 4 cites unknown locator 'S-001#p7'
+ungrounded_number: step 4 uses number '6' with no citation/derivation/flag
+ungrounded_number: step 4 uses number '7' with no citation/derivation/flag
+ungrounded_number: step 4 uses number '9' with no citation/derivation/flag

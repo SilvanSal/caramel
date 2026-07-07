@@ -1,0 +1,103 @@
+# TASK
+
+Dependencies available:
+import numpy as np
+
+Implement this function:
+Write a function to define simple 1d linear element shape function. When etype equals to 1, it returns $\omega^1(x)$, when the type equals to 2, it returns the value of function $\omega^2(x)$ where
+\begin{equation}
+\begin{aligned}
+\omega_i^1(x) = \frac{x-x_{i-1}}{h_{i-1}} &, \quad \quad x_{i-1} \leq x \leq x_{i}\\
+\omega_i^2(x) = \frac{x_{i+1}-x}{h_i}&, \quad \quad x_i\leq x \leq x_{i+1}\\
+\end{aligned}
+\end{equation}
+
+def basis(i, p, M, h, etype):
+    '''Inputs
+    i: int, the index of element
+    p: array of arbitrary size 1,2, or 3, the coordinates
+    M: int, the total number of the nodal dofs
+    h: int, the element size
+    etype: int, basis function type; When type equals to 1, 
+    it returns $\omega^1(x)$, when the type equals to 2, it returns the value of function $\omega^2(x)$.
+    Outputs
+    v: array of size 1,2, or 3, value of basis function
+    '''
+    return v
+
+# BOUND CLAIMS (with cited evidence)
+
+## Claim 1 — locator S-001#p2  [invariant]
+The element size for the left adjacent element is defined as `h_{i-1} = x_i - x_{i-1}`.
+
+Evidence span (S-001#p2), verbatim:
+```
+On a one-dimensional mesh with nodes x_{i-1}, x_i, x_{i+1} and element sizes h_{i-1} = x_i - x_{i-1}
+and h_i = x_{i+1} - x_i, the piecewise-linear (hat) basis function associated with node i is nonzero
+only on the two elements adjacent to that node.
+```
+
+## Claim 2 — locator S-001#p3  [invariant]
+The P1 basis function associated with node i is zero outside the support `[x_{i-1}, x_{i+1}]`.
+
+Evidence span (S-001#p3), verbatim:
+```
+Outside the support [x_{i-1}, x_{i+1}] the shape function is zero. Each branch is a linear polynomial
+in x; the two branches meet with value 1 at the node x_i, giving the characteristic triangular "hat"
+shape.
+```
+
+## Claim 3 — locator S-001#p1  [generative]
+The rising branch of the P1 shape function on element `[x_{i-1}, x_i]` is defined as `omega^1(x) = (x - x_{i-1}) / h_{i-1}` for `x_{i-1} <= x <= x_i`.
+
+Evidence span (S-001#p1), verbatim:
+```
+On the left element [x_{i-1}, x_i] the shape function is the rising branch
+
+    omega^1(x) = (x - x_{i-1}) / h_{i-1},        for x_{i-1} <= x <= x_i,
+
+and on the right element [x_i, x_{i+1}] it is the falling branch
+
+    omega^2(x) = (x_{i+1} - x) / h_i,            for x_i <= x <= x_{i+1}.
+```
+
+# CITABLE LOCATORS
+
+Cite ONLY from this exact set (plus the literal "task"): "S-001#p2", "S-001#p3", "S-001#p1". Never invent a locator.
+
+# INSTRUCTIONS
+
+Produce a WORKED, task-specific recipe that tells an implementer exactly how to compute the function
+in the TASK, using ONLY the BOUND CLAIMS and their EVIDENCE SPANS below plus the TASK text.
+
+Reason explicitly: identify what the function must return, then lay out the ordered computation
+steps — which formula/convention from which claim to apply, and in what order — so that a competent
+programmer can implement it without any further domain knowledge. Give formulas in plain-text math.
+
+GROUNDING RULES (a mechanical validator will reject any violation):
+- Every step's `text` must be traceable, via that step's `citations`, to a cited claim/evidence span
+  (cite the locator, e.g. "S-001#p1") OR to the TASK (cite the literal "task").
+- Every NUMERIC constant you write in a step must appear in a cited claim/evidence span or the task.
+  If you must COMPUTE a value from grounded quantities, add a `derivations` entry (the token, the
+  grounded inputs in `from`, a short `note`). If a needed value appears in NONE of the claims/
+  evidence/task, add an `assumptions` entry (token + reason) — do not invent it silently.
+- Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable locator set
+  (plus the literal "task"); never invent a locator or a variant of one.
+- In step `text`, refer to evidence ONLY by its locator (e.g. "S-001#p2"); never write "Claim N".
+- Do not emit executable code; describe the computation in words + plain-text formulas.
+
+OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:
+{
+  "problem": "<the task id>",
+  "summary": "<one sentence: what the function computes>",
+  "steps": [
+    {
+      "order": <int, 1-based>,
+      "text": "<one instruction: what to compute and the formula/convention to use>",
+      "citations": ["<locator or 'task'>", ...],
+      "derivations": [ {"token": "<computed value>", "from": ["<grounded value>", ...], "note": "<why>"} ],
+      "assumptions": [ {"token": "<value>", "reason": "<why it is not in the sources>"} ]
+    }
+  ]
+}
+`derivations` and `assumptions` are optional per step; omit when empty.

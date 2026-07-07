@@ -1,0 +1,68 @@
+{
+  "problem": "f_Schrod",
+  "summary": "Compute the coefficient function f(r) = l(l+1)/r^2 - 2*energy - 2/r (in atomic units, Z=1) on a given radial grid.",
+  "steps": [
+    {
+      "order": 1,
+      "text": "Interpret the inputs: 'energy' is the eigenvalue E (in atomic units), 'l' is the angular momentum quantum number (non-negative integer), and 'r_grid' is a 1D array of radial coordinates r (in atomic units). We take Z=1 as specified in the task.",
+      "citations": ["task"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 2,
+      "text": "From S-001#p3, the general form of f(r) is f(r) = l(l+1)/r^2 - (2m/hbar^2)*(E - V(r)).",
+      "citations": ["S-001#p3"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 3,
+      "text": "From S-002#p3, the Coulomb potential in SI units is V(r) = -Z*e^2/(4*pi*epsilon_0*r).",
+      "citations": ["S-002#p3"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 4,
+      "text": "Switch to atomic units. According to S-002#p2, the factor 2m/hbar^2 becomes 2 in atomic units.",
+      "citations": ["S-002#p2"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 5,
+      "text": "According to S-002#p4, in atomic units the potential simplifies to V(r) = -Z/r.",
+      "citations": ["S-002#p4"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 6,
+      "text": "The task instructs to use Z=1. Therefore V(r) = -1/r, as confirmed by S-002#p6.",
+      "citations": ["S-002#p6", "task"],
+      "derivations": [],
+      "assumptions": []
+    },
+    {
+      "order": 7,
+      "text": "Substitute V(r) = -1/r and 2m/hbar^2 -> 2 into the expression from S-001#p3 to get the coefficient in atomic units for Z=1: f(r) = l(l+1)/r^2 - 2*(E - (-1/r)) = l(l+1)/r^2 - 2*E - 2/r. This final form matches S-002#p5 with Z=1.",
+      "citations": ["S-001#p3", "S-002#p5"],
+      "derivations": [
+        {
+          "token": "-2/r term",
+          "from": ["V(r) = -1/r", "2*(E - V(r))"],
+          "note": "Expanding: -2*(E - (-1/r)) = -2*E - 2/r"
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "order": 8,
+      "text": "Compute the array f_r element-wise for each r in r_grid using the formula f(r) = l(l+1)/r^2 - 2*energy - 2/r. Return f_r as a 1D array of floats.",
+      "citations": ["S-002#p5", "task"],
+      "derivations": [],
+      "assumptions": []
+    }
+  ]
+}

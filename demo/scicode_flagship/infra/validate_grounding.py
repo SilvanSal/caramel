@@ -35,10 +35,14 @@ _NUMBER = re.compile(r"(?<![A-Za-z0-9_.])-?\d+(?:\.\d+)?(?![A-Za-z0-9_])")
 # gate scores physics constants, not citation ids or step numbers.
 _LOCATOR_TOK = re.compile(r"\bS-\d+(?:#p\d+)?\b|\bp\d+\b")
 _LIST_MARKER = re.compile(r"(?m)^\s*\d+\.\s")
+# "Claim 3" / "step 4" are references to prompt scaffolding (the claim index / step order), not
+# domain facts, so their digits are structural.
+_SCAFFOLD_REF = re.compile(r"\b(?:Claim|step|Step)\s+\d+", re.IGNORECASE)
 
 
 def _strip_structural(text: str) -> str:
     text = _LIST_MARKER.sub("", text)
+    text = _SCAFFOLD_REF.sub(" ", text)
     return _LOCATOR_TOK.sub(" ", text)
 
 
@@ -49,9 +53,18 @@ def _numbers(text: str) -> list[str]:
     return list(seen)
 
 
+# The additive/multiplicative identities are ubiquitous in any numerical description ("returns 0",
+# "1D", indices, normalization to 1) and are not a domain-convention invention surface, so gating
+# them yields false positives without catching real invention. Load-bearing constants (2, 4, pi,
+# signed strides, field values) stay gated.
+_TRIVIAL_NUMBERS = frozenset({"0", "1", "-1"})
+
+
 def _number_grounded(token: str, corpus_numbers: set[str], corpus_text: str) -> bool:
-    """A number is grounded if it (or its unsigned form) appears as a token in the corpus, or the
-    literal substring appears in the corpus text (covers e.g. `2*pi`, `/4`, exponents)."""
+    """A number is grounded if it is a trivial identity, appears as a token in the corpus (or its
+    unsigned form), or the literal substring appears in the corpus text (e.g. `2*pi`, `/4`)."""
+    if token in _TRIVIAL_NUMBERS:
+        return True
     if token in corpus_numbers:
         return True
     if token.lstrip("-") in corpus_numbers:

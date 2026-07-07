@@ -98,6 +98,26 @@ gate), `recall_backstop.py` (in-corpus targeted reread).
   vs background arms will decide. If the packet's single-layer synthesis is wrong and background is
   right, that is a clean reading-(b)/(c) result, reported straight.
 
+**dft_12 — DONE (coverage complete).** 2 public sources (radial reduction u=rR; atomic units +
+Coulomb). Extraction 11 findings, all kept, 9 seeds. Apply-pass 8-step recipe →
+`f(r) = l(l+1)/r^2 - 2*energy - 2/r` (atomic units, Z=1). Both gates pass, no residuals.
+
+**tweezer_32 — DONE (coverage INCOMPLETE, honest).** 3 public sources (Rayleigh polarizability;
+dipole field; optical-binding force + Gaussian trap field). Extraction 8 findings, 7 kept, 6 seeds.
+Apply-pass 7-step recipe, 4 residuals. Recall backstop on all 4: 1 FOUND, **3 NOT_FOUND_IN_CORPUS**
+(medium=vacuum; trap field real/in-phase; phi⊥R) → the incompleteness is REAL. The task-blind public
+corpus genuinely lacks load-bearing force-assembly facts. Reported straight per coverage honesty.
+
+**Controls — DONE.** `lanczos_5` (Lanczos iteration; 1 source, 5 findings, coverage complete);
+`supg_54` (1D linear shape functions; 1 source, 3 findings, coverage incomplete). Both reasoning-
+bound; the +packet arm tests whether a genuine on-topic packet spuriously lifts them (reading (d)).
+
+**Pipeline refinements BEFORE freeze (uniform, not per-result):** grounding gate strips structural
+digits (locator ids, list markers, "Claim N"/"step N" refs) and exempts trivial identities {0,1,-1};
+render prompt says "cite by locator, never 'Claim N'". Load-bearing constants (2,4,pi,…) stay gated.
+9 gate unit tests pass (`infra/test_validate_grounding.py`). All five packets built by this one
+finalized pipeline.
+
 ## Step 2 — pre-register / freeze / counted run
 
 - (pending)

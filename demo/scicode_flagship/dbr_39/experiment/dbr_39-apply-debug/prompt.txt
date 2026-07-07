@@ -152,7 +152,8 @@ GROUNDING RULES (a mechanical validator will reject any violation):
   grounded inputs in `from`, a short `note`). If a needed value appears in NONE of the claims/
   evidence/task, add an `assumptions` entry (token + reason) — do not invent it silently.
 - Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable locator set
-  (plus the literal "task"); never invent a locator.
+  (plus the literal "task"); never invent a locator or a variant of one.
+- In step `text`, refer to evidence ONLY by its locator (e.g. "S-001#p2"); never write "Claim N".
 - Do not emit executable code; describe the computation in words + plain-text formulas.
 
 OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:

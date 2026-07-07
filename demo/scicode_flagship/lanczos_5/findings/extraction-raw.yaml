@@ -1,0 +1,73 @@
+```yaml
+- claim: "The first basis vector `q_1` is computed as `q_1 = b / ||b||`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration applied to a real symmetric matrix A with starting vector b"
+  source_id: "S-001"
+  excerpt: |
+    q_1 = b / ||b||.
+
+- claim: "For each step `j`, the unnormalized vector `v` is initialized as `v = A q_j`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration for `j = 1, 2, ..., m`"
+  source_id: "S-001"
+  excerpt: |
+    for j = 1, 2, ..., m the iteration computes
+        v      = A q_j
+
+- claim: "The diagonal entry `alpha_j` is computed as `alpha_j = q_j^T v`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration for `j = 1, 2, ..., m`"
+  source_id: "S-001"
+  excerpt: |
+    for j = 1, 2, ..., m the iteration computes
+        alpha_j = q_j^T v
+
+- claim: "The vector `v` is updated by subtracting `alpha_j q_j` and `beta_j q_{j-1}`: `v = v - alpha_j q_j - beta_j q_{j-1}`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration for `j = 1, 2, ..., m`"
+  source_id: "S-001"
+  excerpt: |
+    v      = v - alpha_j q_j - beta_j q_{j-1}      (with beta_1 q_0 = 0 on the first step)
+
+- claim: "On the first step `j=1`, the term `beta_1 q_0` is taken to be 0."
+  claim_role: constraint
+  scope: "the symmetric Lanczos iteration at the first step"
+  source_id: "S-001"
+  excerpt: |
+    (with beta_1 q_0 = 0 on the first step)
+
+- claim: "The off-diagonal entry `beta_{j+1}` is computed as the norm of the updated vector `v`: `beta_{j+1} = ||v||`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration for `j = 1, 2, ..., m`"
+  source_id: "S-001"
+  excerpt: |
+    beta_{j+1} = ||v||
+
+- claim: "The next basis vector `q_{j+1}` is computed by normalizing `v`: `q_{j+1} = v / beta_{j+1}`."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration for `j = 1, 2, ..., m`"
+  source_id: "S-001"
+  excerpt: |
+    q_{j+1}    = v / beta_{j+1}.
+
+- claim: "The vectors `q_1, q_2, ..., q_{m+1}` satisfy orthonormality: `q_i^T q_k = 0` for `i != k` and `q_i^T q_i = 1`."
+  claim_role: invariant
+  scope: "the symmetric Lanczos iteration in exact arithmetic"
+  source_id: "S-001"
+  excerpt: |
+    The vectors q_1, q_2, ..., q_{m+1} are orthonormal: q_i^T q_k = 0 for i != k and q_i^T q_i = 1.
+
+- claim: "The computed vectors `q_1, q_2, ..., q_{m+1}` are assembled as columns of the output matrix `Q`, which has orthonormal columns."
+  claim_role: generative
+  scope: "the symmetric Lanczos iteration output"
+  source_id: "S-001"
+  excerpt: |
+    They are assembled as the columns of the output matrix Q, so Q has orthonormal columns.
+
+- claim: "The coefficients `alpha_j` and `beta_j` are the diagonal and off-diagonal entries of the tridiagonal projection of `A`."
+  claim_role: invariant
+  scope: "the symmetric Lanczos iteration in exact arithmetic"
+  source_id: "S-001"
+  excerpt: |
+    the coefficients alpha_j and beta_j are the diagonal and off-diagonal entries of the tridiagonal projection of A.
+```

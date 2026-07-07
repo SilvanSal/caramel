@@ -1,0 +1,33 @@
+{
+  "schema": "caramel.scicode_flagship.recall_backstop.v1",
+  "created_at": "2026-07-07T19:51:43.313306+00:00",
+  "problem": "tweezer_32",
+  "residual": "dipole moment orientation determined by the polarization direction phi",
+  "residual_sha256": "8a43e64e7479f3851e7b6e74a1148f0fbff9848961e7a413c784469be72b7f15",
+  "outcome": "FOUND",
+  "candidate": {
+    "candidate_fact": "The polarization direction phi sets the orientation of the induced dipoles relative to the separation vector.",
+    "quote": "The polarization direction phi sets the orientation of the induced dipoles relative to the separation vector, which selects the transverse (perpendicular) component of the inter-particle field.",
+    "source_id": "S-003",
+    "provenance": "in_corpus_backstop",
+    "status": "candidate_unverified"
+  },
+  "provenance": {
+    "source": "in_corpus_backstop",
+    "proposal_only": true,
+    "verification_required": true,
+    "model": "deepseek-v4-pro",
+    "corpus_boundary": "exactly tweezer_32/sources/*.md"
+  },
+  "raw_model_output": "{\"outcome\": \"FOUND\", \"candidate_fact\": \"The polarization direction phi sets the orientation of the induced dipoles relative to the separation vector.\", \"quote\": \"The polarization direction phi sets the orientation of the induced dipoles relative to the separation vector, which selects the transverse (perpendicular) component of the inter-particle field.\", \"source_id\": \"S-003\", \"notes\": \"The source directly states that the polarization direction phi determines the dipole moment orientation relative to the separation vector.\"}",
+  "usage": {
+    "prompt_tokens": 1470,
+    "completion_tokens": 104,
+    "total_tokens": 1574,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1470
+  }
+}

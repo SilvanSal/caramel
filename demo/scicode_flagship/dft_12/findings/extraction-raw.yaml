@@ -1,0 +1,94 @@
+```yaml
+- claim: "The reduced radial function `u(r)` is related to the full radial function `R(r)` by `u(r) = r * R(r)`."
+  claim_role: generative
+  scope: "Radial part of the Schrödinger equation for a particle in a central potential"
+  source_id: "S-001"
+  excerpt: |
+    substituting the reduced radial function u(r) = r * R(r) turns the radial
+    Schrodinger equation into a one-dimensional second-order ordinary differential equation for
+    u(r)
+
+- claim: "The reduced radial function `u(r)` satisfies the second-order ODE `u''(r) = [ l(l+1)/r^2 - (2m/hbar^2) * (E - V(r)) ] * u(r)`."
+  claim_role: generative
+  scope: "Radial Schrödinger equation for a particle of mass m in a central potential V(r)"
+  source_id: "S-001"
+  excerpt: |
+    u''(r) = [ l(l+1)/r^2 - (2m/hbar^2) * (E - V(r)) ] * u(r).
+
+- claim: "The coefficient function `f(r)` in the ODE `u''(r) = f(r) u(r)` is defined as `f(r) = l(l+1)/r^2 - (2m/hbar^2) * (E - V(r))`."
+  claim_role: generative
+  scope: "Radial ODE for u(r)"
+  source_id: "S-001"
+  excerpt: |
+    Hence the equation has the form u''(r) = f(r) u(r) with the coefficient function
+
+    f(r) = l(l+1)/r^2 - (2m/hbar^2) * (E - V(r)).
+
+- claim: "In the coefficient `f(r)`, the term `l(l+1)/r^2` represents the centrifugal (angular-momentum) barrier."
+  claim_role: invariant
+  scope: "Radial ODE for u(r)"
+  source_id: "S-001"
+  excerpt: |
+    The term l(l+1)/r^2 is the centrifugal (angular-momentum) barrier; E is the energy eigenvalue and
+    V(r) is the potential energy.
+
+- claim: "The sign convention in the ODE is such that the `(E - V)` term enters with a minus sign, as `-(2m/hbar^2)*(E - V(r))`."
+  claim_role: invariant
+  scope: "Radial ODE for u(r)"
+  source_id: "S-001"
+  excerpt: |
+    The sign convention is fixed: the (E - V) combination enters with a
+    minus sign, so that in a classically allowed region (E > V) the coefficient f is reduced by
+    -(2m/hbar^2)(E - V) and the solution oscillates.
+
+- claim: "In Hartree atomic units, the constants are set to one: `hbar = 1`, `m = 1`, `e = 1`, and `4*pi*epsilon_0 = 1`."
+  claim_role: invariant
+  scope: "Atomic-structure calculations"
+  source_id: "S-002"
+  excerpt: |
+    Atomic-structure calculations are conventionally written in Hartree atomic units, in which the
+    reduced Planck constant, the electron mass, the elementary charge, and 4*pi*epsilon_0 are all set to
+    one: hbar = m = e = 4*pi*epsilon_0 = 1.
+
+- claim: "In atomic units, the factor `2m/hbar^2` that multiplies the energy term becomes `2`."
+  claim_role: constraint
+  scope: "Radial Schrödinger equation in Hartree atomic units"
+  source_id: "S-002"
+  excerpt: |
+    In these units the factor 2m/hbar^2 that multiplies the
+    energy term becomes simply 2.
+
+- claim: "For a hydrogen-like atom of nuclear charge Z, the potential energy in SI units is `V(r) = -Z * e^2 / (4*pi*epsilon_0 * r)`."
+  claim_role: generative
+  scope: "Hydrogenic Coulomb potential"
+  source_id: "S-002"
+  excerpt: |
+    For a hydrogen-like atom of nuclear charge Z the potential energy is the attractive Coulomb
+    potential
+
+    V(r) = - Z * e^2 / (4*pi*epsilon_0 * r)
+
+- claim: "In atomic units, the Coulomb potential for a hydrogen-like atom reduces to `V(r) = -Z/r`."
+  claim_role: constraint
+  scope: "Hydrogenic Coulomb potential in Hartree atomic units"
+  source_id: "S-002"
+  excerpt: |
+    which in atomic units reduces to V(r) = -Z/r.
+
+- claim: "For a hydrogen-like atom in atomic units, the coefficient `f(r)` becomes `f(r) = l(l+1)/r^2 - 2*E - 2*Z/r`."
+  claim_role: generative
+  scope: "Radial ODE for a hydrogen-like atom in Hartree atomic units"
+  source_id: "S-002"
+  excerpt: |
+    Substituting this into the reduced radial equation and
+    using atomic units, the coefficient function becomes
+
+    f(r) = l(l+1)/r^2 - 2 * (E - V(r)) = l(l+1)/r^2 - 2*E - 2*Z/r
+
+- claim: "For the hydrogen atom (`Z = 1`), the potential energy in atomic units is `V(r) = -1/r`."
+  claim_role: constraint
+  scope: "Hydrogen atom in Hartree atomic units"
+  source_id: "S-002"
+  excerpt: |
+    For the hydrogen atom Z = 1, so V(r) = -1/r
+```

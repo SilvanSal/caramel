@@ -51,13 +51,23 @@
       "locator": "S-003#p2"
     }
   ],
-  "coverage": "incomplete",
-  "finalized_at": "2026-07-07T19:43:34.712828+00:00",
+  "coverage": "complete",
   "model": "deepseek-v4-pro",
-  "note": "packet = deterministic render of pinned recipe.json",
-  "packet_sha256": "561bff31509fb7df13a0d42fd4e5738dcf6b9c6728be049d90fe6ca92d424fde",
+  "packet_sha256": "1f183e51bbc08b1588ce5f4ade277df1ec81a1661e23ece1efa79ef41e6378ef",
   "problem": "dbr_39",
-  "recipe_sha256": "0d367e83fa80df40e80d8a90ce8dca18a04762f8f0816b3163a0c4c0a6184f6f",
-  "response_sha256": "aba6db7775f039695bc3694d34ec7d5658d7cadebcccb346fa272ea0e30bad69",
+  "prompt_sha256": "d179e187f14af2faed1cdd4b871625f8eb2ad7a92c10d3b5f8ded039c96910af",
+  "recipe_sha256": "33517e9433ba817ff5c8fafe8f8f1cc81536c543b50067dffe3d23b4370b96be",
+  "rendered_at": "2026-07-07T19:50:22.836706+00:00",
+  "response_sha256": "fa9b219e3306d9000bc9f21139c34606e83b07af811c7f3db9bab5ac3bdac65a",
+  "usage": {
+    "completion_tokens": 544,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2206,
+    "prompt_tokens": 2206,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2750
+  },
   "validation": "passed (validate_grounding + scan_rendered)"
 }

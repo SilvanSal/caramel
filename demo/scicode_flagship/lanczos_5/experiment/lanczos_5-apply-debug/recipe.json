@@ -1,0 +1,92 @@
+{
+  "problem": "lanczos",
+  "steps": [
+    {
+      "assumptions": [],
+      "citations": [
+        "task",
+        "S-001#p3"
+      ],
+      "derivations": [],
+      "order": 1,
+      "text": "Normalize the starting vector b to obtain the first Lanczos vector: q_0 = 0 (zero vector) is assumed as a convention, and q_1 = b / ||b||_2, so that q_1 has unit norm (q_1^T q_1 = 1), satisfying Claim S-001#p3 orthonormality."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 2,
+      "text": "Initialize an empty list or array Q to store the Lanczos vectors; set beta_1 = 0, which is consistent with the convention in Claim S-001#p2 that beta_1 q_0 = 0 on the first step."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "task",
+        "S-001#p1"
+      ],
+      "derivations": [],
+      "order": 3,
+      "text": "For j = 1, 2, ..., m, perform the following sub-steps to generate q_{j+1} from q_j and q_{j-1} (when j > 1)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p1"
+      ],
+      "derivations": [],
+      "order": 4,
+      "text": "Compute v = A q_j, as specified in Claim S-001#p1."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p5"
+      ],
+      "derivations": [],
+      "order": 5,
+      "text": "Compute alpha_j = q_j^T v (this extracts the diagonal entry of the tridiagonal projection of A, as stated in Claim S-001#p5)."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [],
+      "order": 6,
+      "text": "Update v = v - alpha_j q_j - beta_j q_{j-1} (with beta_1 q_0 = 0 on the first step), as given in Claim S-001#p2."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p2",
+        "S-001#p5"
+      ],
+      "derivations": [],
+      "order": 7,
+      "text": "If j < m, compute beta_{j+1} = ||v||_2 (the norm of the updated v) to serve as the off-diagonal entry for the next iteration, consistent with the tridiagonal projection in Claim S-001#p5. Then compute the next Lanczos vector q_{j+1} = v / beta_{j+1} (if beta_{j+1} != 0; otherwise the iteration terminates early). Set q_j as the stored vector for the next iteration."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "S-001#p4"
+      ],
+      "derivations": [],
+      "order": 8,
+      "text": "Append the computed vector q_j (for j=1,...,m) to Q, and also append q_{m+1} (computed in the final iteration) so that Q has m+1 orthonormal columns as columns of the output matrix, per Claim S-001#p4."
+    },
+    {
+      "assumptions": [],
+      "citations": [
+        "task",
+        "S-001#p3",
+        "S-001#p4"
+      ],
+      "derivations": [],
+      "order": 9,
+      "text": "Return Q as a 2D array of size M \u00d7 (m+1) with orthonormal columns (ensured by the normalization steps and the orthogonality property in exact arithmetic), satisfying Claim S-001#p3."
+    }
+  ],
+  "summary": "Compute the first m+1 orthonormal Lanczos vectors (as columns of Q) via the Lanczos iteration for a symmetric matrix A and starting vector b."
+}
