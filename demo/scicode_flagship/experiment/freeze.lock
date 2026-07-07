@@ -1,0 +1,50 @@
+{
+  "frozen_at_utc": "2026-07-07T19:58:15.229227+00:00",
+  "git_head": "78250dcd1944052cf07c00058516511c91c9f6fa",
+  "subject_model": "deepseek-v4-pro",
+  "N_per_cell": 5,
+  "cells": [
+    "dbr_39/vanilla",
+    "dbr_39/packet",
+    "dbr_39/background",
+    "tweezer_32/vanilla",
+    "tweezer_32/packet",
+    "tweezer_32/background",
+    "dft_12/vanilla",
+    "dft_12/packet",
+    "dft_12/background",
+    "lanczos_5/vanilla",
+    "lanczos_5/packet",
+    "supg_54/vanilla",
+    "supg_54/packet"
+  ],
+  "packets": {
+    "dbr_39": "1f183e51bbc08b1588ce5f4ade277df1ec81a1661e23ece1efa79ef41e6378ef",
+    "tweezer_32": "2786a8759b71d32be90b7e4ade33dc3f9c2c48e771f5eba9d4cf0ca959d2c8fb",
+    "dft_12": "adf7de4fa4118d5b29cca9d7fc0440fa6b5f465cf8812b9104827213acc97001",
+    "lanczos_5": "9237b0416ea84d84a39446667b1c72a6c39ac22a053a60c04050a6dafe9cd825",
+    "supg_54": "b6620a693c0372c6c08696218b604c56fc69aace79bed129738df3c91bb16800"
+  },
+  "frozen_files": {
+    "dbr_39/experiment/packet.md": "1f183e51bbc08b1588ce5f4ade277df1ec81a1661e23ece1efa79ef41e6378ef",
+    "tweezer_32/experiment/packet.md": "2786a8759b71d32be90b7e4ade33dc3f9c2c48e771f5eba9d4cf0ca959d2c8fb",
+    "dft_12/experiment/packet.md": "adf7de4fa4118d5b29cca9d7fc0440fa6b5f465cf8812b9104827213acc97001",
+    "lanczos_5/experiment/packet.md": "9237b0416ea84d84a39446667b1c72a6c39ac22a053a60c04050a6dafe9cd825",
+    "supg_54/experiment/packet.md": "b6620a693c0372c6c08696218b604c56fc69aace79bed129738df3c91bb16800",
+    "experiment/predictions.json": "4e71c351f5145ecc3e9e3c3fe81e26eeefa777c57a73b263e26547bd90e0aeee"
+  },
+  "frozen_infra": {
+    "harness.py": "e6784969c8822fd4c659025a5c44d34571ba7fcf7316a142b9a93772b9bf9941",
+    "build_apply.py": "8e2e7f75011635d8f69938411c00ecea0064101dd5817c1bc1126790ee5a6029",
+    "validate_grounding.py": "c582229fa8c454077f481e67f72c1c37673e0e50bbcc0583e43d99903b85e695",
+    "screen_test.py": "d75b56b3af05871b2596703c2a2704d0ddf7fdc7c17dbd219762b0513358b611",
+    "targets.py": "9b2392b5cd0e07e89b8fb30fddba516e81de97a061a5c8c3d9e92c4880abf26c"
+  },
+  "gold_h5": {
+    "path": "demo\\scicode_screen\\eval_data\\test_data.h5",
+    "bytes": 1049345865,
+    "sha256": "48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890",
+    "loader_verified": "137/137 vs gold (preflight)"
+  },
+  "env_freeze_sha256": "e3fcfb617ce68a217aa7ef696a0214bcf978a161a2b719f622ebd69f4c6ea4c1"
+}
