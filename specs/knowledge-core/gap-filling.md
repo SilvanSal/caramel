@@ -220,3 +220,24 @@ Each rung makes the next slice of domain work more correct (gaps get filled), ch
 (the gap spec pinpoints what a reviewer must check), or more reviewable (every resolution leaves
 a claim + provenance trail). The ladder ordering is a cost ladder: re-read ≪ one user question ≪
 research call.
+
+## Requirement-closure discovery — trigger rules (operator thesis, 2026-07-07)
+
+The rungs above fill gaps against a KNOWN requirement set (the manifest). The weaker link,
+surfaced by the "physicist prompting coding agents" complaint (operator, 2026-07-07): deriving
+the requirement closure itself — knowing WHICH laws/conventions/conditions a task implicates
+before anyone thinks to look them up (the 3x CFL class: nobody asked for the stability
+condition, so no gap was ever declared). Today that discovery rides on researcher-agent
+judgment; cite-or-flag is the only backstop (unknown unknowns surface as flagged assumptions,
+visible but late).
+
+Direction (build when a pilot or the SciCode credential work pulls it; tracker G1): **trigger
+rules** — meta-layer axioms that map task features to required-finding SLOTS. "Any explicit
+time-stepping -> require a stability-condition finding"; "any unit-bearing I/O -> require a
+units-convention finding"; "any clause application -> require a precedence-resolution finding."
+Slots make missing research a MECHANICAL coverage failure (coverage: incomplete with a named
+residual) instead of a judgment call — the same coverage machinery the demo already runs, fed
+by derived requirements instead of hand-built manifests. Rules are TBox-class content: few,
+corpus- or expert-grounded, never inferred silently (meta-deduction stays parked). First ten
+rules should come from real failures (SciCode hard-tier misses, pilot slice 0), not from
+armchair ontology.

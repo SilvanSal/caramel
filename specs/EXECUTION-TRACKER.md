@@ -418,6 +418,21 @@ problem within 4–6 weeks. Access is the bottleneck, not fit. No new benchmark 
   on the chosen package, first generated rule with citation chain, run through the Jacquard
   shell with the minimal splice (see G3). Scope per payoff test — one package, not a code book.
 
+**Track 0 — Credential benchmark (operator revision of D3, 2026-07-07: bounded credential
+work under §F is allowed; open-ended benchmark science stays dead):**
+- [ ] F0 — SciCode hard-tier knowledge-bound flagship (the "actual Caramel test" from
+  EXPERIMENT-INSIGHTS §2026-06-14): three arms (vanilla / +task-blind Caramel packet /
+  +SciCode expert background) on the confirmed knowledge-bound discriminators DBR_39.1,
+  Tweezer_32.1, DFT_SCF_12.1 (GaAlAs_21.1 already has its counted arc), plus reasoning-bound
+  negative controls. Packets task-blind per the v4 prose-showdown protocol — NO oracle-informed
+  procedure claims in headline arms. Public writeup = the outreach credential (F4 case study
+  and F1 one-pager cite its numbers). Rationale vs FinanceBench: retrieval-QA on PageIndex's
+  home turf tests the wrong layer for the wrong audience; SciCode is public, physics, codegen,
+  and we hold prior infrastructure (h5 loader 137/137, screening done, 22/64 silent residuals).
+- [ ] F0b — publish the MCU-errata silent-residual suite as an open benchmark (tasks, harness,
+  trace predicates, gold) — open-core compatible; the benchmark-author credibility play.
+  After F0.
+
 **Track 2 — Embedded/Mittelstand (parallel, cheap; evidence transfer from the demo):**
 - [ ] F4 — 2-page sanitized case study from REPORT §2.8–§2.11: "errata workarounds your reviews
   miss — every register write cited to the datasheet"; determinism (5/5 zero-variance) + 7.1×
@@ -435,7 +450,10 @@ culture, no warm contacts, legal review before any pilot). Do not start.
 _Direction settled in the 2026-07-07 Fable session; sequencing deliberately demand-driven.
 Nothing here starts before F3 exists or a pilot failure demands it._
 
-- [ ] G1 — Meta-findings layer (the ABox/TBox split): typed relations as first-class findings —
+- [ ] G1 — Meta-findings layer (the ABox/TBox split), TWO kinds of meta content: (a) typed
+  relations, (b) **trigger rules** for requirement-closure discovery (task feature → required-
+  finding slot; canonical: gap-filling.md §Requirement-closure discovery — the "physicist
+  prompting" thesis, operator 2026-07-07). Typed relations as first-class findings —
   `overrides` / `limits` / `applies_when` / `supersedes` — as frontmatter facets + dependency-
   closure over the relation graph (constitution-compatible: files + git, no DB). Two hard rules:
   relations must be CORPUS-GROUNDED (the annex literally states the replacement) or operator-
