@@ -27,11 +27,52 @@ oracle-informed).
 Green. See `preflight/PREFLIGHT.md`. h5py OK; loader 137/137; scorer reproduction 84/86 overall,
 12/12 on all flagship targets; API live. Env pinned in `preflight/env-freeze.txt`.
 
+## Study conclusions (task #2, 2026-07-07)
+
+Pipeline pieces and where each lives:
+- **Extraction (task-blind):** `prose_showdown_pilot/build_side.py extract` — sources-only, no
+  task.md, frozen. Reused verbatim (parametrised per problem).
+- **Findings conversion:** `prose_showdown_pilot/make_findings.py` — deterministic
+  extraction-raw.yaml → FINDINGS-SPEC `.md` + annotated sources + manifest, with excerpt-hash
+  floor and drop-log. **Specialised to gaalas_21** (hardcoded F-ga21 ids, source titles, the
+  `effective mass|density of states` seed rule). Generalised per problem (see substitutions).
+- **Route/packet:** current core `caramel route` / `caramel packet` (`src/caramel/{route,packet,
+  layout}.py`). The pilot's hand-rolled `build_packet.py` predates core `render_packet`.
+- **Apply-pass + grounding gate + backstop:** `mcu_errata/infra/{render_recipe,validate_recipe,
+  recipe_evidence,recall_backstop}.py` (D6–D9, REPORT §2.9–§2.11). These are the current-Caramel
+  delivery machinery the amendment names — but they are **register-recipe-specialised**:
+  `validate_recipe._t8_semantic_errors` hardcodes XDMAC_CC0 field values / packed word
+  `0x000D0051`; `render_recipe._QUARANTINE_FAMILIES` lists MCAN/USBHS/TWIHS/…; `recall_backstop`
+  is bound to the two SAME70 `extracted/*.txt` files + a PageIndex native workspace. The
+  *guarantees* (delivered verbatim hash-verified evidence spans; a mechanical no-unflagged-
+  invention gate; in-corpus reread before declaring a residual missing) transfer to SciCode; the
+  *implementations* do not.
+
 ## Current-core vs pilot-script substitutions (amendment log)
 
-_Recorded as discovered while studying the core. Current core wins on conflict._
+_Current core wins on conflict; each substitution recorded here._
 
-- (pending study — Step 2 / task #2)
+1. **Packet built with current core, apply-pass style (not pilot `build_packet.py`).** Route via
+   `caramel.route`; render the subject packet through a SciCode apply-pass that mirrors
+   `mcu_errata/infra/render_recipe.py`: one render-model call sees ONLY task + bound claims +
+   hash-verified verbatim evidence spans, emits a worked packet carrying a **Delivered Evidence
+   Spans** section, and passes a **general grounding gate** before it is written.
+2. **Grounding gate = SciCode-appropriate `validate_recipe` analogue.** Keeps the D8/D9 guarantee
+   ("no unflagged invention": every fact-bearing token in the rendered packet is present in the
+   delivered corpus/task or is flagged assumption/derivation) but drops the XDMAC-hardcoded
+   `_t8_semantic_errors`/packing/quarantine-family code (inapplicable). Fact-bearing tokens for
+   these problems are numbers, symbols, and formula fragments rather than register hex.
+3. **Recall backstop = targeted in-corpus reread (gap-filling rung 1), not PageIndex-tree nav.**
+   The SciCode corpora are a handful of small markdown source files, so the residual + the
+   ingested clean sources are fed directly (the `build_side.py gapfill` / GAPFILL-PROMPT rung),
+   `NOT_FOUND_IN_CORPUS` requires a verbatim quote. No PageIndex vendoring/native-workspace.
+4. **Render/backstop use the same direct deepseek chat path as the subjects** (`subject_api_runner.
+   post_json`), not litellm — avoids adding the tech-stack-flagged litellm supply-chain surface to
+   this benchmark and keeps every call on one audited code path. (litellm IS importable; choice is
+   deliberate.)
+5. **Findings conversion generalised** from `make_findings.py`: per-problem finding-id prefix,
+   source titles read from source frontmatter (not a hardcoded dict), and the manifest seed rule
+   stated per problem from topic keywords (frozen before extraction sees anything).
 
 ## Step 1 — corpora + packets
 
