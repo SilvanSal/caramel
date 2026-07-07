@@ -186,6 +186,38 @@ here — the underlying corpus is not yet convention-correct.
   the answer-key verification, and all 65 per-run inputs and outputs are published. You can re-score
   any run against the independent gold yourself.
 
+### Follow-up (2026-07-08): was "wrong convention" a *selection* mistake, or is the task under-specified?
+
+The negative result above stands. But it prompted a sharper question we then answered, on the task
+text alone (still no gold, tests, or expert briefing): for each problem, does **the problem statement
+itself pin the deciding convention** — so that re-selecting among the *same already-extracted facts*,
+now allowed to read the task's declared units and function signature, could reach it?
+
+- **Two of the three are genuinely under-specified by the task.** The Bragg problem never names which
+  standard 2×2 matrix formalism it wants; the Schrödinger problem declares no unit for its energy
+  input. In both, the *most literal* reading of the task actually matches the convention our packet
+  already used (and that scored 0/5) — the answer key silently commits to the *other* standard
+  convention. No amount of task-aware re-selection can recover these, because the corpus (correctly,
+  for public sources) carries only the standard convention, and the task does not point to the other
+  one. **This is a property of the benchmark's design, not of the pipeline**: on these two, a
+  faithful, honest system cannot tie the task-specific briefing without being handed that briefing.
+- **One of the three was a real selection mistake, and task-awareness fixes it.** The optical-tweezer
+  function takes the polarization angle as a *free input* — so the solution must be general in the
+  geometry. Our task-blind packet had quietly specialized to the perpendicular case. When we let
+  selection read that signature and instead bind the **general** dipole-field law our corpus already
+  contained (no new sources, a one-line recorded rationale), re-ran the same audited render, and
+  re-tested under the same frozen, pre-registered discipline (5 fresh runs), the result went from
+  **0/5 to 3/5 correct** — and *every run whose code parsed cleanly returned the correct answer*; the
+  two that didn't were code-formatting crashes, not physics errors. The convention was the whole
+  blocker, and binding it *from the task* removed it.
+
+The lesson sharpens rather than reverses the headline. Delivering standard public knowledge is not
+enough when a task fixes a specific convention — but **when the task itself declares that convention,
+binding it at knowledge-compile time recovers correctness**, and when the task *doesn't*, an honest
+system should say so rather than guess. Both behaviors are what you want in a reviewable pipeline for
+regulated work. (Follow-up artifacts: `experiment/ADJUDICATION.md`, `predictions-tc.json`,
+`results-tc.json`, `runs-tc/` — same publication standard as the main run.)
+
 ---
 
 *Prepared as a public credential. The claim we can stand behind is not "task-blind public knowledge

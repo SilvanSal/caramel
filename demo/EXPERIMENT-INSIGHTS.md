@@ -2,7 +2,59 @@
 
 Decision-relevant findings from the MVP discriminator experiments. Updated as evidence lands.
 
-## 2026-07-07 (latest) — F0 SciCode flagship: task-blind packets vs expert background — HONEST NULL, and it is diagnostic
+## 2026-07-08 (latest) — F0-C: the F0 null decomposes — 1/3 was convention-SELECTION (recovered), 2/3 are benchmark under-specification
+
+Annotated follow-up to the F0 null below (which STAYS reported). The F0 diagnosis was "convention
+SELECTION, not delivery." F0-C tests it on the task text alone (gold/tests/`step_background` still
+off-limits; no new sources): does the **task statement pin** the deciding convention — so a
+task-conditioned re-selection among the **already-extracted** findings could reach it? Adjudication
+committed BEFORE any packet (`demo/scicode_flagship/experiment/ADJUDICATION.md`, 0ab4d2a). 5 counted
+deepseek-v4-pro calls (of 15 authorized), pre-registered + `freeze-tc.lock` before the first call, no
+canary.
+
+| problem | task pins convention? | gold-aligned finding already in corpus? | decision | outcome |
+|---|---|---|---|---|
+| dbr_39.1 | no (formalism unnamed; literal read → Abelès = packet) | no (corpus uniformly Abelès) | UNDERDETERMINED | no rerun |
+| dft_12.1 | no (no energy unit declared; literal read → atomic = packet) | no (corpus uniformly atomic) | UNDERDETERMINED | no rerun |
+| tweezer_32.1 | **partial** (free-`phi` signature forces general geometry) | **yes** (general dyadic S-002#p1 delivered, unused) | **PINNED** | **0/5 → 3/5** |
+
+1. **tweezer_32 was a real SELECTION mistake, and task-awareness fixes it (0/5 → 3/5, and the
+   mechanism is cleaner than the count).** The F0 packet specialised to the unforced `φ⊥R` case
+   (S-002#p2); the signature declares `phi` a *free* polarization angle, so the general dyadic dipole
+   field S-002#p1 (already extracted **and delivered**, just unused) is the task-appropriate law.
+   De-selecting F-twz-004 in `slice-tc.md` (one recorded rationale, no new sources) and re-rendering
+   through the **same apply pass** flipped the result. **Every run whose code parsed returned the
+   correct gold answer (3/3);** the two non-passes were subject code-formatting crashes (whole-body
+   indentation; an unstripped ```` ```python ```` fence) — the same crash mode seen in the F0 *vanilla*
+   arm — not physics. Contrast the F0 +packet arm: 0/5 **all ran-but-WRONG** (silent_residual). So the
+   φ⊥R selection was *confidently wrong*; binding the task-declared convention at compile time made it
+   *correct*. Count-band = (partial); mechanism = **convention-SELECTION recovered** — the G1
+   trigger-rule #1 signal, measured positive where the gold convention was corpus-available.
+2. **dbr_39 and dft_12 are benchmark under-specification, not pipeline defects (no rerun, by design).**
+   The task never names the matrix formalism (dbr) nor declares an energy unit (dft); the *literal*
+   reading of each matches the packet's convention (Abelès / Hartree) — the one that scored 0/5 — while
+   the gold silently commits to the *other* standard convention. And the extracted corpus is
+   single-convention (all 11 dbr findings Abelès; dft atomic-only, F-dft-003 symbolic but with no
+   Rydberg specialisation), so no re-selection can reach the gold form without new sources. A
+   task-blind *or* task-conditioned honest system cannot tie the background here **regardless of
+   delivery** — the deciding convention lives only in the task-specific briefing. This is the honest
+   ceiling for these two, and it belongs in the public honesty section (it is).
+3. **Refines the F0 thesis-refinement (not a reversal).** F0 said the moat is a verified,
+   convention-correct corpus. F0-C adds the actionable half: **when the task declares the convention,
+   the SELECT rung reading the task recovers it from an already-verified corpus** (tweezer); when the
+   task does *not*, the right behavior is to decline to guess (dbr/dft) — both are correct reviewable-
+   pipeline behaviors. The lever the F0 verdict named ("task-aware convention selection, leaves
+   task-blind behind by design") is now measured, positive, on the one problem where it applies.
+
+Discipline/caveats: adjudication and freeze-tc committed pre-run; gold withheld; 5/15 counted calls
+used; longer general-dyadic recipe (11 vs 7 steps) is marginally more crash-prone in subject
+formatting; tweezer's medium=vacuum / in-phase residuals stayed *assumptions* yet did not block
+correctness (consistent with, not proof of, the gold's assumptions); N=5, 1 model. Artifacts:
+`demo/scicode_flagship/experiment/{ADJUDICATION.md,predictions-tc.json,results-tc.json,runs-tc/}`,
+`tweezer_32/experiment/tc/packet-tc.md`, `tweezer_32/manifests/slice-tc.md`. Public report updated
+(honesty-section follow-up); RUNBOOK §F0-C; tracker F0.
+
+## 2026-07-07 — F0 SciCode flagship: task-blind packets vs expert background — HONEST NULL, and it is diagnostic
 
 The pre-registered flagship (tracker F0). On SciCode's hard test tier, three confirmed
 knowledge-bound problems (`Reflection_spectra_DBR_39.1`, `Multiparticle_optical_tweezer_32.1`,

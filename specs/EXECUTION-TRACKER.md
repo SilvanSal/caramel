@@ -438,6 +438,22 @@ work under §F is allowed; open-ended benchmark science stays dead):**
   §2026-07-07. F4/F1 must cite the NULL honestly (it reframes the pitch; it does not kill it).
   Follow-up lever (optional, leaves "task-blind" behind by design): task-aware convention
   selection (SELECT rung sees the task) or an expert-authored convention claim.
+  **F0-C follow-up RUN 2026-07-08 (the null STAYS; annotated, not replaced).** Per-problem
+  adjudication on task text alone (committed BEFORE any packet, `experiment/ADJUDICATION.md`, 0ab4d2a):
+  dbr_39.1 and dft_12.1 = **UNDERDETERMINED** (task names no formalism / declares no energy unit; the
+  literal reading matches the packet's convention; corpus is single-convention with no gold-aligned
+  finding to re-select) → no rerun, logged as a **benchmark-design finding** (deciding convention lives
+  only in the task-specific background; an honest system cannot tie regardless of delivery).
+  tweezer_32.1 = **PINNED** (free-`phi` signature forces general geometry; the general dyadic S-002#p1
+  was already extracted+delivered but unused). Task-conditioned re-selection (`slice-tc.md` de-selects
+  the φ⊥R special case F-twz-004, one recorded rationale, no new sources), re-rendered via the same
+  apply pass, pre-registered + freeze-tc committed pre-run (bab5417), 5 counted calls: **+CARAMEL-tc
+  = 3/5 correct (vs F0 +packet 0/5 all ran-but-WRONG)** — and **every clean-parsing run was correct
+  (3/3)**; the 2 non-passes are subject code-formatting crashes, not physics. → **1/3 of the F0 null
+  was convention-SELECTION and is recovered by binding the task-declared convention at compile time
+  (G1 trigger-rule #1 measured positive); 2/3 are task under-specification.** Budget 5/15 counted, no
+  canary. Artifacts: `experiment/{ADJUDICATION.md,predictions-tc.json,results-tc.json,runs-tc/}`,
+  `tweezer_32/experiment/tc/packet-tc.md`. Internal: EXPERIMENT-INSIGHTS §2026-07-08.
 - [ ] F0b — publish the MCU-errata silent-residual suite as an open benchmark (tasks, harness,
   trace predicates, gold) — open-core compatible; the benchmark-author credibility play.
   After F0.

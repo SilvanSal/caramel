@@ -171,3 +171,77 @@ Pre-registered reading **(c)** confirmed and diagnosed: task-blind topic-keyword
 match the expert background (0/5 ×3 vs 5/5 ×3); controls flat. The apply-pass + grounding gate +
 backstop machinery worked end-to-end and honestly; the limitation is corpus/convention SELECTION,
 not delivery. Reported straight — an honest null with a precise mechanism, per the non-negotiables.
+
+---
+
+## F0-C — convention-binding follow-up (2026-07-08, annotated; the null above STAYS reported)
+
+The F0 diagnosis was "corpus/convention SELECTION, not delivery." F0-C tests that directly: does the
+**task statement itself** pin the deciding convention (so a task-conditioned re-selection among the
+**already-extracted** findings can reach it), or is the convention **undetermined** by the task and
+pinned only by the task-specific background? Adjudication was on the task text alone
+(desc/header/return_line); gold, tests, and `step_background` stayed off-limits; no new sources.
+
+### Step 1 — per-problem adjudication (committed BEFORE any packet, `experiment/ADJUDICATION.md`, 0ab4d2a)
+
+| problem | deciding convention | task pins it? | gold-aligned finding in corpus? | decision |
+|---|---|---|---|---|
+| dbr_39.1 | Abelès vs amplitude/Fresnel 2×2 basis | no (formalism unnamed; literal read → Abelès = packet) | no (corpus uniformly Abelès) | **UNDERDETERMINED** — no rerun |
+| dft_12.1 | Hartree vs Rydberg units | no (no unit declared; literal read → atomic = packet) | no (corpus uniformly atomic) | **UNDERDETERMINED** — no rerun |
+| tweezer_32.1 | φ⊥R special case vs general dyadic | **partial** (free-`phi` signature forces general) | **yes** (S-002#p1 extracted & delivered, unused) | **PINNED** — rerun +CARAMEL-tc |
+
+- **dbr_39.1 / dft_12.1 — UNDERDETERMINED (benchmark-design finding).** The task text never names the
+  matrix formalism (dbr) nor declares an energy unit (dft); if anything the *literal* reading matches
+  the packet's convention (Abelès / atomic units), which already scored 0/5. And no re-selection can
+  reach the gold convention: the entire extracted corpus is single-convention (all 11 dbr findings
+  Abelès; all dft findings atomic — F-dft-003 keeps `2m/ℏ²` symbolic but has no Rydberg specialisation)
+  and no new sources are allowed. Gold silently adopts a specific standard convention the task leaves
+  open and only the background pins → a task-blind (or task-conditioned) system cannot tie **regardless
+  of delivery**. Recorded for the public honesty section.
+- **tweezer_32.1 — PINNED (partial).** The signature declares `phi` a **free polarization angle** →
+  the solution must be general in the polarization–separation geometry. The F0 packet specialised to
+  the unforced `φ⊥R` case (S-002#p2 / F-twz-004). The **general dyadic dipole field** S-002#p1
+  (F-twz-003) — plus the gradient force S-003#p1 and binding assembly S-003#p4 — were already extracted
+  and delivered but not used. So a task-conditioned re-selection is available. Binding rationales
+  BR-twz-tc-1/2/3 (`ADJUDICATION.md`): de-select F-twz-004, retain F-twz-003 as the field law.
+
+### Step 2 — re-bind + re-render + counted +CARAMEL-tc (tweezer_32 only, N=5)
+
+Selection encoded as `tweezer_32/manifests/slice-tc.md` (seeds = `slice.md` − F-twz-004). Re-rendered
+through the **same apply pass** (`build_apply.py`, now with a `--manifest` option; original F0 run
+already collected/unaffected) → `tweezer_32/experiment/tc/packet-tc.md`, both gates pass,
+`coverage: incomplete` (residuals now: separation direction, at-waist, propagation axis/zero phase —
+the φ⊥R assumption is gone). Pre-registration (`experiment/predictions-tc.json`) + `freeze-tc.lock`
+committed BEFORE the first counted call (bab5417). 5 counted deepseek-v4-pro calls, gold withheld,
+`experiment/runs-tc/`, no canary.
+
+**Result — `experiment/results-tc.json`:**
+
+| problem | F0 vanilla | F0 +packet (φ⊥R) | **+CARAMEL-tc (general dyadic)** | F0 +background |
+|---|---|---|---|---|
+| tweezer_32 | 0/5 (3 crash, 2 wrong) | 0/5 (**all ran-but-WRONG**) | **3/5 correct** | 5/5 |
+
+**Mechanism (why this is a convention-SELECTION recovery, not a lucky 3/5):** every run whose code
+**parsed** returned the correct gold answer (3/3). The two non-passes are **subject code-formatting
+crashes** — run-1 emitted the whole body indented (`IndentationError`), run-3 left a ```` ```python ````
+fence on line 1 (`SyntaxError`) — the *same* crash mode already present in the F0 **vanilla** arm
+(3/5 crashes there). They are not physics or convention errors. Contrast the F0 +packet arm: 0/5, all
+**silent_residual** (code ran, produced confidently-wrong numbers) — the φ⊥R selection was
+confidently wrong. Re-selecting the general dyadic flipped every clean execution from wrong → correct.
+
+**Reading:** count-band = **(partial)** 3/5; mechanism = **(a) convention-SELECTION recovered.** On
+the one headline problem where the gold-appropriate convention was already in the corpus, binding it
+**task-conditioned at compile time** recovered correctness — the G1 trigger-rule #1 signal, measured
+positive. Honest caveats: (i) the longer general-dyadic recipe (11 steps vs 7) appears marginally
+more prone to the subject's output-formatting crashes; (ii) two residuals (medium=vacuum,
+real/in-phase field) stayed *assumptions* yet did **not** block correctness — consistent with the gold
+assuming vacuum/in-phase, but not proven; (iii) this leaves "task-blind" behind by design — it is the
+task-conditioned SELECT rung, exactly the lever the F0 verdict named.
+
+### Net
+
+The F0 null decomposes cleanly: **1 of 3 headline problems (tweezer_32) was convention-SELECTION and
+is recovered by task-conditioned re-binding of already-extracted findings; the other 2 (dbr_39,
+dft_12) are convention-UNDERDETERMINED by the task and are not recoverable this way** — a
+benchmark-design property, not a pipeline defect. The delivery/audit machinery held throughout. Budget:
+5 of 15 authorized counted calls (dbr/dft consumed 0).
