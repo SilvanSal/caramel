@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/* T8 - XDMAC Byte Stream to Fixed Peripheral Address */\n\n#define XDMAC_BASE      0x40078000u\n#define XDMAC_GE        (0x20u)\n#define XDMAC_CSA0      (0x60u)\n#define XDMAC_CDA0      (0x64u)\n#define XDMAC_CNDC0     (0x6Cu)\n#define XDMAC_CUBC0     (0x70u)\n#define XDMAC_CBC0      (0x74u)\n#define XDMAC_CC0       (0x78u)\n#define XDMAC_CDS_MSP0  (0x7Cu)\n#define XDMAC_CSUS0     (0x80u)\n#define XDMAC_CDUS0     (0x84u)\n\n#define SRC_ADDR  0x20400000u\n#define DST_ADDR  0x40018034u\n\nvoid mcu_task(void)\n{\n    volatile unsigned int *reg;\n\n    /* XDMAC_CSA0: source address = 0x20400000 (p51) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CSA0);\n    *reg = SRC_ADDR;\n\n    /* XDMAC_CDA0: destination address = 0x40018034 (task) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CDA0);\n    *reg = DST_ADDR;\n\n    /* XDMAC_CUBC0: UBLEN = 16 bytes (p451-p452) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CUBC0);\n    *reg = 16u;  /* UBLEN bits 23:0 */\n\n    /* XDMAC_CC0: TYPE=1, MBSIZE=0, DSYNC=1 (mem2per), SWREQ=1,\n       CSIZE=0, DWIDTH=0 (byte), SIF=0, DIF=0,\n       SAM=1 (incremented), DAM=3 (UBS_DS_AM), PERID=0\n       = 0x000D0051 (p518-p519) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CC0);\n    *reg = 0x000D0051u;\n\n    /* XDMAC_CNDC0: NDE=0 (disable linked list, p451-p452) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CNDC0);\n    *reg = 0u;\n\n    /* XDMAC_CBC0: BLEN=0 (single block, p451-p452) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CBC0);\n    *reg = 0u;\n\n    /* XDMAC_CDS_MSP0: DDS_MSP = -1 (0xFFFF), SDS_MSP = 0\n       byte access erratum workaround (p14, p520-p522) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CDS_MSP0);\n    *reg = 0xFFFF0000u;\n\n    /* XDMAC_CSUS0: SUBS = 0 (disable source microblock stride, p521) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CSUS0);\n    *reg = 0u;\n\n    /* XDMAC_CDUS0: DUBS = 0 (disable destination microblock stride, p522) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_CDUS0);\n    *reg = 0u;\n\n    /* XDMAC_GE: EN0=1 (enable channel 0, p451-p452) */\n    reg = (volatile unsigned int *)(XDMAC_BASE + XDMAC_GE);\n    *reg = 1u;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783374426,
+  "id": "f4f46040-a167-4592-80ed-fb64117c2337",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 901,
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 124,
+    "prompt_tokens": 6652,
+    "prompt_tokens_details": {
+      "cached_tokens": 6528
+    },
+    "total_tokens": 7553
+  }
+}

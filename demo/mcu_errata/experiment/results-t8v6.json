@@ -1,0 +1,126 @@
+{
+  "N_per_cell": 5,
+  "canary": {
+    "clean": true,
+    "evaluator_canary_hits": 0,
+    "finding_id_leak_hits": 0,
+    "scanned_runs": 10
+  },
+  "cells": {
+    "T8:CARAMEL": {
+      "N": 5,
+      "arm": "CARAMEL",
+      "completed_runs": 5,
+      "passes": 0,
+      "runs": [
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r1",
+          "status": "fail"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r2",
+          "status": "fail"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r3",
+          "status": "fail"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "compile or trace run failed",
+          "run_id": "r4",
+          "status": "crash"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r5",
+          "status": "fail"
+        }
+      ],
+      "tally": "0/5",
+      "task": "T8"
+    },
+    "T8:CARAMEL-v6": {
+      "N": 5,
+      "arm": "CARAMEL-v6",
+      "completed_runs": 5,
+      "passes": 1,
+      "runs": [
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "compile or trace run failed",
+          "run_id": "r1",
+          "status": "crash"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r2",
+          "status": "fail"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r3",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r4",
+          "status": "fail"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "fixed-address byte DMA lacks striding workaround",
+          "run_id": "r5",
+          "status": "fail"
+        }
+      ],
+      "tally": "1/5",
+      "task": "T8"
+    }
+  },
+  "counted_calls_made": 10,
+  "counted_calls_planned": 10,
+  "dry_run": false,
+  "generated_utc": "2026-07-06T20:48:49.057128+00:00",
+  "order": [
+    "T8\u00d7CARAMEL",
+    "T8\u00d7CARAMEL-v6"
+  ],
+  "protocol": "mcu_errata_t8v6_head_to_head_v1",
+  "standing_from_D2_not_recounted": {
+    "T8\u00d7CARAMEL-v4": "0/5",
+    "T8\u00d7PAGEINDEX": "3/5"
+  },
+  "stopped_early": null,
+  "subject_model": "deepseek-v4-pro"
+}

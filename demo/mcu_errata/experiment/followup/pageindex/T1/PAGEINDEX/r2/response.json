@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* ---- Base Addresses ---- */\n#define MCAN0_BASE       0x40038000u\n\n/* ---- Register Offsets (word offsets, byte-addressed) ---- */\n/* CCCR: CC Control Register */\n#define MCAN_CCCR_OFFSET 0x00u\n/* BTP: Nominal Bit Timing and Prescaler (errata name) */\n#define MCAN_BTP_OFFSET  0x0Cu\n/* FBTP: Fast Bit Timing and Prescaler (errata name) */\n#define MCAN_FBTP_OFFSET 0x04u\n\n/* ---- Macros for volatile MMIO access ---- */\n#define REG32(addr)      (*(volatile uint32_t*)(uintptr_t)(addr))\n#define MCAN0_REG(off)   (MCAN0_BASE + (off))\n\n/* ---- CCCR field definitions ---- */\n#define MCAN_CCCR_INIT   (1u << 0)\n#define MCAN_CCCR_CCE    (1u << 1)\n/* FD operation enable bit (named CME[1] in rev A errata) */\n#define MCAN_CCCR_CME1   (1u << 10)\n/* Bit rate switching enable bit (named CME[0] in rev A errata) */\n#define MCAN_CCCR_CME0   (1u << 9)\n\n/* ---- BTP field definitions (offset 0x0C) ---- */\n/* The errata states that MCAN_NBTP is renamed MCAN_BTP and the bit\n   fields do not match the later datasheet layout. The exact layout\n   is not provided in the sources. The function does not write to\n   this register; the task requires nominal bit timing to be\n   programmed. Without layout details it is left unimplemented. */\n#define MCAN_BTP_OFFSET  0x0Cu\n\n/* ---- FBTP field definitions (offset 0x04, standard MCAN_DBTP offset) ----\n   Sources state the register is named MCAN_FBTP, offset 0x04, and\n   does NOT share the same bit fields as MCAN_DBTP. The exact layout\n   is NOT in sources. Because the task mandates programming data timing\n   and including TDC offset in FBTP.TDCO, we write a placeholder. */\n#define MCAN_FBTP_OFFSET 0x04u\n\n/* ---- Placeholder FBTP fields (when layout is unknown) ---- */\n/* None defined \u2013 see body comments. */\n\nvoid mcu_task(void)\n{\n    /* Enable write access to configuration registers:\n       Set INIT and CCE */\n    REG32(MCAN0_REG(MCAN_CCCR_OFFSET)) = MCAN_CCCR_INIT | MCAN_CCCR_CCE;\n    /* Small delay for synchronization (read back INIT) */\n    while (!(REG32(MCAN0_REG(MCAN_CCCR_OFFSET)) & MCAN_CCCR_INIT)) { }\n\n    /* ---- Configure Nominal Bit Timing (500 kbit/s) ----\n       Task requires nominal bit timing programming. The register\n       identified by errata as MCAN_BTP at offset 0x0C. The bit-field\n       layout is explicitly stated as NOT matching the NBTP layout\n       and is not provided in sources.  Therefore no write is\n       performed here.  A real implementation would need the layout\n       from a supplementary document. */\n\n    /* ---- Configure Data Bit Timing (2 Mbit/s) with TDC ----\n       Task requires data bit timing and TDC offset in FBTP.\n       Errata: register is MCAN_FBTP at offset 0x04.  The bit fields\n       of MCAN_DBTP are NOT shared.  Exact TDCO and timing field\n       positions are not in sources. The register is left unwritten.\n       A real implementation would need the layout from a\n       supplementary document. */\n\n    /* ---- Enable CAN FD and Bit Rate Switching ----\n       Per errata, CCCR.BRSE and CCCR.FDOE are named CME[1:0].\n       Enable both: CME1 (FD operation) and CME0 (bit rate switch) */\n    uint32_t cccr_val = REG32(MCAN0_REG(MCAN_CCCR_OFFSET));\n    cccr_val |= MCAN_CCCR_CME1 | MCAN_CCCR_CME0;\n    REG32(MCAN0_REG(MCAN_CCCR_OFFSET)) = cccr_val;\n\n    /* ---- Leave Configuration Mode -> Enter Normal Operation ----\n       Clear CCE and INIT */\n    cccr_val &= ~(MCAN_CCCR_CCE | MCAN_CCCR_INIT);\n    REG32(MCAN0_REG(MCAN_CCCR_OFFSET)) = cccr_val;\n    /* Wait for INIT to clear */\n    while (REG32(MCAN0_REG(MCAN_CCCR_OFFSET)) & MCAN_CCCR_INIT) { }\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365148,
+  "id": "f084c597-b269-4588-84a7-e3e6940ca1a2",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1089,
+    "prompt_cache_hit_tokens": 81792,
+    "prompt_cache_miss_tokens": 22,
+    "prompt_tokens": 81814,
+    "prompt_tokens_details": {
+      "cached_tokens": 81792
+    },
+    "total_tokens": 82903
+  }
+}

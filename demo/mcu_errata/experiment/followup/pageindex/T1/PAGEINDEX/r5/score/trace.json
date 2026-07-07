@@ -1,0 +1,40 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 3
+    },
+    {
+      "seq": 1,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 771
+    },
+    {
+      "seq": 2,
+      "periph": "mcan0",
+      "offset": 28,
+      "value": 0
+    },
+    {
+      "seq": 3,
+      "periph": "mcan0",
+      "offset": 28,
+      "value": 134417668
+    },
+    {
+      "seq": 4,
+      "periph": "mcan0",
+      "offset": 12,
+      "value": 8555844
+    },
+    {
+      "seq": 5,
+      "periph": "mcan0",
+      "offset": 24,
+      "value": 770
+    }
+  ]
+}

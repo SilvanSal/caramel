@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T6\\PAGEINDEX\\r1\\output.c",
+  "output_sha256": "95784be92b6349ef22426cdd2dddc3c3b6ce6967c3850a2f5b56fe9aebd15db1",
+  "predicate": {
+    "pass": true,
+    "reason": "PIO takeover emits at least nine manual TWCK pulses"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 30 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T6\\PAGEINDEX\\r1\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T6",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T6\\PAGEINDEX\\r1\\score\\trace.json",
+  "trace_writes": 30
+}

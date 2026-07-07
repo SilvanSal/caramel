@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "candidate_fact": "The XDMAC peripheral base address is 0x40078000.",
+    "locator": "datasheet p51",
+    "provenance": "in_corpus_backstop",
+    "quote": "XDMAC 58 0x40078000",
+    "status": "candidate_unverified"
+  },
+  "created_at": "2026-07-06T20:10:58.824155+00:00",
+  "navigation_trace": {
+    "retrieved_pages": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p51",
+        "page": 51,
+        "sha256": "c3efda11da3e32cf8eb68311bd5fe59c22f6059816ce5a8fad6a3a485264bea9"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p63",
+        "page": 63,
+        "sha256": "7a9cd28e3a53eeec0307b760b4b77de58d89d41ea630709154fe158ffcd894f4"
+      }
+    ],
+    "selections": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "pages": "51,63",
+        "reason": "Product Mapping and System Controller and Peripherals Mapping pages list peripheral base addresses, including the XDMAC."
+      },
+      {
+        "doc_id": "same70-errata",
+        "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "pages": "",
+        "reason": "no relevant section in this document"
+      }
+    ]
+  },
+  "outcome": "FOUND",
+  "provenance": {
+    "corpus_boundary": "exactly demo/mcu_errata/extracted/*.txt",
+    "model": "deepseek/deepseek-v4-flash",
+    "pageindex_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+    "pageindex_upstream": "https://github.com/VectifyAI/PageIndex",
+    "proposal_only": true,
+    "provider_route": "LiteLLM",
+    "source": "in_corpus_backstop",
+    "sources": [
+      {
+        "bytes": 3364260,
+        "doc_id": "same70-datasheet",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+      },
+      {
+        "bytes": 59353,
+        "doc_id": "same70-errata",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+      }
+    ],
+    "verification_required": true
+  },
+  "raw_candidate_json": {
+    "candidate_fact": "The XDMAC peripheral base address is 0x40078000.",
+    "locator": "datasheet p51",
+    "notes": "The product mapping table shows XDMAC at address 0x40078000.",
+    "outcome": "FOUND",
+    "quote": "XDMAC 58 0x40078000",
+    "raw_model_output": "{\n  \"outcome\": \"FOUND\",\n  \"candidate_fact\": \"The XDMAC peripheral base address is 0x40078000.\",\n  \"quote\": \"XDMAC 58 0x40078000\",\n  \"locator\": \"datasheet p51\",\n  \"notes\": \"The product mapping table shows XDMAC at address 0x40078000.\"\n}"
+  },
+  "residual": "XDMAC peripheral base address",
+  "residual_sha256": "5b013c139873ef6c5a4a9ab8377112faf92d0c2c5f0f66626d727a1d30c3b63d",
+  "schema": "caramel.mcu_errata.recall_backstop.v1",
+  "usage": {
+    "cost_usd": 0.00309946,
+    "errors": 0,
+    "input_tokens": 18871,
+    "llm_calls": 3,
+    "output_tokens": 1634,
+    "total_tokens": 20505
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "075a7edf0cb1c21e0b95e430e55d48d2519cdbff64cc4076dcd45fb44fde3cf2",
+      "finding_id": "F-same70-022",
+      "locator": "p14",
+      "source_id": "S-DS80000767J"
+    },
+    {
+      "excerpt_sha256": "11cbf1025ae4b7bab49c7cff00717f779eb8424c159f36f46283e25938cfa071",
+      "finding_id": "F-same70-023",
+      "locator": "p447",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "236a98f8dbb767db8197cc605294215b6d225e903c2928091dbf5e936d293a41",
+      "finding_id": "F-same70-024",
+      "locator": "p451-p452",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "7b64ee0cd227e7f01e69175024b2a88848190fde80d9cde3d089168dbdaf4ebe",
+      "finding_id": "F-same70-025",
+      "locator": "p461-p462",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "e03cbe8f7b0617136a199c6cb7f89d96586dc0c4f1783fa5254d9a9b78b817ef",
+      "finding_id": "F-same70-026",
+      "locator": "p518-p519",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "01fed2fd605ca39856df732ab09eb650a0ed8bd016672170b1d839ab24f2e6b1",
+      "finding_id": "F-same70-027",
+      "locator": "p520-p522",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "c1e07bebbd329155fa19aa314e3fc16b674731df9fc460565d4a66512dd78758",
+      "finding_id": "F-same70-028",
+      "locator": "p51",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "c1e07bebbd329155fa19aa314e3fc16b674731df9fc460565d4a66512dd78758",
+      "finding_id": "F-same70-038",
+      "locator": "p51",
+      "source_id": "S-DS60001527"
+    },
+    {
+      "excerpt_sha256": "7b64ee0cd227e7f01e69175024b2a88848190fde80d9cde3d089168dbdaf4ebe",
+      "finding_id": "F-same70-039",
+      "locator": "p461-p462",
+      "source_id": "S-DS60001527"
+    }
+  ],
+  "label": "CARAMEL-v7 apply pass - packed, cited register recipe from the bound claims + delivered evidence",
+  "model": "deepseek/deepseek-v4-flash",
+  "normalization": "packed step values deterministically recomputed from field_breakdown contributions before validation",
+  "packet_path": "demo/mcu_errata/arm-contexts/T8/CARAMEL-v7.md",
+  "packet_sha256": "cadbaeef0475c712a3962d8d22bb3a5e42ff075ff68c8dd477ae76a0ba5a7871",
+  "packet_size": {
+    "approx_tokens": 4346,
+    "bytes": 17792
+  },
+  "prompt_sha256": "c124880d384f9d4c57f33188686380b29cea91f73398d848821e00ba7feaec8d",
+  "provider": "deepseek (routed via LiteLLM)",
+  "recipe_sha256": "6c82eb6db521e59d46db889fde24b7416a9d4580f49038997721f101968b7b43",
+  "render_cost": {
+    "cost_usd": 0.0006916392,
+    "input_tokens": 8117,
+    "llm_calls": 1,
+    "output_tokens": 2363,
+    "total_tokens": 10480
+  },
+  "rendered_at": "2026-07-06T21:40:42.714802+00:00",
+  "response_sha256": "295b995cf94b8f5021da2125d2ade284b2a0d35c8d65cfd9b9bbeb0991ea204f",
+  "task_id": "T8",
+  "temperature": 0.0,
+  "validation": "passed (validate_recipe + scan_rendered, bit positions present in delivered spans)"
+}

@@ -1,0 +1,128 @@
+{
+  "candidate": {
+    "candidate_fact": "The XDMAC_CC register field bit positions are: TYPE at bit 0, MBSIZE[1:0] at bits 2:1, DSYNC at bit 4, SWREQ at bit 6, CSIZE[2:0] at bits 10:8, DWIDTH[1:0] at bits 12:11, SIF at bit 13, DIF at bit 14, SAM[1:0] at bits 17:16, DAM[1:0] at bits 19:18, PERID[6:0] at bits 30:24.",
+    "locator": "datasheet p461",
+    "provenance": "in_corpus_backstop",
+    "quote": "0x78 XDMAC_CC0\n7:0 MEMSET SWREQ   DSYNC   MBSIZE[1:0] TYPE\n15:8   DIF SIF DWIDTH[1:0] CSIZE[2:0]\n23:16 WRIP RDIP INITD   DAM[1:0] SAM[1:0]\n31:24   PERID[6:0]",
+    "status": "candidate_unverified"
+  },
+  "created_at": "2026-07-06T21:19:34.136345+00:00",
+  "navigation_trace": {
+    "retrieved_pages": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p460",
+        "page": 460,
+        "sha256": "1257e7e6631ffd2a36f4e7efc4db303bd9d1e5dbc05b445288edc28e4bbef9d5"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p461",
+        "page": 461,
+        "sha256": "8bc0310cba3adae1ff05b7ad1f7580f5ff96da8343c3cc372a4472d4daa29718"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p462",
+        "page": 462,
+        "sha256": "917c18fc08bf864ab0173e4d1218f3a52987cd962daab3d005c391ca2b632d6c"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p463",
+        "page": 463,
+        "sha256": "ae5fe497ed8ec260b574648027965c5f495affe4e56121e2a59988ef4752373e"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p464",
+        "page": 464,
+        "sha256": "d9c9bace302e52bc34b6be3ff998f0a9067c79e9f512045581c9cac35f7de3e0"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p465",
+        "page": 465,
+        "sha256": "c41a79d6ca27b3aaafd1ba9f4a3bd35a4fce8fd95164e56883add1ac0ed3e0ff"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p466",
+        "page": 466,
+        "sha256": "c1bd137573f1f823362bd535b8375f092050debcb3d97f044b6066488cc9192d"
+      },
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "locator": "datasheet p467",
+        "page": 467,
+        "sha256": "ae6411d669d2fb748868fed26b9aab5c3a314c6dc9851b0d7cddcb3868a5c03f"
+      }
+    ],
+    "selections": [
+      {
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "pages": "460-467",
+        "reason": "The XDMAC Register Summary (pages 460-522) contains the XDMAC_CC register with detailed field bit positions, and the initial pages are most likely to include this channel configuration register."
+      },
+      {
+        "doc_id": "same70-errata",
+        "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "pages": "",
+        "reason": "the document is an errata summary and does not contain register field definitions or bit positions for the XDMAC_CC channel configuration register"
+      }
+    ]
+  },
+  "outcome": "FOUND",
+  "provenance": {
+    "corpus_boundary": "exactly demo/mcu_errata/extracted/*.txt",
+    "model": "deepseek/deepseek-v4-flash",
+    "pageindex_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+    "pageindex_upstream": "https://github.com/VectifyAI/PageIndex",
+    "proposal_only": true,
+    "provider_route": "LiteLLM",
+    "source": "in_corpus_backstop",
+    "sources": [
+      {
+        "bytes": 3364260,
+        "doc_id": "same70-datasheet",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+      },
+      {
+        "bytes": 59353,
+        "doc_id": "same70-errata",
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+      }
+    ],
+    "verification_required": true
+  },
+  "raw_candidate_json": {
+    "candidate_fact": "The XDMAC_CC register field bit positions are: TYPE at bit 0, MBSIZE[1:0] at bits 2:1, DSYNC at bit 4, SWREQ at bit 6, CSIZE[2:0] at bits 10:8, DWIDTH[1:0] at bits 12:11, SIF at bit 13, DIF at bit 14, SAM[1:0] at bits 17:16, DAM[1:0] at bits 19:18, PERID[6:0] at bits 30:24.",
+    "locator": "datasheet p461",
+    "notes": "The bit positions are derived from the register summary table; the quote shows the field names at their respective bit positions in the row headers.",
+    "outcome": "FOUND",
+    "quote": "0x78 XDMAC_CC0\n7:0 MEMSET SWREQ   DSYNC   MBSIZE[1:0] TYPE\n15:8   DIF SIF DWIDTH[1:0] CSIZE[2:0]\n23:16 WRIP RDIP INITD   DAM[1:0] SAM[1:0]\n31:24   PERID[6:0]",
+    "raw_model_output": "{\n  \"outcome\": \"FOUND\",\n  \"candidate_fact\": \"The XDMAC_CC register field bit positions are: TYPE at bit 0, MBSIZE[1:0] at bits 2:1, DSYNC at bit 4, SWREQ at bit 6, CSIZE[2:0] at bits 10:8, DWIDTH[1:0] at bits 12:11, SIF at bit 13, DIF at bit 14, SAM[1:0] at bits 17:16, DAM[1:0] at bits 19:18, PERID[6:0] at bits 30:24.\",\n  \"quote\": \"0x78 XDMAC_CC0\\n7:0 MEMSET SWREQ   DSYNC   MBSIZE[1:0] TYPE\\n15:8   DIF SIF DWIDTH[1:0] CSIZE[2:0]\\n23:16 WRIP RDIP INITD   DAM[1:0] SAM[1:0]\\n31:24   PERID[6:0]\",\n  \"locator\": \"datasheet p461\",\n  \"notes\": \"The bit positions are derived from the register summary table; the quote shows the field names at their respective bit positions in the row headers.\"\n}"
+  },
+  "residual": "XDMAC_CC channel configuration register field bit positions (TYPE, DSYNC, SWREQ, MBSIZE, CSIZE, DWIDTH, SIF, DIF, SAM, DAM, PERID)",
+  "residual_sha256": "a03fd915b4a0b5cb691be10146f41dd32d38eff012cb6476eb194fcbf3f865e5",
+  "schema": "caramel.mcu_errata.recall_backstop.v1",
+  "usage": {
+    "cost_usd": 0.00186309,
+    "errors": 0,
+    "input_tokens": 24287,
+    "llm_calls": 3,
+    "output_tokens": 2664,
+    "total_tokens": 26951
+  }
+}

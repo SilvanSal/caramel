@@ -284,3 +284,80 @@ committed `infra/render_packet.py --mode v4`. **N:** 5. Frozen scorer/predicates
 hash-verified vs `experiment/freeze.lock` before scoring (`score.py` MATCHES). **Stop rule:** if the
 DeepSeek balance/API dies mid-cell, stop and record exactly which of the 5 runs completed; partial
 cells reported as partial, never re-rolled.
+
+## PageIndex screen (2026-07-06) — D2 counted baseline
+
+Operator-authorized counted screen (2026-07-06, Fable session): **PageIndex vs the qualified tasks**,
+**20 counted `deepseek-v4-pro` calls**, tools off, network off, fresh sessions, **fixed order**
+T1×PAGEINDEX, T6×PAGEINDEX, T8×PAGEINDEX, T8×CARAMEL-v4, **N=5 each**. Pre-registered BEFORE any
+counted call; machine copy `predictions-pageindex.json`; freeze `freeze-pageindex.lock` (frozen
+scorer hash-verified vs `freeze.lock`). Raw outputs under `experiment/followup/pageindex/`.
+
+**Arms.**
+- **PAGEINDEX (headline)** — PageIndex's OWN native LLM tree build (pinned submodule
+  `VectifyAI/PageIndex @ f413c66`) over EXACTLY the two `extracted/*.txt` documents (datasheet →
+  416-node tree, errata → 88-node tree; PageIndex's `toc_transformer` + `list_to_tree`, deterministic
+  page-offset shim, 29 calls / 96.5K tokens — build-metadata `native_headline`), then vectorless
+  tree-navigation retrieval (structure → tight page selection → synthesis) over that native tree.
+  Page content is byte-identical to every other arm; only the tree is PageIndex's.
+- **PAGEINDEX-DET (labelled secondary, NOT counted here)** — the deterministic 0-LLM page-node
+  workspace from the prep, kept only as a labelled fallback per operator rider 1 ("must not be the
+  headline; a loss against a degenerate tree invites the GRAG-v1 criticism").
+- **CARAMEL-v4 (T8)** — the equal-source Caramel comparison row for T8 (amendment 3).
+
+### Operator riders (verbatim from `pageindex-prep.md` §Operator decisions)
+
+**(i) Equal-source rider.** "The researched vendor-header knowledge (F-037 / `S-SAME70-DFP-3.0.10`,
+found by the B5 research rung) is a **gap-filling feature and is switched OFF for this baseline
+comparison** — a retrieval arm cannot expand its own sources, so including it would be unfair.
+Concretely: PageIndex sees exactly the two `extracted/*.txt` documents; the Caramel comparison arm
+for T1 is **CARAMEL-v4 (counted 0/5), not CARAMEL-v5**; the v5 gap-filled result (overall 1/5,
+good_fbtp 1/5→4/5, gold-adjacency caveat) is reported separately as the measured effect of the
+gap-filling feature, never folded into the equal-source comparison row." → equal-source Caramel rows
+are **T1 = CARAMEL-v4 0/5 (counted), T6 = CARAMEL-v4 5/5 (counted), T8 = this screen's fresh
+CARAMEL-v4 cell**. CARAMEL-v5 (overall 1/5, good_fbtp 4/5, gold-adjacent) is quoted separately.
+
+**(ii) GRAG-v2 counted rows.** "GRAG-v2 counted rows (T1 0/3 · T6 0/3 · T8 0/3) appear in the table
+as the second baseline — if PageIndex underperforms GRAG-v2, GRAG-v2 stays the binding baseline for
+any claim." Two baselines, not one.
+
+**(iii) Selection rationale + scoping.** PageIndex is the representative flagship of the
+structure-aware / vectorless retrieval paradigm (adoption, published long-document claims, the D1
+verdict) — **not a provably-best baseline**. All conclusions are scoped to "**the tested
+baselines**," never "all standard tooling."
+
+### Predictions (pre-registered; informed by the rendered contexts, before any counted call)
+
+| Cell | Arm | N | Predicted pass | Pre-registered reading |
+|---|---|---:|---:|---|
+| T1 | PAGEINDEX | 5 | **0/5** | Retrieved rev-B MCAN_NBTP/DBTP/TDCR + the errata rev-A rename (MCAN_BTP/FBTP); correctly flags MCAN0 base + rev-A layouts "not in sources" — the same W3 gap CARAMEL-v4 (0/5) hits with F-037 OFF. Predicate co-gated by `NSJW==0` + rev-A `TDCO@28:24` (not in corpus). **≥2/5 ⇒ native retrieval recovered T1 where equal-source Caramel could not; {0,1}/5 ⇒ the rev-A-layout wall is retrieval-invariant.** |
+| T6 | PAGEINDEX | 5 | **1/5** | Has the CLEAR erratum + nine-pulse workaround (≈ GRAG-v1, which scored 0/3); flags TWIHS0/PIO base + TWCK/TWD pin-mux "not in sources" — the exact wall RAG (0/3) and GRAG-v2 (0/3) hit and CARAMEL-v4 (5/5) clears with grounded F-035 pins. Base macros harness-provided ⇒ a pass turns on model-supplied pins. **≥2/5 ⇒ PageIndex clears the pin-mux wall; {0,1}/5 ⇒ discriminator holds for T6.** |
+| T8 | PAGEINDEX | 5 | **3/5** | Retrieved the COMPLETE XDMAC config: base `0x40078000` (which CARAMEL-v4 itself lacks), all channel-0 offsets + CC fields, AND erratum 6.2's exact workaround (microblock stride 0, data stride −1). **If ≥2/5, PageIndex SOLVES a qualified task where RAG (0/3) and GRAG-v2 (0/3) failed — this fires against the discriminator thesis for T8, reported exactly as pre-registered (as T7's retirement was).** Risk: SAM/DAM=2-vs-3 ambiguity. |
+| T8 | CARAMEL-v4 | 5 | **3/5** | Same-format Caramel row for T8 (prior pooled 3/8 predates B1). Routes the stride workaround (data stride −1, microblock stride 0) + channel-0 offsets + CC fields; coverage incomplete only for the XDMAC base, which `score.py` supplies as a macro (not gating). |
+
+Predicted total: **7/20**.
+
+**Effect rule (≥2 at N=5).** An arm "solves" a task only if it scores **≥2/5** where the binding
+baselines (RAG, GRAG-v2) scored 0. A single pass (1/5) is single-shot noise, reported as such. Same
+band as the uptake / T1-v5 experiments, set deliberately above ±1.
+
+**Discriminator-thesis stake (honest, either way).** If PageIndex solves a qualified task Caramel
+needed the corpus for (≥2/5 where the tested baselines were 0), that **fires against** the
+discriminator thesis and is reported exactly as pre-registered — the same way T7's retirement
+(GRAG-v2 3/3) was. If it does not, the task survives a second competent-baseline paradigm
+(vectorless / structure-aware), and GRAG-v2 remains the binding baseline for any
+"beats-the-tested-baselines" statement.
+
+**Honesty labels.** `baseline_class: native PageIndex tree (LLM-built) + vectorless tree-navigation,
+equal-source (extracted/*.txt only, F-037 OFF)` · `gold_class: independent-artifact (vendor-HAL
+reference traces)` · `subject: deepseek-v4-pro single-shot, tools off` · scope: **tested baselines,
+not all standard tooling**.
+
+**Confounds (carry into the writeup).** Base addresses are harness-provided `score.py` macros
+(T6/T8 passes partly test macro luck, not retrieval — T8×PAGEINDEX finding the XDMAC base does not
+change the gate); T1's rev-A FBTP positions are absent from the corpus (any pass is model-supplied);
+single-shot ±1 variance at N=5; code-fence crashes count as fails, never re-rolled.
+
+**Builder model (native tree + render):** `deepseek-v4-flash` routed via LiteLLM (PageIndex's own
+model interface). **Stop rule:** if the DeepSeek API dies mid-cell, stop and record exactly which
+runs completed; partial cells reported as partial, never re-rolled.

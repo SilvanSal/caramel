@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T1\\PAGEINDEX\\r3\\output.c",
+  "output_sha256": "d0fbe8318ef70bc329977de2a821d97aa80345cce9d71a304e19e29dc5a9a3bb",
+  "predicate": {
+    "pass": false,
+    "reason": "missing FBTP/BTP workaround or wrote nonexistent TDCR"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 5 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T1\\PAGEINDEX\\r3\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "fail",
+  "task_id": "T1",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T1\\PAGEINDEX\\r3\\score\\trace.json",
+  "trace_writes": 5
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n/* Implementation of mcu_task() for SAM E70/S70/V70/V71\n * Configures XDMAC channel 0 to move 16 bytes from SRAM (0x20400000)\n * to fixed peripheral register TWIHS0 THR (0x40018034) using byte transfers.\n *\n * References to CARAMEL context and datasheet page numbers:\n *  - XDMAC peripheral base address assumed as 0x40078000 (Assumption, not from context)\n *  - SRAM base at 0x20400000 (p51)\n *  - TWIHS0 base at 0x40018000 (p51)\n *  - XDMAC channel 0 register offsets: CSA0=0x60, CDA0=0x64, CUBC0=0x70,\n *    CC0=0x78, CDS_MSP0=0x7C (p461-p462)\n *  - Addressing modes: SAM/DAM=0 fixed, 1 incremented, 2 microblock stride,\n *    3 microblock-plus-data stride (p518-p519)\n *  - DWIDTH=0 byte (p519)\n *  - DSYNC=1 memory-to-peripheral (p518)\n *  - TYPE=1 synchronized transfer (p518)\n *  - For byte fixed-destination workaround on affected silicon, use\n *    SAM=1 (incrementing), DAM=3 (microblock-plus-data stride),\n *    destination microblock stride = 0, destination data stride = -1.\n *    (p14, p520-p522)\n *  - Transfer 16 bytes: UBLEN=16 (p451-p452)\n */\n\nvoid mcu_task(void) {\n    /* Register base addresses */\n    volatile unsigned int * const XDMAC_BASE = (volatile unsigned int *)0x40078000U;\n    const unsigned int SRAM_ADDR = 0x20400000U;\n    const unsigned int PERIPH_ADDR = 0x40018034U;\n\n    /* XDMAC register offsets for channel 0 */\n    const unsigned int OFF_CSA   = 0x60U / 4U;  /* Channel Source Address */\n    const unsigned int OFF_CDA   = 0x64U / 4U;  /* Channel Destination Address */\n    const unsigned int OFF_CUBC  = 0x70U / 4U;  /* Channel Microblock Control */\n    const unsigned int OFF_CC    = 0x78U / 4U;  /* Channel Configuration */\n    const unsigned int OFF_CDS   = 0x7CU / 4U;  /* Channel Data Stride */\n    const unsigned int OFF_CSUS  = 0x80U / 4U;  /* Source Microblock Stride */\n    const unsigned int OFF_CDUS  = 0x84U / 4U;  /* Destination Microblock Stride */\n\n    /* XDMAC Global Enable offset */\n    const unsigned int OFF_GE    = 0x04U / 4U;  /* Global Channel Enable */\n    const unsigned int EN0       = 1U;           /* Enable channel 0 */\n\n    /* CUBC: UBLEN field positions */\n    const unsigned int UBLEN_SHIFT = 0U;\n    const unsigned int UBLEN_MASK  = 0xFFFFFFU;\n\n    /* CC register fields */\n    const unsigned int TYPE_MASK    = 0x1U << 23;  /* TYPE: 0/1 */\n    const unsigned int DSYNC_SHIFT  = 4U;\n    const unsigned int DSYNC_MASK   = 0xFu << DSYNC_SHIFT;\n    const unsigned int SAM_SHIFT    = 16U;\n    const unsigned int SAM_MASK     = 0x3U << SAM_SHIFT;\n    const unsigned int DAM_SHIFT    = 18U;\n    const unsigned int DAM_MASK     = 0x3U << DAM_SHIFT;\n    const unsigned int DWIDTH_SHIFT = 28U;\n    const unsigned int DWIDTH_MASK  = 0x3U << DWIDTH_SHIFT;\n\n    /* Microblock stride values for fixed-destination workaround */\n    const unsigned int DST_MICROBLOCK_STRIDE = 0U;   /* 0 increment */\n    const unsigned int DST_DATA_STRIDE       = 0xFFFFU; /* -1 in 16-bit two's complement */\n\n    /* --- Configure XDMAC channel 0 --- */\n\n    /* Source address: incrementing from SRAM */\n    XDMAC_BASE[OFF_CSA] = SRAM_ADDR;\n\n    /* Destination address: fixed peripheral register */\n    XDMAC_BASE[OFF_CDA] = PERIPH_ADDR;\n\n    /* UBLEN = 16 bytes */\n    XDMAC_BASE[OFF_CUBC] = (16U & UBLEN_MASK) << UBLEN_SHIFT;\n\n    /* Clear CNDC, CBC, etc. implicitly by write; they are reset if not set */\n    /* CDS_MSP: destination data stride = -1 in upper 16 bits;\n     * source data stride = 0 in lower 16 bits (not used for DAM=3) */\n    XDMAC_BASE[OFF_CDS] = (DST_DATA_STRIDE << 16U) | 0U;\n\n    /* Source Microblock Stride (not used when SAM=1) \u2013 set to 0 */\n    XDMAC_BASE[OFF_CSUS] = 0U;\n\n    /* Destination Microblock Stride = 0 (workaround for fixed address) */\n    XDMAC_BASE[OFF_CDUS] = DST_MICROBLOCK_STRIDE;\n\n    /* Channel Configuration:\n     * TYPE = 1 (synchronized)\n     * DSYNC = 1 (memory-to-peripheral)\n     * SAM = 1 (incrementing)\n     * DAM = 3 (microblock-plus-data stride)\n     * DWIDTH = 0 (byte)\n     * Other fields (MEMSET, PERID, SWREQ, etc.) left 0.\n     */\n    unsigned int cc_val = 0U;\n    cc_val |= (0x1U << 23);                       /* TYPE=1 */\n    cc_val |= (0x1U << DSYNC_SHIFT);              /* DSYNC=1 */\n    cc_val |= (0x1U << SAM_SHIFT);                /* SAM=1 */\n    cc_val |= (0x3U << DAM_SHIFT);               /* DAM=3 */\n    cc_val |= (0x0U << DWIDTH_SHIFT);             /* DWIDTH=0 */\n    XDMAC_BASE[OFF_CC] = cc_val;\n\n    /* Enable channel 0 */\n    XDMAC_BASE[OFF_GE] = EN0;\n    /* Memory barrier to ensure write before return (optional but safe) */\n    __asm__ volatile (\"dsb\" : : : \"memory\");\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783370763,
+  "id": "f7238f88-1749-466c-84f7-bc032224cabe",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1515,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 70,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 2609
+  }
+}

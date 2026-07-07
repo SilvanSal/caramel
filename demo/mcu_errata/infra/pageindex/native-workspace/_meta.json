@@ -1,0 +1,16 @@
+{
+  "same70-datasheet": {
+    "doc_description": "This document provides a comprehensive technical reference for the Microchip SAM V70/V71 and SAM E70/S70 microcontroller families, detailing features, configurations, electrical characteristics, and peripheral descriptions.",
+    "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+    "page_count": 2007,
+    "path": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+    "type": "pdf"
+  },
+  "same70-errata": {
+    "doc_description": "This document is a silicon errata summary for Microchip's SAM E70/S70/V70/V71 family, detailing known issues and clarifications for various on-chip peripherals and modules.",
+    "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+    "page_count": 42,
+    "path": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+    "type": "pdf"
+  }
+}

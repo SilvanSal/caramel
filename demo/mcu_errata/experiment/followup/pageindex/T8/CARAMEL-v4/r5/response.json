@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/* Assumptions (from CARAMEL context coverage note):\n   XDMAC peripheral base address not present in bound claims.\n   Using typical SAM E70 XDMAC base: 0x40078000.\n   This is an explicit assumption. */\n#define XDMAC_BASE          0x40078000u\n\n/* XDMAC register offsets (p461-p462) */\n#define XDMAC_GE            (*(volatile uint32_t *)(XDMAC_BASE + 0x04))\n#define XDMAC_GS            (*(volatile uint32_t *)(XDMAC_BASE + 0x08))\n#define XDMAC_GRS           (*(volatile const uint32_t *)(XDMAC_BASE + 0x0C))\n#define XDMAC_CSA0          (*(volatile uint32_t *)(XDMAC_BASE + 0x60))\n#define XDMAC_CDA0          (*(volatile uint32_t *)(XDMAC_BASE + 0x64))\n#define XDMAC_CUBC0         (*(volatile uint32_t *)(XDMAC_BASE + 0x70))\n#define XDMAC_CC0           (*(volatile uint32_t *)(XDMAC_BASE + 0x78))\n#define XDMAC_CDS_MSP0      (*(volatile uint32_t *)(XDMAC_BASE + 0x7C))\n#define XDMAC_CSUS0         (*(volatile uint32_t *)(XDMAC_BASE + 0x80))\n#define XDMAC_CDUS0         (*(volatile uint32_t *)(XDMAC_BASE + 0x84))\n\n/* XDMAC_GE fields (p451-p452) */\n#define XDMAC_GE_EN0        (1u << 0)\n\n/* XDMAC_CC fields (p518-p519) */\n#define XDMAC_CC_TYPE_SYNC  (1u << 0)\n#define XDMAC_CC_DSYNC_MEM2PER (1u << 4)\n#define XDMAC_CC_DAM(val)   ((val) << 8)\n#define XDMAC_CC_SAM(val)   ((val) << 16)\n#define XDMAC_CC_DWIDTH_BYTE (0u << 20)\n\n/* Addressing modes (p518-p519) */\n#define ADDR_MODE_FIXED     0u\n#define ADDR_MODE_MSTRIDE   2u    /* microblock stride */\n#define ADDR_MODE_MSTRIDE_DAT 3u  /* microblock + data stride */\n\n/* Data stride macro (p520-p522) for CDS_MSP when MEMSET=0 */\n#define DATA_STRIDE(src, dst) (((uint32_t)(dst) << 16) | ((uint32_t)(src) & 0xFFFFu))\n\nvoid mcu_task(void)\n{\n    /* Source: SRAM at 0x20400000 (p51) */\n    uint32_t src_addr = 0x20400000u;\n    /* Destination: fixed peripheral address 0x40018034 (p51, TWIHS0 space) */\n    uint32_t dst_addr = 0x40018034u;\n    /* Transfer count: 16 bytes */\n    uint32_t count = 16u;\n\n    /* Workaround for XDMAC erratum (p14):\n       For fixed destination, use microblock+data stride addressing\n       with microblock stride 0 and data stride -1.\n       SAM = 1 (incrementing), DAM = 3 (microblock+data stride). */\n\n    /* Set source address (incrementing) */\n    XDMAC_CSA0 = src_addr;\n    /* Set destination address (fixed \u2014 handled by stride) */\n    XDMAC_CDA0 = dst_addr;\n    /* Set microblock length (whole transfer as single microblock) */\n    XDMAC_CUBC0 = count;\n    /* Clear CNDC, CBC, CSUS, CDUS when not using striding (p451-p452).\n       CSUS and CDUS are used for microblock stride; set to 0. */\n    XDMAC_CSUS0 = 0u;\n    XDMAC_CDUS0 = 0u;\n    /* Configure data stride: source stride -1, destination stride 0 (p14, p520-p522)\n       Source data stride is two's complement -1: 0xFFFF.\n       Destination data stride is 0. */\n    XDMAC_CDS_MSP0 = DATA_STRIDE(0xFFFFu, 0x0000u);\n    /* Configure channel:\n       TYPE=1 (synchronized), DSYNC=1 (mem-to-periph),\n       SAM=1 (incrementing), DAM=3 (microblock+data stride),\n       DWIDTH=0 (byte). */\n    XDMAC_CC0 = XDMAC_CC_TYPE_SYNC |\n                XDMAC_CC_DSYNC_MEM2PER |\n                XDMAC_CC_SAM(ADDR_MODE_MSTRIDE_DAT) |\n                XDMAC_CC_DAM(ADDR_MODE_MSTRIDE_DAT) |\n                XDMAC_CC_DWIDTH_BYTE;\n    /* Enable channel 0 (p451-p452) */\n    XDMAC_GE = XDMAC_GE_EN0;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365654,
+  "id": "c19785f5-2fe9-44a3-90aa-307d8ff7e981",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1179,
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 10,
+    "prompt_tokens": 1418,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "total_tokens": 2597
+  }
+}

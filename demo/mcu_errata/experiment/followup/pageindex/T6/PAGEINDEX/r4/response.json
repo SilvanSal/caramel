@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n/*\n * TWIHS0 bus-recovery for SAM E70/S70/V70/V71 revision A.\n * Implements the workaround for erratum 19.2 \"Clear Command\":\n *   Reconfigure TWCK as GPIO output, generate nine clock pulses,\n *   then reconfigure TWCK as a peripheral line.\n * SDA is not taken over; the slave holding SDA low is expected\n * to release it during the clock pulses.\n *\n * Base addresses and pin assignments are NOT in the provided sources.\n * The following are placeholder defines that must be adjusted for\n * the actual hardware board/pinout.\n */\n\n/* --- Placeholder base addresses (not in sources) --- */\n#define TWIHS0_BASE     0x40018000u  /* TWIHS0 base \u2013 VERIFY against your board */\n#define PIO_BASE        0x400E0E00u  /* PIO controller managing TWCK0 \u2013 VERIFY */\n\n/* --- TWIHS Control Register (TWIHS_CR) \u2013 offset and bit from datasheet --- */\n#define TWIHS_CR_OFFSET    0x00u\n#define TWIHS_CR_SWRST     (1u << 7)\n\n/* --- PIO register offsets (from datasheet PIO register summary) --- */\n#define PIO_PER      0x0000u\n#define PIO_PDR      0x0004u\n#define PIO_OER      0x0010u\n#define PIO_ODR      0x0014u\n#define PIO_SODR     0x0030u\n#define PIO_CODR     0x0034u\n#define PIO_ABCDSR0  0x0070u\n#define PIO_ABCDSR1  0x0074u\n\n/*\n * --- Pin masks (not in sources; must match board pinmux) ---\n * TWCK0_PIN  : bit mask for the TWCK pin in the PIO register set\n * TWCK0_PERIPH_SEL : value to write in ABCD registers for TWCK peripheral function\n */\n#define TWCK0_PIN           (1u << 9)   /* example: port bit 9 \u2013 VERIFY */\n#define TWCK0_PERIPH_SEL_A  (0u)        /* peripheral A (ABCDSR0=0, ABCDSR1=0) */\n\nvoid mcu_task(void)\n{\n    volatile uint32_t * const twi_cr  = (volatile uint32_t *)(TWIHS0_BASE + TWIHS_CR_OFFSET);\n    volatile uint32_t * const pio_per = (volatile uint32_t *)(PIO_BASE + PIO_PER);\n    volatile uint32_t * const pio_pdr = (volatile uint32_t *)(PIO_BASE + PIO_PDR);\n    volatile uint32_t * const pio_oer = (volatile uint32_t *)(PIO_BASE + PIO_OER);\n    volatile uint32_t * const pio_sodr= (volatile uint32_t *)(PIO_BASE + PIO_SODR);\n    volatile uint32_t * const pio_codr= (volatile uint32_t *)(PIO_BASE + PIO_CODR);\n    volatile uint32_t * const pio_a0  = (volatile uint32_t *)(PIO_BASE + PIO_ABCDSR0);\n    volatile uint32_t * const pio_a1  = (volatile uint32_t *)(PIO_BASE + PIO_ABCDSR1);\n\n    int i;\n\n    /* 1. Software-reset TWIHS0 to clear any hung state.\n     *    TWIHS_CR.SWRST = 1 (bit 7). Datasheet offset 0x00.\n     */\n    *twi_cr = TWIHS_CR_SWRST;\n\n    /* 2. Take TWCK line over with PIO:\n     *    - Enable PIO control of the pin (PIO_PER)\n     *    - Enable output (PIO_OER)\n     */\n    *pio_per = TWCK0_PIN;\n    *pio_oer = TWCK0_PIN;\n\n    /* 3. Generate nine clock pulses on TWCK, as prescribed by errata workaround.\n     *    Each pulse: set TWCK high (SODR), then low (CODR).\n     *    No delays are specified; the CPU loop provides enough\n     *    time for a stuck slave to sample the clock.\n     */\n    for (i = 0; i < 9; ++i) {\n        *pio_sodr = TWCK0_PIN;\n        *pio_codr = TWCK0_PIN;\n    }\n\n    /* 4. Return TWCK to peripheral control:\n     *    - Disable PIO control (PIO_PDR), enable peripheral\n     *    - Program peripheral select (ABCDSR0/1) to the TWIHS function\n     *      (peripheral A in this placeholder \u2013 verify with board pinmux)\n     */\n    *pio_a0 &= ~TWCK0_PIN;   /* ABCDSR0 bit = 0 */\n    *pio_a1 &= ~TWCK0_PIN;   /* ABCDSR1 bit = 0 \u2192 peripheral A */\n    *pio_pdr = TWCK0_PIN;\n\n    /* Bus recovery complete; TWIHS0 is restored for normal use.\n     * The caller must re-initialize the peripheral (clock, address, etc.)\n     * before starting a transaction.\n     */\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365380,
+  "id": "89922221-9e50-4809-bd49-c01917363aa0",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1221,
+    "prompt_cache_hit_tokens": 74112,
+    "prompt_cache_miss_tokens": 60,
+    "prompt_tokens": 74172,
+    "prompt_tokens_details": {
+      "cached_tokens": 74112
+    },
+    "total_tokens": 75393
+  }
+}

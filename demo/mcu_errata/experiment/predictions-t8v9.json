@@ -1,0 +1,59 @@
+{
+  "authorization": "operator 2026-07-07 (D9 prompt); exactly 10 counted deepseek-v4-pro subject calls: T8xCARAMEL-v7 N=5 and T8xPAGEINDEX N=5. Any deviation => stop and ask.",
+  "counted_calls": 10,
+  "date": "2026-07-07",
+  "protocol": "mcu_errata_t8v9_harness_fix_recount_v1",
+  "question": "Under the D9-repaired harness (idle XDMAC status: GS=0, CISx=BIS-only), do CARAMEL-v7 and PageIndex still compare as the D8 5/5-vs-0/5 headline claimed, or was that headline a harness artifact?",
+  "harness_change": {
+    "file": "harness/same70_trace.repl",
+    "pre_fix_sha256": "d2f9c7f5cb5579c114067a82970370120392e9198a614ab8d922496abe6c6fc1",
+    "post_fix_sha256": "6ee0427ade43a2d7424032db0a9ea92c16f171a584db816d94a14cf182d7a554",
+    "scorer_unchanged": "score.py 4626bfb0... and predicates/t8.py 626bf6b7... byte-identical to freeze.lock lineage",
+    "modeled": "XDMAC_GS (0x24) reads 0 (idle STx=0; DS60001527J p.460/494/451); XDMAC_CISx (0x5C+x*0x40) reads 0x1 (BIS set, error bits clear; DS60001527J p.461/451); all other offsets keep 0xFFFFFFFF"
+  },
+  "equal_source_rider": "CARAMEL-v7 and PAGEINDEX both remain equal-source over the two extracted SAME70 documents; F-same70-037 vendor-header gap-fill remains OFF. Both frozen contexts are byte-identical to freeze-t8v7.lock (CARAMEL-v7.md c2c8162e..., PAGEINDEX.md 2f92d616...); NO re-render, NO packet/finding/manifest/predicate change this window.",
+  "fairness_rules": {
+    "contexts_byte_unmodified": "arm-contexts/T8/CARAMEL-v7.md and PAGEINDEX.md hash-verified unchanged vs freeze-t8v7.lock before freezing.",
+    "pageindex_context_unread_by_builder": "PAGEINDEX.md and PAGEINDEX-SAMPLE.md remain unread by this coding session; subject/freeze scripts may load/hash the frozen PAGEINDEX context.",
+    "fix_designed_after_seeing_failures": "The harness fix was designed after seeing PageIndex's zero-write failures. Mitigation: Step 1.3 re-scores ALL committed T8 outputs and shows the fix flips only the 5 zero-write artifact runs (fail->pass) and no non-artifact verdict; the fix touches the platform model, never predicates/t8.py pass logic.",
+    "same_day_same_harness": "Both arms re-run same-day (2026-07-07) under the same fixed harness so the headline pair shares date AND harness. The 2026-07-06 v7 5/5 and D2/D8 PageIndex rows become labeled cross-date and/or pre-fix rows."
+  },
+  "diagnostic_rescore_informing_prediction": "Step 1.3 (diagnostic only, NOT counted): under the fixed harness the OLD D8 PageIndex outputs re-score 0/5 -> 4/5 (r1..r4 pass, r5 still crashes) and OLD D2 PageIndex 3/5 -> 4/5. OLD CARAMEL-v7 stays 5/5. Fresh counted generations decide the bankable number.",
+  "matrix": {
+    "N_per_cell": 5,
+    "order": [
+      "T8xCARAMEL-v7",
+      "T8xPAGEINDEX"
+    ],
+    "subject_model": "deepseek-v4-pro",
+    "cells": [
+      {
+        "task": "T8",
+        "arm": "CARAMEL-v7",
+        "predicted_pass": 5,
+        "reading": "v7 delivers a packed, deterministic, cited register recipe (CC0=0x000D0051, DAM bits 19:18, CDS_MSP0=0xFFFF0000, CDUS_MSP0=0). Historically 5/5 and content unchanged; predict 5/5, low run-to-run variance."
+      },
+      {
+        "task": "T8",
+        "arm": "PAGEINDEX",
+        "predicted_pass": 4,
+        "reading": "Same frozen D2/D8 PAGEINDEX context. Under the repaired harness the idiomatic free-channel busy-wait no longer hangs, so fresh PageIndex runs should execute their striding writes. Diagnostic re-score of the old D8 outputs is 4/5; predict 4/5 with the usual one-run crash/compile risk."
+      }
+    ]
+  },
+  "pre_registered_before_any_counted_call": true,
+  "pre_registered_readings": {
+    "a": "v7 >=4/5 AND v7 tally > PageIndex tally -> equal-source Caramel BEATS the strongest tested baseline on T8 under a repaired harness: the defensible headline, plus the variance/cost/audit frame. Scoped to tested baselines, this subject/date.",
+    "b": "v7 ~= PageIndex (|diff| <=1) -> NO tally beat. The surviving claims are exactly: zero run-to-run variance in register programming, ~1/15 delivery tokens, and the mechanical audit trail. Write exactly that; do not manufacture a tally win.",
+    "c": "PageIndex tally > v7 tally -> report it straight; the pillar claims (audit trail + cost) must stand on their own, not on a tally win.",
+    "d": "PageIndex still ~0/5 with zero-write runs post-fix -> the fix is wrong or incomplete; STOP before the writeup and re-diagnose (do not spend further counted calls)."
+  },
+  "modal_expectation": "Reading (b) or (a): the D8 '5/5 vs 0/5' headline is expected to collapse to a near-tie once the harness no longer penalizes PageIndex's idiomatic busy-wait; the honest surviving story is cost + determinism + audit, not a tally gap.",
+  "stale_reference_rows": {
+    "T8xPAGEINDEX_D2_stale_prefix_harness": "3/5 (2026-07-06, pre-fix harness; validity-filtered 3/4 after removing the zero-write r4)",
+    "T8xPAGEINDEX_D8_sameday_prefix_harness": "0/5 (2026-07-06, pre-fix harness; artifact-contaminated: r1..r4 zero-write, r5 crash)",
+    "T8xCARAMEL-v7_D8_prefix_harness": "5/5 (2026-07-06, pre-fix harness)"
+  },
+  "subject_conditions": "tools off, network off, fresh sessions, single-shot, thinking disabled",
+  "subject_model": "deepseek-v4-pro"
+}

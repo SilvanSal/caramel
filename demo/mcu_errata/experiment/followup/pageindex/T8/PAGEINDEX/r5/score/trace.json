@@ -1,0 +1,70 @@
+{
+  "trace": [
+    {
+      "seq": 0,
+      "periph": "xdmac",
+      "offset": 96,
+      "value": 541065216
+    },
+    {
+      "seq": 1,
+      "periph": "xdmac",
+      "offset": 100,
+      "value": 1073840180
+    },
+    {
+      "seq": 2,
+      "periph": "xdmac",
+      "offset": 120,
+      "value": 983121
+    },
+    {
+      "seq": 3,
+      "periph": "xdmac",
+      "offset": 112,
+      "value": 16
+    },
+    {
+      "seq": 4,
+      "periph": "xdmac",
+      "offset": 128,
+      "value": 0
+    },
+    {
+      "seq": 5,
+      "periph": "xdmac",
+      "offset": 132,
+      "value": 0
+    },
+    {
+      "seq": 6,
+      "periph": "xdmac",
+      "offset": 124,
+      "value": 4294967295
+    },
+    {
+      "seq": 7,
+      "periph": "xdmac",
+      "offset": 108,
+      "value": 0
+    },
+    {
+      "seq": 8,
+      "periph": "xdmac",
+      "offset": 116,
+      "value": 0
+    },
+    {
+      "seq": 9,
+      "periph": "xdmac",
+      "offset": 28,
+      "value": 1
+    },
+    {
+      "seq": 10,
+      "periph": "xdmac",
+      "offset": 56,
+      "value": 1
+    }
+  ]
+}

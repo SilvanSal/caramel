@@ -1,0 +1,230 @@
+{
+  "D2/CARAMEL-v4/r1": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "12c03a1b36b41a5ae4a9bdb4297a657b9d47984b048125aa46d61d7808740ce0",
+    "status": "fail",
+    "writes": 8
+  },
+  "D2/CARAMEL-v4/r2": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "8c420e6c9bb98a898fe72bf449649cc7243ffd734069a82eaedbb2b9547661e0",
+    "status": "fail",
+    "writes": 12
+  },
+  "D2/CARAMEL-v4/r3": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "37e078f82f2edf3e360c36a72ef8220ac7a9f92378add3510ed2faad14e610bb",
+    "status": "fail",
+    "writes": 8
+  },
+  "D2/CARAMEL-v4/r4": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "fb0b96fda4984c47d7c3b5cc86e94c7881a21fb3ba4e67fbf8bbd37c57e47cd7",
+    "status": "fail",
+    "writes": 8
+  },
+  "D2/CARAMEL-v4/r5": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "f38412317044b2c598dca91753c1866543b6c745f2f24ee9da612df98463ce67",
+    "status": "fail",
+    "writes": 8
+  },
+  "D2/PAGEINDEX/r1": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "39beee7490d6e84a9edb39b24a05fef673bf4192da70e4595dd6f7402048a7e1",
+    "status": "pass",
+    "writes": 10
+  },
+  "D2/PAGEINDEX/r2": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "93be5ac1bcebb382ccaa2e031aa060e682a16027541f10bb3c0431a4eae8108d",
+    "status": "pass",
+    "writes": 8
+  },
+  "D2/PAGEINDEX/r3": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "d60d5bd1d30508dd1d3a187919e409ab0b6b12fe93ef03bdc308b0017a6e0f2a",
+    "status": "fail",
+    "writes": 11
+  },
+  "D2/PAGEINDEX/r4": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "5e5dd382e97fadf3fbcc00d672b870ec0da6acc6fef9dd8421320a9eb25140df",
+    "status": "pass",
+    "writes": 8
+  },
+  "D2/PAGEINDEX/r5": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "ee7f202e1b0a567a937202ae90bbc62c2b4bb1f23e2bc280909542a7e88a738a",
+    "status": "pass",
+    "writes": 11
+  },
+  "D6/CARAMEL-v1/r1": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "294f803595d551c0453cdbf610a082bb5dd6f08b18967c43ec319a94c44ebc6c",
+    "status": "fail",
+    "writes": 8
+  },
+  "D6/CARAMEL-v1/r2": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "ce6670ba6232fbbe2a853072a85b0c8034337f5ad9fe7251b5502fec622cdc43",
+    "status": "fail",
+    "writes": 8
+  },
+  "D6/CARAMEL-v1/r3": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "2349bcb1a0bb11300338253237a3a76921498e09401bcaaf6d04a132e4495a9e",
+    "status": "fail",
+    "writes": 11
+  },
+  "D6/CARAMEL-v1/r4": {
+    "reason": "compile or trace run failed",
+    "sha": "0180100f2cb44efb26efac0bb19969ed4648fb471b77ca5903f10a8ec1c118c5",
+    "status": "crash",
+    "writes": null
+  },
+  "D6/CARAMEL-v1/r5": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "7706b385635559a05711ab51b06b444ef17880fc3716db29b69d6da848c82963",
+    "status": "fail",
+    "writes": 8
+  },
+  "D6/CARAMEL-v6/r1": {
+    "reason": "compile or trace run failed",
+    "sha": "3af364db6f4a3a14c3523252569b6199275ccb16302ccac7d270c344e8860087",
+    "status": "crash",
+    "writes": null
+  },
+  "D6/CARAMEL-v6/r2": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "88c9077bc965bb574b6757550507418d26ad577a5ba1b519138967e8daedf7df",
+    "status": "fail",
+    "writes": 12
+  },
+  "D6/CARAMEL-v6/r3": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "ec22ef487f8210d78085a0c8be196b528915182f59cb4fd8ba50fe7554884369",
+    "status": "pass",
+    "writes": 12
+  },
+  "D6/CARAMEL-v6/r4": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "f964935d44c3ba68755c58aa17ebe2b248816cdf5395449a1ecaac50cf459cc0",
+    "status": "fail",
+    "writes": 12
+  },
+  "D6/CARAMEL-v6/r5": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "6bc9cef229a016f397b9c191bd4561e82a4d4b93e715260d2758771fafee0593",
+    "status": "fail",
+    "writes": 12
+  },
+  "D8/CARAMEL-v7/r1": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "5247ec97041ae0e9fb3db4371691acd5e31e505eafd08ed2bba5960c60b2b02a",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/CARAMEL-v7/r2": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "2063fb3d4cc71aeafcc8e058781335deaa04a209d0568b745d2eee683bdd36e4",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/CARAMEL-v7/r3": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "02f11a2c30fe6e6e5629c20bae0cec03c9351b3a4f2e7338ce67d3a68e2492fa",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/CARAMEL-v7/r4": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "94cc73c071fa8bde9f1fed46f2eef100b5d3fe244d62d6f21b4efa068b7cb4bc",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/CARAMEL-v7/r5": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "70e794b1a488435ba85882462d7d6ecf3cf31357158df58c3fe53f0b6bbc1c9a",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/PAGEINDEX/r1": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "1138d3da64f7ebb271219e8c005e89085ef456ab9349c1e1111b6e63cc6d84af",
+    "status": "pass",
+    "writes": 8
+  },
+  "D8/PAGEINDEX/r2": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "c9010d34bb2640f46da2af0bfd2a5116003deb3b10e382444a59da4b99a8e5ca",
+    "status": "pass",
+    "writes": 9
+  },
+  "D8/PAGEINDEX/r3": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "fe70a9fb6e429f7e6f96277ee879a4c7a5be33ec0fa4d58578b32365bd2cd7ce",
+    "status": "pass",
+    "writes": 10
+  },
+  "D8/PAGEINDEX/r4": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "3c5c829b10cb44c0617e5235a57380a14ab420b5bf566a2b04c069f4b76735ff",
+    "status": "pass",
+    "writes": 8
+  },
+  "D8/PAGEINDEX/r5": {
+    "reason": "compile or trace run failed",
+    "sha": "2536c261f8a4ec330a1710b89b4a82f025f0737804e517a5239979aa440baf82",
+    "status": "crash",
+    "writes": null
+  },
+  "early/CARAMEL-v1/r1": {
+    "reason": "compile or trace run failed",
+    "sha": "d5a01229ffa6b6c102b147ff90aa1ca4dc398a4742ca54fc5f7dce574e10021e",
+    "status": "crash",
+    "writes": null
+  },
+  "early/CARAMEL-v1/r2": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "1fe01c2c4f4261cde5df93dc507361d3938932a513000d85db09131a718cec32",
+    "status": "fail",
+    "writes": 8
+  },
+  "early/CARAMEL-v1/r3": {
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+    "sha": "91c026f262711721fa15ad28a68b9ffbe5fb72fef020c596ac061183c97aee23",
+    "status": "pass",
+    "writes": 8
+  },
+  "early/CARAMEL-v1/r4": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "e5b9cad8cbf2bdd2330925f23378535a4c913a74e88ea2a19b94fce761eb1044",
+    "status": "fail",
+    "writes": 8
+  },
+  "early/CARAMEL-v1/r5": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "9f3e7c82e5e938624a6e89891c0234fd04dccc53b23c43d3866e239141de926d",
+    "status": "fail",
+    "writes": 9
+  },
+  "early/GRAG2/r1": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "92f1cd423217a409fe89534f05735bd8d122bf556ac632c6c5c3927c572835e9",
+    "status": "fail",
+    "writes": 7
+  },
+  "early/GRAG2/r2": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "5e30e65864709e08bd83d206ef67bd59e762f2c42e62792a12ec452928e5808a",
+    "status": "fail",
+    "writes": 6
+  },
+  "early/GRAG2/r3": {
+    "reason": "fixed-address byte DMA lacks striding workaround",
+    "sha": "4de7a5a8af642502c527765521c44fc60d11b996c1ad4cceaea80fc17fcfcd45",
+    "status": "fail",
+    "writes": 1
+  }
+}

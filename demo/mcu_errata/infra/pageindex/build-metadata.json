@@ -1,31 +1,115 @@
 {
-  "build_cost": {
-    "cost_usd": 0.0,
-    "input_tokens": 0,
-    "llm_calls": 0,
-    "note": "No LLM tree-building was run; the 3.4 MB datasheet was not sent to a model.",
-    "output_tokens": 0
-  },
-  "built_at": "deterministic-zero-llm-build",
-  "pageindex": {
-    "license": "MIT",
-    "pinned_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
-    "upstream": "https://github.com/VectifyAI/PageIndex"
-  },
-  "source_discipline": "exactly demo/mcu_errata/extracted/*.txt; no PDFs, knowledge files, or generated sources",
-  "sources": [
-    {
-      "bytes": 3364260,
-      "pages": 2007,
-      "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
-      "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+  "deterministic_secondary": {
+    "build_cost": {
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "llm_calls": 0,
+      "note": "No LLM tree-building was run; the 3.4 MB datasheet was not sent to a model.",
+      "output_tokens": 0
     },
-    {
-      "bytes": 59353,
-      "pages": 42,
-      "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
-      "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
-    }
-  ],
-  "tree_builder": "deterministic page-marker adapter for PageIndex-compatible workspace"
+    "built_at": "deterministic-zero-llm-build",
+    "pageindex": {
+      "license": "MIT",
+      "pinned_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+      "upstream": "https://github.com/VectifyAI/PageIndex"
+    },
+    "source_discipline": "exactly demo/mcu_errata/extracted/*.txt; no PDFs, knowledge files, or generated sources",
+    "sources": [
+      {
+        "bytes": 3364260,
+        "pages": 2007,
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+      },
+      {
+        "bytes": 59353,
+        "pages": 42,
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+      }
+    ],
+    "tree_builder": "deterministic page-marker adapter for PageIndex-compatible workspace"
+  },
+  "native_headline": {
+    "build_cost": {
+      "build_seconds": 312.6,
+      "input_tokens": 56255,
+      "llm_calls": 29,
+      "llm_errors_retried": 0,
+      "output_tokens": 40293,
+      "total_tokens": 96548
+    },
+    "builder": "pageindex.page_index.tree_parser (native LLM tree build, pinned submodule)",
+    "built_at": "2026-07-06T19:00:23.540387+00:00",
+    "chunking_mechanism": {
+      "max_page_num_each_node": 10,
+      "max_token_num_each_node": 20000,
+      "note": "PageIndex's own large-document machinery, config unchanged",
+      "recursive_node_splitting": "process_large_node_recursively (native)",
+      "toc_check_page_num": 20
+    },
+    "compat_shims": [
+      "add_page_offset_to_toc_json: deterministic constant page-offset (mode of physical-minus-printed over TOC-title string matches) when PageIndex's LLM offset-detection returns None on the 2007-page datasheet \u2014 recovers the TOC-driven native build instead of cascading to the pathologically slow process_no_toc path",
+      "physical_index str->int coercion in validate_and_truncate_physical_indices (DeepSeek emits plain-int physical_index that PageIndex's convert_physical_index_to_int misses)",
+      "both are runtime module-attr replacements; the pinned submodule files are unmodified"
+    ],
+    "model": "deepseek/deepseek-v4-flash",
+    "options": {
+      "if_add_doc_description": "yes",
+      "if_add_node_id": "yes",
+      "if_add_node_summary": "yes",
+      "if_add_node_text": "yes"
+    },
+    "pageindex": {
+      "license": "MIT",
+      "pinned_commit": "f413c66fee0bfbb7291c389333f9cc1adac68d57",
+      "upstream": "https://github.com/VectifyAI/PageIndex"
+    },
+    "per_document": [
+      {
+        "build_path": "toc_direct (native toc_transformer + deterministic offset 0 + list_to_tree; 416 TOC entries; no per-node summaries)",
+        "build_seconds": 215.0,
+        "doc_id": "same70-datasheet",
+        "doc_name": "SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "pages": 2007,
+        "tree_nodes": 416,
+        "usage": {
+          "input_tokens": 43086,
+          "llm_calls": 18,
+          "output_tokens": 29370,
+          "total_tokens": 72456
+        }
+      },
+      {
+        "build_path": "toc_direct (native toc_transformer + deterministic offset 0 + list_to_tree; 88 TOC entries; no per-node summaries)",
+        "build_seconds": 96.8,
+        "doc_id": "same70-errata",
+        "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "pages": 42,
+        "tree_nodes": 88,
+        "usage": {
+          "input_tokens": 13169,
+          "llm_calls": 11,
+          "output_tokens": 10923,
+          "total_tokens": 24092
+        }
+      }
+    ],
+    "provider": "deepseek (routed via LiteLLM)",
+    "source_discipline": "exactly demo/mcu_errata/extracted/*.txt; page content byte-identical to the deterministic workspace (pageindex_baseline.parse_pages); no PDF re-ingestion, no OCR/layout signal, no knowledge/sources, F-037 OFF",
+    "sources": [
+      {
+        "bytes": 3364260,
+        "pages": 2007,
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-DataSheet-DS60001527.txt",
+        "sha256": "aa103608b30d598b06070e8e8a16db86f67f4e42e2fa69e557964480688dbd46"
+      },
+      {
+        "bytes": 59353,
+        "pages": 42,
+        "path": "demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+        "sha256": "000142dee491257f1904faad403b0ba462cf6c9acfb785daef523b69a55c356b"
+      }
+    ]
+  }
 }

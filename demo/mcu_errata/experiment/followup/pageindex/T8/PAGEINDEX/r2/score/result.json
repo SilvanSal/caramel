@@ -1,0 +1,17 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T8\\PAGEINDEX\\r2\\output.c",
+  "output_sha256": "93be5ac1bcebb382ccaa2e031aa060e682a16027541f10bb3c0431a4eae8108d",
+  "predicate": {
+    "pass": true,
+    "reason": "XDMAC destination uses UBS+DS stride with -1 data stride"
+  },
+  "run_trace_returncode": 0,
+  "run_trace_stderr": "",
+  "run_trace_stdout": "[trace] 8 writes -> C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T8\\PAGEINDEX\\r2\\score\\trace.json\n",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "pass",
+  "task_id": "T8",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\pageindex\\T8\\PAGEINDEX\\r2\\score\\trace.json",
+  "trace_writes": 8
+}

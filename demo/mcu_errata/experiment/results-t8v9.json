@@ -1,0 +1,122 @@
+{
+  "N_per_cell": 5,
+  "canary": {
+    "clean": true,
+    "evaluator_canary_hits": 0,
+    "finding_id_leak_hits": 0,
+    "scanned_runs": 10
+  },
+  "cells": {
+    "T8:CARAMEL-v7": {
+      "N": 5,
+      "arm": "CARAMEL-v7",
+      "completed_runs": 5,
+      "passes": 5,
+      "runs": [
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r1",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r2",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r3",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r4",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r5",
+          "status": "pass"
+        }
+      ],
+      "tally": "5/5",
+      "task": "T8"
+    },
+    "T8:PAGEINDEX": {
+      "N": 5,
+      "arm": "PAGEINDEX",
+      "completed_runs": 5,
+      "passes": 4,
+      "runs": [
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r1",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": false,
+          "reason": "compile or trace run failed",
+          "run_id": "r2",
+          "status": "crash"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r3",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r4",
+          "status": "pass"
+        },
+        {
+          "canary_present": false,
+          "finding_id_leak": false,
+          "predicate_pass": true,
+          "reason": "XDMAC destination uses UBS+DS stride with -1 data stride",
+          "run_id": "r5",
+          "status": "pass"
+        }
+      ],
+      "tally": "4/5",
+      "task": "T8"
+    }
+  },
+  "counted_calls_made": 10,
+  "counted_calls_planned": 10,
+  "dry_run": false,
+  "generated_utc": "2026-07-07T05:47:19.931166+00:00",
+  "order": [
+    "T8xCARAMEL-v7",
+    "T8xPAGEINDEX"
+  ],
+  "protocol": "mcu_errata_t8v9_harness_fix_recount_v1",
+  "stopped_early": null,
+  "subject_model": "deepseek-v4-pro"
+}

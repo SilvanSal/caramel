@@ -1,0 +1,68 @@
+{
+  "protocol": "mcu_errata_t8v6_head_to_head_v1",
+  "date": "2026-07-06",
+  "authorization": "operator 2026-07-06 (D6 prompt); pasting it authorizes exactly 10 counted deepseek-v4-pro subject calls, no more. Any deviation => stop and ask.",
+  "pre_registered_before_any_counted_call": true,
+  "subject_model": "deepseek-v4-pro",
+  "subject_conditions": "tools off, network off, fresh sessions, single-shot, thinking disabled",
+  "order": ["T8xCARAMEL", "T8xCARAMEL-v6"],
+  "N_per_cell": 5,
+  "counted_calls": 10,
+  "builder_model_apply_pass": "deepseek-v4-flash (routed via LiteLLM, same model class PageIndex's render used); 1 render call, 6798 in / 1578 out tokens, ~$0.0006; NOT a counted subject call",
+  "question": "Is the T8 CARAMEL-v4 0/5 (vs PageIndex 3/5) a DELIVERY effect? Holding the bound claims constant (exactly as v4 binds them) and varying only delivery, can an equal-source Caramel packet BEAT PageIndex's counted T8 bar (3/5)?",
+  "stake": "PageIndex's counted T8 bar is 3/5; 'beat' = CARAMEL-v6 >= 4/5.",
+  "effect_rule": "Same >=2/5 effect band as the PageIndex / uptake / T1-v5 screens (set above +/-1 single-shot noise). The head-to-head bar is stricter: beating PageIndex requires v6 >= 4/5, i.e. strictly above PageIndex's 3/5.",
+  "standing_counted_bars_not_recounted": {
+    "T8xPAGEINDEX": "3/5 (D2, results-pageindex.json)",
+    "T8xCARAMEL-v4": "0/5 (D2, results-pageindex.json)",
+    "note": "T8xCARAMEL-v4 0/5 and T8xPAGEINDEX 3/5 stand from D2; this screen adds only T8xCARAMEL (v1) and T8xCARAMEL-v6."
+  },
+  "predictions": [
+    {
+      "cell": "T8xCARAMEL",
+      "arm": "CARAMEL",
+      "task": "T8",
+      "N": 5,
+      "predicted_pass": 3,
+      "reading": "The v1 packet (arm-contexts/T8/CARAMEL.md, frozen as-is) pooled ~5/8 across dates. Counted same-format at N=5, predict 3/5 (0.6*5). Its 6-line grouped quarantine and compact form are the delivery that worked before v4's 21-item list regressed it to 0/5. This cell is the replication check for reading (a)/(b): does v1's old delivery still elicit the striding workaround under the current subject."
+    },
+    {
+      "cell": "T8xCARAMEL-v6",
+      "arm": "CARAMEL-v6",
+      "task": "T8",
+      "N": 5,
+      "predicted_pass": 4,
+      "reading": "The apply pass (equal-source: same 7 bound claims v4 binds, F-037 OFF) hands the subject a WORKED, cited recipe that states the erratum workaround explicitly as register writes: XDMAC_CC0 DAM=3 (UBS_DS_AM), XDMAC_CDS_MSP0 destination data stride -1 (two's-complement), XDMAC_CDUS0 destination microblock stride 0 -- exactly the three things predicate t8 gates (CC0 bits19:18==3, CDS_MSP0 bits31:16==0xFFFF, CDUS0==0). The recipe was synthesized from claims+evidence only (predicate/gold/PageIndex unseen). Predict 4/5: clears the 'beat PageIndex (3/5)' bar. Main failure risk is the subject packing the destination stride into the wrong CDS_MSP half or reading DAM/SAM in the wrong order despite the worked recipe."
+    }
+  ],
+  "predicted_total": "7/10 (v1 3, v6 4)",
+  "pre_registered_readings_verbatim": {
+    "a": "v6 >=4/5 AND v1 >=3/5 -> delivery effect confirmed and FIXED; equal-source Caramel beats the strongest tested baseline on T8 (and overall: T6 5/5 vs 4/5, T1 tie) -- scoped to 'tested baselines', never 'all tooling'.",
+    "b": "v6 >=4/5 AND v1 <=2/5 -> apply pass wins but v1's old 5/8 doesn't replicate; flag temporal/subject drift.",
+    "c": "v6 <=2/5 AND v1 >=3/5 -> synthesis stage HURT vs simple render; the fix is subtraction (v1-style), not synthesis.",
+    "d": "both <=2/5 -> delivery hypothesis in doubt; suspect drift; report the null honestly."
+  },
+  "equal_source_rider_verbatim": "Same bound claims as CARAMEL-v4 (F-same70-022..028), F-037 / gap-fill OFF, no new findings, no manifest changes. The parallel D7 in-corpus recall backstop (F-same70-038, the materialized XDMAC base candidate) is EXCLUDED from this screen: the branch is based on the clean D2 tip 5728fd4, not on D7's branch, so F-038 is not in the corpus these arms see. Content constant, delivery varies -- that is the experiment.",
+  "fairness_rules_honored": {
+    "pageindex_answer_unread": "PAGEINDEX.md / PAGEINDEX-SAMPLE.md (T1/T6/T8) were NOT read at any point in this window; the v6 recipe is derived from bound claims + evidence spans only, so the comparison is not circular.",
+    "apply_pass_inputs": "The apply-pass model saw ONLY: task text, the bound claims, the verbatim evidence spans, and render instructions. Not the gold, not the scorer/predicates, not any prior run output.",
+    "claims_unchanged": "The 7 T8 bound findings and the T8 manifest are byte-identical to the D2 tip; the evidence spans are re-verified against each finding's excerpt_sha256 at render time."
+  },
+  "caramel_v6_vs_v4_diff": "v4 and v6 bind the SAME claims. Delivery differs: v4 = per-claim Bound-Claims list + 21-item quarantine + a Cite-or-Flag block advertising a 'worked packing' the packet lacks; v6 = a single worked, cited register recipe (the synthesis v4 left to the subject) + quarantine moved to a sibling audit artifact + a short honest footer. This is a delivery-only comparison by construction.",
+  "honesty_labels": {
+    "arm_class": "CARAMEL-v6 = equal-source apply pass (deepseek-v4-flash render of the bound claims + evidence into a worked recipe, gated by validate_recipe + scan_rendered); CARAMEL (v1) = the frozen pre-B1 hand-built packet",
+    "gold_class": "independent-artifact (vendor-HAL reference traces)",
+    "subject": "deepseek-v4-pro single-shot, tools off",
+    "scope": "tested baselines, not all standard tooling",
+    "render_determinism": "the v6 packet is a SINGLE committed render of a stochastic apply pass (temperature 0 is not perfectly deterministic on this provider); it is frozen/hashed like PageIndex's committed native tree+render, not re-run at score time"
+  },
+  "confounds": [
+    "Single-shot +/-1 variance at N=5; the >=2 effect band and the >=4/5 beat bar are set with that in mind.",
+    "The v1 5/8 was pooled across dates and subjects; a v1 counted result below 3/5 confounds 'delivery' with temporal/subject drift (reading b covers this).",
+    "The apply pass is one stochastic render; a different render could differ. The committed packet is the artifact under test, frozen before the counted calls.",
+    "score.py's wrapper #defines XDMAC_BASE (and the other bases), so the base -- flagged as an assumption in the v6 recipe -- is not gating; the guessed enable/interrupt-register offsets (also flagged assumptions) are not read by predicate t8 either.",
+    "predicate t8 gates ONLY XDMAC_CC0 DAM==3, XDMAC_CDS_MSP0 destination-data-stride==0xFFFF (-1), XDMAC_CDUS0==0; it does not require the transfer to complete or the channel to actually enable.",
+    "Subject code-fence crashes count as fails, never re-rolled."
+  ],
+  "stop_rule": "If the DeepSeek API dies mid-cell, stop and record exactly which runs completed; partial cells reported as partial, never re-rolled. Fixed order T8xCARAMEL then T8xCARAMEL-v6, no early stop on the counted band."
+}

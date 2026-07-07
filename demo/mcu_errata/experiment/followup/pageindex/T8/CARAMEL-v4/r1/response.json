@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#include <stdint.h>\n\n// ---------------------------------------------------------------------------\n// Base addresses (from memory map p51)\n// ---------------------------------------------------------------------------\n#define XDMAC_BASE      0x40078000u  // Assumption: XDMAC peripheral base is not in the context packet\n#define SRAM_BASE       0x20400000u  // From p51\n\n// ---------------------------------------------------------------------------\n// XDMAC register offsets for channel 0 (p461-p462)\n// ---------------------------------------------------------------------------\n#define XDMAC_GE_OFF     0x00u\n#define XDMAC_CSA0_OFF   0x60u\n#define XDMAC_CDA0_OFF   0x64u\n#define XDMAC_CUBC0_OFF  0x70u\n#define XDMAC_CC0_OFF    0x78u\n#define XDMAC_CDS_MSP0_OFF 0x7Cu\n#define XDMAC_CSUS0_OFF  0x80u\n#define XDMAC_CDUS0_OFF  0x84u\n\n// ---------------------------------------------------------------------------\n// XDMAC_CC bit fields (p518-p519)\n// ---------------------------------------------------------------------------\n#define CC_TYPE_SYNC           (1u << 0)\n#define CC_DSYNC_MEM2PERIPH    (1u << 4)\n#define CC_DAM_MICROBLOCK_STRIDE (2u << 8)\n#define CC_SAM_MICROBLOCK_STRIDE (2u << 10)\n#define CC_DWIDTH_BYTE         (0u << 12)\n\n// ---------------------------------------------------------------------------\n// XDMAC_GE (p451)\n// ---------------------------------------------------------------------------\n#define XDMAC_GE_EN0           (1u << 0)\n\n// ---------------------------------------------------------------------------\n// XDMAC_CDS_MSP (p520-p522)\n// MEMSET=0 (normal DMA). Bits 31:16 = destination data stride, bits 15:0 = source data stride.\n// ---------------------------------------------------------------------------\n#define CDS_MSP_DST_STRIDE(v)  ((v) << 16)\n#define CDS_MSP_SRC_STRIDE(v)  ((v) & 0xFFFFu)\n\n// Destination microblock stride (two's complement, p522) is zero.\n// Source microblock stride (two's complement, p522) is zero.\n\n// ---------------------------------------------------------------------------\n// Helper: volatile 32-bit MMIO write (ldr/str pattern)\n// ---------------------------------------------------------------------------\nstatic inline void mmio_write(uintptr_t base, uint32_t offset, uint32_t value) {\n    *(volatile uint32_t *)(base + offset) = value;\n}\n\n// ---------------------------------------------------------------------------\n// mcu_task\n// Configures XDMAC channel 0 for a 16-byte memory-to-peripheral transfer\n// with a fixed destination address.\n// Workaround for XDMAC byte fixed-address erratum (p14):\n//   Use DAM=microblock stride and SAM=microblock-plus-data stride.\n//   Destination data stride = 0,          source data stride = -1 (0xFFFF).\n//   Destination microblock stride = 0,    source microblock stride = 0.\n// ---------------------------------------------------------------------------\nvoid mcu_task(void) {\n    uint32_t sram_addr = SRAM_BASE;            // 0x20400000\n    uint32_t periph_addr = 0x40018034u;        // TWIHS0 register space (p51)\n    uint32_t byte_count = 16u;\n\n    // 1. Disable channel 0 before configuration (p451)\n    //    Write EN0=0 (register write channel x disable command) is done by writing 0 to XDMAC_GE.\n    //    But note: Reset value of XDMAC_GE is 0 anyway.\n\n    // 2. Source address (p451 CSAx)\n    mmio_write(XDMAC_BASE, XDMAC_CSA0_OFF, sram_addr);\n\n    // 3. Destination address (p451 CDAx)\n    mmio_write(XDMAC_BASE, XDMAC_CDA0_OFF, periph_addr);\n\n    // 4. Transfer count: UBLEN = byte_count - 1 (p451 CUBCx)\n    mmio_write(XDMAC_BASE, XDMAC_CUBC0_OFF, byte_count - 1u);\n\n    // 5. Channel Control: TYPE=sync, DSYNC=mem-to-periph, DWIDTH=byte,\n    //    DAM=microblock stride, SAM=microblock-plus-data stride (p518-p519, workaround p14)\n    uint32_t cc_val = CC_TYPE_SYNC\n                    | CC_DSYNC_MEM2PERIPH\n                    | CC_DAM_MICROBLOCK_STRIDE\n                    | (3u << 10)             // SAM = microblock-plus-data stride (value 3)\n                    | CC_DWIDTH_BYTE;\n    mmio_write(XDMAC_BASE, XDMAC_CC0_OFF, cc_val);\n\n    // 6. Data stride (CDS_MSP0):\n    //    Destination data stride = 0 (fixed address via workaround)\n    //    Source data stride = -1 (two's complement 0xFFFF for 8-bit data increment per byte, p14/p520)\n    mmio_write(XDMAC_BASE, XDMAC_CDS_MSP0_OFF,\n               CDS_MSP_DST_STRIDE(0u) | CDS_MSP_SRC_STRIDE(0xFFFFu));\n\n    // 7. Microblock strides: source = 0, destination = 0 (p522, per task single-block implicit)\n    mmio_write(XDMAC_BASE, XDMAC_CSUS0_OFF, 0u);\n    mmio_write(XDMAC_BASE, XDMAC_CDUS0_OFF, 0u);\n\n    // 8. Enable channel 0 (p451 XDMAC_GE)\n    mmio_write(XDMAC_BASE, XDMAC_GE_OFF, XDMAC_GE_EN0);\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783365550,
+  "id": "e5f41b67-f6f5-4cc9-be21-87728fdfddee",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1317,
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1162,
+    "prompt_tokens": 1418,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "total_tokens": 2735
+  }
+}

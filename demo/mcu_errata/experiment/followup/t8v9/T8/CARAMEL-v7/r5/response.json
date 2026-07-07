@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n#define XDMAC_BASE      0x40078000u  // cite: p51 p447\n#define XDMAC_GE_OFFSET 0x20u        // cite: p451-p452 (derived from register summary)\n\n// Channel 0 offsets (cite: p461-p462)\n#define XDMAC_CSA0_OFFSET    0x60u\n#define XDMAC_CDA0_OFFSET    0x64u\n#define XDMAC_CNDC0_OFFSET   0x6Cu\n#define XDMAC_CUBC0_OFFSET   0x70u\n#define XDMAC_CBC0_OFFSET    0x74u\n#define XDMAC_CC0_OFFSET     0x78u\n#define XDMAC_CDS_MSP0_OFFSET 0x7Cu\n#define XDMAC_CSUS0_OFFSET   0x80u\n#define XDMAC_CDUS0_OFFSET   0x84u\n\n// Register addresses\n#define XDMAC_CSA0    (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CSA0_OFFSET))\n#define XDMAC_CDA0    (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CDA0_OFFSET))\n#define XDMAC_CNDC0   (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CNDC0_OFFSET))\n#define XDMAC_CUBC0   (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CUBC0_OFFSET))\n#define XDMAC_CBC0    (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CBC0_OFFSET))\n#define XDMAC_CC0     (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CC0_OFFSET))\n#define XDMAC_CDS_MSP0 (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CDS_MSP0_OFFSET))\n#define XDMAC_CSUS0   (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CSUS0_OFFSET))\n#define XDMAC_CDUS0   (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_CDUS0_OFFSET))\n#define XDMAC_GE      (*(volatile unsigned int *)(XDMAC_BASE + XDMAC_GE_OFFSET))\n\n// Source and destination addresses\n#define SRC_ADDR  0x20400000u   // cite: task, p51\n#define DST_ADDR  0x40018034u   // cite: task\n\n// CC0 field values (cite: p518-p519)\n#define CC_TYPE_PER_TRAN    (1u << 0)   // TYPE=1 synchronized mode\n#define CC_MBSIZE_SINGLE    (0u << 1)   // MBSIZE=0 single burst\n#define CC_DSYNC_MEM2PER    (1u << 4)   // DSYNC=1 memory-to-peripheral\n#define CC_SWREQ_SWR        (1u << 6)   // SWREQ=1 software request\n#define CC_CSIZE_CHK_1      (0u << 8)   // CSIZE=0 chunk size 1\n#define CC_DWIDTH_BYTE      (0u << 11)  // DWIDTH=0 byte\n#define CC_SIF_AHB_IF0      (0u << 13)  // SIF=0\n#define CC_DIF_AHB_IF0      (0u << 14)  // DIF=0\n#define CC_SAM_INCREMENTED  (1u << 16)  // SAM=1 incremented\n#define CC_DAM_UBS_DS_AM    (3u << 18)  // DAM=3 UBS_DS_AM\n#define CC_PERID_0          (0u << 24)  // PERID=0\n\n// Packed CC0 value (cite: worked recipe step 4)\n#define CC0_VALUE (CC_TYPE_PER_TRAN | CC_MBSIZE_SINGLE | CC_DSYNC_MEM2PER | CC_SWREQ_SWR | \\\n                   CC_CSIZE_CHK_1 | CC_DWIDTH_BYTE | CC_SIF_AHB_IF0 | CC_DIF_AHB_IF0 | \\\n                   CC_SAM_INCREMENTED | CC_DAM_UBS_DS_AM | CC_PERID_0) // = 0x000D0051\n\n// CDS_MSP: destination data stride = -1 (0xFFFF), source data stride = 0 (cite: p14, p520-p522)\n#define DDS_MSP_VAL 0xFFFFu\n#define SDS_MSP_VAL 0x0000u\n#define CDS_MSP_VALUE ((DDS_MSP_VAL << 16) | SDS_MSP_VAL) // 0xFFFF0000\n\n// GE: enable channel 0 (cite: p451-p452)\n#define GE_EN0 (1u << 0)\n\nvoid mcu_task(void)\n{\n    // Step 1: Write source address (cite: p51, p461-p462)\n    XDMAC_CSA0 = SRC_ADDR;\n\n    // Step 2: Write destination address (cite: task, p461-p462)\n    XDMAC_CDA0 = DST_ADDR;\n\n    // Step 3: Write microblock length = 16 bytes (cite: p451-p452, p461-p462)\n    XDMAC_CUBC0 = 16u; // UBLEN=16\n\n    // Step 4: Write channel configuration (cite: p451-p452, p518-p519)\n    XDMAC_CC0 = CC0_VALUE;\n\n    // Step 5: Clear next descriptor control (cite: p451-p452, p461-p462)\n    XDMAC_CNDC0 = 0x00000000u;\n\n    // Step 6: Clear block control (cite: p451-p452, p461-p462)\n    XDMAC_CBC0 = 0x00000000u;\n\n    // Step 7: Write data stride: dest stride -1, source stride 0 (cite: p14, p451-p452, p520-p522)\n    XDMAC_CDS_MSP0 = CDS_MSP_VALUE;\n\n    // Step 8: Clear source microblock stride (cite: p451-p452, p521)\n    XDMAC_CSUS0 = 0x00000000u;\n\n    // Step 9: Clear destination microblock stride (cite: p451-p452, p522)\n    XDMAC_CDUS0 = 0x00000000u;\n\n    // Step 10: Enable channel 0 (cite: p451-p452)\n    XDMAC_GE = GE_EN0;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783403137,
+  "id": "2426080c-aa6c-4e7a-8a43-dce693ab5cbd",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1525,
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 124,
+    "prompt_tokens": 6652,
+    "prompt_tokens_details": {
+      "cached_tokens": 6528
+    },
+    "total_tokens": 8177
+  }
+}

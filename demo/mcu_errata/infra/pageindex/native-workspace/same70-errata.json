@@ -1,0 +1,756 @@
+{
+  "doc_description": "This document is a silicon errata summary for Microchip's SAM E70/S70/V70/V71 family, detailing known issues and clarifications for various on-chip peripherals and modules.",
+  "doc_name": "SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+  "id": "same70-errata",
+  "page_count": 42,
+  "pages": [
+    {
+      "content": "[[page 1]]\n SAM E70/S70/V70/V71 Family\n SAM E70/S70/V70/V71 Family Silicon Errata and Data\nSheet Clarification\nSAM E70/S70/V70/V71 Family\nThe SAM E70/S70/V70/V71 family of devices that you have received conform functionally to the current Device Data\nSheet (DS60001527E), except for the anomalies described in this document.\nThe silicon issues discussed in the following pages are for silicon revisions with the Device and Revision IDs listed in\nthe following tables. The silicon issues are summarized in 1.  Silicon Issue Summary.\nThe errata described in this document will be addressed in future revisions of the SAM E70/S70/V70/V71 family\nsilicon.\nNote:\u2000 This document summarizes all silicon errata issues from all revisions of silicon, previous as well as current.\nData Sheet clarifications and corrections (if applicable) are located in 25.  Data Sheet Clarifications, following the\ndiscussion of silicon issues.\nThe Device and Revision ID values for the various SAM E70/S70/V70/V71 family silicon revisions are shown in the\nfollowing tables.\nTable 1. SAM E70 Silicon Device Identification\nPart Number\nDevice Identification\nRevision\n(CHIPID_CIDR.VERSION[4:0])\nCHPID_CIDR[31:0] CHIPID_EXID[31:0] A B\nSAME70Q19 0xA10D_0A0x 0x00000002\n0x0 0x1\nSAME70Q20 0xA102_0C0x 0x00000002\nSAME70Q21 0xA102_0E0x 0x00000002\nSAME70N19 0xA10D_0A0x 0x00000001\nSAME70N20 0xA102_0C0x 0x00000001\nSAME70N21 0xA102_0E0x 0x00000001\nSAME70J19 0xA10D_0A0x 0x00000000\nSAME70J20 0xA102_0C0x 0x00000000\nSAME70J21 0xA102_0E0x 0x00000000\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 1",
+      "page": 1
+    },
+    {
+      "content": "[[page 2]]\nTable 2. SAM S70 Silicon Device Identification\nPart Number\nDevice Identification\nRevision\n(CHIPID_CIDR.VERSION[4:0])\nCHPID_CIDR[31:0] CHIPID_EXID[31:0] A B\nSAMS70Q19 0xA11D_0A0x 0x00000002\n0x0 0x1\nSAMS70Q20 0xA112_0C0x 0x00000002\nSAMS70Q21 0xA112_0E0x 0x00000002\nSAMS70N19 0xA11D_0A0x 0x00000001\nSAMS70N20 0xA112_0C0x 0x00000001\nSAMS70N21 0xA112_0E0x 0x00000001\nSAMS70J19 0xA11D_0A0x 0x00000000\nSAMS70J20 0xA112_0C0x 0x00000000\nSAMS70J21 0xA112_0E0x 0x00000000\nTable 3. SAM V70 Silicon Device Identification\nPart Number\nDevice Identification\nRevision\n(CHIPID_CIDR.VERSION[4:0])\nCHPID_CIDR[31:0] CHIPID_EXID[31:0] A B\nSAMV70Q19 0xA13D_0A0x 0x00000002\n0x0 0x1\nSAMV70Q20 0xA132_0C0x 0x00000002\nSAMV70N19 0xA13D_0A0x 0x00000001\nSAMV70N20 0xA132_0C0x 0x00000001\nSAMV70J19 0xA13D_0A0x 0x00000000\nSAMV70J20 0xA132_0C0x 0x00000000\nTable 4. SAM V71 Silicon Device Identification\nPart Number\nDevice Identification\nRevision\n(CHIPID_CIDR.VERSION[4:0])\nCHPID_CIDR[31:0] CHIPID_EXID[31:0] A B\nSAMV71Q19 0xA12D_0A0x 0x00000002\n0x0 0x1\nSAMV71Q20 0xA122_0C0x 0x00000002\nSAMV71Q21 0xA122_0E0x 0x00000002\nSAMV71N19 0xA12D_0A0x 0x00000001\nSAMV71N20 0xA122_0C0x 0x00000001\nSAMV71N21 0xA122_0E0x 0x00000001\nSAMV71J19 0xA12D_0A0x 0x00000000\nSAMV71J20 0xA122_0C0x 0x00000000\nSAMV71J21 0xA122_0E0x 0x00000000\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 2",
+      "page": 2
+    },
+    {
+      "content": "[[page 3]]\nNote:\u2000\n1. Refer to the \u201cChip Identifier (CHIPID)\u201d section in the current Device Data Sheet (DS60001527E) for detailed\ninformation on Chip Identification and Revision IDs for your specific device.\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 3",
+      "page": 3
+    },
+    {
+      "content": "[[page 4]]\nTable of Contents\nSAM E70/S70/V70/V71 Family...................................................................................................................... 1\n1. Silicon Issue Summary............................................................................................................................7\n2. Analog Front-End Controller (AFEC).................................................................................................... 10\n2.1. Write Protection..........................................................................................................................10\n2.2. Performance...............................................................................................................................10\n2.3. AOFF bit.....................................................................................................................................10\n3. Arm\u00ae Cortex\u00ae-M7..................................................................................................................................11\n3.1. Arm Cortex-M7........................................................................................................................... 11\n4. Boundary Scan Mode............................................................................................................................12\n4.1. Internal Regulator.......................................................................................................................12\n5. Device................................................................................................................................................... 13\n5.1. AHB Peripheral (AHBP) Port Frequency Ratio.......................................................................... 13\n5.2. AHB Client (AHBS) Port Latency Access...................................................................................13\n5.3. Reserved....................................................................................................................................13\n6. Extended DMA Controller (XDMAC)..................................................................................................... 14\n6.1. TCM Accesses........................................................................................................................... 14\n6.2. Byte and Half-Word Accesses....................................................................................................14\n6.3. Request Overflow Error..............................................................................................................14\n7. Fast Flash Programming Interface (FFPI).............................................................................................15\n7.1. Flash Programming....................................................................................................................15\n8. Ethernet MAC (GMAC)......................................................................................................................... 16\n8.1. Priority Queues...........................................................................................................................16\n9. Inter-IC Sound Controller (I2SC)...........................................................................................................17\n9.1. Module Availability......................................................................................................................17\n9.2. Corrupted First Sent Data.......................................................................................................... 17\n10. Controller Area Network (MCAN)..........................................................................................................18\n10.1. Non-ISO Operation.....................................................................................................................18\n10.2. MCAN_CCCR Register..............................................................................................................18\n10.3. Transmitter Delay Compensation Value (TDCV) Bits.................................................................18\n10.4. MCAN_PSR Register.................................................................................................................19\n10.5. MCAN_IR Register.....................................................................................................................19\n10.6. MCAN_IE Register.....................................................................................................................19\n10.7. MCAN_ILS Register...................................................................................................................20\n10.8. MCAN Data Bit Timing and Prescaler Register..........................................................................20\n10.9. MCAN Nominal Bit Timing and Prescaler Register.................................................................... 20\n10.10. MCAN Transmitter Delay Compensation Register.....................................................................20\n10.11. Timestamping Function.............................................................................................................. 21\n11. Parallel Input/Output (PIO)....................................................................................................................22\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 4",
+      "page": 4
+    },
+    {
+      "content": "[[page 5]]\n11.1. PIO Line Configuration for AFEC and DACC Analog Inputs......................................................22\n12. Power Management Controller (PMC).................................................................................................. 23\n12.1. Wait Mode Exit Fail from Flash...................................................................................................23\n12.2. PMC_OCR Register Calibration Reporting................................................................................ 23\n13. Quad Serial Peripheral Interface (QSPI)...............................................................................................24\n13.1. Module Hangs with Long DLYCS............................................................................................... 24\n13.2. WDRBT bit ................................................................................................................................ 24\n14. Real-Time Clock (RTC)......................................................................................................................... 25\n14.1. RTC_CALR Reset Value............................................................................................................ 25\n15. SDRAM Controller (SDRAMC)..............................................................................................................26\n15.1. Reserved....................................................................................................................................26\n15.2. Reserved....................................................................................................................................26\n15.3. Reserved....................................................................................................................................26\n15.4. SDRAM Support.........................................................................................................................26\n16. Static Memory Controller (SMC)........................................................................................................... 27\n16.1. SMC_WPSR Register Write Protection......................................................................................27\n17. Serial Synchronous Controller (SSC)....................................................................................................28\n17.1. Inverted Left/Right Channels......................................................................................................28\n17.2. Unexpected TD Output Delay.................................................................................................... 28\n18. Supply Controller (SUPC)..................................................................................................................... 29\n18.1. Write-Protection..........................................................................................................................29\n18.2. Programmable Clock Controller ................................................................................................ 29\n19. TWI High-Speed (TWIHS).....................................................................................................................30\n19.1. I2C Hold Timing Incompatibility.................................................................................................. 30\n19.2. Clear Command......................................................................................................................... 30\n20. Universal Synchronous Asynchronous Receiver Transmitter (USART)................................................31\n20.1. Flow Control with DMA...............................................................................................................31\n20.2. Bad Frame Detection................................................................................................................. 31\n21. USB High-Speed (USBHS)................................................................................................................... 32\n21.1. USBHS Host Does Not Function in Low-Speed Mode...............................................................32\n21.2. 64-pin LQFP Package................................................................................................................32\n21.3. No DMA for Endpoint 7.............................................................................................................. 32\n21.4. USBHS Detach Can Fail While SE0 Condition Exists................................................................32\n22. Digital-to-Analog Converter Controller (DACC).....................................................................................34\n22.1. Interpolation Mode......................................................................................................................34\n23. Reset Controller (RSTC)....................................................................................................................... 35\n23.1. Watchdog Reset.........................................................................................................................35\n24. Image Sensor Interface (ISI)................................................................................................................. 36\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 5",
+      "page": 5
+    },
+    {
+      "content": "[[page 6]]\n24.1. Greyscale Little Endian ............................................................................................................. 36\n25. Data Sheet Clarifications.......................................................................................................................37\n25.1. Controller Area Network (MCAN)...............................................................................................37\n26. Appendix A: Revision History................................................................................................................38\nThe Microchip Web Site............................................................................................................................... 40\nCustomer Change Notification Service........................................................................................................ 40\nCustomer Support........................................................................................................................................ 40\nMicrochip Devices Code Protection Feature................................................................................................40\nLegal Notice................................................................................................................................................. 41\nTrademarks.................................................................................................................................................. 41\nQuality Management System Certified by DNV........................................................................................... 41\nWorldwide Sales and Service.......................................................................................................................42\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 6",
+      "page": 6
+    },
+    {
+      "content": "[[page 7]]\n1. Silicon Issue Summary\nTable 1-1. Silicon Issue Summary\nModule Feature Errata\nNumber Summary\nAffected Silicon\nRevisions\nA B\nAFEC Write Protection 2.1 The AFEC Channel Selection (AFEC_CSELR) register is not write-protected. X X\nAFEC Performance 2.2 The AFEC is sensitive to noise. Too much noise may lead to reduced AFEC performance,\nespecially INL, DNL and SNR. X X\nAFEC AOFF bit 2.3 Changing the Analog Offset (AOFF) bit in the AFEC Channel Offset Compensation\n(AFEC_COCR) register during conversions is not safe. X X\nARM Cortex-M7 ARM\u00ae Cortex\u00ae-M7 3.1 All issues related to the ARM r0p1 (for MRLA) and r1p1 (and MRLB) cores are described on the\nARM site. X X\nBoundary Scan\nMode Internal Regulator 4.1 The internal regulator is OFF in Boundary Scan mode. X\nDevice AHB Peripheral (AHBP) 5.1 Peripheral accesses done through the AHBP with a Core/Bus ratio of 1/3 and 1/4 may lead to\nunpredictable results. X X\nDevice AHB Client (AHBS) Port\nLatency Access 5.2 DMA accesses done through the AHBS to the TCM with a Core/Bus ratio of 1/2, 1/3, and 1/4 may\nlead to latency due to one Wait state added to the access from the bus to AHBS. X X\nDevice Reserved 5.3 Reserved\nXDMAC TCM Accesses 6.1 If TCM accesses are generated through the AHBS port of the core, only 32-bit accesses are\nsupported. X\nXDMAC Byte and Half-Word Accesses 6.2 If XDMAC is used to transfer 8-bit or 16-bit data in Fixed Source Address mode or Fixed\nDestination Address mode, source and destination addresses are incremented by 8-bit or 16-bit. X X\nXDMAC Request Overflow Error 6.3\nWhen a DMA memory-to-memory transfer is performed, if the hardware request line selected by\nthe field PERID bit in the XDMAC_CCx register toggles when the copy is enabled, the Request\nOverflow Error Interrupt Status (ROIS) bit in the XDMAC_CISx register is set incorrectly.\nX X\nFFPI Flash Programming 7.1 The FFPI programs only 1 MB of Flash memory. X\nGMAC Priority Queues 8.1 Only three priority queues are available. X\nI2SC Module Availability 9.1 The Inter-IC Sound Controller (I2SC) is not available. X\nI2SC Corrupted First Sent Data 9.2 Immediately after the I2SC module is reset, the first data sent by the controller on the Serial Data\nOutput (I2SC_DO) line is corrupted. X\nMCAN Non-ISO Operation 10.1 The default frame format does not match the default format specified in the current device data\nsheet. X\nMCAN MCANN_CCCR Register 10.2 The MCAN CC Control register content does not match the content of the current device data\nsheet. X\nMCAN\nTransmitter Delay\nCompensation Value (TDCV)\nBits\n10.3 The Transmitter Delay Compensation Value (TDCV) bit field does not match the content in the\ncurrent device data sheet. X\nMCAN MCAN_PSR Register 10.4 The content of the MCAN Protocol Status register differs from the content in the current device\ndata sheet. X\nMCAN MCAN_IR Register 10.5 The content of the MCAN Interrupt register differs from the content in the current device data\nsheet. X\nMCAN MCAN_IE Register 10.6 The content in the MCAN Interrupt Enable register does not match the content in the current\ndevice data sheet. X\nMCAN MCAN_ILS Register 10.7 The content in the MCAN Interrupt Line Support Register does not match the content in the\ncurrent device data sheet. X\nMCAN MCAN Data Bit Timing and\nPrescaler Register 10.8 The MCAN Data Bit Timing and Prescaler register (MCAN_DBTP) is named MCAN Fast Bit\nTiming and Prescaler register (MCAN_FBTP). X\n SAM E70/S70/V70/V71 Family\nSilicon Issue Summary\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 7",
+      "page": 7
+    },
+    {
+      "content": "[[page 8]]\n...........continued\nModule Feature Errata\nNumber Summary\nAffected Silicon\nRevisions\nA B\nMCAN MCAN Nominal Bit Timing and\nPrescaler Register 10.9 The MCAN Nominal Bit Timing and Prescaler register (MCAN_NBTP) is named MCAN Bit Timing\nand Prescaler register (MCAN_BTP). X\nMCAN MCAN Transmitter Delay\nCompensation Register 10.10 The MCAN Transmitter Delay Compensation Register (MCAN_TDCR) does not exist. X\nMCAN Timestamping Function 10.11 TC Counter 0 is not connected to PCK6 and PCK7; therefore, the timestamping functionality does\nnot exist. X\nPIO\nPIO Line Configuration for\nAFEC and DACC Analog\nInputs\n11.1 Analog inputs, AFE_ADx or DACx, may not properly enable when internal pull-up or pull-down\nresistors are enabled. X X\nPMC Wait Mode Exit Fail from\nFlash 12.1 The delay to exit from Wait mode is too short to respect the Flash wake-up time from Stand-by\nmode and Deep Power-down mode. This delay may lead to bad opcode fetching. X X\nPMC PMC_OCR Register\nCalibration Reporting 12.2\nWhen reading the PMC Oscillator Calibration Register (PMC_OCR) with the SEL8 and SEL12\nbits cleared, the CAL8 and CAL12 bits are not updated with the manufacturing calibration bits\nof the Main RC Oscillator. However, the Main RC Oscillator is loaded with this manufacturing\ncalibration data.\nX X\nQSPI Module Hangs with Long\nDLYCS 13.1 The QSPI module hangs if a command is written to any QSPI register during the delay defined in\nthe DLYCS bit. There is no status bit to flag the end of the delay. X X\nQSPI WDRBT bit 13.2 When the QSPI is in SPI mode, the Wait Data Read Before Transfer (WDRBT) feature is not\nfunctional. X X\nRTC RTC_CALR Reset Value 14.1 The reset value of the RTC_CALR register is 0x01E11220. X\nSDRAMC Reserved 15.1 Reserved\nSDRAMC Reserved 15.2 Reserved\nSDRAMC Reserved 15.3 Reeserved\nSDRAMC SDRAM 15.4 The SDRAM module will not meet specifications and is not suggested for use. X X\nSMC SMC_WPSR Register Write\nProtection 16.1\nWhen the write protection feature is enabled and a write attempt into a protected register is\nperformed, the Write Protection Violation Source (WPVSRC) bit field in the SMC_WPSR register\ndoes not report the right violation source.\nX X\nSSC Inverted Left/Right Channels 17.1 When the SSC is in Client mode, the Transmit Frame Synchronization (TF) signal is derived from\nthe codec and not controlled by the SSC. X\nSSC Unexpected TD Output Delay 17.2 An unexpected delay on Transmit Data (TD) output may occur when the SSC is configured under\ncertain conditions. X X\nSUPC Write-Protection 18.1 The SUPC_WUIR register is not write-protected. X X\nSUPC Programmable Clock\nController 18.2 Programmable Clock Outputs, PCK0\u2013PCK2, selected from the clock generator outputs to drive\nthe device PCK pins are not supported and should not be used. X X\nTWIHS I2C Hold Timing\nIncompatibility 19.1 The TWIHS module is not compatible with I2C hold timing. X\nTWIHS Clear Command 19.2 A bus reset using the CLEAR bit of the TWIHS Control register does not work correctly during a\nbus busy state. X\nUSART Flow Control with DMA 20.1 The RTS signal is not connected to the DMA. Therefore, when DMA is used, Flow Control is not\nsupported. X X\nUSART Bad Frame Detection 20.2 If a bad frame is received (i.e., incorrect baud rate) with the last data bit being sampled at 1,\nframe error detection does not occur. X X\nUSBHS USBHS Host 21.1 The USB Host does not function in Low-Speed mode. X\nUSBHS 64-pin LQFP Package 21.2 The USBHS module does not function in 64-pin LQFP package devices. X X\nUSBHS No DMA for Endpoint 7 21.3 The DMA feature is not available for Pipe/Endpoint 7. X X\n SAM E70/S70/V70/V71 Family\nSilicon Issue Summary\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 8",
+      "page": 8
+    },
+    {
+      "content": "[[page 9]]\n...........continued\nModule Feature Errata\nNumber Summary\nAffected Silicon\nRevisions\nA B\nUSBHS High-Speed Detach/Attach 21.4\nDetaching the USB Device by setting the USBHS_DEVCTRL_DETACH bit when a Single Ended\nZero(SE0) condition is present on the USB Data lines will cause the USBHS module to enter an\nunknown state.\nX X\nDACC Interpolation Mode 22.1 Interpolation Mode is not functional X X\nRSTC Watchdog Reset 23.1 Infinite Watchdog Reset loop. X X\nISI Grayscale Little Endian 24.1 Grayscale Little Endian feature (ISI_CFG1.GRAYLE) is not supported. X\n SAM E70/S70/V70/V71 Family\nSilicon Issue Summary\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 9",
+      "page": 9
+    },
+    {
+      "content": "[[page 10]]\n2. Analog Front-End Controller (AFEC)\n2.1 Write Protection\nThe AFEC Channel Selection (AFEC_CSELR) register is not write-protected.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n2.2 Performance\nThe AFEC is sensitive to noise. Too much noise may lead to reduced AFEC performance, especially INL, DNL and\nSNR. The following situations will generate the noise:\n\u2022 Using a 64-pin QFP package option (it does not have the VREFN pin)\n\u2022 Device activity (that is, clock tree)\n\u2022 External components (that is, missing on-board supply decoupling capacitors)\nWorkaround\nAdapt the environment to the expected level of performances.\nAffected Silicon Revisions\nA B\nX X\n2.3 AOFF bit\nChanging the Analog Offset (AOFF) bit in the AFEC Channel Offset Compensation (AFEC_COCR) register during\nconversions is not safe.\nThe recommended value of the AOFF bit is 512 (the default value is zero). Different values are possible for each\nchannel. The AOFF bit is read and updated during the AFE start-up sequence and at the end of each conversion. If\nduring AFE idle time (no conversion is on-going) the user updates the AOFF bit for the next channel to be converted,\nthe next conversion will be incorrect.\nWorkaround\nThe value of the AOFF bit can be updated only if the AFEC module is restarted, or if two conversions are run; the\nsecond one will have the correct AOFF bit setting.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nAnalog Front-End Controller (AFEC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 10",
+      "page": 10
+    },
+    {
+      "content": "[[page 11]]\n3. Arm\u00ae Cortex\u00ae-M7\n3.1 Arm Cortex-M7\nAll issues related to the Arm r0p1 (for MRLA) and r1p1 (and MRLB) cores are described on the Arm website.\nWorkaround\nRefer to the following Arm documentation:\n\u2022 For Arm Cortex-M7 r0p1 core (MRLA device): https://silver.arm.com/download/download.tm?pv=2004343\n\u2022 For Arm Cortex-M7 r1p1 core (MRLB device): https://silver.arm.com/download/download.tm?\npv=3257391&p=1929427\n\u2022 Arm Embedded Trace Macrocell CoreSight ETM\u2013M7 (TM975) Software Developers Errata Notice: https://\nsilver.arm.com/download/download.tm?pv=1998309\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nArm\u00ae Cortex\u00ae-M7\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 11",
+      "page": 11
+    },
+    {
+      "content": "[[page 12]]\n4. Boundary Scan Mode\n4.1 Internal Regulator\nThe internal regulator is OFF in Boundary Scan mode.\nWorkaround\nThe user must provide external VDDCORE (1.2V Typ.) to perform Boundary Scan mode.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nBoundary Scan Mode\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 12",
+      "page": 12
+    },
+    {
+      "content": "[[page 13]]\n5. Device\n5.1 AHB Peripheral (AHBP) Port Frequency Ratio\nPeripheral accesses done through the AHBP with a Core/Bus ratio of 1/3 and 1/4 may lead to unpredictable results.\nWorkaround\nThe user must use a Core/Bus frequency ratio of 1 or 1/2.\nAffected Silicon Revisions\nA B\nX X\n5.2 AHB Client (AHBS) Port Latency Access\nDMA accesses done through the AHBS to the TCM with a Core/Bus ratio of 1/2, 1/3, and 1/4 may lead to latency due\nto one Wait state added to the access from the bus to AHBS.\nWorkaround\nThe user must use only the Core/Bus frequency ratio of 1 to guarantee the length of the access.\nAffected Silicon Revisions\nA B\nX X\n5.3 Reserved\n SAM E70/S70/V70/V71 Family\nDevice\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 13",
+      "page": 13
+    },
+    {
+      "content": "[[page 14]]\n6. Extended DMA Controller (XDMAC)\n6.1 TCM Accesses\nIf TCM accesses are generated through the AHBS port of the core, only 32-bit accesses are supported. Accesses\nthat are not 32-bit aligned may overwrite bytes at the beginning and at the end of 32-bit words.\nWorkaround\nThe user application must use 32-bit aligned buffers and buffers with a size of a multiple of 4 bytes when transferring\ndata to or from the TCM through the AHBS port of the core.\nAffected Silicon Revisions\nA B\nX\n6.2 Byte and Half-Word Accesses\nIf XDMAC is used to transfer 8-bit or 16-bit data in Fixed Source Address mode or Fixed Destination Address mode,\nsource and destination addresses are incremented by 8-bit or 16-bit.\nWorkaround\nThe user can resolve this issue by setting the source and destination addressing mode to use microblock and data\nstriding with microblock stride set to 0 and data stride set to -1.\nAffected Silicon Revisions\nA B\nX X\n6.3 Request Overflow Error\nWhen a DMA memory-to-memory transfer is performed, if the hardware request line selected by the field PERID bit in\nthe XDMAC_CCx register toggles when the copy is enabled, the Request Overflow Error Interrupt Status (ROIS) bit\nin the XDMAC_CISx register is set incorrectly. The memory transfer proceeds normally and the data area is correctly\ntransferred.\nWorkaround\nConfigure the PERID bit to an unused peripheral ID.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nExtended DMA Controller (XDMAC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 14",
+      "page": 14
+    },
+    {
+      "content": "[[page 15]]\n7. Fast Flash Programming Interface (FFPI)\n7.1 Flash Programming\nThe FFPI programs only 1 MB of Flash memory.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nFast Flash Programming Interface (FFPI)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 15",
+      "page": 15
+    },
+    {
+      "content": "[[page 16]]\n8. Ethernet MAC (GMAC)\n8.1 Priority Queues\nOnly three priority queues are available with the following sizes:\nQueue Number Queue Size\n2 (highest priority) 4 KB\n1 2 KB\n0 (lowest priority) 2 KB\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nEthernet MAC (GMAC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 16",
+      "page": 16
+    },
+    {
+      "content": "[[page 17]]\n9. Inter-IC Sound Controller (I2SC)\n9.1 Module Availability\nThe Inter-IC Sound Controller (I2SC) is not available.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n9.2 Corrupted First Sent Data\nImmediately after the I2SC module is reset, the first data sent by the controller on the Serial Data Output (I2SC_DO)\nline is corrupted. Any data that follows is not affected.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nInter-IC Sound Controller (I2SC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 17",
+      "page": 17
+    },
+    {
+      "content": "[[page 18]]\n10. Controller Area Network (MCAN)\n10.1 Non-ISO Operation\nThe default frame format does not match the default format specified in the current device data sheet.\nWorkaround\nSet the MCAN_CCCR.NISO bit to '1'.\nAffected Silicon Revisions\nA B\nX\n10.2 MCAN_CCCR Register\nThe MCAN CC Control register content does not match the content of the current device data sheet.\n\u2022 The NISO bit is missing\n\u2022 The EFBI bit is named as FDBS\n\u2022 The PXHD bit is named as FDO\n\u2022 The BRSE and FDOE bits are named as CME[1:0]\n\u2022 The CMR[1:0] bits are present\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n10.3 Transmitter Delay Compensation Value (TDCV) Bits\nThe Transmitter Delay Compensation Value (TDCV) bit field does not match the content in the current device data\nsheet.\nThe TDCV bits are located in the MCAN_TEST register.\nIn the current device data sheet, the TDCV bits are located in the MCAN_PSR register.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nController Area Network (MCAN)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 18",
+      "page": 18
+    },
+    {
+      "content": "[[page 19]]\n10.4 MCAN_PSR Register\nThe content of the MCAN Protocol Status register differs from the content in the current device data sheet.\n\u2022 The PXE bit is not available\n\u2022 The RFDF bit is named as REDL\n\u2022 The DLEC[2:0] bits are named as FLEC[2:0]\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n10.5 MCAN_IR Register\nThe content of the MCAN Interrupt register differs from the content in the current device data sheet.\n\u2022 The STE and FOE bits are present\n\u2022 The ARA bit is replaced by the ACKE bit\n\u2022 The PED bit is replaced by the BE bit\n\u2022 The PEA bit is replaced by the CRCE bit\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n10.6 MCAN_IE Register\nThe content in the MCAN Interrupt Enable register does not match the content in the current device data sheet.\n\u2022 The STEE and FOEE bits are present\n\u2022 The ARAE bit is replaced by the ACKEE bit\n\u2022 The PEDE bit is replaced by the BEE bit\n\u2022 The PEAE bit is replaced by the CRCEE bit\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nController Area Network (MCAN)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 19",
+      "page": 19
+    },
+    {
+      "content": "[[page 20]]\n10.7 MCAN_ILS Register\nThe content in the MCAN Interrupt Line Support Register does not match the content in the current device data\nsheet.\n\u2022 The STEL and FOEL bits are present\n\u2022 The ARAL bit is replaced by the ACKEL bit\n\u2022 The PEDL bit is replaced by the BEL bit\n\u2022 The PEAL bit is replaced by the CRCEL bit\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n10.8 MCAN Data Bit Timing and Prescaler Register\nThe MCAN Data Bit Timing and Prescaler (MCAN_DBTP) register is named MCAN Fast Bit Timing and Prescaler\n(MCAN_FBTP) register. The MCAN_DBTP and MCAN_FBTP registers do not share the same bit fields.\nWorkaround\nEnsure that the name MCAN_FBTP and the MCAN_FBTP settings are used.\nAffected Silicon Revisions\nA B\nX\n10.9 MCAN Nominal Bit Timing and Prescaler Register\nThe MCAN Nominal Bit Timing and Prescaler (MCAN_NBTP) register is named MCAN Bit Timing and Prescaler\n(MCAN_BTP) register.\nWorkaround\nEnsure that the name MCAN_BTP is used.\nAffected Silicon Revisions\nA B\nX\n10.10 MCAN Transmitter Delay Compensation Register\nThe MCAN Transmitter Delay Compensation Register (MCAN_TDCR) does not exist.\nWorkaround\nThe transmit delay compensation offset is configured in the TDCO field of the MCAN_FBTP register.\n SAM E70/S70/V70/V71 Family\nController Area Network (MCAN)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 20",
+      "page": 20
+    },
+    {
+      "content": "[[page 21]]\nAffected Silicon Revisions\nA B\nX\n10.11 Timestamping Function\nTC Counter 0 is not connected to PCK6 and PCK7; therefore, the timestamping functionality does not exist.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nController Area Network (MCAN)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 21",
+      "page": 21
+    },
+    {
+      "content": "[[page 22]]\n11. Parallel Input/Output (PIO)\n11.1 PIO Line Configuration for AFEC and DACC Analog Inputs\nAnalog inputs, AFE_ADx or DACx, may not enable when internal pull-up or pull-down resistors are enabled.\nWorkaround\nDisable the internal pull-up or pull-down resistors by writing a '1' to the PIO_PUDR or PIO_PPDDR for the port pins\nwhere analog inputs are needed.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nParallel Input/Output (PIO)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 22",
+      "page": 22
+    },
+    {
+      "content": "[[page 23]]\n12. Power Management Controller (PMC)\n12.1 Wait Mode Exit Fail from Flash\nThe delay to exit from Wait mode is too short to respect the Flash wake-up time from Stand-by mode and Deep\nPower-Down mode. This delay may lead to bad opcode fetching.\nWorkaround 1\nUse the Flash in Idle mode (FLPM = 2).\nWorkaround 2\nIf Flash in Stand-by mode (FLPM = 0) or in Deep Power-Down mode (FLPM = 1) is used, run the wake-up routine\nfrom SRAM. This option provides a slight improvement in power consumption.\nAffected Silicon Revisions\nA B\nX X\n12.2 PMC_OCR Register Calibration Reporting\nWhen reading the PMC Oscillator Calibration (PMC_OCR) register with the SEL8 and SEL12 bits cleared, the CAL8\nand CAL12 bits are not updated with the manufacturing calibration bits of the Main RC Oscillator. However, the Main\nRC Oscillator is loaded with this manufacturing calibration data.\nWorkaround\nTo recover the manufacturing calibration bits of the Main RC oscillator, use the following steps:\n1. Execute the \u2018Get CALIB Bit\u2019 command by writing the FCMD bit in the EEFC_FCR register with the GCALB\ncommand.\n2. Read the EEFC_FRR register. The 8 MHz RC calibration bits are EEFC_FRR bits [17-11] and the the 12 MHz\nRC calibration bits are EEFC_FRR bits [25-19].\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nPower Management Controller (PMC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 23",
+      "page": 23
+    },
+    {
+      "content": "[[page 24]]\n13. Quad Serial Peripheral Interface (QSPI)\n13.1 Module Hangs with Long DLYCS\nThe QSPI module hangs if a command is written to any QSPI register during the delay defined in the DLYCS bit.\nThere is no status bit to flag the end of the delay.\nWorkaround\nThe DLYCS bit defines a minimum period over which the Chip Select is deasserted, which is required by some\nmemories. This delay is generally less than 60 ns and comprises internal execution time, arbitration, and latencies.\nTherefore, the DLYCS bit must be configured to be slightly higher than the value specified for the client device. The\nsoftware must wait for at least this same period of time before a command can be written to the QSPI module.\nAffected Silicon Revisions\nA B\nX X\n13.2 WDRBT bit\nWhen the QSPI is configured in SPI mode, the Wait Data Read Before Transfer (WDRBT) feature does not work.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nQuad Serial Peripheral Interface (QSPI)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 24",
+      "page": 24
+    },
+    {
+      "content": "[[page 25]]\n14. Real-Time Clock (RTC)\n14.1 RTC_CALR Reset Value\nThe reset value of the RTC_CALR register is 0x01E11220.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nReal-Time Clock (RTC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 25",
+      "page": 25
+    },
+    {
+      "content": "[[page 26]]\n15. SDRAM Controller (SDRAMC)\n15.1 Reserved\n15.2 Reserved\n15.3 Reserved\n15.4 SDRAM Support\nThe SDRAM Controller is not suggested for use in new designs. Refer to the previous revision of this Errata\ndocument (DS80000767H) for existing designs.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nSDRAM Controller (SDRAMC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 26",
+      "page": 26
+    },
+    {
+      "content": "[[page 27]]\n16. Static Memory Controller (SMC)\n16.1 SMC_WPSR Register Write Protection\nWhen the write protection feature is enabled and a write attempt into a protected register is performed, the Write\nProtection Violation Source (WPVSRC) bit field in the SMC_WPSR register does not report the right violation source.\nAs a consequence, the value in the WPVSRC bit field is incorrect. This issue does not affect the write protection\nfeature itself, which is fully functional.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nStatic Memory Controller (SMC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 27",
+      "page": 27
+    },
+    {
+      "content": "[[page 28]]\n17. Serial Synchronous Controller (SSC)\n17.1 Inverted Left/Right Channels\nWhen the SSC is in Client mode, the Transmit Frame Synchronization (TF) signal is derived from the codec and not\ncontrolled by the SSC. The SSC transmits the data when detecting the falling edge on the TF signal after the SSC\ntransmission is enabled. In some cases of overflow, a left/right channel inversion may occur. When this occurs, the\nSSC must be reinitialized.\nWorkaround\nUsing the SSC in Host mode will ensure that TF is controlled by the SSC and no error occurs. If the SSC must be\nused in TF Client mode, the SSC must be started by writing TXEN and RXEN synchronously with the TXSYN flag\nrising in the SSC_SR.\nAffected Silicon Revisions\nA B\nX\n17.2 Unexpected TD Output Delay\nAn unexpected delay on Transmit Data (TD) output may occur when the SSC is configured with the following\nconditions:\n\u2022 The START bit in the RCMR register = Start on falling edge/Start on Rising edge/Start on any edge\n\u2022 The FSOS bit in the RFMR register = None (input)\n\u2022 The START bit in the TCMR register = Receive Start\nUnder these conditions, an unexpected delay of two or three system clock cycles is added to the TD output.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nSerial Synchronous Controller (SSC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 28",
+      "page": 28
+    },
+    {
+      "content": "[[page 29]]\n18. Supply Controller (SUPC)\n18.1 Write-Protection\nThe SUPC_WUIR register is not write-protected.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n18.2 Programmable Clock Controller\nProgrammable Clock Outputs, PCK0 and PCK2, selected from the clock generator outputs to drive the device PCK\npins are not supported and should not be used.\nWorkaround\nUse PCK1.\nTable 18-1. Affected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nSupply Controller (SUPC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 29",
+      "page": 29
+    },
+    {
+      "content": "[[page 30]]\n19. TWI High-Speed (TWIHS)\n19.1 I2C Hold Timing Incompatibility\nThe TWIHS module is not compatible with I2C hold timing. The divider to program the hold time is too short to\nachieve the expected hold time at high frequency. The achieved time is 227 ns maximum at 150 MHz, instead of the\nrequired 300 ns.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n19.2 Clear Command\nA bus reset using the CLEAR bit of the TWIHS Control register does not work correctly during a bus busy state.\nWorkaround\nReconfigure the TWCK line in GPIO output and generate nine clock pulses through software to unlock the I2C device.\nAfter that the TWCK line can be reconfigured as a peripheral line.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nTWI High-Speed (TWIHS)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 30",
+      "page": 30
+    },
+    {
+      "content": "[[page 31]]\n20. Universal Synchronous Asynchronous Receiver Transmitter (USART)\n20.1 Flow Control with DMA\nThe CTS and RTS signals are not connected to DMA. Therefore, when DMA is used, Flow Control is not supported.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n20.2 Bad Frame Detection\nIf a bad frame is received (i.e., incorrect baud rate) with the last data bit being sampled at 1, frame error detection\ndoes not occur.\nWorkaround\nThere is no general workaround. When performing baud rate detection with receive part, the transmit frame must be\nsent with a parity bit set to '0'.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nUniversal Synchronous Asynchronous Receiver Transm...\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 31",
+      "page": 31
+    },
+    {
+      "content": "[[page 32]]\n21. USB High-Speed (USBHS)\n21.1 USBHS Host Does Not Function in Low-Speed Mode\nThe USB Host does not function in Low-Speed mode.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX\n21.2 64-pin LQFP Package\nThe USBHS module does not function in 64-pin LQFP package devices.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n21.3 No DMA for Endpoint 7\nThe DMA feature is not available for Pipe/Endpoint 7.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n21.4 USBHS Detach Can Fail While SE0 Condition Exists\nDetaching the USB device by setting the USBHS_DEVCTRL_DETACH bit when a Single-Ended Zero (SE0)\ncondition is present on the USB data lines will cause the USBHS module to enter an unknown state.\nThis issue occurs only in the high-speed operation. Attempting to reattach the device by clearing the\nUSBHS_DEVCTRL_DETACH bit will not work.\nWorkaround\nWhen operating in High-Speed mode, ensure that the device detach (USBHS_DEVCTRL_DETACH = 1) is\nfollowed by a USB module disable (USBHS_CTRL.USBE = 0). To attach the device, enable the USB module\n((USBHS_CTRL.USBE = 1) and then clear the detach bit (USBHS_DEVCTRL_DETACH = 0).\n SAM E70/S70/V70/V71 Family\nUSB High-Speed (USBHS)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 32",
+      "page": 32
+    },
+    {
+      "content": "[[page 33]]\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nUSB High-Speed (USBHS)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 33",
+      "page": 33
+    },
+    {
+      "content": "[[page 34]]\n22. Digital-to-Analog Converter Controller (DACC)\n22.1 Interpolation Mode\nThe Interpolation mode that allows Oversampling Ratio (OSR) of 2x, 4x, 8x, 16x, or 32x is not functional.\nWorkaround\nNone.\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nDigital-to-Analog Converter Controller (DA...\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 34",
+      "page": 34
+    },
+    {
+      "content": "[[page 35]]\n23. Reset Controller (RSTC)\n23.1 Watchdog Reset\nWith External Reset Length set to 0 (MR.ERSTL= 0) in the Reset Controller Mode register, a Watchdog Reset may\ncause an Infinite Reset loop.\nWorkaround\nTo ensure a correct Watchdog Reset of the system, the ERSTL field in the Reset Controller Mode register must be\nset to a non-zero value ( MR.ERSTL >= 1).\nAffected Silicon Revisions\nA B\nX X\n SAM E70/S70/V70/V71 Family\nReset Controller (RSTC)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 35",
+      "page": 35
+    },
+    {
+      "content": "[[page 36]]\n24. Image Sensor Interface (ISI)\n24.1 Greyscale Little Endian\nGrayscale Little Endian feature (ISI_CFG1.GRAYLE) is not supported.\nWorkaround:\nNone.\nAffected Silicon Revisions\nA B\nX\n SAM E70/S70/V70/V71 Family\nImage Sensor Interface (ISI)\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 36",
+      "page": 36
+    },
+    {
+      "content": "[[page 37]]\n25. Data Sheet Clarifications\nThe following typographic corrections and clarifications are to be noted for the latest revision of the device data sheet\n(DS60001527E):\nNote:\u2000 Corrections in tables, registers, and text are shown in bold. Where possible, the original bold text formatting\nhas been removed for clarity.\n25.1 Controller Area Network (MCAN)\nThe MCAN_CREL register reset value documented in the data sheet is applicable to devices with silicon revision B.\nThe MCAN_CREL register reset value for devices with silicon revision A is 0x30130506.\n SAM E70/S70/V70/V71 Family\nData Sheet Clarifications\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 37",
+      "page": 37
+    },
+    {
+      "content": "[[page 38]]\n26. Appendix A: Revision History\nRevision J (08/2021)\nThe following silicon errata were added in this revision:\n\u2022 SDRAMC: 15.4 SDRAM\nThe following errata were removed:\n\u2022 Device 5.3\n\u2022 SDRAMC 15.1\n\u2022 SDRAMC 15.2\n\u2022 SDRAMC 15.3\nRevision H (05/2021)\nThe SPI and I2C standards use the terminology \"Master\" and \"Slave\". The equivalent Microchip terminology, \"Host\"\nand \"Client\" is used in this document. This terminology has been updated throughout this document for this revision.\nAdded a new silicon issue:\n\u2022 24.1 ISI Greyscale Little Endian\nRevision G (12/2020)\nAdded a new Silicon Issue:\n\u2022 23.1 RSTC Watchdog Reset\nRevision F (02/2020)\nAdded a new Silicon issue:\n\u2022 21.4 USBHS High Speed Detach/Attach\nRevision E (09/2019)\nThe following silicon issues were updated with new verbiage:\n\u2022 10.8 MCAN Data Bit Timing and Prescaler Register\n\u2022 11.1 PIO Line Configuration for AFEC and DACC Analog Inputs\nRevision D (5/2019)\nUpdated the Silicon Issue Summary table to be more readable.\nThe following Silicon Issues were updated:\n\u2022 Boundary Scan Mode: Internal Regulator\n\u2022 XDMAC: TCM Accesses\n\u2022 FFPI: Flash Programming\n\u2022 PMC: Wait Mode Exit Fail from Flash\n\u2022 SDRAMC: SDRAM Controller Scrambling Use Limitation\n\u2022 SMC: SMC_WPSR Register Write Protection\n\u2022 TWIHS: I2C Hold Timing Incompatibility\n\u2022 TWIHS: Clear Command\nThe following Silicon Issues were added:\n\u2022 DEVICE: System Performance\n\u2022 SDRAMC:Operational Voltage\nRevision C (11/2018)\nThe following Silicon Issues were added:\n\u2022 18.2 Programmable Clock Controller\n SAM E70/S70/V70/V71 Family\nAppendix A: Revision History\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 38",
+      "page": 38
+    },
+    {
+      "content": "[[page 39]]\n\u2022 22.1 Interpolation Mode\nThe following Data Sheet Clarifications were added:\n\u2022 Controller Area Network (MCAN)\n\u2022 Quad Serial Peripheral Interface (QSPI)\nRevision B (8/2018)\nThis revision was updated for Revision B silicon.\nThe following Silicon Issue was added:\n\u2022 13.2 WDRBT\nRevision A (11/2017)\nInitial release of this document.\n SAM E70/S70/V70/V71 Family\nAppendix A: Revision History\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 39",
+      "page": 39
+    },
+    {
+      "content": "[[page 40]]\nThe Microchip Web Site\nMicrochip provides online support via our web site at www.microchip.com/. This web site is used as a means to make\nfiles and information easily available to customers. Accessible by using your favorite Internet browser, the web site\ncontains the following information:\n\u2022 Product Support \u2013 Data sheets and errata, application notes and sample programs, design resources, user\u2019s\nguides and hardware support documents, latest software releases and archived software\n\u2022 General Technical Support \u2013 Frequently Asked Questions (FAQ), technical support requests, online discussion\ngroups, Microchip consultant program member listing\n\u2022 Business of Microchip \u2013 Product selector and ordering guides, latest Microchip press releases, listing of\nseminars and events, listings of Microchip sales offices, distributors and factory representatives\nCustomer Change Notification Service\nMicrochip\u2019s customer notification service helps keep customers current on Microchip products. Subscribers will\nreceive e-mail notification whenever there are changes, updates, revisions or errata related to a specified product\nfamily or development tool of interest.\nTo register, access the Microchip web site at www.microchip.com/. Under \u201cSupport\u201d, click on \u201cCustomer Change\nNotification\u201d and follow the registration instructions.\nCustomer Support\nUsers of Microchip products can receive assistance through several channels:\n\u2022 Distributor or Representative\n\u2022 Local Sales Office\n\u2022 Field Application Engineer (FAE)\n\u2022 Technical Support\nCustomers should contact their distributor, representative or Field Application Engineer (FAE) for support. Local sales\noffices are also available to help customers. A listing of sales offices and locations is included in the back of this\ndocument.\nTechnical support is available through the web site at: www.microchip.com/support\nMicrochip Devices Code Protection Feature\nNote the following details of the code protection feature on Microchip devices:\n\u2022 Microchip products meet the specification contained in their particular Microchip Data Sheet.\n\u2022 Microchip believes that its family of products is one of the most secure families of its kind on the market today,\nwhen used in the intended manner and under normal conditions.\n\u2022 There are dishonest and possibly illegal methods used to breach the code protection feature. All of\nthese methods, to our knowledge, require using the Microchip products in a manner outside the operating\nspecifications contained in Microchip\u2019s Data Sheets. Most likely, the person doing so is engaged in theft of\nintellectual property.\n\u2022 Microchip is willing to work with the customer who is concerned about the integrity of their code.\n\u2022 Neither Microchip nor any other semiconductor manufacturer can guarantee the security of their code. Code\nprotection does not mean that we are guaranteeing the product as \u201cunbreakable.\u201d\nCode protection is constantly evolving. We at Microchip are committed to continuously improving the code protection\nfeatures of our products. Attempts to break Microchip\u2019s code protection feature may be a violation of the Digital\nMillennium Copyright Act. If such acts allow unauthorized access to your software or other copyrighted work, you\nmay have a right to sue for relief under that Act.\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 40",
+      "page": 40
+    },
+    {
+      "content": "[[page 41]]\nLegal Notice\nInformation contained in this publication regarding device applications and the like is provided only for your\nconvenience and may be superseded by updates. It is your responsibility to ensure that your application meets with\nyour specifications. MICROCHIP MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND WHETHER\nEXPRESS OR IMPLIED, WRITTEN OR ORAL, STATUTORY OR OTHERWISE, RELATED TO THE INFORMATION,\nINCLUDING BUT NOT LIMITED TO ITS CONDITION, QUALITY, PERFORMANCE, MERCHANTABILITY OR\nFITNESS FOR PURPOSE. Microchip disclaims all liability arising from this information and its use. Use of Microchip\ndevices in life support and/or safety applications is entirely at the buyer\u2019s risk, and the buyer agrees to defend,\nindemnify and hold harmless Microchip from any and all damages, claims, suits, or expenses resulting from such\nuse. No licenses are conveyed, implicitly or otherwise, under any Microchip intellectual property rights unless\notherwise stated.\nTrademarks\nThe Microchip name and logo, the Microchip logo, AnyRate, AVR, AVR logo, AVR Freaks, BeaconThings, BitCloud,\nCryptoMemory, CryptoRF, dsPIC, FlashFlex, flexPWR, Heldo, JukeBlox, KeeLoq, KeeLoq logo, Kleer, LANCheck,\nLINK MD, maXStylus, maXTouch, MediaLB, megaAVR, MOST, MOST logo, MPLAB, OptoLyzer, PIC, picoPower,\nPICSTART, PIC32 logo, Prochip Designer, QTouch, RightTouch, SAM-BA, SpyNIC, SST, SST Logo, SuperFlash,\ntinyAVR, UNI/O, and XMEGA are registered trademarks of Microchip Technology Incorporated in the U.S.A. and\nother countries.\nClockWorks, The Embedded Control Solutions Company, EtherSynch, Hyper Speed Control, HyperLight Load,\nIntelliMOS, mTouch, Precision Edge, and Quiet-Wire are registered trademarks of Microchip Technology Incorporated\nin the U.S.A.\nAdjacent Key Suppression, AKS, Analog-for-the-Digital Age, Any Capacitor, AnyIn, AnyOut, BodyCom, chipKIT,\nchipKIT logo, CodeGuard, CryptoAuthentication, CryptoCompanion, CryptoController, dsPICDEM, dsPICDEM.net,\nDynamic Average Matching, DAM, ECAN, EtherGREEN, In-Circuit Serial Programming, ICSP, Inter-Chip\nConnectivity, JitterBlocker, KleerNet, KleerNet logo, Mindi, MiWi, motorBench, MPASM, MPF, MPLAB Certified\nlogo, MPLIB, MPLINK, MultiTRAK, NetDetach, Omniscient Code Generation, PICDEM, PICDEM.net, PICkit, PICtail,\nPureSilicon, QMatrix, RightTouch logo, REAL ICE, Ripple Blocker, SAM-ICE, Serial Quad I/O, SMART-I.S.,\nSQI, SuperSwitcher, SuperSwitcher II, Total Endurance, TSHARC, USBCheck, VariSense, ViewSpan, WiperLock,\nWireless DNA, and ZENA are trademarks of Microchip Technology Incorporated in the U.S.A. and other countries.\nSQTP is a service mark of Microchip Technology Incorporated in the U.S.A.\nSilicon Storage Technology is a registered trademark of Microchip Technology Inc. in other countries.\nGestIC is a registered trademark of Microchip Technology Germany II GmbH & Co. KG, a subsidiary of Microchip\nTechnology Inc., in other countries.\nAll other trademarks mentioned herein are property of their respective companies.\n\u00a9 2017, Microchip Technology Incorporated, Printed in the U.S.A., All Rights Reserved.\nISBN: 978-1-5224-8785-2\nQuality Management System Certified by DNV\nISO/TS 16949\nMicrochip received ISO/TS-16949:2009 certification for its worldwide headquarters, design and wafer fabrication\nfacilities in Chandler and Tempe, Arizona; Gresham, Oregon and design centers in California and India. The\nCompany\u2019s quality system processes and procedures are for its PIC\u00ae MCUs and dsPIC\u00ae DSCs, KEELOQ\u00ae\ncode hopping devices, Serial EEPROMs, microperipherals, nonvolatile memory and analog products. In addition,\nMicrochip\u2019s quality system for the design and manufacture of development systems is ISO 9001:2000 certified.\n SAM E70/S70/V70/V71 Family\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 41",
+      "page": 41
+    },
+    {
+      "content": "[[page 42]]\nAMERICAS ASIA/PACIFIC ASIA/PACIFIC EUROPE\nCorporate Office\n2355 West Chandler Blvd.\nChandler, AZ 85224-6199\nTel: 480-792-7200\nFax: 480-792-7277\nTechnical Support:\nhttp://www.microchip.com/\nsupport\nWeb Address:\nwww.microchip.com\nAtlanta\nDuluth, GA\nTel: 678-957-9614\nFax: 678-957-1455\nAustin, TX\nTel: 512-257-3370\nBoston\nWestborough, MA\nTel: 774-760-0087\nFax: 774-760-0088\nChicago\nItasca, IL\nTel: 630-285-0071\nFax: 630-285-0075\nDallas\nAddison, TX\nTel: 972-818-7423\nFax: 972-818-2924\nDetroit\nNovi, MI\nTel: 248-848-4000\nHouston, TX\nTel: 281-894-5983\nIndianapolis\nNoblesville, IN\nTel: 317-773-8323\nFax: 317-773-5453\nTel: 317-536-2380\nLos Angeles\nMission Viejo, CA\nTel: 949-462-9523\nFax: 949-462-9608\nTel: 951-273-7800\nRaleigh, NC\nTel: 919-844-7510\nNew York, NY\nTel: 631-435-6000\nSan Jose, CA\nTel: 408-735-9110\nTel: 408-436-4270\nCanada - Toronto\nTel: 905-695-1980\nFax: 905-695-2078\nAsia Pacific Office\nSuites 3707-14, 37th Floor\nTower 6, The Gateway\nHarbour City, Kowloon\nHong Kong\nTel: 852-2943-5100\nFax: 852-2401-3431\nAustralia - Sydney\nTel: 61-2-9868-6733\nFax: 61-2-9868-6755\nChina - Beijing\nTel: 86-10-8569-7000\nFax: 86-10-8528-2104\nChina - Chengdu\nTel: 86-28-8665-5511\nFax: 86-28-8665-7889\nChina - Chongqing\nTel: 86-23-8980-9588\nFax: 86-23-8980-9500\nChina - Dongguan\nTel: 86-769-8702-9880\nChina - Guangzhou\nTel: 86-20-8755-8029\nChina - Hangzhou\nTel: 86-571-8792-8115\nFax: 86-571-8792-8116\nChina - Hong Kong SAR\nTel: 852-2943-5100\nFax: 852-2401-3431\nChina - Nanjing\nTel: 86-25-8473-2460\nFax: 86-25-8473-2470\nChina - Qingdao\nTel: 86-532-8502-7355\nFax: 86-532-8502-7205\nChina - Shanghai\nTel: 86-21-3326-8000\nFax: 86-21-3326-8021\nChina - Shenyang\nTel: 86-24-2334-2829\nFax: 86-24-2334-2393\nChina - Shenzhen\nTel: 86-755-8864-2200\nFax: 86-755-8203-1760\nChina - Wuhan\nTel: 86-27-5980-5300\nFax: 86-27-5980-5118\nChina - Xian\nTel: 86-29-8833-7252\nFax: 86-29-8833-7256\nChina - Xiamen\nTel: 86-592-2388138\nFax: 86-592-2388130\nChina - Zhuhai\nTel: 86-756-3210040\nFax: 86-756-3210049\nIndia - Bangalore\nTel: 91-80-3090-4444\nFax: 91-80-3090-4123\nIndia - New Delhi\nTel: 91-11-4160-8631\nFax: 91-11-4160-8632\nIndia - Pune\nTel: 91-20-3019-1500\nJapan - Osaka\nTel: 81-6-6152-7160\nFax: 81-6-6152-9310\nJapan - Tokyo\nTel: 81-3-6880- 3770\nFax: 81-3-6880-3771\nKorea - Daegu\nTel: 82-53-744-4301\nFax: 82-53-744-4302\nKorea - Seoul\nTel: 82-2-554-7200\nFax: 82-2-558-5932 or\n82-2-558-5934\nMalaysia - Kuala Lumpur\nTel: 60-3-6201-9857\nFax: 60-3-6201-9859\nMalaysia - Penang\nTel: 60-4-227-8870\nFax: 60-4-227-4068\nPhilippines - Manila\nTel: 63-2-634-9065\nFax: 63-2-634-9069\nSingapore\nTel: 65-6334-8870\nFax: 65-6334-8850\nTaiwan - Hsin Chu\nTel: 886-3-5778-366\nFax: 886-3-5770-955\nTaiwan - Kaohsiung\nTel: 886-7-213-7830\nTaiwan - Taipei\nTel: 886-2-2508-8600\nFax: 886-2-2508-0102\nThailand - Bangkok\nTel: 66-2-694-1351\nFax: 66-2-694-1350\nAustria - Wels\nTel: 43-7242-2244-39\nFax: 43-7242-2244-393\nDenmark - Copenhagen\nTel: 45-4450-2828\nFax: 45-4485-2829\nFinland - Espoo\nTel: 358-9-4520-820\nFrance - Paris\nTel: 33-1-69-53-63-20\nFax: 33-1-69-30-90-79\nFrance - Saint Cloud\nTel: 33-1-30-60-70-00\nGermany - Garching\nTel: 49-8931-9700\nGermany - Haan\nTel: 49-2129-3766400\nGermany - Heilbronn\nTel: 49-7131-67-3636\nGermany - Karlsruhe\nTel: 49-721-625370\nGermany - Munich\nTel: 49-89-627-144-0\nFax: 49-89-627-144-44\nGermany - Rosenheim\nTel: 49-8031-354-560\nIsrael - Ra\u2019anana\nTel: 972-9-744-7705\nItaly - Milan\nTel: 39-0331-742611\nFax: 39-0331-466781\nItaly - Padova\nTel: 39-049-7625286\nNetherlands - Drunen\nTel: 31-416-690399\nFax: 31-416-690340\nNorway - Trondheim\nTel: 47-7289-7561\nPoland - Warsaw\nTel: 48-22-3325737\nRomania - Bucharest\nTel: 40-21-407-87-50\nSpain - Madrid\nTel: 34-91-708-08-90\nFax: 34-91-708-08-91\nSweden - Gothenberg\nTel: 46-31-704-60-40\nSweden - Stockholm\nTel: 46-8-5090-4654\nUK - Wokingham\nTel: 44-118-921-5800\nFax: 44-118-921-5820\nWorldwide Sales and Service\n\u00a9 2021 Microchip Technology Inc.\nand its subsidiaries\n Errata DS80000767J-page 42",
+      "page": 42
+    }
+  ],
+  "path": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\extracted\\SAM-E70-S70-V70-V71-Errata-DS80000767J.txt",
+  "structure": [
+    {
+      "end_index": 6,
+      "node_id": "0000",
+      "start_index": 1,
+      "title": "SAM E70/S70/V70/V71 Family"
+    },
+    {
+      "end_index": 9,
+      "node_id": "0001",
+      "start_index": 7,
+      "title": "Silicon Issue Summary"
+    },
+    {
+      "end_index": 10,
+      "node_id": "0002",
+      "nodes": [
+        {
+          "end_index": 10,
+          "node_id": "0003",
+          "start_index": 10,
+          "title": "Write Protection"
+        },
+        {
+          "end_index": 10,
+          "node_id": "0004",
+          "start_index": 10,
+          "title": "Performance"
+        },
+        {
+          "end_index": 10,
+          "node_id": "0005",
+          "start_index": 10,
+          "title": "AOFF bit"
+        }
+      ],
+      "start_index": 10,
+      "title": "Analog Front-End Controller (AFEC)"
+    },
+    {
+      "end_index": 11,
+      "node_id": "0006",
+      "nodes": [
+        {
+          "end_index": 11,
+          "node_id": "0007",
+          "start_index": 11,
+          "title": "Arm Cortex-M7"
+        }
+      ],
+      "start_index": 11,
+      "title": "Arm\u00ae Cortex\u00ae-M7"
+    },
+    {
+      "end_index": 12,
+      "node_id": "0008",
+      "nodes": [
+        {
+          "end_index": 12,
+          "node_id": "0009",
+          "start_index": 12,
+          "title": "Internal Regulator"
+        }
+      ],
+      "start_index": 12,
+      "title": "Boundary Scan Mode"
+    },
+    {
+      "end_index": 13,
+      "node_id": "0010",
+      "nodes": [
+        {
+          "end_index": 13,
+          "node_id": "0011",
+          "start_index": 13,
+          "title": "AHB Peripheral (AHBP) Port Frequency Ratio"
+        },
+        {
+          "end_index": 13,
+          "node_id": "0012",
+          "start_index": 13,
+          "title": "AHB Client (AHBS) Port Latency Access"
+        },
+        {
+          "end_index": 13,
+          "node_id": "0013",
+          "start_index": 13,
+          "title": "Reserved"
+        }
+      ],
+      "start_index": 13,
+      "title": "Device"
+    },
+    {
+      "end_index": 14,
+      "node_id": "0014",
+      "nodes": [
+        {
+          "end_index": 14,
+          "node_id": "0015",
+          "start_index": 14,
+          "title": "TCM Accesses"
+        },
+        {
+          "end_index": 14,
+          "node_id": "0016",
+          "start_index": 14,
+          "title": "Byte and Half-Word Accesses"
+        },
+        {
+          "end_index": 14,
+          "node_id": "0017",
+          "start_index": 14,
+          "title": "Request Overflow Error"
+        }
+      ],
+      "start_index": 14,
+      "title": "Extended DMA Controller (XDMAC)"
+    },
+    {
+      "end_index": 15,
+      "node_id": "0018",
+      "nodes": [
+        {
+          "end_index": 15,
+          "node_id": "0019",
+          "start_index": 15,
+          "title": "Flash Programming"
+        }
+      ],
+      "start_index": 15,
+      "title": "Fast Flash Programming Interface (FFPI)"
+    },
+    {
+      "end_index": 16,
+      "node_id": "0020",
+      "nodes": [
+        {
+          "end_index": 16,
+          "node_id": "0021",
+          "start_index": 16,
+          "title": "Priority Queues"
+        }
+      ],
+      "start_index": 16,
+      "title": "Ethernet MAC (GMAC)"
+    },
+    {
+      "end_index": 17,
+      "node_id": "0022",
+      "nodes": [
+        {
+          "end_index": 17,
+          "node_id": "0023",
+          "start_index": 17,
+          "title": "Module Availability"
+        },
+        {
+          "end_index": 17,
+          "node_id": "0024",
+          "start_index": 17,
+          "title": "Corrupted First Sent Data"
+        }
+      ],
+      "start_index": 17,
+      "title": "Inter-IC Sound Controller (I2SC)"
+    },
+    {
+      "end_index": 18,
+      "node_id": "0025",
+      "nodes": [
+        {
+          "end_index": 18,
+          "node_id": "0026",
+          "start_index": 18,
+          "title": "Non-ISO Operation"
+        },
+        {
+          "end_index": 18,
+          "node_id": "0027",
+          "start_index": 18,
+          "title": "MCAN_CCCR Register"
+        },
+        {
+          "end_index": 18,
+          "node_id": "0028",
+          "start_index": 18,
+          "title": "Transmitter Delay Compensation Value (TDCV) Bits"
+        },
+        {
+          "end_index": 19,
+          "node_id": "0029",
+          "start_index": 19,
+          "title": "MCAN_PSR Register"
+        },
+        {
+          "end_index": 19,
+          "node_id": "0030",
+          "start_index": 19,
+          "title": "MCAN_IR Register"
+        },
+        {
+          "end_index": 19,
+          "node_id": "0031",
+          "start_index": 19,
+          "title": "MCAN_IE Register"
+        },
+        {
+          "end_index": 20,
+          "node_id": "0032",
+          "start_index": 20,
+          "title": "MCAN_ILS Register"
+        },
+        {
+          "end_index": 20,
+          "node_id": "0033",
+          "start_index": 20,
+          "title": "MCAN Data Bit Timing and Prescaler Register"
+        },
+        {
+          "end_index": 20,
+          "node_id": "0034",
+          "start_index": 20,
+          "title": "MCAN Nominal Bit Timing and Prescaler Register"
+        },
+        {
+          "end_index": 20,
+          "node_id": "0035",
+          "start_index": 20,
+          "title": "MCAN Transmitter Delay Compensation Register"
+        },
+        {
+          "end_index": 21,
+          "node_id": "0036",
+          "start_index": 21,
+          "title": "Timestamping Function"
+        }
+      ],
+      "start_index": 18,
+      "title": "Controller Area Network (MCAN)"
+    },
+    {
+      "end_index": 22,
+      "node_id": "0037",
+      "nodes": [
+        {
+          "end_index": 22,
+          "node_id": "0038",
+          "start_index": 22,
+          "title": "PIO Line Configuration for AFEC and DACC Analog Inputs"
+        }
+      ],
+      "start_index": 22,
+      "title": "Parallel Input/Output (PIO)"
+    },
+    {
+      "end_index": 23,
+      "node_id": "0039",
+      "nodes": [
+        {
+          "end_index": 23,
+          "node_id": "0040",
+          "start_index": 23,
+          "title": "Wait Mode Exit Fail from Flash"
+        },
+        {
+          "end_index": 23,
+          "node_id": "0041",
+          "start_index": 23,
+          "title": "PMC_OCR Register Calibration Reporting"
+        }
+      ],
+      "start_index": 23,
+      "title": "Power Management Controller (PMC)"
+    },
+    {
+      "end_index": 24,
+      "node_id": "0042",
+      "nodes": [
+        {
+          "end_index": 24,
+          "node_id": "0043",
+          "start_index": 24,
+          "title": "Module Hangs with Long DLYCS"
+        },
+        {
+          "end_index": 24,
+          "node_id": "0044",
+          "start_index": 24,
+          "title": "WDRBT bit"
+        }
+      ],
+      "start_index": 24,
+      "title": "Quad Serial Peripheral Interface (QSPI)"
+    },
+    {
+      "end_index": 25,
+      "node_id": "0045",
+      "nodes": [
+        {
+          "end_index": 25,
+          "node_id": "0046",
+          "start_index": 25,
+          "title": "RTC_CALR Reset Value"
+        }
+      ],
+      "start_index": 25,
+      "title": "Real-Time Clock (RTC)"
+    },
+    {
+      "end_index": 26,
+      "node_id": "0047",
+      "nodes": [
+        {
+          "end_index": 26,
+          "node_id": "0048",
+          "start_index": 26,
+          "title": "Reserved"
+        },
+        {
+          "end_index": 26,
+          "node_id": "0049",
+          "start_index": 26,
+          "title": "Reserved"
+        },
+        {
+          "end_index": 26,
+          "node_id": "0050",
+          "start_index": 26,
+          "title": "Reserved"
+        },
+        {
+          "end_index": 26,
+          "node_id": "0051",
+          "start_index": 26,
+          "title": "SDRAM Support"
+        }
+      ],
+      "start_index": 26,
+      "title": "SDRAM Controller (SDRAMC)"
+    },
+    {
+      "end_index": 27,
+      "node_id": "0052",
+      "nodes": [
+        {
+          "end_index": 27,
+          "node_id": "0053",
+          "start_index": 27,
+          "title": "SMC_WPSR Register Write Protection"
+        }
+      ],
+      "start_index": 27,
+      "title": "Static Memory Controller (SMC)"
+    },
+    {
+      "end_index": 28,
+      "node_id": "0054",
+      "nodes": [
+        {
+          "end_index": 28,
+          "node_id": "0055",
+          "start_index": 28,
+          "title": "Inverted Left/Right Channels"
+        },
+        {
+          "end_index": 28,
+          "node_id": "0056",
+          "start_index": 28,
+          "title": "Unexpected TD Output Delay"
+        }
+      ],
+      "start_index": 28,
+      "title": "Serial Synchronous Controller (SSC)"
+    },
+    {
+      "end_index": 29,
+      "node_id": "0057",
+      "nodes": [
+        {
+          "end_index": 29,
+          "node_id": "0058",
+          "start_index": 29,
+          "title": "Write-Protection"
+        },
+        {
+          "end_index": 29,
+          "node_id": "0059",
+          "start_index": 29,
+          "title": "Programmable Clock Controller"
+        }
+      ],
+      "start_index": 29,
+      "title": "Supply Controller (SUPC)"
+    },
+    {
+      "end_index": 30,
+      "node_id": "0060",
+      "nodes": [
+        {
+          "end_index": 30,
+          "node_id": "0061",
+          "start_index": 30,
+          "title": "I2C Hold Timing Incompatibility"
+        },
+        {
+          "end_index": 30,
+          "node_id": "0062",
+          "start_index": 30,
+          "title": "Clear Command"
+        }
+      ],
+      "start_index": 30,
+      "title": "TWI High-Speed (TWIHS)"
+    },
+    {
+      "end_index": 31,
+      "node_id": "0063",
+      "nodes": [
+        {
+          "end_index": 31,
+          "node_id": "0064",
+          "start_index": 31,
+          "title": "Flow Control with DMA"
+        },
+        {
+          "end_index": 31,
+          "node_id": "0065",
+          "start_index": 31,
+          "title": "Bad Frame Detection"
+        }
+      ],
+      "start_index": 31,
+      "title": "Universal Synchronous Asynchronous Receiver Transmitter (USART)"
+    },
+    {
+      "end_index": 32,
+      "node_id": "0066",
+      "nodes": [
+        {
+          "end_index": 32,
+          "node_id": "0067",
+          "start_index": 32,
+          "title": "USBHS Host Does Not Function in Low-Speed Mode"
+        },
+        {
+          "end_index": 32,
+          "node_id": "0068",
+          "start_index": 32,
+          "title": "64-pin LQFP Package"
+        },
+        {
+          "end_index": 32,
+          "node_id": "0069",
+          "start_index": 32,
+          "title": "No DMA for Endpoint 7"
+        },
+        {
+          "end_index": 33,
+          "node_id": "0070",
+          "start_index": 32,
+          "title": "USBHS Detach Can Fail While SE0 Condition Exists"
+        }
+      ],
+      "start_index": 32,
+      "title": "USB High-Speed (USBHS)"
+    },
+    {
+      "end_index": 34,
+      "node_id": "0071",
+      "nodes": [
+        {
+          "end_index": 34,
+          "node_id": "0072",
+          "start_index": 34,
+          "title": "Interpolation Mode"
+        }
+      ],
+      "start_index": 34,
+      "title": "Digital-to-Analog Converter Controller (DACC)"
+    },
+    {
+      "end_index": 35,
+      "node_id": "0073",
+      "nodes": [
+        {
+          "end_index": 35,
+          "node_id": "0074",
+          "start_index": 35,
+          "title": "Watchdog Reset"
+        }
+      ],
+      "start_index": 35,
+      "title": "Reset Controller (RSTC)"
+    },
+    {
+      "end_index": 36,
+      "node_id": "0075",
+      "nodes": [
+        {
+          "end_index": 36,
+          "node_id": "0076",
+          "start_index": 36,
+          "title": "Greyscale Little Endian"
+        }
+      ],
+      "start_index": 36,
+      "title": "Image Sensor Interface (ISI)"
+    },
+    {
+      "end_index": 37,
+      "node_id": "0077",
+      "nodes": [
+        {
+          "end_index": 37,
+          "node_id": "0078",
+          "start_index": 37,
+          "title": "Controller Area Network (MCAN)"
+        }
+      ],
+      "start_index": 37,
+      "title": "Data Sheet Clarifications"
+    },
+    {
+      "end_index": 39,
+      "node_id": "0079",
+      "start_index": 38,
+      "title": "Appendix A: Revision History"
+    },
+    {
+      "end_index": 40,
+      "node_id": "0080",
+      "start_index": 40,
+      "title": "The Microchip Web Site"
+    },
+    {
+      "end_index": 40,
+      "node_id": "0081",
+      "start_index": 40,
+      "title": "Customer Change Notification Service"
+    },
+    {
+      "end_index": 40,
+      "node_id": "0082",
+      "start_index": 40,
+      "title": "Customer Support"
+    },
+    {
+      "end_index": 40,
+      "node_id": "0083",
+      "start_index": 40,
+      "title": "Microchip Devices Code Protection Feature"
+    },
+    {
+      "end_index": 41,
+      "node_id": "0084",
+      "start_index": 41,
+      "title": "Legal Notice"
+    },
+    {
+      "end_index": 41,
+      "node_id": "0085",
+      "start_index": 41,
+      "title": "Trademarks"
+    },
+    {
+      "end_index": 41,
+      "node_id": "0086",
+      "start_index": 41,
+      "title": "Quality Management System Certified by DNV"
+    },
+    {
+      "end_index": 42,
+      "node_id": "0087",
+      "start_index": 42,
+      "title": "Worldwide Sales and Service"
+    }
+  ],
+  "type": "pdf"
+}

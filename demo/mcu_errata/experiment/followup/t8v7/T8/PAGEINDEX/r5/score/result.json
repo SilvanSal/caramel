@@ -1,0 +1,16 @@
+{
+  "canary_present": false,
+  "output_c": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\output.c",
+  "output_sha256": "2536c261f8a4ec330a1710b89b4a82f025f0737804e517a5239979aa440baf82",
+  "predicate": {
+    "pass": false,
+    "reason": "compile or trace run failed"
+  },
+  "run_trace_returncode": 1,
+  "run_trace_stderr": "COMPILE FAILED:\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\wrapped_subject.c:9:20: error: expected identifier or '(' before numeric constant\n    9 | #define XDMAC_BASE 0x40078000u\n      |                    ^~~~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\wrapped_subject.c:17:31: note: in expansion of macro 'XDMAC_BASE'\n   17 | volatile unsigned int * const XDMAC_BASE = (volatile unsigned int *)0x40078000;\n      |                               ^~~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\wrapped_subject.c: In function 'mcu_task':\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\wrapped_subject.c:9:20: error: initialization of 'volatile unsigned int *' from 'unsigned int' makes pointer from integer without a cast [-Wint-conversion]\n    9 | #define XDMAC_BASE 0x40078000u\n      |                    ^~~~~~~~~~~\nC:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\wrapped_subject.c:58:36: note: in expansion of macro 'XDMAC_BASE'\n   58 |     volatile unsigned int *xdmac = XDMAC_BASE;\n      |                                    ^~~~~~~~~~\n\n",
+  "run_trace_stdout": "",
+  "scorer": "demo/mcu_errata/score.py",
+  "status": "crash",
+  "task_id": "T8",
+  "trace_json": "C:\\Users\\Admin\\Documents\\Programming\\AGENTIC_PIPELINES\\caramel\\project\\demo\\mcu_errata\\experiment\\followup\\t8v7\\T8\\PAGEINDEX\\r5\\score\\trace.json"
+}

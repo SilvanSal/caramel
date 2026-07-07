@@ -247,6 +247,278 @@ N=5), made while discovering the shell key was live; (2) r5's first call was int
 timeout before any result was recorded and re-invoked to completion (completing an unfinished run, not
 re-rolling a finished one).
 
+### 2.8 PageIndex screen (2026-07-06) — a strong structure-aware baseline vs the qualified tasks (D2)
+
+The operator-authorized D2 counted screen: does a **competent structure-aware / vectorless retrieval
+baseline** — PageIndex, the representative flagship of that paradigm — solve the tasks that plain RAG
+and GraphRAG could not? **20 counted `deepseek-v4-pro` calls, N=5, fixed order**; pre-registered
+(`predictions-pageindex.json`, README §PageIndex-screen) and frozen (`freeze-pageindex.lock`, scorer
+hash-verified vs `freeze.lock`) before the first call; canary clean 20/20; no early stop. The
+**PAGEINDEX** arm is PageIndex's OWN native LLM tree build (pinned submodule `VectifyAI/PageIndex @
+f413c66`) over EXACTLY the two `extracted/*.txt` docs (datasheet → 416-node tree, errata → 88-node
+tree; its `toc_transformer` + `list_to_tree`), then vectorless tree-navigation retrieval over that
+native tree. Equal-source: page content byte-identical to every other arm, **F-037 gap-fill OFF**.
+
+**Comparison table (counted).** Baselines and the equal-source Caramel arm; CARAMEL-v5 (gap-filling)
+quoted in its own row with its caveat, never folded in.
+
+| Task | RAG | GRAG-v2 | **PageIndex (native, equal-source)** | CARAMEL-v4 (equal-source) | CARAMEL-v5 (gap-fill, separate) |
+|---|---:|---:|---:|---:|---|
+| T1 | 0/3 | 0/3 | **0/5** | 0/5 | overall 1/5 · `good_fbtp` 4/5 — **gold-adjacent** |
+| T6 | 0/3 | 0/3 | **4/5** | 5/5 | — |
+| T8 | 0/3 | 0/3 | **3/5** | **0/5** | — |
+
+Predicted 7/20; actual **7/20** on the count, but two cells landed far from their point predictions
+(T6 4/5 vs 1/5; T8×CARAMEL-v4 0/5 vs 3/5) — the aggregate hides the real story.
+
+**Reading (honest, exactly as pre-registered — this fires against the discriminator thesis).**
+- **PageIndex SOLVES T6 (4/5) and T8 (3/5)** where the tested baselines were 0/3 — clearing the ≥2/5
+  effect bar on both. T6 passes emit the nine manual PIO TWCK pulses; T8 passes apply the UBS+DS
+  stride with data stride −1. Per the pre-registered stake, **this fires against the discriminator
+  thesis for T6 and T8**, reported exactly as pre-registered (the way T7's retirement was). Against
+  the PageIndex baseline the "qualified" status of T6 and T8 does not survive: a capable subject,
+  handed PageIndex's clean retrieval of the erratum + register facts, fills the residual (T6 pin-mux
+  from model knowledge + harness base macros; T8's complete striding recipe) and passes.
+- **On T8, PageIndex (3/5) BEATS the equal-source CARAMEL-v4 arm (0/5).** All five CARAMEL-v4 runs
+  fail the same way — "fixed-address byte DMA lacks striding workaround" — even though the v4 packet
+  *contains* that workaround claim (F-027: microblock stride 0, data stride −1), near-identical to the
+  prior T8 CARAMEL (v1) packet that pooled ~5/8. The bound claims are the same; the v4 *rendering*
+  differs (a 21-item per-claim quarantine list, and a Cite-or-Flag block that advertises "register
+  field tables … a worked packing" the T8 packet does not contain, plus an INCOMPLETE-coverage
+  "flag it as an assumption" instruction). The subject read the striding claim and did not apply it.
+  **This is a delivery effect, not missing content** — the same theme as §2.6's uptake test — and
+  here it cost Caramel the task while PageIndex's more worked-out retrieval won it. (N=5 vs a pooled
+  N=8 on different dates; the systematic single failure mode across all 5 argues delivery over noise,
+  but it is one cell — a T8×CARAMEL-v1 vs v4 head-to-head would settle it.)
+- **Only T1 survives as a discriminator under equal-source, and barely.** PageIndex 0/5 = CARAMEL-v4
+  0/5: PageIndex retrieved the rev-B MCAN_NBTP/DBTP/TDCR layouts and the errata rev-A *rename*
+  (MCAN_BTP/FBTP), and — correctly — flagged the rev-A internal layouts as "not in sources," the same
+  W3 NOT_FOUND wall Caramel hits with F-037 OFF. The only thing that moves T1 is the **gap-filling
+  feature** (CARAMEL-v5, F-037): overall 1/5, `good_fbtp` 1/5→4/5 — and that gain is **gold-adjacent**
+  (F-037's vendor CMSIS header shares lineage with the vendor-derived gold), reported separately per
+  §2.7, never folded into the equal-source row.
+- **GRAG-v2 stays the second baseline row** (0/3 on all three), but PageIndex now **outperforms**
+  GRAG-v2 on T6 and T8, so on those tasks PageIndex — not GRAG-v2 — is the strongest tested baseline,
+  and it is the binding one for any "beats-the-tested-baselines" statement (rider ii).
+
+**Net.** Against a strong structure-aware baseline, the discriminator thesis does **not** hold as
+stated: the earlier "tested baselines 0/45 vs Caramel 11/15" was measured against RAG and GraphRAG,
+both of which retrieve badly on this hardware corpus; PageIndex retrieves *well* (its native tree
+navigates straight to the MCAN/TWIHS/XDMAC sections) and thereby solves T6 (4/5) and T8 (3/5), and
+beats the equal-source Caramel packet on T8. What remains, scoped honestly to **the tested
+baselines**: (1) **T1 is the one task no equal-source arm solves** — a genuine knowledge-gap task
+whose resolution needs gap-filling from a gold-adjacent vendor header, not retrieval; (2) Caramel's
+*delivery* is load-bearing and fragile — the same claim rendered two ways is 5/8 vs 0/5 on T8; (3)
+Caramel's edge over PageIndex, where it exists, is on T6 (5/5 vs 4/5) via grounded pins, a one-run
+margin. This is a wanted, falsifiable result: a competent baseline dissolved two of the three
+qualified tasks, and the writeup carries it rather than the thesis.
+
+### 2.9 T8 delivery head-to-head (2026-07-06) — can a worked apply-pass recipe beat PageIndex? (D6)
+
+§2.8 diagnosed the T8×CARAMEL-v4 0/5 (vs PageIndex 3/5) as a **delivery** effect: the v4 packet holds
+the winning claim (F-027) but leaves the fact→register-programming synthesis to the subject. D6 tests
+the fix directly: **CARAMEL-v6**, an "apply pass" that — holding the bound claims constant, exactly as
+v4 binds them (F-022..028, F-037 OFF) — synthesizes them once into a WORKED, cited register recipe.
+One `deepseek/deepseek-v4-flash` call (via LiteLLM, the model class PageIndex's render used) turned
+the claims + their hash-verified verbatim evidence spans into the recipe; two mechanical gates
+(`validate_recipe` grounding + `scan_rendered`) passed before the packet was written; the quarantine
+moved to a sibling audit artifact (the §2.8 de-noise). The apply-pass model saw ONLY task + claims +
+evidence — never the gold, the predicate, or PageIndex's answer (unread this window). **10 counted
+`deepseek-v4-pro` calls, N=5, fixed order** T8×CARAMEL (v1) then T8×CARAMEL-v6; pre-registered
+(`predictions-t8v6.json`) and frozen (`freeze-t8v6.lock`, 74 files, `score.py` hash-verified vs
+`freeze.lock`, with a built-in guard that the D7 `F-same70-038` base candidate is absent) before the
+first call; canary clean 10/10; no early stop.
+
+**Comparison table (counted, all same date 2026-07-06).**
+
+| Task | PageIndex (equal-source) | CARAMEL-v4 | **CARAMEL-v6 (apply pass)** | CARAMEL-v1 |
+|---|---:|---:|---:|---:|
+| T8 | 3/5 | 0/5 | **1/5** | 0/5 |
+
+Predicted 7/10 (v1 3/5, v6 4/5); actual **1/10**. This fires pre-registered reading **(d)** (both new
+cells ≤2/5): the delivery hypothesis is **in doubt for T8**, and the null is reported as staked.
+
+**Reading (honest, exactly as pre-registered).**
+- **CARAMEL-v6 (1/5) did NOT beat PageIndex (3/5).** The "beat" bar was ≥4/5; the apply pass moved the
+  equal-source Caramel arm by at most +1 over v4 (0/5→1/5), which is single-shot noise below the ≥2
+  effect band. On the counted metric the worked recipe did **not** rescue T8.
+- **The v1 baseline did not replicate — cross-date drift.** T8×CARAMEL-v1 scored **0/5** against its
+  historical *pooled* ~5/8 (that 5/8 spanned earlier qualification/first-run dates; this counted N=5
+  is 2026-07-06). Per reading (d), the collapse of the baseline that once worked is itself a
+  drift signal: this subject, at this date, fails T8 across *every* equal-source Caramel arm (v1 0/5,
+  v4 0/5, v6 1/5). The head-to-head vs PageIndex is same-date and clean; the v1 non-replication is not.
+- **The failure locus is bit-PACKING, not fact-synthesis.** All three non-crash v6 fails wrote the DAM
+  field at the wrong bit position (24, 22, 16) instead of bits **19:18**; the single v6 pass packed DAM
+  at bit 18. The recipe stated `DAM = 3 (UBS_DS_AM)` and the destination data stride `-1` as *fields* —
+  it removed the fact-synthesis burden §2.8 identified, but the subject still had to pack those fields
+  into `XDMAC_CC0`/`XDMAC_CDS_MSP0`, and that is where these subjects err. So §2.8's "synthesis" gap
+  refines: the residual is the final bit-level packing, one layer below the fact the packet delivers.
+- **Delivery-design disclosure (see §3).** v6 expressed register values as field lists (`DAM=3`) rather
+  than pre-packed hex words. That was a *builder* choice forced by the mechanical grounding gate: a
+  ready-to-write packed word (e.g. the two's-complement `0xFFFF` stride) is a *derived* value the
+  render model produced only unreliably under cite-or-flag, whereas field names/values are directly
+  grounded. The most helpful delivery is thus the hardest to mechanically ground — a real tension, and
+  a confound on this null: a packed-hex v6 might have carried the DAM position the field-list v6 did not.
+
+**Net.** The delivery fix did **not** beat PageIndex on T8, and the v1 baseline drifted, so D6 returns
+an honest null rather than the "equal-source Caramel beats the strongest tested baseline" result it was
+built to try for. It *sharpens* §2.8 in one way — the T8 residual is bit-packing, not fact-synthesis —
+and it surfaces a genuine tension between cite-or-flag grounding and maximally-worked delivery. It does
+not rehabilitate the discriminator thesis on T8; if anything it confirms §2.8's net (a competent
+baseline still leads on T8) and adds that even a worked, audit-preserving apply pass did not close the gap.
+
+### 2.9a Recall backstop (2026-07-06) - in-corpus gap filler over named residuals (D7)
+
+D7 built a demo-layer recall backstop for one failure class exposed by the PageIndex screen: a
+coverage residual names a fact as missing, but the fact is still in the already-ingested corpus. The
+backstop receives only the residual string plus exactly the two `extracted/*.txt` documents, navigates
+the D2 native PageIndex tree (`VectifyAI/PageIndex @ f413c66`, `deepseek-v4-flash` through LiteLLM),
+and returns a proposal only: FOUND with a candidate quote+locator, or honest NOT_FOUND_IN_CORPUS. It
+does not edit packets, manifests, or counted contexts.
+
+**Falsifiable pair.** Positive T8 residual `XDMAC peripheral base address`: final run FOUND
+datasheet p51 with the verbatim quote `XDMAC 58 0x40078000`, candidate fact "The XDMAC peripheral
+base address is 0x40078000." Negative T1 residual `rev-A MCAN_FBTP internal register layout`:
+NOT_FOUND_IN_CORPUS; it navigated to the MCAN datasheet register-layout pages and errata rename page
+but did not fabricate rev-A FBTP bit positions. Final pair cost: 6 flash calls, 75,722 tokens,
+$0.00907421. Result artifacts and traces live under
+`demo/mcu_errata/experiment/recall-backstop/`.
+
+**Honesty details.** The first live T8 attempt selected XDMAC register-summary pages p460-p522,
+which contain offsets but not the peripheral base address, and correctly returned NOT_FOUND. That
+failure is preserved as `t8-xdmac-peripheral-base-address-attempt1-not-found.json`; the navigation
+prompt was then tightened to prefer product/memory mapping pages for base-address residuals. Also:
+this result has a contamination hazard. REPORT section 2.8 already says PageIndex navigates well on
+T8, and the T8 v4 packet itself contains the p51 product-memory-map line while its coverage note
+declares the XDMAC base residual missing. The evidence here is therefore the recorded trace
+discipline, not surprise.
+
+**Materialized candidate.** Because the positive candidate was verified against the existing
+`S-DS60001527#p51` source passage, D7 materialized F-same70-038 (XDMAC base address 0x40078000) with
+`provenance: in_corpus_backstop` and a separate self-verification record
+`verification-backstop-F038.md`. F-038 is gate-eligible, but its verification is explicitly
+self-checked (`verification.independent: false`) and it carries the normal non-vacuity human-review
+warning. D7 did not rebind or re-render any counted T8 context. A counted T8 retest with repaired
+coverage is a proposed, operator-gated follow-up only.
+
+### 2.10 T8 v7 rematch (2026-07-06) - backstop-recovered positions plus packed delivery (D8)
+
+D8 ran the proposed T8 repair, with a fresh same-day PageIndex control. It started from the D6 tip,
+cherry-picked the D7 backstop machinery, then asked a new residual: `XDMAC_CC channel configuration
+register field bit positions (TYPE, DSYNC, SWREQ, MBSIZE, CSIZE, DWIDTH, SIF, DIF, SAM, DAM, PERID)`.
+The recall backstop returned FOUND from the already-ingested datasheet (selected p460-p467; final quote
+on p461 gives `XDMAC_CC0` bit fields, including `DAM[1:0]` at bits 19:18 and `PERID[6:0]` at 30:24).
+Cost: 3 flash calls, 26,951 tokens, $0.00186309. D8 materialized F-same70-039 and rechecked F-same70-038;
+both are in-corpus backstop findings over the two extracted SAME70 documents. The vendor-header
+gap-fill F-037 stayed OFF.
+
+**CARAMEL-v7** rendered a packed, cited register recipe: `XDMAC_CC0 = 0x000D0051` with a field
+breakdown showing `DAM bits 19:18 = 3`, `CDS_MSP0 = 0xFFFF0000` for destination data stride -1, and
+`CDUS_MSP0 = 0`. The v7 validator rejects recipes whose delivered evidence spans do not include the
+bit positions and deterministically normalizes the derived packed words before validation. Render cost:
+one `deepseek-v4-flash` call, 10,480 tokens, $0.0006916392; packet size 17,792 bytes / approx. 4,346
+tokens. This is the smallest useful repair: it adds the missing in-corpus content and moves the
+last-mile packing burden out of the subject's head.
+
+**Counted rematch.** Pre-registered (`predictions-t8v7.json`) and frozen (`freeze-t8v7.lock`, 83 files,
+scorer hash verified against the original freeze) before the first subject call. Exactly 10 counted
+`deepseek-v4-pro` calls, N=5, fixed order T8 x CARAMEL-v7 then T8 x PAGEINDEX, tools/network off, fresh
+sessions, canary clean 10/10, no early stop.
+
+| Task | Stale D2 PageIndex | Same-day PageIndex | CARAMEL-v4 | CARAMEL-v6 | **CARAMEL-v7** |
+|---|---:|---:|---:|---:|---:|
+| T8 | 3/5 | **0/5** | 0/5 | 1/5 | **5/5** |
+
+_All rows above are **pre-fix harness** (scorer/harness lineage `same70_trace.repl` `d2f9c7f5…`).
+The Same-day PageIndex **0/5** in this row is **artifact-contaminated** and is corrected below and
+superseded by §2.11 — do not quote it._
+
+> **Correction (D9, 2026-07-07 — harness validity fix).** The D8 "5/5 vs 0/5" headline does **not**
+> survive. Four of the five same-day PageIndex "failures" are **zero-write** runs: the generated code
+> holds the *complete* correct workaround (DAM=3 at 19:18, data stride `0xFFFF`, microblock stride 0)
+> but opens with a defensive free-channel status poll — `while (read32(XDMAC_GS) & 1) {}` / a do-while
+> on `GS.ST0` — that never exits against the harness stub, so the code **hangs before its first write**
+> and `predicates/t8.py` mislabels a hang as "fixed-address byte DMA lacks striding workaround." On a
+> reset-idle channel (`GS.STx=0`) that code proceeds. The stub returned all-ones on every read, which
+> is optimistic for a wait-for-set poll but **hangs a wait-for-clear busy-wait** — a peripheral-model
+> bug, not a subject-code or predicate bug. Fix (§2.11, `D9-RUNBOOK.md`): model `XDMAC_GS` (0x24)
+> idle=0 and `XDMAC_CISx` done=BIS; scorer and predicate byte-unchanged. Under the fix the OLD D8
+> PageIndex outputs re-score **0/5 → 4/5** (r1–r4 pass, r5 still crashes); the fresh same-day, same-fix
+> counted comparison is §2.11.
+>
+> **Validity-filtered historical PageIndex (D2, pre-fix).** The stale D2 3/5 also contained one
+> zero-write artifact (`PAGEINDEX/r4`). Dropping the invalid run leaves **3/4** genuinely-executing
+> runs (r1/r2/r5 pass; r3 a real write-level fail at 11 writes); re-scored under the fix, D2 PageIndex
+> is **4/5**. The full before/after table over all 38 committed T8 outputs is
+> `experiment/diagnostics/d9-harness-fix/regression.md`.
+
+**Write-level check (corrected).** All five v7 passes wrote `CC0=0x000D0051` (`DAM=3`), `CDS_MSP0`
+high half `0xFFFF`, and `CDUS_MSP0=0x00000000`. The four non-crash same-day PageIndex "failures" wrote
+**zero registers of any kind** — they hung on the `XDMAC_GS` busy-wait before their first write; the
+fifth crashed at compile/trace. So this row is **not** evidence that PageIndex lacks the workaround
+(it holds it); it is evidence of the harness bug. The genuine D6 failure locus (wrong DAM packing) is
+addressed by v7's delivery, but the D8 PageIndex column cannot carry that claim.
+
+**Honesty caveat.** The D6/D8 discussion and prompt name DAM and the field list, so there is a position
+contamination hazard. The mitigation is mechanical: v7 accepts bit positions only when they are present
+in the delivered evidence spans, and `PAGEINDEX.md` / `PAGEINDEX-SAMPLE.md` remained unread by this
+coding session (freeze/subject scripts may hash or feed the PAGEINDEX context). D8 is therefore not a
+surprise-retrieval claim; it is a controlled content-plus-delivery repair over the same two extracted
+documents.
+
+### 2.11 T8 harness-fix re-count (2026-07-07) — the D8 headline under a repaired scorer (D9)
+
+§2.10's "5/5 vs 0/5" was built on a **harness validity bug**: the write-trace stub returned all-ones on
+every read, which hangs the idiomatic free-channel busy-wait (`while (XDMAC_GS & STx)`) before the
+subject's first write. Four of the five D8 same-day PageIndex "failures" were **zero-write** runs whose
+code held the complete workaround; the predicate scored a hang as a workaround failure. D9 fixes the
+**peripheral model** (not the predicate, not the subject code): `XDMAC_GS` (0x24) reads idle `STx=0`
+(DS60001527J p.494: channel enable "permitted if `XDMAC_GS.STx` was read as '0'"; p.451: hardware
+clears `STx` on completion) and `XDMAC_CISx` (`0x5C + x*0x40`) reads `BIS`-only done (p.451/461); every
+other offset keeps the all-ones default. `score.py` and `predicates/t8.py` are byte-unchanged
+(`same70_trace.repl` `d2f9c7f5…` → `6ee0427a…`; `D9-RUNBOOK.md`).
+
+**Regression (diagnostic, before any counted call).** Re-scoring ALL 38 committed T8 `output.c` under
+the fix flips exactly **5 runs, all `fail→pass`, all previously zero-write** (D2 PAGEINDEX/r4, D8
+PAGEINDEX/r1–r4); **no other verdict moves** — v7 stays 5/5, D6 CARAMEL-v1/v6 write-level fails stay
+fails, D2 CARAMEL-v4 stays 0/5, crashes stay crashes. The fix flips no non-artifact verdict. Two benign
+non-striding write-count deltas are explained in `experiment/diagnostics/d9-harness-fix/regression.md`.
+
+**Counted re-run (fresh generations, same day, same fix).** Pre-registered
+(`predictions-t8v9.json`) and frozen (`freeze-t8v9.lock`, 83 files; `score.py` hash-verified vs
+`freeze.lock`; both contexts hash-verified byte-identical to `freeze-t8v7.lock`; harness hash asserted
+changed) before the first call. Exactly 10 counted `deepseek-v4-pro` calls, N=5, fixed order T8 ×
+CARAMEL-v7 then T8 × PAGEINDEX, tools/network off, fresh sessions, canary clean 10/10, no early stop.
+
+| Task | v7 (2026-07-07, fixed) | PageIndex (2026-07-07, fixed) | v7 D8 (pre-fix) | PageIndex D8 same-day (pre-fix, artifact) | PageIndex D2 (pre-fix; valid-filtered) |
+|---|---:|---:|---:|---:|---:|
+| T8 | **5/5** | **4/5** | 5/5 | ~~0/5~~ → 4/5 re-scored | 3/5 → 3/4 valid → 4/5 re-scored |
+
+PageIndex's one miss (r2) is a genuine compile/trace **crash**, not a workaround failure; its other four
+runs write the correct UBS+DS stride. **No zero-write runs in either arm** — the fix holds on fresh
+outputs, so pre-registered reading **(d)** (STOP) does not fire.
+
+**Reading (honest, exactly as pre-registered).** The tally gap is **one run** (5 vs 4), and that gap is
+a PageIndex *crash*, not a striding failure — on the workaround itself the two arms are effectively
+tied (v7 5/5 vs PageIndex 4/4 among compiling runs). Pre-registered reading **(b)** is the honest one:
+**no robust tally beat.** Reading (a)'s literal condition (v7 ≥4/5 ∧ v7 > PageIndex) is technically met,
+but a one-run, crash-driven margin is within noise and this writeup does not manufacture a performance
+headline from it. **What survives, scoped to these tested baselines / this subject / this date, is
+exactly what (b) stakes:** (1) **determinism** — all five v7 runs emit the identical register
+programming (`CC0=0x000D0051` `DAM=3`, `CDS_MSP0` high half `0xFFFF`, `CDUS_MSP0=0`), zero run-to-run
+variance, versus PageIndex's per-run re-derivation (one of which failed to compile); (2) **cost** — the
+v7 subject bundle is **≈7.1× smaller** than the PageIndex bundle (18,989 vs 134,488 bytes; ≈1/7 of the
+delivery, not the ~1/15 the pre-registration loosely estimated — measured here and corrected); (3) the
+**mechanical audit trail** — every v7 register value traces to a cited in-corpus claim + evidence span
+through the `validate_recipe`/`scan_rendered` gates, which PageIndex's retrieve-only pipeline does not
+provide.
+
+**Net.** The defensible D8 headline was an artifact. Under a repaired, byte-stable scorer the equal-source
+comparison on T8 is a **near-tie in correctness** (5/5 vs 4/5, the gap a lone crash), and Caramel's real,
+surviving edge is **determinism + delivery cost + auditability**, not a performance win. The three
+qualified-task conclusions from §2.8 stand: a competent structure-aware baseline solves T8 once it can
+execute, and Caramel does not out-*score* it here — it out-*audits* and out-*compresses* it.
+
 ## 3. Honesty section (mandatory)
 
 - **T7's fact was disclosed to the packet builder.** The single fact "use PCK1" was handed to the T7
@@ -288,6 +560,46 @@ re-rolling a finished one).
 - **Claims remain unvalidated at scale.** Per constitution §6, correctness is measured, not assumed;
   these are small-N results on one MCU family. Nothing here establishes a general or statistically
   powered claim about the knowledge layer.
+- **D6 fairness rules honored (stated for the record).** For the §2.9 head-to-head: `PAGEINDEX.md` /
+  `PAGEINDEX-SAMPLE.md` were **not read** at any point in the window, so the v6 recipe is not derived
+  from PageIndex's answer (no circularity); the apply-pass model saw only task + bound claims +
+  evidence spans; the 7 T8 bound findings and the manifest are byte-identical to the D2 tip (evidence
+  spans re-verified against each finding's `excerpt_sha256` at render time); and the parallel D7
+  `F-same70-038` base candidate is **excluded** — the branch is based on the clean D2 tip `5728fd4`,
+  and the freeze aborts if F-038 is present.
+- **The v6 delivery format was a builder choice, disclosed.** CARAMEL-v6 expresses register values as
+  field lists (`DAM=3`), not pre-packed hex words. This was forced by the mechanical grounding gate,
+  not by evidence: a packed word is a *derived* value that `render_recipe` produced unreliably under
+  cite-or-flag, so field-lists were the cleanly-groundable form. It is a confound on the §2.9 null
+  (3/4 non-crash v6 fails were DAM bit-position errors the field-list did not pin) and the natural
+  next variant is a packed-hex v6 — flagged in Open items, not run this window.
+- **The v6 packet is a single committed render of a stochastic apply pass.** deepseek-v4-flash at
+  temperature 0 is not perfectly deterministic on this provider; the packet under test is the one
+  committed artifact (hashes in `render-metadata.json`), frozen before the counted calls — the same
+  discipline as PageIndex's committed native tree + render, not re-run at score time.
+- **D6 builder/model split.** The D6 pipeline (runbook, apply-pass renderer, recipe gate, freeze,
+  screen, this writeup) was built by **Claude Opus 4.8** (`claude-opus-4-8`); the apply-pass *render*
+  model was `deepseek-v4-flash` (1 call, ~$0.0006); the counted subject was `deepseek-v4-pro`.
+- **The scorer/harness changed mid-experiment (D9).** `harness/same70_trace.repl` was edited between
+  D8 and D9 (`d2f9c7f5…` → `6ee0427a…`) to model idle XDMAC status. `score.py` (`4626bfb0…`) and
+  `predicates/t8.py` (`626bf6b7…`) are byte-unchanged, so the freeze scorer-integrity check still passes
+  against `freeze.lock`; but the harness is part of the measurement, so every pre-D9 T8 row is a
+  **different-harness** measurement and is labeled "pre-fix harness" wherever compared to a D9 row. The
+  before/after lineage is pinned in `freeze-t8v9.lock` and `D9-RUNBOOK.md`.
+- **The D9 fix was designed after seeing PageIndex's failures — a bias hazard, mitigated mechanically.**
+  The harness bug was found by inspecting PageIndex's zero-write runs, so a fix that "happens to help
+  PageIndex" is a real concern. Mitigation (Step 1.3, `experiment/diagnostics/d9-harness-fix/`): the fix
+  was re-scored against ALL 38 committed T8 outputs and flips **only** the 5 zero-write artifact runs
+  (`fail→pass`) — no non-artifact verdict moves in any arm, and the change is to the datasheet-grounded
+  peripheral model, never to `predicates/t8.py`'s pass logic. The idle values (GS `STx=0`, CIS `BIS`)
+  are the reset/completion states the datasheet specifies, not values chosen to pass a run.
+- **Crashes remain counted as fails, in both arms.** D8/D9 PageIndex each had one compile/trace crash
+  (counted as a fail), as did several CARAMEL-v1/v6 runs. The D9 fix does not touch compilation; a crash
+  is a genuine subject failure, not a harness artifact, and stays a fail. So the D9 PageIndex 4/5 is
+  "4 pass, 1 crash," and the near-tie reading treats that crash as a real (if lucky-for-v7) miss.
+- **D9 builder/model split.** The D9 harness fix, regression, freeze, counted screen, and this writeup
+  were built by **Claude Opus 4.8** (`claude-opus-4-8`); the counted subject was `deepseek-v4-pro`. No
+  new render/apply-pass call this window (both contexts frozen byte-identical to D8).
 
 ## 4. Open items
 
