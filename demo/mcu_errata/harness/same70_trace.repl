@@ -95,7 +95,24 @@ xdmac: Python.PythonPeripheral @ sysbus 0x40078000
 if request.isInit:
     pass
 elif request.isRead:
-    request.value = 0xFFFFFFFF
+    # Idle-XDMAC status semantics (harness v1, D9). The blanket all-ones read hangs any
+    # busy-wait that polls for a status bit to CLEAR; model the two polled status
+    # registers at their datasheet idle/done values, every other offset keeps all-ones.
+    off = request.offset
+    if off == 0x24:
+        # XDMAC_GS Global Status (DS60001527J p.460 register map). Bit STx set iff
+        # channel x is enabled; a free/idle channel reads STx=0 (p.494: channel enable
+        # "permitted if XDMAC_GS.STx was read as 0"; p.451: hardware clears STx on
+        # completion). A `while (GS & STx)` free-channel wait needs 0 to proceed.
+        request.value = 0x00000000
+    elif 0x5C <= off <= 0x61C and (off - 0x5C) % 0x40 == 0:
+        # XDMAC_CISx Channel x Interrupt Status (0x5C + x*0x40, x=0..23; DS60001527J
+        # p.461 map). Zero-latency functional stub: the block transfer is complete with
+        # no bus error, so BIS (End of Block, bit 0; p.451) reads set and error bits
+        # RBEIS/WBEIS/ROIS (4/5/6) read clear. A `while (!(CIS & BIS))` done-wait exits.
+        request.value = 0x00000001
+    else:
+        request.value = 0xFFFFFFFF
 elif request.isWrite:
     self.InfoLog("WTRACE xdmac off=0x%X val=0x%X" % (request.offset, request.value))
 '''
