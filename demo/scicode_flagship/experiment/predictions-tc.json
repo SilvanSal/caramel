@@ -1,0 +1,26 @@
+{
+  "arm": "CARAMEL-tc (task-conditioned re-selection)",
+  "registered_at_utc": "2026-07-08",
+  "registered_before": "first counted tc subject call and freeze-tc.lock",
+  "follow_up_to": "experiment/predictions.json + results.json (F0 null, reading c)",
+  "adjudication": "experiment/ADJUDICATION.md (committed 0ab4d2a, before this packet)",
+  "subject_model": "deepseek-v4-pro",
+  "build_model": "deepseek-v4-pro",
+  "N_per_cell": 5,
+  "gold": "independent SciCode test_data.h5 (loader re-verified 137/137), withheld from every arm",
+  "pinned_problems": ["tweezer_32"],
+  "underdetermined_problems_no_rerun": ["dbr_39", "dft_12"],
+  "counted_calls": {"tweezer_32/packet-tc": 5, "total": 5, "authorized_max": 15},
+  "tweezer_32": {
+    "selection": "slice-tc.md = slice.md minus F-twz-004 (S-002#p2 phi-perp-R special case); general dyadic F-twz-003 (S-002#p1) retained",
+    "packet_tc": "tweezer_32/experiment/tc/packet-tc.md",
+    "baseline_from_F0": {"vanilla": "0/5", "packet": "0/5", "background": "5/5"},
+    "prediction": "UNCERTAIN, leaning (b). Re-selecting the general dyadic removes the unforced phi-perp-R assumption (the one residual task-conditioning can resolve), but two residuals remain UNPINNED by task or corpus (medium=vacuum; trap field real/in-phase/at-waist) and the general dyadic force projection is harder to implement correctly in the 1800-token subject budget. A clean (a) would mean the phi-perp-R selection was the sole blocker.",
+    "readings": {
+      "a_selection_recovered": ">=4/5 -> F0 null was convention-SELECTION; task-conditioning recovers it; G1 trigger-rule #1 measured positive",
+      "partial": "2-3/5 -> selection helps but does not fully recover; inspect",
+      "b_deeper_than_selection": "<=1/5 -> null is deeper than selection; diff re-bound packet vs SciCode background line by line and report"
+    }
+  },
+  "discipline": "freeze-tc.lock (packet-tc hash + git head + gold h5 hash + infra hashes) committed BEFORE the first counted tc call; canary scan on every output; raw per-run artifacts under experiment/runs-tc/; gold withheld from the arm; resumable."
+}

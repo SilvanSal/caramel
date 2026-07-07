@@ -84,10 +84,10 @@ def _task_text(problem_tag: str) -> str:
     )
 
 
-def build_bundle(problem_tag: str) -> EvidenceBundle:
+def build_bundle(problem_tag: str, manifest_name: str = "slice.md") -> EvidenceBundle:
     cdir = FLAGSHIP / problem_tag
     corpus = load_corpus(cdir / "findings")
-    manifest = load_manifest(cdir / "manifests" / "slice.md")
+    manifest = load_manifest(cdir / "manifests" / manifest_name)
     sources = load_sources(cdir / "sources_annotated")
     dirty = compute_dirty(corpus, sources, cdir / "sources_annotated")
     result = route(build_corpus_graph(corpus), manifest, dirty=dirty)
@@ -241,13 +241,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("problem")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--manifest", default="slice.md",
+                    help="manifest filename under <problem>/manifests/ (default slice.md); "
+                         "use slice-tc.md for a task-conditioned re-selection arm")
     ap.add_argument("--model", default=RENDER_MODEL)
     ap.add_argument("--max-tokens", type=int, default=4000)
     args = ap.parse_args(argv)
 
     load_dotenv(ROOT / ".env")
     key = os.environ["DEEPSEEK_API_KEY"]
-    bundle = build_bundle(args.problem)
+    bundle = build_bundle(args.problem, args.manifest)
     prompt = build_prompt(bundle)
 
     payload = {"model": args.model, "messages": [

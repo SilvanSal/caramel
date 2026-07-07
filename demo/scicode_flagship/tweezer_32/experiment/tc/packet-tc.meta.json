@@ -1,0 +1,48 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "0427ca0b8e33d0a641a20cd783dee40e215f3672e67a9c36040a4fecd4720863",
+      "finding_id": "F-twz-001",
+      "locator": "S-001#p1"
+    },
+    {
+      "excerpt_sha256": "644daa4b1f0fda01521873c817cc49a298ef74c85ba23cfc7cc0416d2d4088fb",
+      "finding_id": "F-twz-003",
+      "locator": "S-002#p1"
+    },
+    {
+      "excerpt_sha256": "4f1cd1a237287e3c2b77152e640821ca3a415d60154f0fb5cdae82dfdaec0fd7",
+      "finding_id": "F-twz-005",
+      "locator": "S-003#p1"
+    },
+    {
+      "excerpt_sha256": "8556d79dee00610784014baccd2bb918dffed4dc8c5b1679d2ee1d99e581750c",
+      "finding_id": "F-twz-007",
+      "locator": "S-003#p3"
+    },
+    {
+      "excerpt_sha256": "6c96765e0cd4d4e43fbd203776965399cf59dd0bc94df6cb4760d6177bbc225d",
+      "finding_id": "F-twz-008",
+      "locator": "S-003#p4"
+    }
+  ],
+  "coverage": "incomplete",
+  "model": "deepseek-v4-pro",
+  "packet_sha256": "1250a27b0870e802036ec43f3773832acdf0ee4d741ed8ff2bc72db82b796545",
+  "problem": "tweezer_32",
+  "prompt_sha256": "2fef327f92831db33d7db40d225411bb6f1c3a4d0e442fdea903105971811a9f",
+  "recipe_sha256": "e166de60ba4cf4d40f22d4171650c55337f400829397a9bccb7dda6b956d4fab",
+  "rendered_at": "2026-07-07T23:28:00.626323+00:00",
+  "response_sha256": "70e6140743a654def66b69fc00cd3833cf127771875329ea337529a9f2b4ce39",
+  "usage": {
+    "completion_tokens": 2059,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1990,
+    "prompt_tokens": 1990,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4049
+  },
+  "validation": "passed (validate_grounding + scan_rendered)"
+}

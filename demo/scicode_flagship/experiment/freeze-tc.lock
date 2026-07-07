@@ -1,0 +1,31 @@
+{
+  "frozen_at_utc": "2026-07-07T23:29:08.992024+00:00",
+  "arm": "CARAMEL-tc",
+  "git_head": "0ab4d2ac986d3aefb977a81c52b0c2c187f0e24d",
+  "subject_model": "deepseek-v4-pro",
+  "N_per_cell": 5,
+  "cells": [
+    "tweezer_32/packet-tc"
+  ],
+  "packets": {
+    "tweezer_32": "1250a27b0870e802036ec43f3773832acdf0ee4d741ed8ff2bc72db82b796545"
+  },
+  "manifests": {
+    "tweezer_32": "5712fd94644a33db3341f1e547250ea5f363225c0893333be211270902863ceb"
+  },
+  "frozen_infra": {
+    "harness.py": "e6784969c8822fd4c659025a5c44d34571ba7fcf7316a142b9a93772b9bf9941",
+    "build_apply.py": "fcf2e4e0ecccc237b94eee8f859fafbc110c03335ff506d0fbc2dac681664c2d",
+    "validate_grounding.py": "c582229fa8c454077f481e67f72c1c37673e0e50bbcc0583e43d99903b85e695",
+    "screen_test.py": "d75b56b3af05871b2596703c2a2704d0ddf7fdc7c17dbd219762b0513358b611",
+    "targets.py": "9b2392b5cd0e07e89b8fb30fddba516e81de97a061a5c8c3d9e92c4880abf26c"
+  },
+  "gold_h5": {
+    "path": "demo\\scicode_screen\\eval_data\\test_data.h5",
+    "bytes": 1049345865,
+    "sha256": "48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890",
+    "loader_verified": "137/137 vs gold (preflight)"
+  },
+  "predictions_sha256": "32cf1670242984ca6e6af18521381aea7351f9ed10e52467ce4dd36a0c863330",
+  "adjudication_sha256": "1af0eed1b611b86da04db8c79bf5d9cf027ce8c84776c25c871f783ae4b60f08"
+}
