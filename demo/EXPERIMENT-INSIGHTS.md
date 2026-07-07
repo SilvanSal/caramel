@@ -2,7 +2,80 @@
 
 Decision-relevant findings from the MVP discriminator experiments. Updated as evidence lands.
 
-## 2026-07-04 (latest) — right-way quarantine matrix (gaalas_21_v3): R2 success side + R3 at ceiling
+## 2026-07-07 (latest) — F0 SciCode flagship: task-blind packets vs expert background — HONEST NULL, and it is diagnostic
+
+The pre-registered flagship (tracker F0). On SciCode's hard test tier, three confirmed
+knowledge-bound problems (`Reflection_spectra_DBR_39.1`, `Multiparticle_optical_tweezer_32.1`,
+`Schrodinger_DFT_SCF_12.1`) run vanilla vs **task-blind current-Caramel packet** vs SciCode expert
+background, N=5, independent h5 gold (loader re-verified 137/137), + two reasoning-bound controls
+(`Lanczos_5.1`, `SUPG_54.1`) × {vanilla, packet}. 65 counted deepseek-v4-pro calls, gold withheld,
+freeze.lock + predictions committed pre-run, no canary hits. Artifacts:
+`demo/scicode_flagship/` (RUNBOOK.md, experiment/results.json, per-run outputs).
+
+**Counted (same-day, fresh all arms):**
+
+| problem | vanilla | +CARAMEL packet | +SciCode background |
+|---|---|---|---|
+| DBR_39.1 | 0/5 | **0/5** | 5/5 |
+| tweezer_32.1 | 0/5 | **0/5** | 5/5 |
+| DFT_SCF_12.1 | 0/5 | **0/5** | 5/5 |
+| Lanczos_5.1 (ctrl) | 0/5 | 0/5 | — |
+| SUPG_54.1 (ctrl) | 0/5 | 0/5 | — |
+
+Pre-registered **reading (c): no headline packet lift.** The current task-blind pipeline did not
+recover what the background carries. Controls flat (reading (d) did not fire). This is the result;
+it is reported straight, and it is more useful than a manufactured positive.
+
+1. **The null is a CONVENTION-SELECTION gap, not a delivery or invention failure.** 24/25 packet-arm
+   outputs cite the packet's source locators — the packets were delivered AND used. The grounding
+   gate held (no unflagged invention; cite-or-flag; honest coverage; no canary). Each headline
+   problem failed because the **problem-specific convention** the gold assumes differs from the
+   standard convention a topic-keyword public corpus supplies:
+   - **DFT_SCF_12.1:** gold uses Rydberg-scaled dimensionless units, `f=l(l+1)/x^2-2Z/x-eps`
+     (energy coeff **1**). Packet delivered internally-consistent Hartree atomic units,
+     `f=l(l+1)/r^2-2*energy-2/r` (energy coeff **2**). Both standard; only the background's is this
+     problem's. The whole miss is one factor of 2 on the energy term.
+   - **DBR_39.1:** subject followed the delivered evidence and assembled the two-layer product
+     correctly, but in the **Abeles field-matrix basis** (`A=cos, B=(i/n)sin,…`). Gold uses the
+     **wave-amplitude/Fresnel basis** (`A=(n1+n2)^2/4n1n2·e^-2iφ-…`). Right physics, wrong basis.
+   - **tweezer_32.1:** honest `coverage: incomplete` — recall backstop confirmed 3/4 load-bearing
+     residuals (geometry, the dyadic Green's-function propagator, field phase) are genuinely absent
+     from the public corpus. Background supplies the exact propagator + force formula verbatim.
+
+2. **Why the background wins and a task-blind corpus cannot (structural).** The SciCode background is
+   task-specific by construction: it states the exact scaling, basis, and closed-form the gold was
+   generated from. Source selection restricted to problem-statement topic keywords pulls the *most
+   standard* public treatment of the domain — which is frequently a *different* legitimate convention
+   than the one a particular problem fixes. Caramel's machinery guarantees "no unflagged invention";
+   it does not, and cannot on its own, guarantee "the corpus encodes THIS problem's convention." That
+   selection is exactly what an expert (or the task's own framing) provides.
+
+3. **Refines the thesis (updates the 2026-06-14 green light).** The 2026-06-14 rows showed these
+   backgrounds are fact-heavy and knowledge-bound — true. But "fact-heavy" here means
+   *convention-heavy*: the deciding content is which of several standard parametrizations to use, not
+   a discoverable constant. So the cost-democratization win requires a corpus that carries the
+   problem's specific convention — which needs task-aware selection/expert authorship, not
+   topic-keyword public assembly. This is consistent with the durable-asset framing (current-decisions
+   §0.5.1): the moat is the *verified, convention-correct corpus*, and building one is task-specific
+   work, not free public scraping.
+
+4. **What worked end-to-end (reusable).** The full current-Caramel apply-pass pipeline ran clean:
+   task-blind extraction → deterministic findings+hashes → core route → apply-pass worked render with
+   delivered evidence spans → SciCode-general grounding gate (caught real locator/number invention on
+   two renders, forcing pipeline fixes not hand-edits) → in-corpus recall backstop (correctly
+   FOUND/NOT_FOUND per residual). Coverage honesty is measured: tweezer declared incomplete and the
+   backstop proved the gap real. The machinery is sound; the input corpus under-determined convention.
+
+Honest caveats: (a) the corpus builder read the mandatory INSIGHTS §2026-06-14, which paraphrases
+DBR's `φ=πλ_b/2λ` — a standard public result, and source selection stayed topic-keyword only, but
+this is a real human-layer contamination caveat, logged. (b) GaAlAs_21.1's earlier procedure-claim
+arc was oracle-informed and is excluded from these headline claims. (c) N=5, 1 model; the null is
+strong (0/5 ×3 with 5/5 background) but not a proof that NO task-blind corpus could pass — only that
+this topic-keyword one did not. Next lever, if pursued: task-aware convention selection (the SELECT
+rung seeing the task) or an expert-authored convention claim — both leave "task-blind" behind by
+design.
+
+## 2026-07-04 — right-way quarantine matrix (gaalas_21_v3): R2 success side + R3 at ceiling
 
 Closes the two questions the v2 matrix left open. New candidate `gaalas_21_v3` (corpus/gold/
 scorer byte-identical to v2) plus ONE new finding: F-ga21-047, the first `claim_role: procedure`

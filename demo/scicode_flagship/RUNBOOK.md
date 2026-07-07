@@ -155,6 +155,19 @@ coverage, no leak). The limitation is corpus/convention SELECTION, not delivery:
 in a corpus carrying a different-but-standard convention yields wrong code. Controls behaved (no
 packet lift → reading (d) did NOT fire).
 
-## Step 3 — writeup
+## Step 3 — writeup — DONE
 
-- (pending)
+- **Internal:** `demo/EXPERIMENT-INSIGHTS.md` §2026-07-07 (new latest section) + tracker F0 marked
+  `[x]` with the honest null and the convention-selection diagnosis (`specs/EXECUTION-TRACKER.md`).
+- **Public:** `demo/scicode_flagship/PUBLIC-REPORT.md` — standalone, no internal codenames, states
+  protocol (task-blind, pre-registered, N=5, independent h5 gold, controls), the 22/64 screening
+  context, the headline table, a per-value citation example, and a full honesty section
+  (contamination control, human-layer selection caveat, drift, reasoning-bound scope, the excluded
+  oracle-informed prior result). Written for a skeptical engineering lead; feeds F4/F1.
+
+## Verdict
+
+Pre-registered reading **(c)** confirmed and diagnosed: task-blind topic-keyword packets did NOT
+match the expert background (0/5 ×3 vs 5/5 ×3); controls flat. The apply-pass + grounding gate +
+backstop machinery worked end-to-end and honestly; the limitation is corpus/convention SELECTION,
+not delivery. Reported straight — an honest null with a precise mechanism, per the non-negotiables.

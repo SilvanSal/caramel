@@ -420,15 +420,24 @@ problem within 4–6 weeks. Access is the bottleneck, not fit. No new benchmark 
 
 **Track 0 — Credential benchmark (operator revision of D3, 2026-07-07: bounded credential
 work under §F is allowed; open-ended benchmark science stays dead):**
-- [ ] F0 — SciCode hard-tier knowledge-bound flagship (the "actual Caramel test" from
-  EXPERIMENT-INSIGHTS §2026-06-14): three arms (vanilla / +task-blind Caramel packet /
-  +SciCode expert background) on the confirmed knowledge-bound discriminators DBR_39.1,
-  Tweezer_32.1, DFT_SCF_12.1 (GaAlAs_21.1 already has its counted arc), plus reasoning-bound
-  negative controls. Packets task-blind per the v4 prose-showdown protocol — NO oracle-informed
-  procedure claims in headline arms. Public writeup = the outreach credential (F4 case study
-  and F1 one-pager cite its numbers). Rationale vs FinanceBench: retrieval-QA on PageIndex's
-  home turf tests the wrong layer for the wrong audience; SciCode is public, physics, codegen,
-  and we hold prior infrastructure (h5 loader 137/137, screening done, 22/64 silent residuals).
+- [x] F0 — SciCode hard-tier knowledge-bound flagship — **RUN 2026-07-07, HONEST NULL (reading
+  (c)).** three arms on DBR_39.1, Tweezer_32.1, DFT_SCF_12.1 + controls Lanczos_5.1/SUPG_54.1,
+  N=5, independent h5 gold, pre-registered + frozen, 65 counted deepseek-v4-pro calls, no canary.
+  **Result: +CARAMEL packet 0/5 on all three headline problems; +SciCode background 5/5 on all
+  three; controls no lift.** The task-blind topic-keyword pipeline did NOT match the background's
+  lift. Diagnosis is precise and diagnostic, not a black-box null: the deciding content is the
+  problem-SPECIFIC convention (DFT: Rydberg vs Hartree energy scaling — one factor of 2; DBR:
+  wave-amplitude/Fresnel vs Abeles field basis; Tweezer: honest coverage:incomplete, backstop-
+  confirmed 3/4 residuals genuinely absent). The apply-pass + grounding gate + backstop machinery
+  worked flawlessly (no unflagged invention, cite-or-flag, no leak, 24/25 packet outputs cited the
+  packet); the corpus under-determined convention. **Implication for outreach:** the credible claim
+  is NOT "task-blind public packets match expert background." It is the durable-asset story
+  (current-decisions §0.5.1): the moat is a verified, *convention-correct* corpus + mechanical
+  audit trail; building that corpus is task-specific expert work, which the null makes concrete.
+  Public report: `demo/scicode_flagship/PUBLIC-REPORT.md`. Internal: EXPERIMENT-INSIGHTS
+  §2026-07-07. F4/F1 must cite the NULL honestly (it reframes the pitch; it does not kill it).
+  Follow-up lever (optional, leaves "task-blind" behind by design): task-aware convention
+  selection (SELECT rung sees the task) or an expert-authored convention claim.
 - [ ] F0b — publish the MCU-errata silent-residual suite as an open benchmark (tasks, harness,
   trace predicates, gold) — open-core compatible; the benchmark-author credibility play.
   After F0.
