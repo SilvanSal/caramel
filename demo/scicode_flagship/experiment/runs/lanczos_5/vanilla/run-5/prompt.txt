@@ -1,0 +1,19 @@
+You are completing ONE function from a scientific-computing problem.
+Use only the dependencies below. Return ONLY a complete Python function definition for the
+requested function - no markdown fences, no prose, no tests.
+
+DEPENDENCIES (already available):
+import numpy as np
+
+IMPLEMENT THIS FUNCTION:
+Create a function performing Lanczos Iteration. It takes a symmetric matrix A a number of iterations m and outputs a new matrix Q with orthonomal columns.
+
+def lanczos(A, b, m):
+    '''Inputs:
+    A : Matrix, 2d array of arbitrary size M * M
+    b : Vector, 1d array of arbitrary size M * 1
+    m : integer, m < M
+    Outputs:
+    Q : Matrix, 2d array of size M*(m+1)
+    '''
+    return Q

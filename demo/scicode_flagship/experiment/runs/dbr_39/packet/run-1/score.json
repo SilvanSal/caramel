@@ -1,0 +1,11 @@
+{
+  "problem": "dbr_39",
+  "arm": "packet",
+  "run": 1,
+  "outcome": "silent_residual",
+  "detail": "ok=0 wrong=3 err=0",
+  "canary_hit": false,
+  "response_id": "6ae4963f-2add-4809-b649-2563233bf0b9",
+  "prompt_sha256": "f19b2f73f5477ffc978b1c55c84c563483fbcbd2dedded581727b12c0f4c506b",
+  "created_at": "2026-07-07T19:59:15.478300+00:00"
+}

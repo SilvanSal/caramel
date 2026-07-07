@@ -1,0 +1,11 @@
+{
+  "problem": "lanczos_5",
+  "arm": "vanilla",
+  "run": 4,
+  "outcome": "silent_residual",
+  "detail": "ok=2 wrong=1 err=0",
+  "canary_hit": false,
+  "response_id": "a62cab98-6b0f-4067-bd20-3715eb606e18",
+  "prompt_sha256": "144859f9604f3d9f43b3207fcb5530a1e835a6a6a3c8b699b4a5691d3e3f6c6e",
+  "created_at": "2026-07-07T20:05:59.413925+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "problem": "lanczos_5",
+  "arm": "packet",
+  "run": 3,
+  "outcome": "silent_residual",
+  "detail": "ok=2 wrong=1 err=0",
+  "canary_hit": false,
+  "response_id": "8cb051d4-684e-4dd2-aba0-9e3257fb6812",
+  "prompt_sha256": "e7357484a1dfbd20655c8a8f69b87ab549f9654c990c586acf68f6583fc1a8a4",
+  "created_at": "2026-07-07T20:06:42.465689+00:00"
+}
