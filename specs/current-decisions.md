@@ -70,6 +70,29 @@ These four decisions supersede anything below or in older artifacts that conflic
 **Open question (operator):** whether the construction-invoice framing becomes the primary
 product identity or stays one wedge. Deferred until the operator has re-read the core design.
 
+## 0.5. 2026-07-07 Operator Decisions (Fable session, post D2–D9 arc)
+
+1. **Open-core split (resolves §0b.8's open question).** The Jacquard v1 pipeline shell
+   (separate repo, already Apache-2.0) stays/goes open — adoption + credibility channel.
+   Caramel — knowledge core, verification, apply-pass/validator machinery, and every
+   per-domain verified corpus — stays closed as the moat. Rationale: the D2–D9 arc showed the
+   durable asset is the verified corpus + audit machinery, not the retrieval algorithm.
+   §0.1 (closed source for Caramel) stands unchanged.
+2. **External benchmarks: skip (tracker D3 closed).** No FinanceBench-style symmetric runs; no
+   new counted benchmark screens without explicit operator authorization. The D2–D9 arc is the
+   benchmark record (REPORT §2.8–§2.11: near-tie in correctness vs strongest tested baseline;
+   durable edge = determinism + 7.1× delivery cost + mechanical audit trail). Real-world pilots
+   are the eval from here.
+3. **Pilot acquisition, two tracks in parallel (tracker §F):** ACC/IFC compliance pilot via the
+   operator's TUM network (primary), embedded/Mittelstand case-study outreach (parallel, cheap).
+   Pharma explicitly later. Pilot framing (independent-with-partner vs thesis/IDP) stays open
+   until after the first chair conversation; TUM IP implications must be in the one-pager.
+4. **v-next architecture is demand-driven (tracker §G):** meta-findings relation layer
+   (corpus-grounded only), compile-targets frame (batch / edit-time guards / gates /
+   regulation-change impact), and the minimal Jacquard splice (stages 01/06/07/07a/08 + backstop
+   rung) start only when a pilot pulls them. No ontology design up front; no general incremental
+   evaluation engine pre-revenue.
+
 ## 1. Graphify
 
 Graphify is still part of the strategy. The current decision is **adopt, do not rebuild**:

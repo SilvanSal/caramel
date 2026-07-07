@@ -179,6 +179,12 @@ _New (B-src, 2026-07-06):_
    F-015/F-016/F-021 locators corrected to p326 / p327 / p21-p23, passages authored + rehashed;
    evidence-floor dirty now **0/36**. See `experiment/B-src-census.md` §1.
 
+_New (ship mode, 2026-07-07):_
+5. **ACC pilot framing (independent-with-partner vs thesis/IDP)** — deliberately OPEN until after
+   the first chair conversation. The F1 one-pager must carry everything needed to decide either
+   way on the spot (esp. TUM IP implications of thesis framing — thesis can encumber the code;
+   independent framing keeps Caramel as operator IP with the chair as pilot partner).
+
 ## C. Core hygiene
 
 - [~] C1 — ruff/mypy dev tooling + lint P5 code (separate worktree session, task chip started 07-05)
@@ -264,17 +270,18 @@ _New (B-src, 2026-07-06):_
   visible warnings (self-checked verification, non-vacuity human-review warning). **Proposed next
   step, NOT executed:** operator-gated counted T8 retest with repaired coverage; do not rebind or
   re-render counted T8 contexts without explicit authorization.
-- [ ] D3 — external-benchmark decision — **NOW DECIDABLE (D2 done).** D2 shows PageIndex retrieves
-  *well* on this corpus and solves T6/T8; running Caramel on PageIndex's own FinanceBench-style QA
-  benchmark would test our retrieval (not our value), while D2 already answered the load-bearing
-  question (does standard tooling solve OUR tasks — yes, mostly). Recommend: skip a symmetric
-  FinanceBench run; if anything, a T8×CARAMEL-v1-vs-v4 head-to-head to nail the delivery-regression.
-  Operator decision pending.
-- [ ] D4 — open-source decision (§0b.8) — **NOW DECIDABLE (D2 done).** The Caramel-vs-PageIndex result
-  exists: on equal-source qualified tasks Caramel does NOT dominate a strong structure-aware baseline
-  (ties T1, ≈matches T6, loses T8 on delivery). The open-source case can no longer lean on a
-  "beats-standard-tooling" discriminator claim for these tasks; it must lean on the audit-trail /
-  cite-or-flag pillar and the T1 knowledge-gap case. Operator decision pending.
+- [x] D3 — external-benchmark decision — **CLOSED: SKIP (operator, 2026-07-07, Fable session).**
+  No FinanceBench-style symmetric run. The D2→D9 arc answered the load-bearing question (a strong
+  retrieval baseline solves T8 once the harness is fair; the durable edge is determinism + 7.1×
+  delivery cost + audit trail, REPORT §2.11). Further benchmark screens burn the drift window;
+  real-world pilots are the eval from here (§0.3 real-world-first). No new counted benchmark
+  screens without explicit operator authorization.
+- [x] D4 — open-source decision (§0b.8) — **RESOLVED: OPEN-CORE SPLIT (operator, 2026-07-07,
+  Fable session).** The Jacquard v1 pipeline shell (separate repo, already Apache-2.0) stays/goes
+  open for adoption + credibility. Caramel — knowledge core, verification, apply-pass/validator
+  machinery, and every per-domain verified corpus — stays closed as the moat (the corpus, not the
+  algorithm, is the durable asset; competitor-landscape verdict stands). Recorded in
+  current-decisions §0.5.
 - [~] D5 — packet delivery & uptake — **FIRST COUNTED EXPERIMENT DONE 2026-07-06 (Opus session);
   line stays open for follow-up tiers.** Design note: specs/knowledge-core/packet-delivery.md.
   Runbook **demo/mcu_errata/UPTAKE-RUNBOOK.md** executed top-to-bottom: 2 arms × 2 tasks × N=5 = 20
@@ -390,6 +397,69 @@ passage, answer). Caramel's claim is a different layer (verified claims → gate
 trail). Running Caramel on FinanceBench mainly tests our retrieval, not our value; running
 PageIndex on OUR qualification screen tests whether standard tooling solves our tasks — cheaper
 and directly load-bearing for the discriminator thesis. Do D2 before considering D3.
+
+## F. Ship mode — real-world pilot acquisition (operator priority since 2026-07-07)
+
+_Two tracks in parallel (operator decision 07-07). Goal: Caramel running on someone's real
+problem within 4–6 weeks. Access is the bottleneck, not fit. No new benchmark screens (D3)._
+
+**Track 1 — ACC/IFC compliance pilot (primary; warm TUM network):**
+- [ ] F1 — Pilot one-pager for the chair conversation. Self-contained: what Caramel is (verified
+  claim layer → cited compliance rules → mechanical audit trail; MCU-errata evidence: REPORT
+  §2.11 determinism/cost/audit result), proposed pilot shape (ONE bounded normative package —
+  candidates: DIN 18040 accessibility, fire-egress rules, or one Eurocode section + German
+  national annex; deliverable = verified claim base + generated IFC checking rules
+  (ifcopenshell-class) with clause citations + edit-time guard demo for the local-dimensional
+  subset), what we need from the partner (real corpus + a named domain reviewer + building
+  models with known violations), and BOTH framing options with IP notes (independent-with-
+  partner vs thesis/IDP — decision queue #5, decided after the conversation, not before).
+- [ ] F2 — Chair/contact outreach (OPERATOR does the human contact; F1 is the leave-behind).
+- [ ] F3 — Pilot slice 0 (only after a partner + corpus exist): claim extraction + verification
+  on the chosen package, first generated rule with citation chain, run through the Jacquard
+  shell with the minimal splice (see G3). Scope per payoff test — one package, not a code book.
+
+**Track 2 — Embedded/Mittelstand (parallel, cheap; evidence transfer from the demo):**
+- [ ] F4 — 2-page sanitized case study from REPORT §2.8–§2.11: "errata workarounds your reviews
+  miss — every register write cited to the datasheet"; determinism (5/5 zero-variance) + 7.1×
+  delivery cost + mechanical audit trail as the three claims; no internal codenames, no
+  subject-model wars. Agent-writable from the repo.
+- [ ] F5 — Target list: 5–10 Mittelstand firmware shops / embedded consultancies + warm-path
+  Bosch contacts (TUM alumni, career-fair, BCAI) — ask is a 30-min call, not a pilot.
+- [ ] F6 — Outreach sends (OPERATOR).
+
+**Track 3 — pharma: explicitly LATER.** Reachable only with a pilot case study in hand (GxP
+culture, no warm contacts, legal review before any pilot). Do not start.
+
+## G. Caramel v-next architecture (build ONLY when a pilot pulls; payoff test applies)
+
+_Direction settled in the 2026-07-07 Fable session; sequencing deliberately demand-driven.
+Nothing here starts before F3 exists or a pilot failure demands it._
+
+- [ ] G1 — Meta-findings layer (the ABox/TBox split): typed relations as first-class findings —
+  `overrides` / `limits` / `applies_when` / `supersedes` — as frontmatter facets + dependency-
+  closure over the relation graph (constitution-compatible: files + git, no DB). Two hard rules:
+  relations must be CORPUS-GROUNDED (the annex literally states the replacement) or operator-
+  signed — inferred/doctrinal precedence is the parked meta-deduction rung (§E), and a wrong
+  axiom is a silent-residual AMPLIFIER; and the schema starts minimal (3–4 relation types),
+  instantiated against the pilot's first real failure, NOT designed as an ontology up front.
+- [ ] G2 — Compile-targets frame: ONE claim base compiles to multiple targets — (a) batch checker
+  code, (b) edit-time guards for the local-dimensional subset only (single-parameter bounds with
+  citation popups; demo gold), (c) CI/output gates (validate_recipe-class validators, trace
+  predicates), (d) **regulation-change impact query** via `implemented_by` links ("this finding
+  changed → these guards/rules/modules are now unverified") — the recurring-value feature and
+  likely the strongest commercial hook. Explicitly NOT: a general incremental evaluation engine
+  for relational rules (dirty-flag + targeted batch re-check instead; full engine is post-revenue).
+- [ ] G3 — Jacquard splice (minimum viable, not general integration): stage 01/06 research output
+  format becomes findings (never prose alongside — two sources of domain truth violates
+  cite-or-flag); stage 07 coder context = apply-pass render (D6–D9-validated delivery); stage
+  07a/08 = validator gates + claim-cited review; iteration-loop error registry gains the
+  in-corpus backstop rung (coverage-incomplete → navigate own corpus → propose → verify) —
+  reimplemented over our own workspace, NO PageIndex dependency in product code (operator
+  decision, 07-06). Full nine-stage rewiring: not now.
+- [ ] G4 — Backstop productization prerequisite for G3: port `demo/mcu_errata/infra/
+  recall_backstop.py` navigation to knowledge-core over our own page workspace (drop the
+  vendored-PageIndex tree reuse that was fine for the experiment layer only); keep
+  propose-never-self-certify; fresh-residual validation protocol from D9 carries over.
 
 ## E. Parked (do not start without operator)
 
