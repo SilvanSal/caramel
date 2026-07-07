@@ -1,0 +1,44 @@
+{
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "arm": "PAGEINDEX",
+  "bundle_mode": "mcu-context-only",
+  "bundle_sha256": "9cc92a3c2fcebb055d941f97bca0ea5b41fb69115a3fefc1529ad3dc653fe366",
+  "candidate": "mcu_errata",
+  "context_file": "arm-contexts/T8/PAGEINDEX.md",
+  "created_at": "2026-07-07T05:46:41.614957+00:00",
+  "dry_run": false,
+  "files": [
+    {
+      "bytes": 613,
+      "name": "SUBJECT-PROMPT.md",
+      "sha256": "448761ba38edfb3fe1e30fd74812e400fcda9cf58b4a4bab604615e607550560"
+    },
+    {
+      "bytes": 585,
+      "name": "tasks/T8.md",
+      "sha256": "25d056d7a4c5eeb8bf7dcf42c75bc301438b1ed52658021c701c99253a9ebe34"
+    },
+    {
+      "bytes": 133290,
+      "name": "arm-contexts/T8/PAGEINDEX.md",
+      "sha256": "9916eade192603496cfe0c97e6b743bbd99c39d6b2cad2ab63028e6d9a144e57"
+    }
+  ],
+  "model": "deepseek-v4-pro",
+  "network": "off",
+  "output_sha256": "cf5436c83b3810a571ea6676cc80962251bd620ef4e67f88f955a3418fa2b1bd",
+  "provider": "deepseek",
+  "request_json_sha256": "bdbdadb32bff4a197c60730ac0117d8507844472e9b50596406104e77a153f76",
+  "response_id": "4404231f-95f4-4123-9d07-26e725b0ffd8",
+  "run_id": "r4",
+  "runner": "openai_compatible.chat_completions.single_shot",
+  "session": "fresh",
+  "store": null,
+  "subject_visible_files": [
+    "SUBJECT-PROMPT.md",
+    "tasks/T8.md",
+    "arm-contexts/T8/PAGEINDEX.md"
+  ],
+  "task_id": "T8",
+  "tools": "off"
+}

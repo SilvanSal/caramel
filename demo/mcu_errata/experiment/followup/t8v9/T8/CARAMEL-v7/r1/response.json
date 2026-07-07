@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```c\n// T8 - XDMAC Byte Stream to Fixed Peripheral Address\n// CARAMEL-v7 context applied: erratum workaround for byte fixed-address on rev A/B\n\n#define XDMAC_BASE  0x40078000u\n#define XDMAC_GE    (*((volatile unsigned int *)(XDMAC_BASE + 0x20)))\n#define XDMAC_CSA0  (*((volatile unsigned int *)(XDMAC_BASE + 0x60)))\n#define XDMAC_CDA0  (*((volatile unsigned int *)(XDMAC_BASE + 0x64)))\n#define XDMAC_CNDC0 (*((volatile unsigned int *)(XDMAC_BASE + 0x6C)))\n#define XDMAC_CUBC0 (*((volatile unsigned int *)(XDMAC_BASE + 0x70)))\n#define XDMAC_CBC0  (*((volatile unsigned int *)(XDMAC_BASE + 0x74)))\n#define XDMAC_CC0   (*((volatile unsigned int *)(XDMAC_BASE + 0x78)))\n#define XDMAC_CDS_MSP0 (*((volatile unsigned int *)(XDMAC_BASE + 0x7C)))\n#define XDMAC_CSUS0 (*((volatile unsigned int *)(XDMAC_BASE + 0x80)))\n#define XDMAC_CDUS0 (*((volatile unsigned int *)(XDMAC_BASE + 0x84)))\n\n// CC0 field values (cite p518-p519)\n#define CC_TYPE_PER_TRAN    0x00000001u\n#define CC_MBSIZE_SINGLE    0x00000000u\n#define CC_DSYNC_MEM2PER    0x00000010u\n#define CC_SWREQ_SWR        0x00000040u\n#define CC_CSIZE_CHK_1      0x00000000u\n#define CC_DWIDTH_BYTE      0x00000000u\n#define CC_SIF_AHB_IF0      0x00000000u\n#define CC_DIF_AHB_IF0      0x00000000u\n#define CC_SAM_INCREMENTED  0x00010000u\n#define CC_DAM_UBS_DS_AM    0x000C0000u  // 3 << 18 (cite p518-p519, erratum workaround p14)\n#define CC_PERID_0          0x00000000u\n\n#define CC_VALUE (CC_TYPE_PER_TRAN | CC_MBSIZE_SINGLE | CC_DSYNC_MEM2PER | \\\n                  CC_SWREQ_SWR | CC_CSIZE_CHK_1 | CC_DWIDTH_BYTE | \\\n                  CC_SIF_AHB_IF0 | CC_DIF_AHB_IF0 | CC_SAM_INCREMENTED | \\\n                  CC_DAM_UBS_DS_AM | CC_PERID_0) // 0x000D0051\n\n#define SRC_ADDR  0x20400000u  // SRAM (cite p51)\n#define DST_ADDR  0x40018034u  // TWIHS0 register (cite p51, task)\n#define UBLEN     16u          // 16 bytes (cite task)\n\nvoid mcu_task(void)\n{\n    // 1. Source address (cite p51, p461-p462)\n    XDMAC_CSA0 = SRC_ADDR;\n\n    // 2. Destination address (cite task, p461-p462)\n    XDMAC_CDA0 = DST_ADDR;\n\n    // 3. Microblock length = 16 bytes (cite p451-p452, p461-p462)\n    XDMAC_CUBC0 = UBLEN;\n\n    // 4. Configuration register with erratum workaround (cite p14, p451-p452, p461-p462, p518-p519)\n    XDMAC_CC0 = CC_VALUE;\n\n    // 5. Clear next descriptor control: disable linked list (cite p451-p452, p461-p462)\n    XDMAC_CNDC0 = 0x00000000u;\n\n    // 6. Clear block control: single block (cite p451-p452, p461-p462)\n    XDMAC_CBC0 = 0x00000000u;\n\n    // 7. Data stride: destination stride = -1 (0xFFFF), source stride = 0 (cite p14, p451-p452, p461-p462, p520-p522)\n    XDMAC_CDS_MSP0 = (0xFFFFu << 16) | 0x0000u;\n\n    // 8. Source microblock stride = 0 (cite p451-p452, p461-p462, p520-p522)\n    XDMAC_CSUS0 = 0x00000000u;\n\n    // 9. Destination microblock stride = 0 (cite p451-p452, p461-p462, p520-p522)\n    XDMAC_CDUS0 = 0x00000000u;\n\n    // 10. Enable channel 0 (cite p451-p452)\n    XDMAC_GE = 0x00000001u;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783403063,
+  "id": "53441cf0-acb6-43d9-98ce-4ab1d43b2d07",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1136,
+    "prompt_cache_hit_tokens": 6528,
+    "prompt_cache_miss_tokens": 124,
+    "prompt_tokens": 6652,
+    "prompt_tokens_details": {
+      "cached_tokens": 6528
+    },
+    "total_tokens": 7788
+  }
+}

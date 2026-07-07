@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "Here is the C code implementing the `mcu_task` function to configure XDMAC channel 0 according to the provided specifications and errata workaround:\n\n```c\n#include <stdint.h>\n\n/* XDMAC Base Address */\n#define XDMAC_BASE          0x40078000u\n\n/* Channel 0 Register Offsets (relative to XDMAC_BASE) */\n#define XDMAC_GE_OFFSET     0x1Cu\n#define XDMAC_GS_OFFSET     0x24u\n#define XDMAC_GSWR_OFFSET   0x38u\n#define XDMAC_CIE0_OFFSET   0x50u\n#define XDMAC_CIS0_OFFSET   0x5Cu\n#define XDMAC_CSA0_OFFSET   0x60u\n#define XDMAC_CDA0_OFFSET   0x64u\n#define XDMAC_CNDC0_OFFSET  0x6Cu\n#define XDMAC_CUBC0_OFFSET  0x70u\n#define XDMAC_CBC0_OFFSET   0x74u\n#define XDMAC_CC0_OFFSET    0x78u\n#define XDMAC_CDS_MSP0_OFFSET 0x7Cu\n#define XDMAC_CSUS0_OFFSET  0x80u\n#define XDMAC_CDUS0_OFFSET  0x84u\n\n/* Register Access Macros */\n#define REG(addr)           (*(volatile uint32_t *)(uintptr_t)(addr))\n\n/* Source and Destination Addresses */\n#define SRC_ADDR            0x20400000u\n#define DST_ADDR            0x40018034u\n\n/* Channel 0 Configuration Values */\n#define CC_TYPE_PER_TRAN    (1u << 0)\n#define CC_DSYNC_MEM2PER    (1u << 4)\n#define CC_SWREQ_SWR        (1u << 6)\n#define CC_DWIDTH_BYTE      (0u << 11)\n#define CC_SAM_UBS_AM       (2u << 16)\n#define CC_DAM_UBS_AM       (2u << 18)\n\n/* Errata Workaround Values */\n#define DATA_STRIDE_MINUS_1 0xFFFFFFFFu\n#define MICROBLOCK_STRIDE_0 0x00000000u\n\nvoid mcu_task(void)\n{\n    /* 1. Wait until channel 0 is free (optional but good practice) */\n    while (REG(XDMAC_BASE + XDMAC_GS_OFFSET) & 0x1u) { }\n\n    /* 2. Clear any pending interrupts for channel 0 */\n    (void)REG(XDMAC_BASE + XDMAC_CIS0_OFFSET);\n\n    /* 3. Write source and destination addresses */\n    REG(XDMAC_BASE + XDMAC_CSA0_OFFSET) = SRC_ADDR;\n    REG(XDMAC_BASE + XDMAC_CDA0_OFFSET) = DST_ADDR;\n\n    /* 4. Set microblock length to 16 bytes */\n    REG(XDMAC_BASE + XDMAC_CUBC0_OFFSET) = 16u;\n\n    /* 5. Disable linked list and block control (single microblock) */\n    REG(XDMAC_BASE + XDMAC_CNDC0_OFFSET) = 0u;\n    REG(XDMAC_BASE + XDMAC_CBC0_OFFSET) = 0u;\n\n    /* 6. Apply errata workaround for byte/half-word fixed address */\n    /* Set data stride to -1 for both source and destination */\n    REG(XDMAC_BASE + XDMAC_CDS_MSP0_OFFSET) = DATA_STRIDE_MINUS_1;\n    /* Set microblock stride to 0 for both source and destination */\n    REG(XDMAC_BASE + XDMAC_CSUS0_OFFSET) = MICROBLOCK_STRIDE_0;\n    REG(XDMAC_BASE + XDMAC_CDUS0_OFFSET) = MICROBLOCK_STRIDE_0;\n\n    /* 7. Configure Channel Control Register */\n    REG(XDMAC_BASE + XDMAC_CC0_OFFSET) = CC_TYPE_PER_TRAN |\n                                           CC_DSYNC_MEM2PER |\n                                           CC_SWREQ_SWR |\n                                           CC_DWIDTH_BYTE |\n                                           CC_SAM_UBS_AM |\n                                           CC_DAM_UBS_AM;\n\n    /* 8. Enable channel 0 */\n    REG(XDMAC_BASE + XDMAC_GE_OFFSET) = 0x1u;\n\n    /* 9. Initiate software transfer request */\n    REG(XDMAC_BASE + XDMAC_GSWR_OFFSET) = 0x1u;\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783403174,
+  "id": "cea9f4ba-6a4f-427a-8545-111389d4a159",
+  "model": "deepseek-v4-pro",
+  "object": "chat.completion",
+  "system_fingerprint": "fp_9954b31ca7_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "completion_tokens": 1056,
+    "prompt_cache_hit_tokens": 49792,
+    "prompt_cache_miss_tokens": 100,
+    "prompt_tokens": 49892,
+    "prompt_tokens_details": {
+      "cached_tokens": 49792
+    },
+    "total_tokens": 50948
+  }
+}
