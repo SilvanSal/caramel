@@ -1,0 +1,21 @@
+{
+  "problem": "lanczos_5",
+  "model": "deepseek-v4-pro",
+  "created_at": "2026-07-07T19:52:54.513776+00:00",
+  "input_sha256": "3d65d17b0c436bc7686364ef284b71d28a863780c18acc454f7280734bb18322",
+  "output_sha256": "3cb809972e8e4b4f6d85150aace5d9c2ca6e1de8528b41badfdc78861679c7a3",
+  "task_blind": true,
+  "tools": "off",
+  "session": "fresh",
+  "response_id": "b17252d0-82e8-468a-aa2d-a05973af1d93",
+  "usage": {
+    "prompt_tokens": 721,
+    "completion_tokens": 993,
+    "total_tokens": 1714,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 465
+  }
+}

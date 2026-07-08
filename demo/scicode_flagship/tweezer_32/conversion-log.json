@@ -1,0 +1,47 @@
+{
+  "kept": [
+    {
+      "id": "F-twz-001",
+      "source_id": "S-001",
+      "passage": "p1"
+    },
+    {
+      "id": "F-twz-003",
+      "source_id": "S-002",
+      "passage": "p1"
+    },
+    {
+      "id": "F-twz-004",
+      "source_id": "S-002",
+      "passage": "p2"
+    },
+    {
+      "id": "F-twz-005",
+      "source_id": "S-003",
+      "passage": "p1"
+    },
+    {
+      "id": "F-twz-006",
+      "source_id": "S-003",
+      "passage": "p2"
+    },
+    {
+      "id": "F-twz-007",
+      "source_id": "S-003",
+      "passage": "p3"
+    },
+    {
+      "id": "F-twz-008",
+      "source_id": "S-003",
+      "passage": "p4"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "F-twz-002",
+      "reason": "excerpt not found verbatim",
+      "source_id": "S-001"
+    }
+  ],
+  "unparseable_items": 0
+}

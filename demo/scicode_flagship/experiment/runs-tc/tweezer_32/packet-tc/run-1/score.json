@@ -1,0 +1,11 @@
+{
+  "problem": "tweezer_32",
+  "arm": "packet-tc",
+  "run": 1,
+  "outcome": "crash",
+  "detail": "exec: IndentationError: unexpected indent (<string>, line 2)",
+  "canary_hit": false,
+  "response_id": "e75d7159-7284-48bd-83bc-722856f87826",
+  "prompt_sha256": "f76e95b76a0c433a49da89d3332a274a3be1bf80c49001deca54a0966b4aa03d",
+  "created_at": "2026-07-07T23:29:48.108509+00:00"
+}

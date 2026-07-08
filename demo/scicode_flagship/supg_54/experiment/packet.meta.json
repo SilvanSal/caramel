@@ -1,0 +1,28 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "25fa06ddcf5f29035ba379dd3315e8f6db7ef7b6b2352babf345845d9d3cdfa2",
+      "finding_id": "F-supg-003",
+      "locator": "S-001#p2"
+    },
+    {
+      "excerpt_sha256": "0d643c2c7df2ca7246e193c888f1751ff70a532e9369aa64458ddafb3b2a4a71",
+      "finding_id": "F-supg-005",
+      "locator": "S-001#p3"
+    },
+    {
+      "excerpt_sha256": "cae9930f4f88b652e3d53da5093470f206bc7b418db457befd2f1bdc437ca393",
+      "finding_id": "F-supg-001",
+      "locator": "S-001#p1"
+    }
+  ],
+  "coverage": "incomplete",
+  "finalized_at": "2026-07-07T19:55:13.425738+00:00",
+  "model": "deepseek-v4-pro",
+  "note": "packet = deterministic render of pinned recipe.json",
+  "packet_sha256": "b6620a693c0372c6c08696218b604c56fc69aace79bed129738df3c91bb16800",
+  "problem": "supg_54",
+  "recipe_sha256": "03c49aef9af1f1e1e110168198bb3b8bb4a94958e2d01611bb6b23d11c7483c5",
+  "response_sha256": "8202721bfd823279ca098bfb1928c7830b77f6c181c24c0340eb3cf9ececb8a9",
+  "validation": "passed (validate_grounding + scan_rendered)"
+}

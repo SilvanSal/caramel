@@ -1,0 +1,11 @@
+{
+  "problem": "dft_12",
+  "arm": "background",
+  "run": 2,
+  "outcome": "correct",
+  "detail": "3 cases",
+  "canary_hit": false,
+  "response_id": "52a69b05-f6f3-48c4-9392-7a81a1ded342",
+  "prompt_sha256": "ab9760dea82c7d081c27afb5e1a4f461ed984dd01baf97fa85ed5abdb323e102",
+  "created_at": "2026-07-07T20:05:16.586446+00:00"
+}

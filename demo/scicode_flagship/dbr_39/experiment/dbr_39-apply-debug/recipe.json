@@ -1,0 +1,51 @@
+{
+  "problem": "matrix_elements",
+  "steps": [
+    {
+      "citations": [
+        "S-002#p2"
+      ],
+      "order": 1,
+      "text": "Compute the phase shift phi for the quarter-wave layer using the formula from S-002#p2: phi = pi * lambda_b / (2 * lambda_in)."
+    },
+    {
+      "citations": [
+        "S-001#p4"
+      ],
+      "order": 2,
+      "text": "Set the optical admittance eta equal to the refractive index n1 for the first layer and n2 for the second layer, as stated in S-001#p4: eta = n."
+    },
+    {
+      "citations": [
+        "S-001#p2"
+      ],
+      "order": 3,
+      "text": "Calculate the four elements of the characteristic matrix for a single layer using the formulas from S-001#p2: A = cos(phi), B = (i/eta) * sin(phi), C = i * eta * sin(phi), D = cos(phi), where phi is the phase shift computed in step 1 and eta is the appropriate admittance for each material."
+    },
+    {
+      "citations": [
+        "S-001#p1",
+        "S-003#p2"
+      ],
+      "order": 4,
+      "text": "Construct the characteristic matrix for the first material M(n1) as a 2x2 array [[A1, B1], [C1, D1]] using eta = n1."
+    },
+    {
+      "citations": [
+        "S-001#p1",
+        "S-003#p2"
+      ],
+      "order": 5,
+      "text": "Construct the characteristic matrix for the second material M(n2) as a 2x2 array [[A2, B2], [C2, D2]] using eta = n2."
+    },
+    {
+      "citations": [
+        "S-003#p2",
+        "S-003#p3"
+      ],
+      "order": 6,
+      "text": "Compute the stack matrix for one period of the DBR by multiplying M(n1) and M(n2) in the order M = M(n1) * M(n2), as required by S-003#p2 and S-003#p3. The result is the 2x2 matrix to be returned."
+    }
+  ],
+  "summary": "Computes the phase shift phi and the A/B/C/D elements of the characteristic matrix for a quarter-wave layer at normal incidence."
+}

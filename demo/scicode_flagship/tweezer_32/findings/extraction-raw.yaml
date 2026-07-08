@@ -1,0 +1,88 @@
+```yaml
+- claim: "The quasi-static polarizability `alpha` of a homogeneous dielectric sphere of radius `a` and refractive index `n` embedded in vacuum is given by `alpha = 4 * pi * epsilon_0 * a^3 * (n^2 - 1) / (n^2 + 2)` where `epsilon_0` is the vacuum permittivity."
+  claim_role: generative
+  scope: "a homogeneous dielectric sphere in the Rayleigh approximation (radius much smaller than wavelength) embedded in vacuum"
+  source_id: "S-001"
+  excerpt: |
+    For a homogeneous dielectric sphere of radius a and
+    refractive index n embedded in vacuum, the (quasi-static) polarizability is given by the
+    Clausius-Mossotti relation
+
+        alpha = 4 * pi * epsilon_0 * a^3 * (n^2 - 1) / (n^2 + 2),
+
+    where epsilon_0 is the vacuum permittivity and n^2 is the relative permittivity of the sphere.
+
+- claim: "The induced dipole moment `p` of a Rayleigh particle in an external optical field is proportional to the local electric field `E` acting on the particle according to `p = alpha * E`."
+  claim_role: generative
+  scope: "a particle in the Rayleigh approximation responding to an external optical field as a point electric dipole"
+  source_id: "S-001"
+  excerpt: |
+    In the Rayleigh approximation a particle much smaller than the wavelength responds to an external
+    optical field as a point electric dipole. [...] The
+    induced dipole moment is proportional to the local electric field E acting on the particle,
+
+        p = alpha * E.
+
+- claim: "The complex electric field amplitude `E_dip(R)` radiated by an oscillating point electric dipole of moment `p` with wavenumber `k` in the surrounding medium, at a point given by position vector `R` with magnitude `R` and unit vector `n_hat = R/R`, is `E_dip(R) = (1/(4*pi*epsilon_0)) * { k^2 (n_hat x p) x n_hat * exp(i k R)/R + [3 n_hat (n_hat . p) - p] * (1/R^3 - i k/R^2) * exp(i k R) }`."
+  claim_role: generative
+  scope: "the electric field radiated by an oscillating point electric dipole"
+  source_id: "S-002"
+  excerpt: |
+    At a point separated from the
+    dipole by the vector R (magnitude R, unit vector n_hat = R/R), with wavenumber k = 2*pi/lambda in the
+    surrounding medium, the complex field amplitude for a dipole oscillating at optical frequency is
+
+        E_dip(R) = (1/(4*pi*epsilon_0)) * { k^2 (n_hat x p) x n_hat * exp(i k R)/R
+                  + [3 n_hat (n_hat . p) - p] * (1/R^3 - i k/R^2) * exp(i k R) }.
+
+- claim: "For two dipoles aligned perpendicular to the separation vector `R`, the component of the electric field of one dipole at the location of the other that is parallel to the dipole moments is `E_perp(R) = (p/(4*pi*epsilon_0)) * (k^2/R + i k/R^2 - 1/R^3) * exp(i k R)`."
+  claim_role: generative
+  scope: "two oscillating electric dipoles whose moments are aligned perpendicular to the separation vector R (polarized transverse to the line joining them)"
+  source_id: "S-002"
+  excerpt: |
+    For two dipoles whose moments are aligned perpendicular to the separation vector R (the case of two
+    traps with the same linear polarization, polarized transverse to the line joining the particles), the
+    component of the field of one dipole at the location of the other that is parallel to the dipole
+    moments is
+
+        E_perp(R) = (p/(4*pi*epsilon_0)) * (k^2/R + i k/R^2 - 1/R^3) * exp(i k R).
+
+- claim: "The time-averaged optical force `F` on an induced dipole `p` in a total electric field `E` is given by the gradient force `F = (1/2) * Re{ sum_j p_j * grad(E_j*) }`."
+  claim_role: generative
+  scope: "an induced dipole p in a total electric field E (time-averaged optical force)"
+  source_id: "S-003"
+  excerpt: |
+    The time-averaged
+    force on an induced dipole p in a total electric field E is the gradient force
+
+        F = (1/2) * Re{ sum_j p_j * grad(E_j*) },
+
+- claim: "The peak on-axis intensity `I_0` of a focused Gaussian trap with power `P` and beam waist `w` is `I_0 = 2 * P / (pi * w^2)`."
+  claim_role: generative
+  scope: "a focused Gaussian trap of power P and beam waist w (peak intensity on axis)"
+  source_id: "S-003"
+  excerpt: |
+    For a focused Gaussian trap of power P and beam waist
+    w, the peak intensity on axis is
+
+        I_0 = 2 * P / (pi * w^2),
+
+- claim: "The squared magnitude of the trapping field amplitude `|E_trap|^2` is related to the on-axis intensity `I_0` by `|E_trap|^2 = 4 * P / (pi * w^2 * c * epsilon_0)`, derived from the relation `I_0 = (1/2) * c * epsilon_0 * |E_trap|^2`."
+  claim_role: generative
+  scope: "the trapping-field amplitude of a focused Gaussian beam"
+  source_id: "S-003"
+  excerpt: |
+    the field amplitude E_trap follows from the intensity via I_0 = (1/2) * c * epsilon_0 * |E_trap|^2,
+    so that
+
+        |E_trap|^2 = 4 * P / (pi * w^2 * c * epsilon_0).
+
+- claim: "For two identical dipoles, the optical binding force along the separation `R` is obtained by setting `p = alpha * E_trap` for each particle and calculating the force due to the field `E_dip(R)` radiated by the other dipole."
+  claim_role: generative
+  scope: "optical binding force between two identical induced dipoles along their separation vector"
+  source_id: "S-003"
+  excerpt: |
+    For two identical dipoles the optical binding force along the separation R is obtained
+    by taking p = alpha * E_trap for each particle and letting each dipole sit in the field E_dip(R)
+    radiated by the other; the binding force is the gradient of that mutual interaction along R.
+```

@@ -1,0 +1,82 @@
+{
+  "problem": "basis",
+  "steps": [
+    {
+      "assumptions": [
+        {
+          "reason": "The task does not specify the coordinate of node 0; we assume uniform spacing from x=0 for simplicity.",
+          "token": "mesh origin at x=0"
+        }
+      ],
+      "citations": [
+        "task"
+      ],
+      "derivations": [
+        {
+          "from": [
+            "i",
+            "h"
+          ],
+          "note": "The task provides h as the element size; for a uniform mesh with M total dofs, x_i is assumed to be i*h. The task does not give a mesh origin, so we assume the first node is at x=0.",
+          "token": "x_i = i * h"
+        }
+      ],
+      "order": 1,
+      "text": "Determine the coordinate x_i of node i. The nodes are uniformly spaced, so assuming the mesh starts at node 0 and the index i identifies the i-th node, we set x_i = i * h."
+    },
+    {
+      "citations": [
+        "S-001#p2"
+      ],
+      "derivations": [
+        {
+          "from": [
+            "h",
+            "x_i",
+            "x_{i-1}"
+          ],
+          "note": "From S-001#p2, h_{i-1}=x_i - x_{i-1}. With x_i=i*h and x_{i-1}=(i-1)*h, the difference is h.",
+          "token": "h_{i-1} = h"
+        },
+        {
+          "from": [
+            "h",
+            "x_{i+1}",
+            "x_i"
+          ],
+          "note": "From S-001#p2, h_i=x_{i+1} - x_i. With x_{i+1}=(i+1)*h and x_i=i*h, the difference is h.",
+          "token": "h_i = h"
+        }
+      ],
+      "order": 2,
+      "text": "Determine the element sizes h_{i-1} and h_i. According to S-001#p2, h_{i-1} = x_i - x_{i-1} and h_i = x_{i+1} - x_i. Using the uniform spacing assumption, these both equal h."
+    },
+    {
+      "citations": [
+        "S-001#p1",
+        "S-001#p3"
+      ],
+      "derivations": [],
+      "order": 3,
+      "text": "For each point coordinate in p, if etype equals 1, evaluate the rising branch omega^1(x) using S-001#p1: omega^1(x) = (x - x_{i-1}) / h_{i-1}, for x in [x_{i-1}, x_i]. If etype equals 2, evaluate the falling branch omega^2(x) using S-001#p1: omega^2(x) = (x_{i+1} - x) / h_i, for x in [x_i, x_{i+1}]. Outside the respective interval, the value is zero per S-001#p3."
+    },
+    {
+      "citations": [
+        "S-001#p1",
+        "S-001#p3"
+      ],
+      "derivations": [],
+      "order": 4,
+      "text": "For etype=1: for each x in p, if x_{i-1} <= x <= x_i, return (x - x_{i-1}) / h_{i-1}, else return 0. For etype=2: for each x in p, if x_i <= x <= x_{i+1}, return (x_{i+1} - x) / h_i, else return 0."
+    },
+    {
+      "citations": [
+        "task"
+      ],
+      "derivations": [],
+      "order": 5,
+      "text": "Collect the results into an output array v of the same size as p."
+    }
+  ],
+  "summary": "Evaluates a single branch of the P1 hat basis function for node i at given points p on a uniform 1D mesh of size h."
+}

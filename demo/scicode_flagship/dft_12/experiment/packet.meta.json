@@ -1,0 +1,68 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "f9684f0be14693bb0c083caa5c8e15f569facb7098083b82bc5524f3718bb6fd",
+      "finding_id": "F-dft-004",
+      "locator": "S-001#p4"
+    },
+    {
+      "excerpt_sha256": "1a2aa5d344fa602293643f5f982f4f2e6d1a28ad273e5a6a36b94e0d0dee07ac",
+      "finding_id": "F-dft-007",
+      "locator": "S-002#p2"
+    },
+    {
+      "excerpt_sha256": "df6370deaa5e4e28b15661898e76a37c7afaaed05fc276784b248c6cc4e8fdd8",
+      "finding_id": "F-dft-009",
+      "locator": "S-002#p4"
+    },
+    {
+      "excerpt_sha256": "5a8cfb364d38a09c96ea2d53ab6682880562f0d0f41765e269a9c887913ebca5",
+      "finding_id": "F-dft-011",
+      "locator": "S-002#p6"
+    },
+    {
+      "excerpt_sha256": "04d6ffa8e091a5b62ee4644ce3ccceb73a2350ab4804339b469be4e8fc5f42c2",
+      "finding_id": "F-dft-001",
+      "locator": "S-001#p1"
+    },
+    {
+      "excerpt_sha256": "b848a4108910c146c509a1d5284fe1717e8bab260020047b84476f998ed624e7",
+      "finding_id": "F-dft-002",
+      "locator": "S-001#p2"
+    },
+    {
+      "excerpt_sha256": "c8e9a00607d366d9837124db066e881cdfa28352e3408657360dffb3cb0b7dfd",
+      "finding_id": "F-dft-003",
+      "locator": "S-001#p3"
+    },
+    {
+      "excerpt_sha256": "c929fedc8be77ffbe191b492933c5d5e925fb80826ec1c1210a340773c58cb16",
+      "finding_id": "F-dft-008",
+      "locator": "S-002#p3"
+    },
+    {
+      "excerpt_sha256": "46fffce39d5446e0ba08c6854e37efe216d8cc52559974701c5c1e08d8033127",
+      "finding_id": "F-dft-010",
+      "locator": "S-002#p5"
+    }
+  ],
+  "coverage": "complete",
+  "model": "deepseek-v4-pro",
+  "packet_sha256": "adf7de4fa4118d5b29cca9d7fc0440fa6b5f465cf8812b9104827213acc97001",
+  "problem": "dft_12",
+  "prompt_sha256": "2a5859ac7007245fcc7c5ce6014e4579a20a22ae407ae8eff2faeb8879f694c8",
+  "recipe_sha256": "9fc09c35f18c72ef223da97c8acbf0f96958eba5bdc875f8de293f090bedd4dc",
+  "rendered_at": "2026-07-07T19:50:35.625743+00:00",
+  "response_sha256": "0571c9f5b98ca62a26b16a0a23a10efd2055e2afb9a53329ae399a8bff67bc97",
+  "usage": {
+    "completion_tokens": 844,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1914,
+    "prompt_tokens": 1914,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2758
+  },
+  "validation": "passed (validate_grounding + scan_rendered)"
+}

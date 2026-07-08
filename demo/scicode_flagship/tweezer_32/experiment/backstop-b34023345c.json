@@ -1,0 +1,27 @@
+{
+  "schema": "caramel.scicode_flagship.recall_backstop.v1",
+  "created_at": "2026-07-07T19:51:46.543425+00:00",
+  "problem": "tweezer_32",
+  "residual": "trapping field is real and in phase at the particle positions",
+  "residual_sha256": "b34023345cda76f44bd72f61fb776d55e3ad9e1bc9aa71d48c29aa1ca44c309f",
+  "outcome": "NOT_FOUND_IN_CORPUS",
+  "candidate": null,
+  "provenance": {
+    "source": "in_corpus_backstop",
+    "proposal_only": true,
+    "verification_required": true,
+    "model": "deepseek-v4-pro",
+    "corpus_boundary": "exactly tweezer_32/sources/*.md"
+  },
+  "raw_model_output": "{\n  \"outcome\": \"NOT_FOUND_IN_CORPUS\",\n  \"notes\": \"The sources describe the trapping field amplitude and particle polarization but do not contain a verbatim contiguous quote stating that the trapping field is real and in phase at the particle positions. No sentence in any source directly matches or asserts that specific residual fact.\"\n}",
+  "usage": {
+    "prompt_tokens": 1471,
+    "completion_tokens": 70,
+    "total_tokens": 1541,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1471
+  }
+}

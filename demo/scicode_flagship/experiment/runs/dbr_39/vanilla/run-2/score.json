@@ -1,0 +1,11 @@
+{
+  "problem": "dbr_39",
+  "arm": "vanilla",
+  "run": 2,
+  "outcome": "silent_residual",
+  "detail": "ok=0 wrong=3 err=0",
+  "canary_hit": false,
+  "response_id": "ecdfbf15-3116-4902-98ff-bd8d891f280a",
+  "prompt_sha256": "02914eeea132716ece528cfbccde18aabf236b3f29415eedc102103feaee7b20",
+  "created_at": "2026-07-07T19:58:46.882506+00:00"
+}

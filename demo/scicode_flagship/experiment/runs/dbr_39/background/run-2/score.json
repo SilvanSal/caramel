@@ -1,0 +1,11 @@
+{
+  "problem": "dbr_39",
+  "arm": "background",
+  "run": 2,
+  "outcome": "correct",
+  "detail": "3 cases",
+  "canary_hit": false,
+  "response_id": "ce52ed78-7e6e-484d-8b72-e39a0fc82660",
+  "prompt_sha256": "cad222b4a489fb3b9d08246310b5818a63851ed07e16e5d4d8d3f4549530a6a9",
+  "created_at": "2026-07-07T19:59:56.434465+00:00"
+}

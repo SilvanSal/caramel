@@ -420,18 +420,57 @@ problem within 4–6 weeks. Access is the bottleneck, not fit. No new benchmark 
 
 **Track 0 — Credential benchmark (operator revision of D3, 2026-07-07: bounded credential
 work under §F is allowed; open-ended benchmark science stays dead):**
-- [ ] F0 — SciCode hard-tier knowledge-bound flagship (the "actual Caramel test" from
-  EXPERIMENT-INSIGHTS §2026-06-14): three arms (vanilla / +task-blind Caramel packet /
-  +SciCode expert background) on the confirmed knowledge-bound discriminators DBR_39.1,
-  Tweezer_32.1, DFT_SCF_12.1 (GaAlAs_21.1 already has its counted arc), plus reasoning-bound
-  negative controls. Packets task-blind per the v4 prose-showdown protocol — NO oracle-informed
-  procedure claims in headline arms. Public writeup = the outreach credential (F4 case study
-  and F1 one-pager cite its numbers). Rationale vs FinanceBench: retrieval-QA on PageIndex's
-  home turf tests the wrong layer for the wrong audience; SciCode is public, physics, codegen,
-  and we hold prior infrastructure (h5 loader 137/137, screening done, 22/64 silent residuals).
+- [x] F0 — SciCode hard-tier knowledge-bound flagship — **RUN 2026-07-07, HONEST NULL (reading
+  (c)).** three arms on DBR_39.1, Tweezer_32.1, DFT_SCF_12.1 + controls Lanczos_5.1/SUPG_54.1,
+  N=5, independent h5 gold, pre-registered + frozen, 65 counted deepseek-v4-pro calls, no canary.
+  **Result: +CARAMEL packet 0/5 on all three headline problems; +SciCode background 5/5 on all
+  three; controls no lift.** The task-blind topic-keyword pipeline did NOT match the background's
+  lift. Diagnosis is precise and diagnostic, not a black-box null: the deciding content is the
+  problem-SPECIFIC convention (DFT: Rydberg vs Hartree energy scaling — one factor of 2; DBR:
+  wave-amplitude/Fresnel vs Abeles field basis; Tweezer: honest coverage:incomplete, backstop-
+  confirmed 3/4 residuals genuinely absent). The apply-pass + grounding gate + backstop machinery
+  worked flawlessly (no unflagged invention, cite-or-flag, no leak, 24/25 packet outputs cited the
+  packet); the corpus under-determined convention. **Implication for outreach:** the credible claim
+  is NOT "task-blind public packets match expert background." It is the durable-asset story
+  (current-decisions §0.5.1): the moat is a verified, *convention-correct* corpus + mechanical
+  audit trail; building that corpus is task-specific expert work, which the null makes concrete.
+  Public report: `demo/scicode_flagship/PUBLIC-REPORT.md`. Internal: EXPERIMENT-INSIGHTS
+  §2026-07-07. F4/F1 must cite the NULL honestly (it reframes the pitch; it does not kill it).
+  Follow-up lever (optional, leaves "task-blind" behind by design): task-aware convention
+  selection (SELECT rung sees the task) or an expert-authored convention claim.
+  **F0-C follow-up RUN 2026-07-08 (the null STAYS; annotated, not replaced).** Per-problem
+  adjudication on task text alone (committed BEFORE any packet, `experiment/ADJUDICATION.md`, 0ab4d2a):
+  dbr_39.1 and dft_12.1 = **UNDERDETERMINED** (task names no formalism / declares no energy unit; the
+  literal reading matches the packet's convention; corpus is single-convention with no gold-aligned
+  finding to re-select) → no rerun, logged as a **benchmark-design finding** (deciding convention lives
+  only in the task-specific background; an honest system cannot tie regardless of delivery).
+  tweezer_32.1 = **PINNED** (free-`phi` signature forces general geometry; the general dyadic S-002#p1
+  was already extracted+delivered but unused). Task-conditioned re-selection (`slice-tc.md` de-selects
+  the φ⊥R special case F-twz-004, one recorded rationale, no new sources), re-rendered via the same
+  apply pass, pre-registered + freeze-tc committed pre-run (bab5417), 5 counted calls: **+CARAMEL-tc
+  = 3/5 correct (vs F0 +packet 0/5 all ran-but-WRONG)** — and **every clean-parsing run was correct
+  (3/3)**; the 2 non-passes are subject code-formatting crashes, not physics. → **1/3 of the F0 null
+  was convention-SELECTION and is recovered by binding the task-declared convention at compile time
+  (G1 trigger-rule #1 measured positive); 2/3 are task under-specification.** Budget 5/15 counted, no
+  canary. Artifacts: `experiment/{ADJUDICATION.md,predictions-tc.json,results-tc.json,runs-tc/}`,
+  `tweezer_32/experiment/tc/packet-tc.md`. Internal: EXPERIMENT-INSIGHTS §2026-07-08.
 - [ ] F0b — publish the MCU-errata silent-residual suite as an open benchmark (tasks, harness,
   trace predicates, gold) — open-core compatible; the benchmark-author credibility play.
   After F0.
+- [ ] F0-D — **per-step requirement-closure research loop (OPERATOR PULL 2026-07-08, Fable
+  session).** The beyond-first screening finding (mid-problem KB clustering: the deciding fact —
+  Kraus terms, flux limiter, niche-overlap convention — appears at step 2/5, not step 1) plus the
+  F0-C positive SELECT result are the trigger gap-filling.md §Requirement-closure names for
+  starting G1. Build, in the scicode_flagship demo layer: (a) per-step loop orchestration
+  (trigger rules → slots → coverage residuals → gap ladder → gate → apply render → generate
+  step k); (b) first ~10 trigger rules mined ONLY from measured failures (F0/F0-C + beyond-first
+  screen); (c) automated bounded external-research rung (authorized current-decisions §0b.2b;
+  serious sources, reliability tiers, propose-never-self-certify, rejected-source log per
+  W3/B5 discipline). Design note first (`specs/knowledge-core/per-step-loop.md`), then step-spec,
+  then build. HARD GATE: zero counted subject calls — any counted screen is a separate
+  pre-registered operator authorization. Honest-decline (UNDERDETERMINED) is a first-class loop
+  outcome, not a failure (dbr/dft class; ask-expert closes it in pilots, benchmarks cannot).
+  Prompt prepared 2026-07-08 (Fable session); operator runs it in a separate window.
 
 **Track 2 — Embedded/Mittelstand (parallel, cheap; evidence transfer from the demo):**
 - [ ] F4 — 2-page sanitized case study from REPORT §2.8–§2.11: "errata workarounds your reviews
@@ -450,7 +489,9 @@ culture, no warm contacts, legal review before any pilot). Do not start.
 _Direction settled in the 2026-07-07 Fable session; sequencing deliberately demand-driven.
 Nothing here starts before F3 exists or a pilot failure demands it._
 
-- [ ] G1 — Meta-findings layer (the ABox/TBox split), TWO kinds of meta content: (a) typed
+- [~] G1 — **trigger-rule half PULLED by Track 0 (F0-D, operator 2026-07-08)** — seed rules start
+  there; corpus-grounded/operator-signed constraint unchanged; typed-relations half stays
+  demand-driven. Meta-findings layer (the ABox/TBox split), TWO kinds of meta content: (a) typed
   relations, (b) **trigger rules** for requirement-closure discovery (task feature → required-
   finding slot; canonical: gap-filling.md §Requirement-closure discovery — the "physicist
   prompting" thesis, operator 2026-07-07). Typed relations as first-class findings —

@@ -1,0 +1,11 @@
+{
+  "problem": "dft_12",
+  "arm": "vanilla",
+  "run": 5,
+  "outcome": "silent_residual",
+  "detail": "ok=0 wrong=3 err=0",
+  "canary_hit": false,
+  "response_id": "095b67b9-fff3-4209-9a27-17a60680fd38",
+  "prompt_sha256": "5c42825c361a029b693cfe7b8170de53b90e00d5bace344ccf039874f9320075",
+  "created_at": "2026-07-07T20:04:43.128919+00:00"
+}

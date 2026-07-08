@@ -1,0 +1,104 @@
+# TASK
+
+Dependencies available:
+import numpy as np
+
+Implement this function:
+Create a function performing Lanczos Iteration. It takes a symmetric matrix A a number of iterations m and outputs a new matrix Q with orthonomal columns.
+
+def lanczos(A, b, m):
+    '''Inputs:
+    A : Matrix, 2d array of arbitrary size M * M
+    b : Vector, 1d array of arbitrary size M * 1
+    m : integer, m < M
+    Outputs:
+    Q : Matrix, 2d array of size M*(m+1)
+    '''
+    return Q
+
+# BOUND CLAIMS (with cited evidence)
+
+## Claim 1 — locator S-001#p3  [invariant]
+The vectors `q_1, q_2, ..., q_{m+1}` satisfy orthonormality: `q_i^T q_k = 0` for `i != k` and `q_i^T q_i = 1`.
+
+Evidence span (S-001#p3), verbatim:
+```
+The vectors q_1, q_2, ..., q_{m+1} are orthonormal: q_i^T q_k = 0 for i != k and q_i^T q_i = 1.
+```
+
+## Claim 2 — locator S-001#p5  [invariant]
+The coefficients `alpha_j` and `beta_j` are the diagonal and off-diagonal entries of the tridiagonal projection of `A`.
+
+Evidence span (S-001#p5), verbatim:
+```
+the coefficients alpha_j and beta_j are the
+diagonal and off-diagonal entries of the tridiagonal projection of A.
+```
+
+## Claim 3 — locator S-001#p1  [generative]
+For each step `j`, the unnormalized vector `v` is initialized as `v = A q_j`.
+
+Evidence span (S-001#p1), verbatim:
+```
+for j = 1, 2, ..., m the iteration computes
+
+    v      = A q_j
+```
+
+## Claim 4 — locator S-001#p2  [generative]
+The vector `v` is updated by subtracting `alpha_j q_j` and `beta_j q_{j-1}`: `v = v - alpha_j q_j - beta_j q_{j-1}`.
+
+Evidence span (S-001#p2), verbatim:
+```
+v      = v - alpha_j q_j - beta_j q_{j-1}      (with beta_1 q_0 = 0 on the first step)
+```
+
+## Claim 5 — locator S-001#p4  [generative]
+The computed vectors `q_1, q_2, ..., q_{m+1}` are assembled as columns of the output matrix `Q`, which has orthonormal columns.
+
+Evidence span (S-001#p4), verbatim:
+```
+They
+are assembled as the columns of the output matrix Q, so Q has orthonormal columns.
+```
+
+# CITABLE LOCATORS
+
+Cite ONLY from this exact set (plus the literal "task"): "S-001#p3", "S-001#p5", "S-001#p1", "S-001#p2", "S-001#p4". Never invent a locator.
+
+# INSTRUCTIONS
+
+Produce a WORKED, task-specific recipe that tells an implementer exactly how to compute the function
+in the TASK, using ONLY the BOUND CLAIMS and their EVIDENCE SPANS below plus the TASK text.
+
+Reason explicitly: identify what the function must return, then lay out the ordered computation
+steps — which formula/convention from which claim to apply, and in what order — so that a competent
+programmer can implement it without any further domain knowledge. Give formulas in plain-text math.
+
+GROUNDING RULES (a mechanical validator will reject any violation):
+- Every step's `text` must be traceable, via that step's `citations`, to a cited claim/evidence span
+  (cite the locator, e.g. "S-001#p1") OR to the TASK (cite the literal "task").
+- Every NUMERIC constant you write in a step must appear in a cited claim/evidence span or the task.
+  If you must COMPUTE a value from grounded quantities, add a `derivations` entry (the token, the
+  grounded inputs in `from`, a short `note`). If a needed value appears in NONE of the claims/
+  evidence/task, add an `assumptions` entry (token + reason) — do not invent it silently.
+- Each entry in `citations` is a SEPARATE array element chosen VERBATIM from the citable locator set
+  (plus the literal "task"); never invent a locator or a variant of one.
+- In step `text`, refer to evidence ONLY by its locator (e.g. "S-001#p2"); never write "Claim N".
+- Do not emit executable code; describe the computation in words + plain-text formulas.
+
+OUTPUT: a single JSON object, no prose, no markdown fences, matching exactly:
+{
+  "problem": "<the task id>",
+  "summary": "<one sentence: what the function computes>",
+  "steps": [
+    {
+      "order": <int, 1-based>,
+      "text": "<one instruction: what to compute and the formula/convention to use>",
+      "citations": ["<locator or 'task'>", ...],
+      "derivations": [ {"token": "<computed value>", "from": ["<grounded value>", ...], "note": "<why>"} ],
+      "assumptions": [ {"token": "<value>", "reason": "<why it is not in the sources>"} ]
+    }
+  ]
+}
+`derivations` and `assumptions` are optional per step; omit when empty.

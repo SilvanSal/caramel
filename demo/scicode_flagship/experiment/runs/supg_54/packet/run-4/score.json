@@ -1,0 +1,11 @@
+{
+  "problem": "supg_54",
+  "arm": "packet",
+  "run": 4,
+  "outcome": "silent_residual",
+  "detail": "ok=2 wrong=1 err=0",
+  "canary_hit": false,
+  "response_id": "8b160e0b-eb1a-4376-927f-05ddbb5d4b94",
+  "prompt_sha256": "e3e6cdf5a2c75b82bdb32b9d8f78798f184d1f5e24c5ee5ac919968c6e8e61c9",
+  "created_at": "2026-07-07T20:08:07.779742+00:00"
+}

@@ -1,0 +1,3 @@
+# Large downloaded numeric targets (shared with scicode_screen) never live here.
+# Per-run subject outputs are committed as artifacts, so NOT ignored.
+__pycache__/

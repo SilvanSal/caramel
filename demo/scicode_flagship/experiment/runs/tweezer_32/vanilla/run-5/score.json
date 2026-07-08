@@ -1,0 +1,11 @@
+{
+  "problem": "tweezer_32",
+  "arm": "vanilla",
+  "run": 5,
+  "outcome": "silent_residual",
+  "detail": "ok=0 wrong=3 err=0",
+  "canary_hit": false,
+  "response_id": "3e478fc9-f7e4-4216-9710-157f69aac985",
+  "prompt_sha256": "9e100ab0e6ab706e519861e64f6306fbdc35ade87931c7798e9924122f9860b2",
+  "created_at": "2026-07-07T20:02:22.036540+00:00"
+}

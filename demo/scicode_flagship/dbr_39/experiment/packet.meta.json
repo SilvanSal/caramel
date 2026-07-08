@@ -1,0 +1,73 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "3948a2dd7de1b8d1ff93269d78c072f1e25b2fdbe9a62857e6915dba11029f01",
+      "finding_id": "F-dbr-005",
+      "locator": "S-001#p4"
+    },
+    {
+      "excerpt_sha256": "79b0f3797866570dba33e9dc375f7506ee81bc369265447ce77c681f74086aa6",
+      "finding_id": "F-dbr-008",
+      "locator": "S-002#p3"
+    },
+    {
+      "excerpt_sha256": "a7e440aa3e860be273645906837cf2f8bbb0e0e4b89c6efc76a5d1b5023dea6b",
+      "finding_id": "F-dbr-011",
+      "locator": "S-003#p3"
+    },
+    {
+      "excerpt_sha256": "fd50ba9510d28a75337c6549008ac921be54959f8dca1c91ea845315816b9575",
+      "finding_id": "F-dbr-001",
+      "locator": "S-001#p1"
+    },
+    {
+      "excerpt_sha256": "ada2f4bf9cd9c465759cd05456fe07ef1eac4d8f3794bffdf156854d082305d3",
+      "finding_id": "F-dbr-002",
+      "locator": "S-001#p2"
+    },
+    {
+      "excerpt_sha256": "eaf060f2cd7d189e40bb66f5ed8a7e11665687496c72cc111ffecadcfc8ca3ae",
+      "finding_id": "F-dbr-004",
+      "locator": "S-001#p3"
+    },
+    {
+      "excerpt_sha256": "1199fcf817a994c97ccfd7b59d62171b89b286d1e1d60f127e72540fc610cdb7",
+      "finding_id": "F-dbr-006",
+      "locator": "S-002#p1"
+    },
+    {
+      "excerpt_sha256": "52973bb02b707590c24c26501adbe140e5a1bf37a8b803ff23c22aab83ffa3fd",
+      "finding_id": "F-dbr-007",
+      "locator": "S-002#p2"
+    },
+    {
+      "excerpt_sha256": "9380bb99bd5b1e73a7e365efdbc52667cefd49b7cb503871d2d64ce52572bd8b",
+      "finding_id": "F-dbr-009",
+      "locator": "S-003#p1"
+    },
+    {
+      "excerpt_sha256": "9d2bd2c81195b433237c49879b2a1dcd1779cdda6188594ec942ad56cd0f5dbf",
+      "finding_id": "F-dbr-010",
+      "locator": "S-003#p2"
+    }
+  ],
+  "coverage": "complete",
+  "model": "deepseek-v4-pro",
+  "packet_sha256": "1f183e51bbc08b1588ce5f4ade277df1ec81a1661e23ece1efa79ef41e6378ef",
+  "problem": "dbr_39",
+  "prompt_sha256": "d179e187f14af2faed1cdd4b871625f8eb2ad7a92c10d3b5f8ded039c96910af",
+  "recipe_sha256": "33517e9433ba817ff5c8fafe8f8f1cc81536c543b50067dffe3d23b4370b96be",
+  "rendered_at": "2026-07-07T19:50:22.836706+00:00",
+  "response_sha256": "fa9b219e3306d9000bc9f21139c34606e83b07af811c7f3db9bab5ac3bdac65a",
+  "usage": {
+    "completion_tokens": 544,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2206,
+    "prompt_tokens": 2206,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2750
+  },
+  "validation": "passed (validate_grounding + scan_rendered)"
+}

@@ -1,0 +1,53 @@
+{
+  "bound_claims": [
+    {
+      "excerpt_sha256": "0427ca0b8e33d0a641a20cd783dee40e215f3672e67a9c36040a4fecd4720863",
+      "finding_id": "F-twz-001",
+      "locator": "S-001#p1"
+    },
+    {
+      "excerpt_sha256": "644daa4b1f0fda01521873c817cc49a298ef74c85ba23cfc7cc0416d2d4088fb",
+      "finding_id": "F-twz-003",
+      "locator": "S-002#p1"
+    },
+    {
+      "excerpt_sha256": "13ba7198db85b166995cccf5512e270cac3e032f401609587e50eff034eb9d36",
+      "finding_id": "F-twz-004",
+      "locator": "S-002#p2"
+    },
+    {
+      "excerpt_sha256": "4f1cd1a237287e3c2b77152e640821ca3a415d60154f0fb5cdae82dfdaec0fd7",
+      "finding_id": "F-twz-005",
+      "locator": "S-003#p1"
+    },
+    {
+      "excerpt_sha256": "8556d79dee00610784014baccd2bb918dffed4dc8c5b1679d2ee1d99e581750c",
+      "finding_id": "F-twz-007",
+      "locator": "S-003#p3"
+    },
+    {
+      "excerpt_sha256": "6c96765e0cd4d4e43fbd203776965399cf59dd0bc94df6cb4760d6177bbc225d",
+      "finding_id": "F-twz-008",
+      "locator": "S-003#p4"
+    }
+  ],
+  "coverage": "incomplete",
+  "model": "deepseek-v4-pro",
+  "packet_sha256": "2786a8759b71d32be90b7e4ade33dc3f9c2c48e771f5eba9d4cf0ca959d2c8fb",
+  "problem": "tweezer_32",
+  "prompt_sha256": "518d69412aa9d1ad29bb852deb7b9464a90d578fb813328e2d4d720679eead75",
+  "recipe_sha256": "6e64249de8415713eeb20159dddc1b317717cb0900a7218f8268343211a4d3f5",
+  "rendered_at": "2026-07-07T19:51:06.251997+00:00",
+  "response_sha256": "fa8f2acb67ef81182900e70f546ef18ed14560ffafc6ada9ee366ae75ff1f13d",
+  "usage": {
+    "completion_tokens": 1786,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2217,
+    "prompt_tokens": 2217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4003
+  },
+  "validation": "passed (validate_grounding + scan_rendered)"
+}

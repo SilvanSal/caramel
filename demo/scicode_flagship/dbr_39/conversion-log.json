@@ -1,0 +1,62 @@
+{
+  "kept": [
+    {
+      "id": "F-dbr-001",
+      "source_id": "S-001",
+      "passage": "p1"
+    },
+    {
+      "id": "F-dbr-002",
+      "source_id": "S-001",
+      "passage": "p2"
+    },
+    {
+      "id": "F-dbr-004",
+      "source_id": "S-001",
+      "passage": "p3"
+    },
+    {
+      "id": "F-dbr-005",
+      "source_id": "S-001",
+      "passage": "p4"
+    },
+    {
+      "id": "F-dbr-006",
+      "source_id": "S-002",
+      "passage": "p1"
+    },
+    {
+      "id": "F-dbr-007",
+      "source_id": "S-002",
+      "passage": "p2"
+    },
+    {
+      "id": "F-dbr-008",
+      "source_id": "S-002",
+      "passage": "p3"
+    },
+    {
+      "id": "F-dbr-009",
+      "source_id": "S-003",
+      "passage": "p1"
+    },
+    {
+      "id": "F-dbr-010",
+      "source_id": "S-003",
+      "passage": "p2"
+    },
+    {
+      "id": "F-dbr-011",
+      "source_id": "S-003",
+      "passage": "p3"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "F-dbr-003",
+      "reason": "overlaps earlier passage",
+      "source_id": "S-001"
+    }
+  ],
+  "unparseable_items": 0
+}

@@ -1,0 +1,21 @@
+{
+  "problem": "dbr_39",
+  "model": "deepseek-v4-pro",
+  "created_at": "2026-07-07T19:36:30.905906+00:00",
+  "input_sha256": "9ba4942308b5a66f14a5b3117c3fc7203a42d37f65367f02a694a2ca90a12956",
+  "output_sha256": "cb36b6687b4f82ecbf0acf0244b1be0633a74b3c8faf949e6b205fc28925bb38",
+  "task_blind": true,
+  "tools": "off",
+  "session": "fresh",
+  "response_id": "bcc384c1-34a7-412e-82ac-4ec9f9037478",
+  "usage": {
+    "prompt_tokens": 1574,
+    "completion_tokens": 1423,
+    "total_tokens": 2997,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1574
+  }
+}

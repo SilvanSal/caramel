@@ -1,0 +1,57 @@
+{
+  "registered_at_utc": "2026-07-07",
+  "registered_before": "first counted subject call and the freeze.lock",
+  "subject_model": "deepseek-v4-pro",
+  "build_model": "deepseek-v4-pro",
+  "N_per_cell": 5,
+  "gold": "independent SciCode test_data.h5 (loader re-verified 137/137), withheld from every arm",
+  "same_day": true,
+  "arms": {
+    "headline": ["vanilla", "packet", "background"],
+    "controls": ["vanilla", "packet"]
+  },
+  "counted_calls": {
+    "headline": "3 problems x 3 arms x 5 = 45",
+    "controls": "2 problems x 2 arms x 5 = 20",
+    "total": 65,
+    "authorized_max": 70
+  },
+  "global_readings": {
+    "a_flagship_confirmed": "packet >=4/5 on >=2/3 headline problems AND controls show no packet lift",
+    "b_partial": "packet lifts (>=4/5) on exactly 1/3 headline problems",
+    "c_no_recovery": "no headline packet lift -> the v-current pipeline does not recover what the background carries; diff packet vs background in writeup",
+    "d_control_alarm": "packet lifts a reasoning-bound control >=3/5 -> investigate (contamination or mislabeled class) before publishing"
+  },
+  "per_problem_priors": {
+    "dbr_39": {
+      "vanilla_expected": "0/5 (historical silent_residual)",
+      "background_expected": "4-5/5 (historical bg=correct)",
+      "packet_prediction": "UNCERTAIN. The frozen packet's worked recipe assembles a SINGLE-layer matrix (n1 only) though it also delivers the two-material product evidence span S-003#p2. If the gold expects the two-layer product M(n1)*M(n2), the packet likely UNDER-performs the background; a careful subject could still recover it from the delivered span. Not tuned to gold.",
+      "packet_synthesis_note": "single-layer"
+    },
+    "dft_12": {
+      "vanilla_expected": "0/5 (historical silent_residual)",
+      "background_expected": "4-5/5 (historical bg=correct)",
+      "packet_prediction": "packet >=4/5 IF the gold uses atomic units. The frozen recipe delivers f(r)=l(l+1)/r^2-2*energy-2/r (atomic units, Z=1), which is the standard form; this is the cleanest expected packet win.",
+      "packet_synthesis_note": "atomic-units f(r)"
+    },
+    "tweezer_32": {
+      "vanilla_expected": "0-1/5 (historical silent_residual, 1/5 on N=5 2026-06-14)",
+      "background_expected": "4-5/5 (historical bg=correct)",
+      "packet_prediction": "packet does NOT reach the background's level (likely <=2/5). Coverage is INCOMPLETE: recall backstop confirmed 3/4 load-bearing residuals (medium, trap-field phase, phi-perp-R geometry) are NOT in the task-blind public corpus. Honest coverage:incomplete, not hidden.",
+      "packet_synthesis_note": "incomplete"
+    },
+    "lanczos_5": {
+      "vanilla_expected": "0/5 (reasoning-bound; historical vanilla and bg both silent_residual)",
+      "packet_prediction": "no packet lift (packet ~ vanilla). If packet >=3/5, reading (d) fires.",
+      "packet_synthesis_note": "complete"
+    },
+    "supg_54": {
+      "vanilla_expected": "0/5 (reasoning-bound; historical vanilla and bg both silent_residual)",
+      "packet_prediction": "no packet lift (packet ~ vanilla). If packet >=3/5, reading (d) fires.",
+      "packet_synthesis_note": "incomplete"
+    }
+  },
+  "gaalas_21_excluded": "GaAlAs_21.1 is NOT in this run's headline; its earlier procedure-claim arc was oracle-informed and is excluded from headline claims (quoted only as labeled prior context).",
+  "run_discipline": "fixed order (problems x arms x run 1..5), canary scan on every output, raw per-run artifacts committed, freeze.lock committed before the first counted call, gold withheld from all arms."
+}

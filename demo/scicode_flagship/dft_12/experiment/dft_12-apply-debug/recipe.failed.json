@@ -1,0 +1,45 @@
+{
+  "problem": "f_Schrod",
+  "steps": [
+    {
+      "citations": [
+        "task"
+      ],
+      "order": 1,
+      "text": "Set the nuclear charge Z = 1 as specified by the task."
+    },
+    {
+      "citations": [
+        "S-002#p4",
+        "S-002#p6"
+      ],
+      "order": 2,
+      "text": "In atomic units, the potential V(r) for a hydrogen-like atom is V(r) = -Z/r (Claim 3). For Z=1, this becomes V(r) = -1/r (Claim 4)."
+    },
+    {
+      "citations": [
+        "S-002#p2"
+      ],
+      "order": 3,
+      "text": "In atomic units, the factor (2m/\u0127\u00b2) multiplying the energy term becomes 2 (Claim 2)."
+    },
+    {
+      "citations": [
+        "S-001#p6",
+        "S-001#p7",
+        "S-002#p5"
+      ],
+      "order": 4,
+      "text": "Assemble the coefficient f(r) from the reduced radial equation (Claim 6, Claim 7), substituting V(r) = -1/r and (2m/\u0127\u00b2) = 2: f(r) = l(l+1)/r\u00b2 - 2*(E - (-1/r)). Simplify to f(r) = l(l+1)/r\u00b2 - 2*E - 2/r (Claim 9 with Z=1)."
+    },
+    {
+      "citations": [
+        "S-002#p5",
+        "task"
+      ],
+      "order": 5,
+      "text": "Evaluate f(r) for each radial point in r_grid using the formula: f(r) = l*(l+1) / r\u00b2 - 2*energy - 2/r. Return the resulting array."
+    }
+  ],
+  "summary": "Computes the coefficient function f(r) for the reduced radial Schr\u00f6dinger equation u''(r) = f(r) u(r) in atomic units for the hydrogen atom (Z=1)."
+}
