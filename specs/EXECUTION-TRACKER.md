@@ -457,6 +457,20 @@ work under §F is allowed; open-ended benchmark science stays dead):**
 - [ ] F0b — publish the MCU-errata silent-residual suite as an open benchmark (tasks, harness,
   trace predicates, gold) — open-core compatible; the benchmark-author credibility play.
   After F0.
+- [ ] F0-D — **per-step requirement-closure research loop (OPERATOR PULL 2026-07-08, Fable
+  session).** The beyond-first screening finding (mid-problem KB clustering: the deciding fact —
+  Kraus terms, flux limiter, niche-overlap convention — appears at step 2/5, not step 1) plus the
+  F0-C positive SELECT result are the trigger gap-filling.md §Requirement-closure names for
+  starting G1. Build, in the scicode_flagship demo layer: (a) per-step loop orchestration
+  (trigger rules → slots → coverage residuals → gap ladder → gate → apply render → generate
+  step k); (b) first ~10 trigger rules mined ONLY from measured failures (F0/F0-C + beyond-first
+  screen); (c) automated bounded external-research rung (authorized current-decisions §0b.2b;
+  serious sources, reliability tiers, propose-never-self-certify, rejected-source log per
+  W3/B5 discipline). Design note first (`specs/knowledge-core/per-step-loop.md`), then step-spec,
+  then build. HARD GATE: zero counted subject calls — any counted screen is a separate
+  pre-registered operator authorization. Honest-decline (UNDERDETERMINED) is a first-class loop
+  outcome, not a failure (dbr/dft class; ask-expert closes it in pilots, benchmarks cannot).
+  Prompt prepared 2026-07-08 (Fable session); operator runs it in a separate window.
 
 **Track 2 — Embedded/Mittelstand (parallel, cheap; evidence transfer from the demo):**
 - [ ] F4 — 2-page sanitized case study from REPORT §2.8–§2.11: "errata workarounds your reviews
@@ -475,7 +489,9 @@ culture, no warm contacts, legal review before any pilot). Do not start.
 _Direction settled in the 2026-07-07 Fable session; sequencing deliberately demand-driven.
 Nothing here starts before F3 exists or a pilot failure demands it._
 
-- [ ] G1 — Meta-findings layer (the ABox/TBox split), TWO kinds of meta content: (a) typed
+- [~] G1 — **trigger-rule half PULLED by Track 0 (F0-D, operator 2026-07-08)** — seed rules start
+  there; corpus-grounded/operator-signed constraint unchanged; typed-relations half stays
+  demand-driven. Meta-findings layer (the ABox/TBox split), TWO kinds of meta content: (a) typed
   relations, (b) **trigger rules** for requirement-closure discovery (task feature → required-
   finding slot; canonical: gap-filling.md §Requirement-closure discovery — the "physicist
   prompting" thesis, operator 2026-07-07). Typed relations as first-class findings —
